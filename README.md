@@ -2,7 +2,7 @@
 
 An Android app that edits Ren'Py games while you play them. A green **EDIT** button floats over the game. Tap it to change money, stats, items and more. Changes work at once, without a restart.
 
-This is an early version. It was tested on one phone (Samsung, Android 17) with two games: Summertime Saga and Witch Trainer Silver.
+This is an early version. It was tested on one phone (Samsung, Android 17) with two games: Summertime Saga and Witch Trainer Silver. Pairing was tested on virtual phones with Android 12 and 17.
 
 ## What it does
 
@@ -16,15 +16,19 @@ This is an early version. It was tested on one phone (Samsung, Android 17) with 
 
 ## Install
 
-You need Android 8 or newer, and [Shizuku](https://shizuku.rikka.app), a free app that lets other apps reach the folders of your games. No root is needed.
+You need Android 12 or newer and Wi-Fi. No root, no computer and no other app.
 
-1. Install Shizuku and start it. It shows you how.
-2. Download the newest `.apk` from [Releases](https://github.com/shamsosman1/Renpy-Tools/releases) and install it.
-3. Open Renpy Tools and allow what it asks for.
+1. Download the newest `.apk` from [Releases](https://github.com/shamsosman1/Renpy-Tools/releases) and install it.
+2. Open Renpy Tools and allow what it asks for.
+3. Android keeps the folders of games closed, so pair Renpy Tools with your phone once. The app opens the right settings and tells you what to tap. At the end you type a 6-digit code that Android shows you.
 4. Tap your game, then **Add**.
 5. Tap **Play**, load a save, and tap the green button.
 
-Shizuku stops when the phone restarts. You only need it to add or update files and to make backups. The editor itself works without it.
+You need Wi-Fi and the pairing only to add a game. After that the game can update its own files and hand over its own saves. Android forgets the pairing after 7 days, so if you add another game later, you may have to pair again.
+
+**Android 11** can pair too, but only some phones then open the folders. The app tells you.
+
+**Android 8 to 10** has no such pairing. There you need [Shizuku](https://shizuku.rikka.app), a free app that opens the folders, started with a computer. The app shows you how. Shizuku also works on newer phones, if you already use it.
 
 ## Good to know
 
@@ -32,6 +36,7 @@ Shizuku stops when the phone restarts. You only need it to add or update files a
 - **Your saves and values never leave the phone**, unless you share a file yourself. The app goes online only to look for updates on this page, and to download the voices when you ask for them.
 - **Editors that contain code** run inside the game and can damage saves. The app warns you before it adds one. Take them only from people you trust.
 - **The voices** need 137 MB to download and 400 MB of storage, once for all games. They stay on storage while they speak, so they take little memory. The game shows **AUTO**, **VOICE** and **MORE** while someone talks. Android can cut off the app's contact with a game, for example after the phone restarts. The button then says "open Renpy Tools": do that once, and go back to the game.
+- **What the pairing allows:** it uses Android's own Wireless debugging, which can do much more than open folders. Renpy Tools uses it only for the folders of your games. It switches Wireless debugging on when it needs it, and off again right after. The key stays locked in your phone. To take the access back, open Developer options, Wireless debugging, tap RenpyTools and then Forget.
 - **Uninstalling a game** can delete its saves. Removing Renpy Tools does not.
 - This project has no connection with the makers of Ren'Py, Shizuku or any game. It contains no game files, art or scripts.
 

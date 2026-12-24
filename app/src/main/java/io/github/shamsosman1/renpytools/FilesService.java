@@ -1,16 +1,55 @@
 package io.github.shamsosman1.renpytools;
 
+import android.os.Parcel;
+import android.os.RemoteException;
 import android.system.ErrnoException;
 import android.system.Os;
 
+import java.io.BufferedInputStream;
+import java.io.DataInputStream;
 import java.io.File;
+import java.io.FileDescriptor;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.RandomAccessFile;
+import java.nio.ByteBuffer;
 
-/** Runs inside Shizuku, with the rights of adb. Only touches files below Android/data/<game>/files. */
+/** Runs outside the app, with the rights of adb: started by {@link Adb}, or by Shizuku. Only touches files below Android/data/<game>/files. */
 public final class FilesService extends IFiles.Stub {
 
     private static final File DATA = new File("/storage/emulated/0/Android/data");
+
+    /** {@link Adb} starts this. It answers the calls that come in, and ends with the connection. */
+    public static void main(String[] args) throws IOException, RemoteException {
+        FilesService files = new FilesService();
+        DataInputStream in = new DataInputStream(new BufferedInputStream(System.in));
+        FileOutputStream out = new FileOutputStream(FileDescriptor.out);
+        out.write(ByteBuffer.allocate(4).putInt(Adb.HELLO).array());
+        while (true) {
+            int code;
+            try {
+                code = in.readInt();
+            } catch (IOException e) {
+                // The connection was closed.
+                return;
+            }
+            byte[] sent = new byte[in.readInt()];
+            in.readFully(sent);
+            Parcel data = Parcel.obtain(), reply = Parcel.obtain();
+            data.unmarshall(sent, 0, sent.length);
+            data.setDataPosition(0);
+            try {
+                files.onTransact(code, data, reply, 0);
+            } catch (RuntimeException e) {
+                reply.setDataSize(0);
+                reply.writeException(e);
+            }
+            byte[] answer = reply.marshall();
+            out.write(ByteBuffer.allocate(4 + answer.length).putInt(answer.length).put(answer).array());
+            data.recycle();
+            reply.recycle();
+        }
+    }
 
     @Override
     public void destroy() {
@@ -24,7 +63,7 @@ public final class FilesService extends IFiles.Stub {
             File[] files = folder.listFiles();
             if (files == null) {
                 if (!folder.exists()) return null;
-                throw new IOException("Android does not let Shizuku open " + folder);
+                throw new IOException("Android does not let us open " + folder);
             }
             StringBuilder out = new StringBuilder();
             for (File file : files) {
@@ -110,7 +149,11 @@ public final class FilesService extends IFiles.Stub {
         if (!game.matches("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+")) throw new IOException("Not a game: " + game);
         File root = new File(DATA, game + "/files").getCanonicalFile();
         // Android makes this folder for the game itself. If we made it, the game could not use it.
-        if (!root.isDirectory()) throw new IOException("Open the game once first, so that it makes its folder.");
+        if (!root.isDirectory()) {
+            File folder = root.getParentFile();
+            throw new IOException(folder.exists() && !folder.canRead() ? "This phone keeps the folders of games closed, even now. It needs Android 12 or newer."
+                    : "Open the game once first, so that it makes its folder.");
+        }
         File file = new File(root, path).getCanonicalFile();
         if (!file.getPath().startsWith(root.getPath() + "/")) throw new IOException("Outside the game: " + path);
         return file;

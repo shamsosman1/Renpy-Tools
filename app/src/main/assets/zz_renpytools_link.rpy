@@ -13,6 +13,7 @@ init python in live_editor:
 
 init 999 python in renpytools_link:
 
+    import base64
     import json
     import os
     import shutil
@@ -29,7 +30,7 @@ init 999 python in renpytools_link:
     import store
     from store import config, renpy
 
-    VERSION = 1
+    VERSION = 2
     APP = "content://io.github.shamsosman1.renpytools.link"
 
     PY2 = sys.version_info[0] == 2
@@ -510,6 +511,51 @@ init 999 python in renpytools_link:
         engine.loadsave.location.scan()
         return len(names)
 
+    # Files ------------------------------------------------------------------------
+    #
+    # Android lets the game into its own folder, but not the app. So once this file
+    # is there, the app can ask the game to update it, or for a copy of the saves.
+
+    def place(path):
+        """Only below the game's own folder."""
+        root = os.path.realpath(os.environ["ANDROID_PUBLIC"])
+        full = os.path.realpath(os.path.join(root, path))
+        if not full.startswith(root + os.sep):
+            raise Exception("Outside the game: %s" % path)
+        return full
+
+    def file_list(path):
+        """One "size time name" line for each file, or None without the folder."""
+        folder = place(path)
+        if not os.path.isdir(folder):
+            return None
+        files = many((name, os.path.join(folder, name)) for name in os.listdir(folder))
+        return "".join("%d %d %s\n" % (os.path.getsize(i[1]), os.path.getmtime(i[1]) * 1000, i[0]) for i in files if os.path.isfile(i[1]))
+
+    def file_read(path, offset, most):
+        with builtins.open(place(path), "rb") as f:
+            f.seek(offset)
+            return base64.b64encode(f.read(most)).decode("ascii")
+
+    def file_write(path, offset, data):
+        """Offset 0 starts the file again."""
+        full = place(path)
+        if not os.path.isdir(os.path.dirname(full)):
+            os.makedirs(os.path.dirname(full))
+        with builtins.open(full, "r+b" if offset else "wb") as f:
+            f.seek(offset)
+            f.write(base64.b64decode(data))
+
+    def file_time(path, milliseconds):
+        os.utime(place(path), (milliseconds / 1000.0,) * 2)
+
+    def file_move(source, target):
+        os.rename(place(source), place(target))
+
+    def file_delete(path):
+        if os.path.exists(place(path)):
+            os.remove(place(path))
+
     # The main thread --------------------------------------------------------------
 
     def setup(editors, mine):
@@ -517,7 +563,8 @@ init 999 python in renpytools_link:
         S["editors"], S["mine"] = one(editors), new(values=one(mine.get("values", ())), presets=one(mine.get("presets", ())))
         return True
 
-    COMMANDS = new(panel=panel, closed=closed, setup=setup, copy_saves=copy_saves, put_saves=put_saves, clear_shared=clear_shared)
+    COMMANDS = new(panel=panel, closed=closed, setup=setup, copy_saves=copy_saves, put_saves=put_saves, clear_shared=clear_shared,
+        file_list=file_list, file_read=file_read, file_write=file_write, file_time=file_time, file_move=file_move, file_delete=file_delete)
 
     def run(command):
         try:

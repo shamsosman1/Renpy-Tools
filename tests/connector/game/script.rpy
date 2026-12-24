@@ -37,6 +37,10 @@ init python:
         import json
         return json.loads(json.dumps(renpytools_link.panel(json.loads(json.dumps(do)) if do else None)))
 
+    def ask(op, *args):
+        import json
+        return json.loads(json.dumps(renpytools_link.run(json.loads(json.dumps({"id": "1", "op": op, "args": args})))))["value"]
+
     def found(rows, name):
         return [i for i in rows if i["label"] == name]
 
@@ -89,6 +93,23 @@ label start:
         check("the highest value is kept", ann.bag["coins"] == 100)
         view = say_and_do("undo")
         check("undo", ann.bag["coins"] == 51)
+
+        import os as _os, base64 as _b
+        _os.environ["ANDROID_PUBLIC"] = config.basedir
+        some = _b.b64encode(b"\x00\r\n\xff").decode("ascii")
+        ask("file_write", "game/new/a.part", 0, some)
+        ask("file_write", "game/new/a.part", 4, some)
+        ask("file_time", "game/new/a.part", 1600000000000)
+        ask("file_write", "game/new/a", 0, some)
+        _os.remove(_os.path.join(config.basedir, "game/new/a"))
+        ask("file_move", "game/new/a.part", "game/new/a")
+        check("files: written, dated and moved", ask("file_list", "game/new") == "8 1600000000000 a\n")
+        check("files: read in parts", _b.b64decode(ask("file_read", "game/new/a", 3, 4)) == b"\xff\x00\r\n")
+        ask("file_delete", "game/new/a")
+        ask("file_delete", "game/new/a")
+        check("files: deleted", ask("file_list", "game/new") == "" and ask("file_list", "game/none") is None)
+        check("files: nothing outside the game", all("Outside" in ask("file_read", i, 0, 1) for i in ("../out.txt", "game/../../x", _os.path.abspath("/x"), "")))
+        del _os, _b, some
 
         say_and_do("tab", "search")
         view = say_and_do("search", "730")

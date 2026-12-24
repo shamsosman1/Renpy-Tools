@@ -1,6 +1,6 @@
 package io.github.shamsosman1.renpytools;
 
-/** File access that Shizuku runs for us. Paths are relative to Android/data/<game>/files/. */
+/** File access with more rights than this app has. Paths are relative to Android/data/<game>/files/. */
 interface IFiles {
     /** Shizuku calls this one by its number when the service has to stop. */
     void destroy() = 16777114;

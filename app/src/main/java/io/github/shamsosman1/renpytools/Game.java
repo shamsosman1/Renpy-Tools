@@ -32,6 +32,7 @@ final class Game {
     private JSONObject last = new JSONObject();
     private String session = "";
     private long seen;
+    private long asked;
     private int nextId;
 
     private Game(String id, String name, JSONObject kept) {
@@ -163,7 +164,7 @@ final class Game {
         notifyAll();
         String answer = new JSONObject()
                 .put("commands", commands)
-                .put("pause", BubbleService.panelOpen ? 0.08 : 0.25)
+                .put("pause", SystemClock.elapsedRealtime() - asked < 2000 ? 0.02 : BubbleService.panelOpen ? 0.08 : 0.25)
                 .toString();
         while (commands.length() > 0) commands.remove(0);
         return answer;
@@ -174,6 +175,7 @@ final class Game {
         JSONObject command = command(op, args);
         String id = command.getString("id");
         commands.put(command);
+        asked = SystemClock.elapsedRealtime();
         long end = SystemClock.elapsedRealtime() + 15000;
         while (!results.has(id)) {
             long left = end - SystemClock.elapsedRealtime();
@@ -187,18 +189,17 @@ final class Game {
         return result.opt("value");
     }
 
-    /**
-     * Brings the game to the front, because a game in the background is paused and cannot answer.
-     * Returns true when it had to be opened.
-     */
-    boolean open(Context context) throws Exception {
-        if (connected()) return false;
+    /** Brings the game to the front, because a game in the background is paused and cannot answer. */
+    void open(Context context) throws Exception {
         Intent intent = context.getPackageManager().getLaunchIntentForPackage(id);
         if (intent == null) throw new Exception(name + " is not installed any more.");
         LinkProvider.allow(context);
+        // It can have gone to the background just now, so only a new report counts.
+        synchronized (this) {
+            seen = 0;
+        }
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         for (int i = 0; i < 450 && !connected(); i++) Thread.sleep(200);
         if (!connected()) throw new Exception(name + " did not connect. Close it fully, open it again and retry.");
-        return true;
     }
 }

@@ -6,6 +6,9 @@ import android.content.ServiceConnection;
 import android.content.pm.PackageManager;
 import android.os.IBinder;
 import android.os.SystemClock;
+import android.util.Base64;
+
+import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
@@ -14,23 +17,35 @@ import java.util.Map;
 
 import rikka.shizuku.Shizuku;
 
-/** Reads and writes the files of games through Shizuku. Not for the UI thread. */
+/**
+ * Reads and writes the files of games, which Android keeps closed. There are three ways in: this
+ * phone's own adb, Shizuku for those who have it, and the game itself once it was added. Not for the UI thread.
+ */
 final class GameFiles {
 
-    enum State { MISSING, STOPPED, NOT_ALLOWED, READY }
+    /** NOT_PAIRED and OFF are about {@link Adb}, and the next three about Shizuku. */
+    enum State { NOT_PAIRED, OFF, MISSING, STOPPED, NOT_ALLOWED, READY }
 
-    /** Less than the 1 MB that fits in one call between apps. */
-    private static final int CHUNK = 512 * 1024;
+    /** Less than the 1 MB that fits in one call between apps, also as text. */
+    private static final int CHUNK = 256 * 1024;
 
     private static final Object LOCK = new Object();
+    /** Through Shizuku. */
     private static IFiles files;
+    /** Through adb or the game, for one job. */
+    private static IFiles own;
+    private static Adb adb;
 
     static State state(Context context) {
-        if (Shizuku.pingBinder()) {
-            return Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED ? State.READY : State.NOT_ALLOWED;
-        }
+        if (Adb.ready() || shizuku()) return State.READY;
+        if (Shizuku.pingBinder()) return State.NOT_ALLOWED;
+        if (Adb.POSSIBLE) return Adb.paired() ? State.OFF : State.NOT_PAIRED;
         return context.getPackageManager().getLaunchIntentForPackage("moe.shizuku.privileged.api") == null
                 ? State.MISSING : State.STOPPED;
+    }
+
+    private static boolean shizuku() {
+        return Shizuku.pingBinder() && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED;
     }
 
     private static final ServiceConnection CONNECTION = new ServiceConnection() {
@@ -50,10 +65,103 @@ final class GameFiles {
         }
     };
 
-    /** Connects when needed. The connection belongs to the app, because screens come and go. */
-    private static IFiles files() throws Exception {
+    /** Connects when needed, until {@link #close}. */
+    private static IFiles files(Game game) throws Exception {
+        synchronized (LOCK) {
+            if (own != null) return own;
+            Exception why = null;
+            if (Adb.ready()) {
+                try {
+                    adb = Adb.open();
+                    return own = adb.files();
+                } catch (Exception e) {
+                    App.log("adb: " + e);
+                    close();
+                    why = e;
+                }
+            }
+            if (shizuku()) return throughShizuku();
+            if (!game.kept("files").isEmpty()) return own = new ThroughGame(game);
+            throw why != null ? why : new Exception("Renpy Tools cannot open the folders of games yet. Follow the setup steps on its first screen.");
+        }
+    }
+
+    /** Makes the first connection after pairing, so that anything that is wrong shows up at once. */
+    static void check() throws Exception {
+        synchronized (LOCK) {
+            adb = Adb.open();
+            own = adb.files();
+        }
+    }
+
+    /** For the end of each job. Returns true when a game was opened for it. */
+    static boolean close() {
+        synchronized (LOCK) {
+            boolean opened = own instanceof ThroughGame;
+            own = null;
+            if (adb != null) adb.close();
+            adb = null;
+            return opened;
+        }
+    }
+
+    /** The connector in a game does the work, while the game is open. */
+    private static final class ThroughGame extends IFiles.Stub {
+        private final Game game;
+
+        ThroughGame(Game game) throws Exception {
+            this.game = game;
+            game.open(App.context);
+            if (game.said("connector").equals("1")) throw new Exception("Close " + game.name + " fully, open it again and retry.");
+        }
+
+        private Object ask(String op, Object... args) {
+            try {
+                return game.ask(op, args);
+            } catch (Exception e) {
+                throw new IllegalStateException(e.getMessage());
+            }
+        }
+
+        @Override
+        public void destroy() {
+        }
+
+        @Override
+        public String list(String id, String path) {
+            Object lines = ask("file_list", path);
+            return lines == null || lines == JSONObject.NULL ? null : (String) lines;
+        }
+
+        @Override
+        public byte[] read(String id, String path, long offset, int max) {
+            return Base64.decode((String) ask("file_read", path, offset, max), Base64.DEFAULT);
+        }
+
+        @Override
+        public void write(String id, String path, long offset, byte[] data) {
+            ask("file_write", path, offset, Base64.encodeToString(data, Base64.NO_WRAP));
+        }
+
+        @Override
+        public void setTime(String id, String path, long time) {
+            ask("file_time", path, time);
+        }
+
+        @Override
+        public void move(String id, String from, String to) {
+            ask("file_move", from, to);
+        }
+
+        @Override
+        public void delete(String id, String path) {
+            ask("file_delete", path);
+        }
+    }
+
+    /** This connection belongs to the app, because screens come and go. */
+    private static IFiles throughShizuku() throws Exception {
         Context context = App.context;
-        if (state(context) != State.READY) throw new Exception("Shizuku is not ready. Open Renpy Tools and follow the setup steps.");
         synchronized (LOCK) {
             if (files != null && files.asBinder().pingBinder()) return files;
             files = null;
@@ -71,7 +179,7 @@ final class GameFiles {
 
     /** {name: {size, time}}, or null when the folder is not there. The size is -1 for files only the game can read. */
     static Map<String, long[]> list(Game game, String path) throws Exception {
-        String lines = files().list(game.id, path);
+        String lines = files(game).list(game.id, path);
         if (lines == null) return null;
         Map<String, long[]> found = new LinkedHashMap<>();
         for (String line : lines.split("\n")) {
@@ -85,7 +193,7 @@ final class GameFiles {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] part;
         do {
-            part = files().read(game.id, path, out.size(), CHUNK);
+            part = files(game).read(game.id, path, out.size(), CHUNK);
             out.write(part);
         } while (part.length == CHUNK);
         return out.toByteArray();
@@ -98,25 +206,25 @@ final class GameFiles {
      */
     static void put(Game game, String path, byte[] data) throws Exception {
         String part = path + ".part";
-        files().delete(game.id, part);
+        files(game).delete(game.id, part);
         int at = 0;
         do {
             int end = Math.min(data.length, at + CHUNK);
-            files().write(game.id, part, at, Arrays.copyOfRange(data, at, end));
+            files(game).write(game.id, part, at, Arrays.copyOfRange(data, at, end));
             at = end;
         } while (at < data.length);
         if (!Arrays.equals(data, get(game, part))) {
-            files().delete(game.id, part);
+            files(game).delete(game.id, part);
             throw new Exception(path + " was not written correctly. Is the phone full?");
         }
-        files().move(game.id, part, path);
+        files(game).move(game.id, part, path);
     }
 
     static void setTime(Game game, String path, long time) throws Exception {
-        files().setTime(game.id, path, time);
+        files(game).setTime(game.id, path, time);
     }
 
     static void delete(Game game, String path) throws Exception {
-        files().delete(game.id, path);
+        files(game).delete(game.id, path);
     }
 }

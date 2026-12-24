@@ -8,6 +8,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Only for libadb-android, which is not published anywhere else.
+        maven {
+            url 'https://jitpack.io'
+            content { includeGroupByRegex 'com\\.github\\.MuntashirAkon.*' }
+        }
     }
 }
 rootProject.name = 'renpy-tools'

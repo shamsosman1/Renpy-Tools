@@ -56,7 +56,8 @@ Where things are:
 
 | File | What it does |
 | --- | --- |
-| `GameFiles.java`, `FilesService.java` | Reach the game's folder through Shizuku |
+| `GameFiles.java`, `FilesService.java` | Reach the game's folder: through Wireless debugging, Shizuku, or the game itself |
+| `Adb.java`, `PairReceiver.java` | Pair with Android's Wireless debugging and use it |
 | `LinkProvider.java` | The door that games knock on for work |
 | `BubbleService.java`, `Panel.java` | The green button and the panel over the game |
 | `Saves.java` | Backups |
@@ -71,7 +72,7 @@ Where things are:
 **How it works**
 
 1. Ren'Py loads every `.rpy` file in `Android/data/<game>/files/game/`. So a tool can add code to a game without changing the game itself.
-2. Android keeps that folder closed. [Shizuku](https://shizuku.rikka.app) opens it, without root and without a computer.
+2. Android keeps that folder closed. The phone's own Wireless debugging opens it, without root and without a computer. On older phones [Shizuku](https://shizuku.rikka.app) does.
 3. The code in the game asks the app a few times a second: "Is there work for me?" It does that by calling a `ContentProvider` in the app through `jnius`, which comes with Ren'Py. The game needs no internet permission for that.
 4. The app gives only the games you chose access, with `grantUriPermission`. That also lets the game see the app at all.
 5. The game does the work on its main thread and sends the answer along with its next question.
@@ -86,6 +87,9 @@ Where things are:
 - When you put a file in place, write it under another name first, check it, and then rename it. A copy that stops halfway destroys a save.
 - Some games lock their saves. Then only the game itself can copy them.
 - Android takes the access away when a game is force-closed or the phone restarts. Give it again each time your app opens.
+- Android's window with the pairing code closes when the user leaves the settings, but not when they pull down the notifications. So let them type the code into a notification.
+- Android forgets a pairing after 7 days, even when it is used. Let games that have your code do their own file work.
+- Only from Android 12 may Wireless debugging open `Android/data` on every phone. Android 12 also stops telling its port some seconds after pairing, so connect at once.
 - Speech engines need a lot of memory. `VoiceProvider.java` shows how to leave the model on storage and still be as fast.
 - Test like this: change a value, walk to another room, save, load, then take your tool out and load again.
 

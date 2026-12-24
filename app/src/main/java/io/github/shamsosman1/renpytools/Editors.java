@@ -26,6 +26,8 @@ final class Editors {
         byte[] link = App.asset(LINK);
         put(game, LINK, link);
         game.keep("link", App.sha256(link));
+        // From now on the game can do this itself.
+        game.keep("files", "yes");
         JSONObject official = official(game);
         JSONObject now = game.keptObject("editor");
         if (official != null && (now.length() == 0 || now.optBoolean("official"))) useOfficial(game, official);

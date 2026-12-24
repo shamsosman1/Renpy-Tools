@@ -35,6 +35,7 @@ abstract class Page extends Activity {
     /** Shared by all screens, because a job goes on when its screen is closed. */
     private static String said = "";
     private static boolean working;
+    private static boolean failed;
     private static Page shown;
 
     /** Fills the screen with title(), card(), text() and button(). */
@@ -92,7 +93,7 @@ abstract class Page extends Activity {
 
     private void showStatus() {
         status.setText(said);
-        status.setTextColor(working ? Ui.WARN : Ui.LIGHT_GREEN);
+        status.setTextColor(working || failed ? Ui.WARN : Ui.LIGHT_GREEN);
         status.setVisibility(said.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
@@ -152,18 +153,24 @@ abstract class Page extends Activity {
         list.setKeepScreenOn(true);
         App.WORK.execute(() -> {
             String result;
+            boolean wrong = false;
             try {
                 result = job.run();
             } catch (Exception e) {
                 Log.w("RenpyTools", e);
+                wrong = true;
                 result = e.getMessage() == null ? e.toString() : e.getMessage();
             }
+            boolean opened = GameFiles.close();
             String line = result == null ? "" : result;
+            boolean bad = wrong;
             new Handler(Looper.getMainLooper()).post(() -> {
                 working = false;
                 list.setKeepScreenOn(false);
                 say(line);
+                failed = bad;
                 if (shown != null) shown.refresh();
+                else if (opened) comeBack();
             });
         });
     }
@@ -171,6 +178,7 @@ abstract class Page extends Activity {
     static void say(String line) {
         if (!line.isEmpty()) App.log(line);
         said = line;
+        failed = false;
         if (shown != null) shown.showStatus();
     }
 

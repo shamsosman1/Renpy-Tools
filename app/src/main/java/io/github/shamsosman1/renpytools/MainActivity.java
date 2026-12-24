@@ -1,5 +1,6 @@
 package io.github.shamsosman1.renpytools;
 
+import android.app.NotificationManager;
 import android.content.Intent;
 import android.content.pm.PackageInstaller;
 import android.graphics.drawable.Drawable;
@@ -42,6 +43,14 @@ public final class MainActivity extends Page {
         super.onResume();
         // A game that was force-closed has lost its access.
         LinkProvider.allow(this);
+        if (PairReceiver.paired) {
+            PairReceiver.paired = false;
+            PairReceiver.hide(this);
+            job("Trying it out. If Android asks something, tap Allow…", () -> {
+                GameFiles.check();
+                return "It works. You can add your games now.";
+            });
+        }
     }
 
     @Override
@@ -129,10 +138,15 @@ public final class MainActivity extends Page {
             text("The button that floats over your game needs a permission. In the list that opens, find Renpy Tools and turn it on.");
             button("Allow the button", true, () -> go(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))));
         }
-        GameFiles.State shizuku = GameFiles.state(this);
-        if (shizuku == GameFiles.State.READY) return;
-        card("Set up: Shizuku");
-        switch (shizuku) {
+        GameFiles.State state = GameFiles.state(this);
+        if (state == GameFiles.State.READY) return;
+        card(state == GameFiles.State.NOT_PAIRED || state == GameFiles.State.OFF ? "Set up: the folders of games" : "Set up: Shizuku");
+        switch (state) {
+            case NOT_PAIRED -> pairing();
+            case OFF -> {
+                text("Android's Wireless debugging is off. Turn it on, then come back.\nYou only need it to add games, not while you play.");
+                button("Open Developer options", true, this::developerOptions);
+            }
             case MISSING -> {
                 text("Android keeps the folders of games closed. A free app called Shizuku opens them, without a computer. It is only needed to add games and for backups, not while you play.");
                 button("Get Shizuku", true, () -> go(new Intent(Intent.ACTION_VIEW, Uri.parse("https://shizuku.rikka.app/download/"))));
@@ -146,6 +160,35 @@ public final class MainActivity extends Page {
                 button("Allow", true, () -> Shizuku.requestPermission(1));
             }
         }
+    }
+
+    /** What Android asks for before it lets an app open the folders of games. */
+    private void pairing() {
+        text("Android keeps the folders of games closed. To open them, pair Renpy Tools with this phone. It takes a minute, needs Wi-Fi, and no other app.\nYou only need it to add games, not while you play.");
+        if (Settings.Global.getInt(getContentResolver(), Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 0) {
+            text("First turn on Android's Developer options:\n1. Tap the button below.\n2. Find \"Build number\". On Samsung phones it is under \"Software information\".\n3. Tap it 7 times, then come back here.", Ui.TEXT);
+            button("Open About phone", true, () -> go(new Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)));
+        } else if (!getSystemService(NotificationManager.class).areNotificationsEnabled()) {
+            text("You type a code into a notification of Renpy Tools, so allow its notifications first.", Ui.TEXT);
+            button("Allow notifications", true, () -> go(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())));
+        } else {
+            text("1. Tap the button below. Android's Developer options open.\n"
+                    + "2. Turn on \"Wireless debugging\". If Android asks about your network, tick \"Always allow\" and tap Allow.\n"
+                    + "3. Tap the words \"Wireless debugging\", then \"Pair device with pairing code\". Android shows 6 digits. Leave them open.\n"
+                    + "4. Swipe down from the top of the screen. In the notification of Renpy Tools, tap \"Type the code\" and type the 6 digits.\n"
+                    + "5. Tap the notification to come back.", Ui.TEXT);
+            text("Android forgets this after 7 days. Games you have added keep working, and you only pair again to add another one.");
+            button("Start", true, () -> {
+                Adb.borrow();
+                PairReceiver.ask(this, "Tap Pair device with pairing code, then type the 6 digits here.");
+                developerOptions();
+            });
+        }
+    }
+
+    private void developerOptions() {
+        // The extra makes Android scroll to Wireless debugging.
+        go(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).putExtra(":settings:fragment_args_key", "toggle_adb_wireless"));
     }
 
     private void game(Game game) {
