@@ -4,10 +4,10 @@
     {
       "name": "Summertime Saga",
       "package": "com.kompasproductions.summertimesaga",
-      "version": 1,
+      "version": 2,
       "made_for": "21.0.0-wip.8648",
       "file": "summertime-saga/zz_renpytools_editor.rpy",
-      "sha256": "336b8150654d16c7f9f2e97b50f8acf49f419568911388c0207872f7ca0f3550"
+      "sha256": "ae55959742a0f72bf313b7d5004a8bbfbfa22cc90540c4a9bdd185c5a73096bb"
     },
     {
       "name": "Witch Trainer Silver",

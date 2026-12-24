@@ -45,8 +45,12 @@ public final class App extends Application {
     }
 
     static String sha256(byte[] data) throws Exception {
+        return hex(MessageDigest.getInstance("SHA-256").digest(data));
+    }
+
+    static String hex(byte[] data) {
         StringBuilder out = new StringBuilder();
-        for (byte b : MessageDigest.getInstance("SHA-256").digest(data)) out.append(String.format("%02x", b));
+        for (byte b : data) out.append(String.format("%02x", b));
         return out.toString();
     }
 }

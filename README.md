@@ -12,6 +12,7 @@ This is an early version. It was tested on one phone (Samsung, Android 17) with 
 - **Backs up your saves** and brings them back, one at a time or all together.
 - **Presets:** set several values with one tap.
 - **Share editors** as small files, and add the ones others made.
+- **Voices** (you choose): reads the story aloud in any of your games, with a voice for each character. The speech is made by a computer, on the phone itself. English only.
 
 ## Install
 
@@ -28,8 +29,9 @@ Shizuku stops when the phone restarts. You only need it to add or update files a
 ## Good to know
 
 - **Save your game before you change story values.** Money is harmless. Skipping story steps can leave a game stuck.
-- **Your saves and values never leave the phone**, unless you share a file yourself. The app goes online only to look for updates on this page.
+- **Your saves and values never leave the phone**, unless you share a file yourself. The app goes online only to look for updates on this page, and to download the voices when you ask for them.
 - **Editors that contain code** run inside the game and can damage saves. The app warns you before it adds one. Take them only from people you trust.
+- **The voices** need 137 MB to download and 150 MB on the phone, once for all games. The game shows **AUTO**, **VOICE** and **MORE** while someone talks. Android can cut off the app's contact with a game, for example after the phone restarts. The button then says "open Renpy Tools": do that once, and go back to the game.
 - **Uninstalling a game** can delete its saves. Removing Renpy Tools does not.
 - This project has no connection with the makers of Ren'Py, Shizuku or any game. It contains no game files, art or scripts.
 
@@ -37,12 +39,14 @@ Shizuku stops when the phone restarts. You only need it to add or update files a
 
 | Folder | What is in it |
 | --- | --- |
-| `app/` | The Android app, in plain Java. `sh build.sh` builds it on Windows with Git Bash. |
+| `app/` | The Android app, in plain Java. `sh build.sh` builds it on Windows with Git Bash. It needs the voice engine in `app/libs/`: see `build.gradle`. |
 | `app/src/main/assets/zz_renpytools_link.rpy` | The connector that goes into a game. It holds the automatic editor. |
+| `app/src/main/assets/zz_voices.rpy` | The voices. On a phone the app makes the speech. On a PC this file does it alone, but it needs a file with the voice engine, which is not published here. |
+| `tools/` | Makes the list of official editors, and the download with the voices. |
 | `editors/` | The official editors, and [how to make your own](editors/README.md). |
 | `standalone/` | The same two editors as single files that work without the app, for example on a PC. Copy one into the `game` folder. |
 | `tests/connector/` | Runs the connector in the engine of any Ren'Py game on a PC. |
 
 The connector asks the app for work through a content provider, so a game needs no internet permission for it. It works with Ren'Py 7 and 8. It adds nothing to your saves, so they still open after you remove it.
 
-No licence has been chosen yet.
+No licence has been chosen yet for this project's own code. It uses the work of others: see [the list and their licences](app/src/main/assets/third-party-licences.txt). The voices have rules of use, which come with the download.

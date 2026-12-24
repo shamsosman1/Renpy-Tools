@@ -5,7 +5,8 @@
 # unpacked the first time from live_voices.dat (phone) or live_voices_pc.dat
 # (computer), next to this file. While a line is being read, the next few lines
 # are prepared. On a computer all games share one unpacked engine, so after the
-# first game this file is all that has to be copied.
+# first game this file is all that has to be copied. On a phone without that
+# file, the Renpy Tools app makes the speech for all games.
 #
 # Works in Ren'Py 6.99 to 8, with Python 2 or 3.
 #
@@ -95,7 +96,7 @@ init 999 python in live_voices:
             self.__dict__.update(values)
 
     S = Box(
-        status="Starting", problem=None, engine=None, rate=44100,
+        status="Starting", problem=None, engine=None, rate=44100, app=None, resolver=None,
         speaking=None, fresh=False, line=None, last=None,
         wanted=(), ready=builtins.dict(), order=builtins.list(),
         lock=threading.Condition(), took=None, load=None, steps=STEPS[0], strain=0.0, names=None, panel=False, clips=0, device="", slow=False,
@@ -124,7 +125,7 @@ init 999 python in live_voices:
 
     def find_home():
         for folder in FOLDERS:
-            if any(os.path.exists(os.path.join(folder, i)) for i in PACKS + ("zz_voices.rpy", "zz_voices.rpyc")):
+            if any(os.path.exists(os.path.join(folder, i)) for i in PACKS + ("zz_voices.rpy", "zz_voices.rpyc", "renpytools")):
                 return folder
         return config.gamedir
 
@@ -329,7 +330,64 @@ init 999 python in live_voices:
             f.write(native(json.dumps(best)))
         return best
 
+    ############################################################ the Renpy Tools app
+
+    def find_app():
+        """Before the thread starts, because only the main one finds the game's
+        own classes."""
+        from jnius import autoclass
+        autoclass("android.os.Bundle")
+        S.resolver = autoclass("org.renpy.android.PythonSDLActivity").mActivity.getContentResolver()
+        S.uri = autoclass("android.net.Uri").parse("content://io.github.shamsosman1.renpytools.voices/say")
+
+    def start_app():
+        """Waits until the app is ready to speak."""
+        while True:
+            # "Unstable" keeps Android from closing the game when it closes the app.
+            try:
+                app = S.resolver.acquireUnstableContentProviderClient(S.uri)
+            except Exception:
+                app = None
+            if app is not None:
+                break
+            # Android forgets which games may reach the app after a restart of
+            # the phone. The app sets that right when it is opened.
+            S.status = "open Renpy Tools"
+            time.sleep(3)
+        while True:
+            answer = app.call("state", None, None)
+            if answer.getString("problem"):
+                raise Exception(answer.getString("problem"))
+            if answer.getBoolean("ready"):
+                break
+            S.status = "Loading"
+            time.sleep(0.3)
+        S.app = app
+
+    def ask_app(key):
+        voice, pitch, speed, text = key
+        uri = S.uri.buildUpon()
+        for name, value in (("voice", voice), ("pitch", pitch), ("speed", speed), ("quality", S.steps), ("text", text)):
+            uri.appendQueryParameter(name, u"%s" % (value,))
+        try:
+            answer = S.app.openFile(uri.build(), "r")
+        except Exception:
+            # Android closed it to free memory, for example while the game was
+            # in the background.
+            start_app()
+            S.status = "Ready"
+            answer = S.app.openFile(uri.build(), "r")
+        # Reading lets the game go on, which a call into Java might not.
+        with os.fdopen(answer.detachFd(), "rb") as f:
+            return f.read()
+
     def start_engine():
+        if S.resolver:
+            begun = time.time()
+            start_app()
+            S.engine, S.load = True, time.time() - begun
+            note("ready through Renpy Tools, Ren'Py %s, in %.1f s" % (".".join(str(i) for i in renpy.version_tuple[:3]), S.load))
+            return
         S.folder, names = unpack()
 
         # If the engine ever brings the game down while starting, this file is
@@ -377,6 +435,8 @@ init 999 python in live_voices:
 
     def make(key):
         """Speak one piece of text. Returns the bytes of a WAV file."""
+        if S.app:
+            return ask_app(key)
         voice, pitch, speed, text = key
         request = S.Request()
         request.silence_scale = 1.0
@@ -570,7 +630,7 @@ init 999 python in live_voices:
         eleanor elena elizabeth ella ellen ellie elsa emily emma erica erin esther eva eve evelyn faith fiona florence frances
         gabrielle gina ginny gloria grace gwen hannah harriet hazel heather heidi helen hermione holly hope ida ingrid irene iris
         isabel isabelle ivy jackie jade jane janet janice jasmine jean jenna jennifer jenny jess jessica jill joan joanna jocelyn josie kassy barb becca tori viv yumi jezzi nadya katya priya indira mimi missy svetlana odette camila
-        consuela connie titomi hana annika bella freya nami sakura yuki mei ling
+        consuela connie titomi hana annika bella freya nami sakura yuki mei ling farah zoey ariane willow
         josephine joy joyce judith judy julia julie juliet june karen kate katherine kathy katie kayla kelly kim kimberly kristen
         lara laura lauren leah lena lily linda lisa liz lola lori louise lucy luna lydia lynn mabel madison maggie margaret maria
         marie marilyn marina martha mary maya megan melanie melissa mia michelle mildred minerva miranda molly monica nadia nancy
@@ -595,6 +655,11 @@ init 999 python in live_voices:
     def sounds_female(name, key):
         """Guess from the name shown, then the script's own name for them, then
         from how the script talks about them."""
+        if GAME == "SAGA":
+            # Summertime Saga itself knows this for most of its women.
+            import saga
+            if getattr(getattr(saga.cast, key, None), "womb", None) is not None:
+                return True
         if re.search(FEMALE, name, re.I):
             return True
         if re.search(MALE, name, re.I):
@@ -842,6 +907,8 @@ init 999 python in live_voices:
     config.periodic_callbacks.append(lambda: safely(pump))
 
     def start():
+        if renpy.android and not any(os.path.exists(os.path.join(i, PACKS[0])) for i in FOLDERS):
+            safely(find_app)
         thread = threading.Thread(target=work, name="live_voices")
         thread.daemon = True
         thread.start()

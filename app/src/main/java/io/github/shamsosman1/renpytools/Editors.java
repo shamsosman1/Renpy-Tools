@@ -29,13 +29,14 @@ final class Editors {
         JSONObject official = official(game);
         JSONObject now = game.keptObject("editor");
         if (official != null && (now.length() == 0 || now.optBoolean("official"))) useOfficial(game, official);
+        if (Voices.on(game)) Voices.turnOn(game);
         LinkProvider.allow(App.context);
     }
 
     /** True when this app brings a newer connector or official editor than the game has. */
     static boolean outdated(Game game) {
         try {
-            if (!App.sha256(App.asset(LINK)).equals(game.kept("link"))) return true;
+            if (!App.sha256(App.asset(LINK)).equals(game.kept("link")) || Voices.outdated(game)) return true;
             JSONObject official = official(game), now = game.keptObject("editor");
             return official != null && now.optBoolean("official") && now.optInt("version") < official.getInt("version");
         } catch (Exception e) {
@@ -45,17 +46,18 @@ final class Editors {
 
     static void removeFrom(Game game) throws Exception {
         for (String name : new String[]{LINK, EDITOR}) remove(game, name);
+        Voices.turnOff(game);
         LinkProvider.forbid(App.context, game);
         game.forget();
     }
 
-    private static void put(Game game, String name, byte[] data) throws Exception {
+    static void put(Game game, String name, byte[] data) throws Exception {
         // Without the compiled copy, no game can run an old version by mistake.
         GameFiles.delete(game, FOLDER + name + "c");
         GameFiles.put(game, FOLDER + name, data);
     }
 
-    private static void remove(Game game, String name) throws Exception {
+    static void remove(Game game, String name) throws Exception {
         GameFiles.delete(game, FOLDER + name);
         GameFiles.delete(game, FOLDER + name + "c");
     }

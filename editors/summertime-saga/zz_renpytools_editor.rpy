@@ -129,7 +129,18 @@ init 1000 python in renpytools_editor:
         it. Not at night either: the day ends with a sleep scene that only
         exists for the bedroom, and the game crashes anywhere else."""
         import saga
-        return saga.time.now % 4 != 3 and roaming() and renpy.get_screen("nav") is not None
+        return saga.time.now % 4 != 3 and walking()
+
+    def walking():
+        return roaming() and renpy.get_screen("nav") is not None
+
+    def hand_over(**event):
+        """The game's loop only looks at its queue of events after the current
+        screen returns one. So take the event that was just queued, and return
+        that. Until then, the game counts as busy."""
+        import saga
+        saga.event.queue.pop()
+        renpy.end_interaction(builtins.dict(event))
 
     def skip():
         import saga
@@ -138,10 +149,7 @@ init 1000 python in renpytools_editor:
         def leave():
             clock.tick(1)
             link.keep()
-            # tick() queues an event. The game's loop only looks at the queue after
-            # the current screen returns an event, so hand it that same one.
-            saga.event.queue.pop()
-            renpy.end_interaction(builtins.dict(dow=clock.dow, skip=0, tick=clock.now, tod=clock.tod))
+            hand_over(dow=clock.dow, skip=0, tick=clock.now, tod=clock.tod)
 
         if can_skip():
             link.later(leave, close=False)
@@ -163,7 +171,7 @@ init 1000 python in renpytools_editor:
 
     def unlock(ref):
         import saga
-        place = getattr(saga.sets, ref)
+        place, free = getattr(saga.sets, ref), walking()
 
         def back():
             place.hide = True
@@ -173,6 +181,8 @@ init 1000 python in renpytools_editor:
         link.keep()
         link.remember(back, "%s locked again" % title(place))
         note("Unlocked: %s" % title(place))
+        if free:
+            link.later(lambda: hand_over(open=place), close=False)
 
     # People -----------------------------------------------------------------
 
@@ -578,7 +588,7 @@ init 1000 python in renpytools_editor:
     )
 
     link.register(
-        "Summertime Saga", 1, TABS, lambda tab: VIEWS[tab](),
+        "Summertime Saga", 2, TABS, lambda tab: VIEWS[tab](),
         builtins.dict(give=give, skip=skip, unlock=unlock, find=find, advance=advance, contact=toggle_contact,
                       play=play, stop=stop, scenes=toggle_scenes, jar=open_jar, baby=set_baby),
         opened=opened, idle=idle, forget=lambda: opened(None),

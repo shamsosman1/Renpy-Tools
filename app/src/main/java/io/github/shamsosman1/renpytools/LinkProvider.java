@@ -23,19 +23,26 @@ import java.util.List;
 public final class LinkProvider extends ContentProvider {
 
     /**
-     * Lets the games the user added reach this provider, which also makes this app visible to them.
-     * Lasts until the phone restarts, so it is done again each time the app starts.
+     * Lets the games the user added reach this provider and the voices, which also makes this app visible to them.
+     * Lasts until the phone restarts or the game is force-closed, so it is done again each time
+     * the app is opened.
      */
     static void allow(Context context) {
-        Uri uri = Uri.parse("content://" + context.getPackageName() + ".link");
         for (Game game : Game.installed(context)) {
-            if (game.added()) context.grantUriPermission(game.id, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            if (!game.added()) continue;
+            context.grantUriPermission(game.id, uri(), Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            // "Prefix" also covers the addresses below this one: each line of speech has its own.
+            context.grantUriPermission(game.id, VoiceProvider.uri(), Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
         }
     }
 
     /** Takes the access of a game away again. */
     static void forbid(Context context, Game game) {
-        context.revokeUriPermission(game.id, Uri.parse("content://" + context.getPackageName() + ".link"), Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        for (Uri uri : new Uri[]{uri(), VoiceProvider.uri()}) context.revokeUriPermission(game.id, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    }
+
+    private static Uri uri() {
+        return Uri.parse("content://" + BuildConfig.APPLICATION_ID + ".link");
     }
 
     @Override

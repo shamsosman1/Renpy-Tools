@@ -13,6 +13,12 @@ final class Web {
     static final String LATEST = "https://api.github.com/repos/" + REPO + "/releases/latest";
 
     static byte[] get(String url, int max) throws IOException {
+        try (InputStream in = open(url)) {
+            return App.all(in, max);
+        }
+    }
+
+    static InputStream open(String url) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
         connection.setConnectTimeout(15000);
         connection.setReadTimeout(30000);
@@ -20,13 +26,9 @@ final class Web {
         try {
             int code = connection.getResponseCode();
             if (code != 200) throw new IOException(code == 404 ? "Nothing is published there yet." : "GitHub answered with error " + code + ". Try again later.");
-            try (InputStream in = connection.getInputStream()) {
-                return App.all(in, max);
-            }
+            return connection.getInputStream();
         } catch (java.net.UnknownHostException e) {
             throw new IOException("There is no internet connection.");
-        } finally {
-            connection.disconnect();
         }
     }
 }

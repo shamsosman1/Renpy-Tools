@@ -74,6 +74,14 @@
             android:exported="false"
             android:grantUriPermissions="true" />
 
+        <!-- The same, for speech. -->
+        <provider
+            android:name=".VoiceProvider"
+            android:authorities="${applicationId}.voices"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:process=":voices" />
+
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"

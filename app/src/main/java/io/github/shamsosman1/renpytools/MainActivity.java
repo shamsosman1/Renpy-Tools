@@ -34,8 +34,14 @@ public final class MainActivity extends Page {
         Shizuku.addBinderReceivedListener(started);
         Shizuku.addBinderDeadListener(stopped);
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-        LinkProvider.allow(this);
         if (saved == null) take(getIntent());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // A game that was force-closed has lost its access.
+        LinkProvider.allow(this);
     }
 
     @Override
@@ -87,6 +93,15 @@ public final class MainActivity extends Page {
             text("Install a Ren'Py game on this phone, then open this app again.");
         }
         for (Game game : games) game(game);
+
+        if (Voices.here()) {
+            card("Voices");
+            text("The voices take 150 MB of this phone. You can delete them and download them again later.");
+            button("Delete the voices", false, () -> ask("Delete the voices?", "Games then play without voices.", "Delete", () -> job("Deleting…", () -> {
+                Voices.delete();
+                return "Deleted.";
+            })));
+        }
 
         card("Updates");
         text("This is version " + BuildConfig.VERSION_NAME + ". Looking for updates asks GitHub, and sends nothing about you or your games.");

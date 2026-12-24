@@ -148,6 +148,8 @@ abstract class Page extends Activity {
         }
         working = true;
         say(doing);
+        // A phone that goes to sleep would stop a download.
+        list.setKeepScreenOn(true);
         App.WORK.execute(() -> {
             String result;
             try {
@@ -159,6 +161,7 @@ abstract class Page extends Activity {
             String line = result == null ? "" : result;
             new Handler(Looper.getMainLooper()).post(() -> {
                 working = false;
+                list.setKeepScreenOn(false);
                 say(line);
                 if (shown != null) shown.refresh();
             });

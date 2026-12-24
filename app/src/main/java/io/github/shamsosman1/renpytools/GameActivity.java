@@ -61,6 +61,7 @@ public final class GameActivity extends Page {
         }
 
         editors();
+        voices();
         saves();
 
         card("Remove");
@@ -140,6 +141,32 @@ public final class GameActivity extends Page {
             handler.post(() -> go(Intent.createChooser(send, "Share your values")));
             return "The file has the names of your values and your presets, but no saves.";
         });
+    }
+
+    // Voices ---------------------------------------------------------------------------
+
+    private void voices() {
+        card("Voices");
+        text("Reads the story aloud, with a voice for each character. The speech is made by a computer, on this phone: nothing is sent anywhere.");
+        if (Voices.on(game)) {
+            text("On. While someone talks, the game shows the buttons AUTO, VOICE and MORE. Under MORE you can choose another voice.", Ui.TEXT);
+            button("Turn off voices", false, () -> job("Turning off the voices…", () -> {
+                Voices.turnOff(game);
+                return "Turned off. The game notices the next time it starts.";
+            }));
+        } else if (Voices.here()) {
+            button("Turn on voices", false, () -> job("Turning on the voices…", () -> {
+                Voices.turnOn(game);
+                return "Turned on. It starts the next time you open the game.";
+            }));
+        } else {
+            text("They need a download of " + Voices.MB + " MB, once for all games.");
+            button("Download the voices", false, () -> ask("Download the voices?", Voices.MB + " MB from this app's page on GitHub. Use Wi-Fi if you can, and keep this screen open until it is done.", "Download",
+                    () -> job("Downloading the voices…", () -> {
+                        Voices.download(percent -> handler.post(() -> say("Downloading the voices: " + percent + "%")));
+                        return "The voices are here. Now turn them on.";
+                    })));
+        }
     }
 
     // Saves ----------------------------------------------------------------------------
