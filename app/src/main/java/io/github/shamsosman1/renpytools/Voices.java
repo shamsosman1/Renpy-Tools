@@ -20,13 +20,21 @@ final class Voices {
     private static final String SHA256 = "c8d188b6262312a2c5609e3d7e0a8cabbb3a06064dfa0e18ec1a5afe0d2dffa8";
     private static final String SCRIPT = "zz_voices.rpy";
 
-    /** The model, once it is complete. */
+    /** The model as it was downloaded, until {@link VoiceProvider} has prepared it. */
     static File folder() {
         return new File(App.context.getFilesDir(), "voices-1");
     }
 
+    /**
+     * The model prepared for this phone's processor by this version of the engine. Never moves to
+     * another phone with a backup, because it may not work there.
+     */
+    static File prepared() {
+        return new File(App.context.getNoBackupFilesDir(), "voices-1-engine-2.0.4");
+    }
+
     static boolean here() {
-        return folder().isDirectory();
+        return prepared().isDirectory() || folder().isDirectory();
     }
 
     /** Downloads and unpacks in one go, so the phone never needs room for both. */
@@ -61,9 +69,10 @@ final class Voices {
 
     static void delete() {
         delete(folder());
+        for (File old : App.context.getNoBackupFilesDir().listFiles()) if (old.getName().startsWith("voices")) delete(old);
     }
 
-    private static void delete(File folder) {
+    static void delete(File folder) {
         File[] files = folder.listFiles();
         if (files != null) for (File file : files) file.delete();
         folder.delete();

@@ -96,7 +96,7 @@ public final class MainActivity extends Page {
 
         if (Voices.here()) {
             card("Voices");
-            text("The voices take 150 MB of this phone. You can delete them and download them again later.");
+            text("The voices take 400 MB of storage, so that they need less memory. You can delete them and download them again later.");
             button("Delete the voices", false, () -> ask("Delete the voices?", "Games then play without voices.", "Delete", () -> job("Deleting…", () -> {
                 Voices.delete();
                 return "Deleted.";
@@ -116,6 +116,10 @@ public final class MainActivity extends Page {
             String said = editors.isEmpty() ? "" : "New editors for: " + editors + ". Open the game's page to use them. ";
             return said + (found == null ? "The app is up to date." : "There is a new version of the app.");
         }));
+
+        card("Make your own tool");
+        text("The code of this app is free for everyone. The guide shows how to make an editor for your game, or an app of your own.");
+        button("Open the guide", false, () -> go(new Intent(Intent.ACTION_VIEW, Uri.parse(Web.GUIDE))));
     }
 
     /** One step at a time, and nothing once all is done. */

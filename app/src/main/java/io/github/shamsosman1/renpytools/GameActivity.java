@@ -1,5 +1,6 @@
 package io.github.shamsosman1.renpytools;
 
+import android.content.ContentProviderClient;
 import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.Context;
@@ -164,6 +165,11 @@ public final class GameActivity extends Page {
             button("Download the voices", false, () -> ask("Download the voices?", Voices.MB + " MB from this app's page on GitHub. Use Wi-Fi if you can, and keep this screen open until it is done.", "Download",
                     () -> job("Downloading the voices…", () -> {
                         Voices.download(percent -> handler.post(() -> say("Downloading the voices: " + percent + "%")));
+                        handler.post(() -> say("Preparing the voices for this phone…"));
+                        // "Unstable", or an error in the voice engine would close the app as well.
+                        try (ContentProviderClient voices = getContentResolver().acquireUnstableContentProviderClient(VoiceProvider.uri())) {
+                            voices.call("prepare", null, null);
+                        }
                         return "The voices are here. Now turn them on.";
                     })));
         }

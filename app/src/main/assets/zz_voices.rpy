@@ -41,8 +41,8 @@ init 999 python in live_voices:
     native = builtins.str  # what Python itself wants for names, in 2 and 3
     TEXT = builtins.str if sys.version_info[0] > 2 else builtins.basestring
     AHEAD, AHEAD_SLOW = 3, 6  # lines to prepare; more if making them is slow
-    KEEP = 24
-    STEPS = (5, 4, 3)  # quality; later values are used if a device cannot keep up
+    KEEP = 8  # clips to hold for going back in the story
+    STEPS = 5  # quality; below this the voices get noisy, above it nothing changes
     GAP = 0.3
 
     # The voices inside the pack, in order. The plain ones come first, then
@@ -99,7 +99,7 @@ init 999 python in live_voices:
         status="Starting", problem=None, engine=None, rate=44100, app=None, resolver=None,
         speaking=None, fresh=False, line=None, last=None,
         wanted=(), ready=builtins.dict(), order=builtins.list(),
-        lock=threading.Condition(), took=None, load=None, steps=STEPS[0], strain=0.0, names=None, panel=False, clips=0, device="", slow=False,
+        lock=threading.Condition(), took=None, load=None, strain=0.0, names=None, panel=False, clips=0, device="", slow=False,
     )
 
     ############################################################ small helpers
@@ -304,7 +304,7 @@ init 999 python in live_voices:
             with open(path) as f:
                 best = json.load(f)
             load_model(best["threads"], best["cores"])
-            S.steps, S.slow = best["steps"], best["cost"] > 0.6
+            S.slow = best["cost"] > 0.6
             return best
         except (IOError, OSError, ValueError, KeyError):
             pass
@@ -320,12 +320,10 @@ init 999 python in live_voices:
         quickest = min(i[0] for i in results)
         # Fewer threads leave more of the phone to the game.
         cost, threads, cores = min((i for i in results if i[0] <= quickest * 1.15), key=lambda i: i[1])
-        steps = 5 if cost < 0.55 else 4 if cost < 0.7 else 3
         S.slow = cost > 0.6
-        best = dict(threads=threads, cores=cores, steps=steps, cost=round(cost, 2))
+        best = dict(threads=threads, cores=cores, cost=round(cost, 2))
         if ways[-1] != (threads, cores):
             load_model(threads, cores)
-        S.steps = steps
         with open(path, "w") as f:
             f.write(native(json.dumps(best)))
         return best
@@ -367,7 +365,7 @@ init 999 python in live_voices:
     def ask_app(key):
         voice, pitch, speed, text = key
         uri = S.uri.buildUpon()
-        for name, value in (("voice", voice), ("pitch", pitch), ("speed", speed), ("quality", S.steps), ("text", text)):
+        for name, value in (("voice", voice), ("pitch", pitch), ("speed", speed), ("quality", STEPS), ("text", text)):
             uri.appendQueryParameter(name, u"%s" % (value,))
         try:
             answer = S.app.openFile(uri.build(), "r")
@@ -430,8 +428,8 @@ init 999 python in live_voices:
             load_model(way["threads"], [])
         os.remove(trap)
         S.load = time.time() - begun
-        note("ready on %s, Ren'Py %s, %d threads on cores %s, quality %d, loaded in %.1f s" % (
-            S.device, ".".join(str(i) for i in renpy.version_tuple[:3]), way["threads"], way["cores"] or "any", S.steps, S.load))
+        note("ready on %s, Ren'Py %s, %d threads on cores %s, loaded in %.1f s" % (
+            S.device, ".".join(str(i) for i in renpy.version_tuple[:3]), way["threads"], way["cores"] or "any", S.load))
 
     def make(key):
         """Speak one piece of text. Returns the bytes of a WAV file."""
@@ -442,7 +440,7 @@ init 999 python in live_voices:
         request.silence_scale = 1.0
         request.voice = voice
         request.speed = speed / pitch
-        request.steps = S.steps
+        request.steps = STEPS
         request.extra = b'{"lang":"en"}'
         audio = S.generate(S.engine, text.encode("utf-8"), ctypes.byref(request), None, None)
         if not audio:
@@ -471,13 +469,19 @@ init 999 python in live_voices:
             S.discard(audio)
 
     def keep_up(work_time, speech):
-        """Making speech must stay faster than speaking it."""
-        S.slow = S.slow or S.strain > 0.6
-        S.strain = 0.7 * S.strain + 0.3 * (work_time / speech if speech > 1 else S.strain)
-        if S.strain > 0.8 and S.steps > STEPS[-1]:
-            S.steps -= 1
-            S.strain = 0.4
-            note("this device is slow, using quality %d" % S.steps)
+        """How long speech takes to make, compared to how long it lasts. When
+        that is slow, more of the story is prepared ahead."""
+        if speech > 1:
+            S.strain = 0.7 * S.strain + 0.3 * work_time / speech
+        if S.strain > 0.6 and not S.slow:
+            S.slow = True
+            note("this device is busy: %.1f s of work for a second of speech" % S.strain)
+
+    def in_time(line):
+        """Whether the rest of a line will be ready before it is needed. If not,
+        starting now would leave gaps in the middle."""
+        done = sum(len(i[3]) for i in line.keys if i in S.ready)
+        return (sum(len(i[3]) for i in line.keys) - done) * S.strain <= done
 
     def work():
         """Runs in the background: starts the engine, then makes whatever is
@@ -559,7 +563,7 @@ init 999 python in live_voices:
     def pieces(text):
         """Split long lines at sentence ends, so the first part starts soon."""
         rv, part = [], ""
-        first, others = (35, 70) if S.slow else (60, 160)
+        first, others = 60, 160
         for sentence in re.split(r"(?u)(?<=[.!?])\s+", text):
             if part and len(part) + len(sentence) > (others if rv else first):
                 rv.append(part)
@@ -788,6 +792,9 @@ init 999 python in live_voices:
         return bool(playing) and u"live_voices" not in u"%s" % (playing,)
 
     def on_interaction():
+        auto = store._preferences
+        if auto.using_afm_enable and auto.afm_enable and not auto.afm_time:
+            auto.afm_time = 15  # some games start with 0, and then AUTO waits forever
         line = S.line
         voiced = False
         if line:
@@ -824,6 +831,8 @@ init 999 python in live_voices:
         """Play the parts of the current line that are ready."""
         line = active()
         if not line or not line.seen or config.skipping or getattr(renpy.context(), "_menu", False):
+            return
+        if not line.started and not in_time(line):
             return
         while line.next < len(line.keys) and line.keys[line.next] in S.ready:
             wave = S.ready[line.keys[line.next]]
@@ -978,7 +987,7 @@ init 999 python in live_voices:
         if not S.took:
             return "Voice engine: ready"
         work_time, speech = S.took
-        return "Ready. %.1f s of speech took %.1f s to make (quality %d)." % (speech, work_time, S.steps)
+        return "Ready. %.1f s of speech took %.1f s to make." % (speech, work_time)
 
     def z(size):
         """Sizes are for a screen 600 high; games are drawn at many sizes."""

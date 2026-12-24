@@ -12,10 +12,10 @@
     {
       "name": "Witch Trainer Silver",
       "package": "org.silverstudiogames.wts",
-      "version": 1,
+      "version": 2,
       "made_for": "1.50.0",
       "file": "witch-trainer-silver/zz_renpytools_editor.rpy",
-      "sha256": "0cd81400d13fb3aa66b63398188ff5e71364e0fb5caadfa52daf7bedec5adc6f"
+      "sha256": "34562338185b0685f68a2295ef14619f339e285439f356c5996f735c2f8cd071"
     }
   ]
 }

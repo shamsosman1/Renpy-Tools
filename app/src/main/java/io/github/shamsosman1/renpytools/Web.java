@@ -11,6 +11,7 @@ final class Web {
     static final String REPO = "shamsosman1/Renpy-Tools";
     static final String FILES = "https://raw.githubusercontent.com/" + REPO + "/main/";
     static final String LATEST = "https://api.github.com/repos/" + REPO + "/releases/latest";
+    static final String GUIDE = "https://github.com/" + REPO + "/blob/main/MAKE-YOUR-OWN-TOOL.md";
 
     static byte[] get(String url, int max) throws IOException {
         try (InputStream in = open(url)) {

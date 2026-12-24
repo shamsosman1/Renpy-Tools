@@ -5,8 +5,10 @@ import android.content.ContentValues;
 import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
+import android.os.Binder;
 import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
+import android.os.Process;
 
 import com.k2fsa.sherpa.onnx.GeneratedAudio;
 import com.k2fsa.sherpa.onnx.GenerationConfig;
@@ -21,6 +23,8 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.Collections;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -47,9 +51,20 @@ public final class VoiceProvider extends ContentProvider {
         return true;
     }
 
-    /** "state" starts the engine the first time, and says how far it is. */
+    /**
+     * "state", for games, starts the engine the first time and says how far it is. "prepare", for
+     * the app itself, comes right after the download.
+     */
     @Override
     public Bundle call(String method, String arg, Bundle extras) {
+        if ("prepare".equals(method) && Binder.getCallingUid() == Process.myUid()) {
+            try {
+                prepare();
+                return Bundle.EMPTY;
+            } catch (IOException e) {
+                throw new IllegalStateException(e.getMessage());
+            }
+        }
         getContext().enforceCallingUriPermission(uri(), Intent.FLAG_GRANT_READ_URI_PERMISSION, "Not a game this app knows");
         if (!"state".equals(method)) throw new IllegalArgumentException(method);
         String wrong = problem;
@@ -67,7 +82,6 @@ public final class VoiceProvider extends ContentProvider {
         started = true;
         MAKE.execute(() -> {
             try {
-                if (!Voices.here()) throw new IOException("Open Renpy Tools and download the voices.");
                 long begun = System.nanoTime();
                 OfflineTts made = load();
                 made.generateWithConfig("Hello.", request(0, 1, 5));
@@ -82,14 +96,55 @@ public final class VoiceProvider extends ContentProvider {
         });
     }
 
-    private static OfflineTts load() {
-        String at = Voices.folder().getPath() + File.separator;
-        OfflineTtsSupertonicModelConfig files = new OfflineTtsSupertonicModelConfig(at + "duration_predictor.onnx", at + "text_encoder.onnx",
-                at + "vector_estimator.onnx", at + "vocoder.onnx", at + "tts.json", at + "unicode_indexer.bin", at + "voices.bin");
+    private static final String[] MODELS = {"duration_predictor.onnx", "text_encoder.onnx", "vector_estimator.onnx", "vocoder.onnx"};
+    private static final String SESSION = "SessionConfig.session.";
+
+    private static OfflineTts load() throws IOException {
+        prepare();
+        // Half of the cores, because the game needs some too. Without "spinning", a thread that
+        // waits leaves its core to the game.
+        return engine(Voices.prepared(), MODELS, Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 2)),
+                "EnableCpuMemArena=0\n" + SESSION + "intra_op.allow_spinning=0\n");
+    }
+
+    /**
+     * Done once. The engine rearranges the model for the processor when it loads it, which takes
+     * 300 MB of memory. Here it writes the result to storage instead. From there, Android reads
+     * the parts it needs, and can forget them again when the game needs the memory.
+     */
+    private static synchronized void prepare() throws IOException {
+        File from = Voices.folder(), to = Voices.prepared(), part = new File(to.getParentFile(), "voices.part");
+        if (to.isDirectory()) return;
+        if (!from.isDirectory()) throw new IOException("Open Renpy Tools and download the voices.");
+        if (to.getParentFile().getUsableSpace() < 500L << 20) throw new IOException("The voices need 500 MB of free storage.");
+        long begun = System.nanoTime();
+        Voices.delete(part);
+        if (!part.mkdir()) throw new IOException("Cannot create " + part);
+        for (String name : new String[]{"tts.json", "unicode_indexer.bin", "voices.bin"}) Files.copy(new File(from, name).toPath(), new File(part, name).toPath());
+        String small = MODELS[0];
+        for (String name : MODELS) {
+            // The engine only loads four models at a time, and each writes over the one before. So
+            // the one to prepare goes last.
+            engine(from, new String[]{small, small, small, name}, 2, "EnableCpuMemArena=0\n"
+                    + SESSION + "optimized_model_filepath=" + new File(part, name) + "\n"
+                    + SESSION + "optimized_model_external_initializers_file_name=" + name + ".data\n"
+                    + SESSION + "optimized_model_external_initializers_min_size_in_bytes=1024\n"
+                    + SESSION + "save_external_prepacked_constant_initializers=1\n").release();
+        }
+        if (!part.renameTo(to)) throw new IOException("Cannot name " + to);
+        Voices.delete(from);
+        App.log(String.format("Voices prepared in %.1f s", (System.nanoTime() - begun) / 1e9));
+    }
+
+    private static OfflineTts engine(File folder, String[] models, int threads, String settings) throws IOException {
+        String at = folder.getPath() + File.separator;
+        File options = new File(App.context.getCacheDir(), "voice-engine.txt");
+        Files.write(options.toPath(), settings.getBytes(StandardCharsets.UTF_8));
         OfflineTtsModelConfig model = new OfflineTtsModelConfig();
-        model.setSupertonic(files);
-        // Half of the cores, because the game needs some too.
-        model.setNumThreads(Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 2)));
+        model.setSupertonic(new OfflineTtsSupertonicModelConfig(at + models[0], at + models[1], at + models[2], at + models[3],
+                at + "tts.json", at + "unicode_indexer.bin", at + "voices.bin"));
+        model.setNumThreads(threads);
+        model.setProvider("cpu:" + options);
         OfflineTtsConfig config = new OfflineTtsConfig();
         config.setModel(model);
         config.setMaxNumSentences(1);

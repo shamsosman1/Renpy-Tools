@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application' version '9.5.3'
+}
+
+android {
+    namespace 'io.github.shamsosman1.renpytools.test'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        // Not the ID of the real app, so this one can be thrown away.
+        applicationId 'io.github.shamsosman1.renpytools.test'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1'
+    }
+    buildFeatures {
+        aidl true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation('dev.rikka.shizuku:api:13.1.5') { exclude group: 'androidx.annotation' }
+    implementation('dev.rikka.shizuku:provider:13.1.5') { exclude group: 'androidx.annotation' }
+}

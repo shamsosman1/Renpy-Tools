@@ -31,9 +31,13 @@ Shizuku stops when the phone restarts. You only need it to add or update files a
 - **Save your game before you change story values.** Money is harmless. Skipping story steps can leave a game stuck.
 - **Your saves and values never leave the phone**, unless you share a file yourself. The app goes online only to look for updates on this page, and to download the voices when you ask for them.
 - **Editors that contain code** run inside the game and can damage saves. The app warns you before it adds one. Take them only from people you trust.
-- **The voices** need 137 MB to download and 150 MB on the phone, once for all games. The game shows **AUTO**, **VOICE** and **MORE** while someone talks. Android can cut off the app's contact with a game, for example after the phone restarts. The button then says "open Renpy Tools": do that once, and go back to the game.
+- **The voices** need 137 MB to download and 400 MB of storage, once for all games. They stay on storage while they speak, so they take little memory. The game shows **AUTO**, **VOICE** and **MORE** while someone talks. Android can cut off the app's contact with a game, for example after the phone restarts. The button then says "open Renpy Tools": do that once, and go back to the game.
 - **Uninstalling a game** can delete its saves. Removing Renpy Tools does not.
 - This project has no connection with the makers of Ren'Py, Shizuku or any game. It contains no game files, art or scripts.
+
+## Make your own
+
+[Make your own tool](MAKE-YOUR-OWN-TOOL.md) explains it step by step, from a list of values that needs no programming to an app of your own.
 
 ## For developers
 
@@ -45,8 +49,9 @@ Shizuku stops when the phone restarts. You only need it to add or update files a
 | `tools/` | Makes the list of official editors, and the download with the voices. |
 | `editors/` | The official editors, and [how to make your own](editors/README.md). |
 | `standalone/` | The same two editors as single files that work without the app, for example on a PC. Copy one into the `game` folder. |
+| `test-app/` | The small app this began with: a good example to start from. |
 | `tests/connector/` | Runs the connector in the engine of any Ren'Py game on a PC. |
 
 The connector asks the app for work through a content provider, so a game needs no internet permission for it. It works with Ren'Py 7 and 8. It adds nothing to your saves, so they still open after you remove it.
 
-No licence has been chosen yet for this project's own code. It uses the work of others: see [the list and their licences](app/src/main/assets/third-party-licences.txt). The voices have rules of use, which come with the download.
+This project's own code has the [MIT licence](LICENSE): you may use, change and share it. It uses the work of others: see [the list and their licences](app/src/main/assets/third-party-licences.txt). The voices have rules of use, which come with the download.

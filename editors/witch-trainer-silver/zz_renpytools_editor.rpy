@@ -42,7 +42,7 @@ init 1000 python in renpytools_editor:
         ("stock", "Items never run out", "Gifts, ingredients and potions refill after use"),
         ("mail", "Instant mail", "Letters and parcels don't make you wait"),
         ("weather", "Hold the weather", "Keeps the weather you have now"),
-        ("duel", "Can't lose the duel", "Your health stays full"),
+        ("duel", "Can't lose the wand duel", "Your health stays full in the duel with Snape. Not for card games"),
     )
 
     # Plain Python containers, so that none of this ends up in a save.
@@ -51,6 +51,10 @@ init 1000 python in renpytools_editor:
     # The rules of the older mod carry on. They are the same.
     if persistent.renpytools_rules is None:
         persistent.renpytools_rules = tuple(persistent.live_editor_rules or ())
+
+    # The game's own close button asks for this setting, but 1.50.0 never makes
+    # it. Card duels, the puzzle and the photo studio crash without it.
+    store.settings.prefs.setdefault("theme", "light")
 
     def note(text):
         link.S["note"] = text
@@ -329,7 +333,7 @@ init 1000 python in renpytools_editor:
     VIEWS = builtins.dict(money=view_money, items=view_items, time=view_time, people=view_people, rules=view_rules)
 
     link.register(
-        "Witch Trainer Silver", 1, TABS, lambda tab: VIEWS[tab](),
+        "Witch Trainer Silver", 2, TABS, lambda tab: VIEWS[tab](),
         builtins.dict(kind=set_kind, give=give, fill=fill, go=go, weather=set_weather, who=set_who, step=step, flip=flip, free=new_day_for, rule=toggle_rule),
         hold=hold, forget=forget,
     )
