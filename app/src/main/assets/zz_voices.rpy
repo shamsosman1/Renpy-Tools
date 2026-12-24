@@ -792,9 +792,6 @@ init 999 python in live_voices:
         return bool(playing) and u"live_voices" not in u"%s" % (playing,)
 
     def on_interaction():
-        auto = store._preferences
-        if auto.using_afm_enable and auto.afm_enable and not auto.afm_time:
-            auto.afm_time = 15  # some games start with 0, and then AUTO waits forever
         line = S.line
         voiced = False
         if line:
@@ -895,6 +892,14 @@ init 999 python in live_voices:
                 config.fadeout_audio = usual
         return run
 
+    def start_auto():
+        """Some games start with an auto-forward time of 0, which means never.
+        This cannot wait for the next line, because that line would not come."""
+        auto = store._preferences
+        if auto.using_afm_enable and auto.afm_enable and not auto.afm_time:
+            auto.afm_time = 15
+            renpy.restart_interaction()
+
     def patient(callback):
         """AUTO waits until the whole line has been spoken."""
         def run():
@@ -914,6 +919,7 @@ init 999 python in live_voices:
     ]
     config.start_interact_callbacks.append(lambda: safely(on_interaction))
     config.periodic_callbacks.append(lambda: safely(pump))
+    config.periodic_callbacks.append(lambda: safely(start_auto))
 
     def start():
         if renpy.android and not any(os.path.exists(os.path.join(i, PACKS[0])) for i in FOLDERS):
