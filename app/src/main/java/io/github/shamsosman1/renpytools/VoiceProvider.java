@@ -25,7 +25,9 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -103,7 +105,7 @@ public final class VoiceProvider extends ContentProvider {
         prepare();
         // Half of the cores, because the game needs some too. Without "spinning", a thread that
         // waits leaves its core to the game.
-        return engine(Voices.prepared(), MODELS, Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 2)),
+        return engine(Voices.prepared(), MODELS, allVoices(new File(Voices.prepared(), "voices.bin")), Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 2)),
                 "EnableCpuMemArena=0\n" + SESSION + "intra_op.allow_spinning=0\n");
     }
 
@@ -125,7 +127,7 @@ public final class VoiceProvider extends ContentProvider {
         for (String name : MODELS) {
             // The engine only loads four models at a time, and each writes over the one before. So
             // the one to prepare goes last.
-            engine(from, new String[]{small, small, small, name}, 2, "EnableCpuMemArena=0\n"
+            engine(from, new String[]{small, small, small, name}, new File(from, "voices.bin"), 2, "EnableCpuMemArena=0\n"
                     + SESSION + "optimized_model_filepath=" + new File(part, name) + "\n"
                     + SESSION + "optimized_model_external_initializers_file_name=" + name + ".data\n"
                     + SESSION + "optimized_model_external_initializers_min_size_in_bytes=1024\n"
@@ -136,13 +138,52 @@ public final class VoiceProvider extends ContentProvider {
         App.log(String.format("Voices prepared in %.1f s", (System.nanoTime() - begun) / 1e9));
     }
 
-    private static OfflineTts engine(File folder, String[] models, int threads, String settings) throws IOException {
+    /**
+     * The voices of the pack, and after them the younger ones: mixes of the plain voices, from the
+     * table YOUNGER in the games' own script. "F2 1 F5 -.2" is all of woman 2, less a fifth of woman 5.
+     */
+    private static File allVoices(File plain) throws IOException {
+        String script = new String(App.asset("zz_voices.rpy"), StandardCharsets.UTF_8), mark = "YOUNGER = \"\"\"";
+        int start = script.indexOf(mark) + mark.length();
+        List<String[]> mixes = new ArrayList<>();
+        for (String row : script.substring(start, script.indexOf("\"\"\"", start)).split("\n"))
+            if (row.contains("/")) mixes.add(row.substring(0, row.indexOf('/')).trim().split(" +"));
+
+        ByteBuffer in = ByteBuffer.wrap(Files.readAllBytes(plain.toPath())).order(ByteOrder.LITTLE_ENDIAN);
+        // The header: voices, rows, columns of how each voice sounds, and the same of its timing.
+        long[] head = new long[6];
+        for (int i = 0; i < 6; i++) head[i] = in.getLong();
+        int count = (int) head[0], at = in.position();
+        int[] sizes = {(int) (head[1] * head[2]), (int) (head[4] * head[5])};
+        ByteBuffer out = ByteBuffer.allocate(at + 4 * (count + mixes.size()) * (sizes[0] + sizes[1])).order(ByteOrder.LITTLE_ENDIAN);
+        head[0] = head[3] = count + mixes.size();
+        for (long i : head) out.putLong(i);
+        for (int size : sizes) {
+            out.put(in.array(), at, 4 * size * count);
+            for (String[] mix : mixes) {
+                for (int i = 0; i < size; i++) {
+                    float sum = 0;
+                    for (int n = 0; n < mix.length; n += 2) {
+                        int voice = (mix[n].charAt(0) == 'M' ? 14 : 0) + mix[n].charAt(1) - '1';
+                        sum += Float.parseFloat(mix[n + 1]) * in.getFloat(at + 4 * (voice * size + i));
+                    }
+                    out.putFloat(sum);
+                }
+            }
+            at += 4 * size * count;
+        }
+        File all = new File(App.context.getCacheDir(), "voices-all.bin");
+        Files.write(all.toPath(), out.array());
+        return all;
+    }
+
+    private static OfflineTts engine(File folder, String[] models, File voices, int threads, String settings) throws IOException {
         String at = folder.getPath() + File.separator;
         File options = new File(App.context.getCacheDir(), "voice-engine.txt");
         Files.write(options.toPath(), settings.getBytes(StandardCharsets.UTF_8));
         OfflineTtsModelConfig model = new OfflineTtsModelConfig();
         model.setSupertonic(new OfflineTtsSupertonicModelConfig(at + models[0], at + models[1], at + models[2], at + models[3],
-                at + "tts.json", at + "unicode_indexer.bin", at + "voices.bin"));
+                at + "tts.json", at + "unicode_indexer.bin", voices.getPath()));
         model.setNumThreads(threads);
         model.setProvider("cpu:" + options);
         OfflineTtsConfig config = new OfflineTtsConfig();

@@ -1,6 +1,7 @@
 # Editor for The Headmaster, for the Renpy Tools app (made for 0.17.3.7).
 # Changes money and the school's values, orders from the shop, and time limits
 # while the game runs. The students' own stories are left to the game.
+# Also brings back two save slots that the game hides on phones.
 
 init 1000 python in renpytools_editor:
 
@@ -41,6 +42,10 @@ init 1000 python in renpytools_editor:
 
     # Plain Python containers, so that none of this ends up in a save.
     S = builtins.dict(best=builtins.dict())
+
+    # On a phone the game sets 2 x 2 slots, but draws three columns. After loading
+    # a save, only four of the six slots are left, whatever is in the others.
+    store.gui.file_slot_cols, store.gui.file_slot_rows = 3, 2
 
     if persistent.renpytools_rules is None:
         persistent.renpytools_rules = ()
@@ -178,7 +183,7 @@ init 1000 python in renpytools_editor:
     VIEWS = builtins.dict(school=view_school, shop=view_shop, days=view_days)
 
     link.register(
-        "The Headmaster", 1, TABS, lambda tab: VIEWS[tab](),
+        "The Headmaster", 2, TABS, lambda tab: VIEWS[tab](),
         builtins.dict(rule=toggle_rule, call=call_me, order=order, free=free_up, build=build),
         hold=hold, forget=lambda: S["best"].clear(),
     )

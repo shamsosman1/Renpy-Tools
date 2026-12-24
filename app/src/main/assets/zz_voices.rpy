@@ -22,12 +22,14 @@ init 999 python in live_voices:
     import os
     import platform
     import re
+    import struct
     import sys
     import threading
     import time
     import traceback
     import unicodedata
     import zipfile
+    import zlib
     try:
         import __builtin__ as builtins
     except ImportError:
@@ -46,9 +48,29 @@ init 999 python in live_voices:
     GAP = 0.3
 
     # The voices inside the pack, in order. The plain ones come first, then
-    # blends of two.
-    VOICES = ["Female %d" % i for i in range(1, 15)] + ["Male %d" % i for i in range(1, 15)]
-    HALF = len(VOICES) // 2
+    # blends of two: 14 women, then 14 men. After those come 8 women and 8 men in
+    # their early twenties, mixed from the plain ones when the engine starts: how
+    # much of which, then pitch and speed. The app reads this table from here too.
+    YOUNGER = """
+        F2 1 F1 .2 F5 -.2 / 1.0 1.02
+        F1 1 F2 .4 F5 -.4 / 1.04 1.04
+        F4 1 F2 .4 F5 -.4 / 1.03 1.02
+        F3 .9 F2 .4 F5 -.3 / 1.05 1.04
+        F1 .5 F2 .8 F5 -.3 / 1.02 1.04
+        F3 .4 F2 .9 F5 -.3 / 1.0 1.06
+        F4 .6 F2 .3 F1 .3 F5 -.2 / 1.04 1.02
+        F5 .5 F2 .8 F3 -.3 / 1.04 1.04
+        M4 1.2 M2 -.2 / 1.0 1.04
+        M1 .5 M4 .8 M5 -.3 / 1.0 1.05
+        M3 1 M1 .4 M2 -.4 / 1.05 1.02
+        M1 1.2 M2 -.2 / 1.0 1.06
+        M3 .7 M4 .6 M2 -.3 / 1.04 1.03
+        M5 1 M1 .6 M2 -.6 / 1.06 1.08
+        M3 .5 M1 .8 M2 -.3 / 1.0 1.02
+        M4 .8 M3 .5 M5 -.3 / 1.06 1.04
+    """
+    # (a woman, younger): the numbers of those voices
+    GROUPS = {(True, False): range(0, 14), (False, False): range(14, 28), (True, True): range(28, 36), (False, True): range(36, 44)}
 
     # Casting: (voice number, pitch, speed). Characters not listed here get a
     # free voice of their own.
@@ -69,38 +91,47 @@ init 999 python in live_voices:
         },
     }
     CASTS["SAGA"] = {
-        "narrator": (16, 1.0, 0.97),  # his own thoughts
-        "anon": (16, 1.0, 1.0),
+        "narrator": (38, 1.0, 0.97),  # his own thoughts
+        "anon": (38, 1.0, 1.0),
         "tony": (17, 0.95, 1.0),
-        "erik": (19, 1.03, 1.0),
-        "kevin": (21, 1.0, 1.03),
+        "erik": (36, 1.0, 1.0),
+        "kevin": (37, 1.0, 1.0),
         "debbie": (6, 0.97, 0.97),
         "diane": (7, 0.95, 0.97),
-        "jenny": (3, 1.0, 1.05),
-        "roxxy": (1, 1.0, 1.05),
+        "jenny": (30, 1.0, 1.0),
+        "roxxy": (28, 1.0, 1.02),
         "maria": (0, 0.96, 0.98),
         "josie": (4, 1.0, 1.0),
         "kassy": (10, 1.0, 1.0),
         "tori": (8, 0.97, 1.0),
         "barb": (12, 0.95, 0.95),
         "tina": (9, 1.0, 1.03),
-        "judith": (5, 1.0, 0.95),
+        "judith": (32, 1.0, 0.95),
         "viv": (11, 0.97, 0.97),
         "melody": (13, 1.0, 1.0),
         "lily": (2, 1.0, 1.0),
     }
-    # The Headmaster: the men, and one woman. The others are guessed right.
+    # The Headmaster: the men, and the women whose age in the game is not what
+    # their title suggests. The others are guessed right.
     CASTS["HEAD"] = {
         "m": (15, 1.0, 1.0),
         "pm": (18, 0.98, 0.95),
         "cw": (17, 0.94, 0.93),
         "mr_c": (22, 1.0, 1.0),
-        "gj": (16, 1.04, 1.03),
+        "gj": (38, 1.0, 1.0),
         "b": (23, 0.95, 0.97),
         "george": (20, 1.0, 1.0),
         "weatherman": (19, 1.0, 1.03),
-        "radio_host": (21, 1.0, 1.05),
+        "radio_host": (37, 1.0, 1.0),
         "sp": (9, 0.96, 0.97),
+        "academic": (2, 1.0, 1.0),
+        "rt": (4, 1.0, 1.0),
+        "patr": (0, 0.97, 0.97),
+        "mc": (6, 1.0, 1.0),
+        "cp": (29, 1.0, 1.0),
+        "sn": (34, 1.0, 1.0),
+        "nk": (35, 0.98, 1.0),
+        "mrs_s": (31, 0.98, 0.98),
     }
     SAME_PERSON = {
         "SAGA": {"mono": "anon"},
@@ -167,11 +198,17 @@ init 999 python in live_voices:
         persistent.live_voices_narrator = True
     if persistent.live_voices_cast is None:
         persistent.live_voices_cast = {}
-    if GAME == "HEAD" and not persistent.live_voices_head:
-        # Before this game had a cast, guesses were stored, and wrong for the headmaster.
-        persistent.live_voices_head = True
-        for _key in CASTS["HEAD"]:
-            persistent.live_voices_cast.pop(_key, None)
+    if persistent.live_voices_guesses is None:
+        # Guesses used to be stored like the player's own choices. Forget those,
+        # so that everyone is cast again now that there are younger voices.
+        persistent.live_voices_guesses = {}
+        # Nobody was guessed who already had a voice in the cast.
+        _cast = CASTS.get(GAME, ())
+        if GAME == "HEAD":
+            _cast = ("m", "pm", "cw", "mr_c", "gj", "b", "george", "weatherman", "radio_host", "sp") if persistent.live_voices_head else ()
+        for _key, _value in builtins.list(persistent.live_voices_cast.items()):
+            if _value[1] in (1.0, 0.95, 1.05) and _value[2] == 1.0 and _key not in _cast:
+                del persistent.live_voices_cast[_key]
 
     ############################################################ voice engine
 
@@ -299,6 +336,46 @@ init 999 python in live_voices:
             mask[n // bits] |= 1 << (n % bits)
         ctypes.CDLL(None).sched_setaffinity(0, ctypes.sizeof(mask), ctypes.byref(mask))
 
+    def mixes():
+        """The table of younger voices: ([(plain voice, how much), ...], pitch, speed)."""
+        for row in YOUNGER.split("\n"):
+            if "/" in row:
+                parts, tone = [i.split() for i in row.split("/")]
+                names = [(14 if i[0] == "M" else 0) + int(i[1]) - 1 for i in parts[::2]]
+                yield builtins.list(zip(names, [float(i) for i in parts[1::2]])), float(tone[0]), float(tone[1])
+
+    TONES = [i[1:] for i in mixes()]
+
+    def as_mixed(key):
+        """What to ask of the engine: the younger voices have a pitch and speed of their own."""
+        voice, pitch, speed, text = key
+        if voice < 28:
+            return key
+        return voice, pitch * TONES[voice - 28][0], speed * TONES[voice - 28][1], text
+
+    def all_voices():
+        """The voices of the pack with the younger ones added, made once."""
+        path = os.path.join(S.folder, "voices-%08x.bin" % (zlib.crc32(YOUNGER.encode("utf-8")) & 0xffffffff))
+        if not os.path.exists(path):
+            with open(os.path.join(S.folder, "voices.bin"), "rb") as f:
+                data = f.read()
+            count, a, b, same, c, d = struct.unpack("<6q", data[:48])
+            total, at = count + len(TONES), 48
+            out = [struct.pack("<6q", total, a, b, total, c, d)]
+            # Two tables: how each voice sounds, and its timing.
+            for size in (a * b, c * d):
+                numbers = "<%df" % size
+                block = data[at:at + 4 * size * count]
+                at += len(block)
+                out.append(block)
+                for mix, pitch, speed in mixes():
+                    columns = [[much * i for i in struct.unpack(numbers, block[4 * size * n:4 * size * (n + 1)])] for n, much in mix]
+                    out.append(struct.pack(numbers, *[sum(i) for i in zip(*columns)]))
+            with open(path + ".part", "wb") as f:
+                f.write(b"".join(out))
+            safely(os.rename, path + ".part", path)  # another game may have been quicker
+        return path
+
     def load_model(threads, cores):
         if S.engine:
             S.destroy(S.engine)
@@ -311,7 +388,8 @@ init 999 python in live_voices:
         setup.max_num_sentences = 1
         setup.silence_scale = 1.0
         for n, name in enumerate(MODEL_FILES):
-            setattr(setup.model.supertonic, "f%d" % n, os.path.join(S.folder, name).encode("utf-8"))
+            path = all_voices() if name == "voices.bin" else os.path.join(S.folder, name)
+            setattr(setup.model.supertonic, "f%d" % n, path.encode("utf-8"))
         engine = S.create(ctypes.byref(setup))
         if not engine:
             raise Exception("The voice engine did not start.")
@@ -390,7 +468,7 @@ init 999 python in live_voices:
         S.app = app
 
     def ask_app(key):
-        voice, pitch, speed, text = key
+        voice, pitch, speed, text = as_mixed(key)
         uri = S.uri.buildUpon()
         for name, value in (("voice", voice), ("pitch", pitch), ("speed", speed), ("quality", STEPS), ("text", text)):
             uri.appendQueryParameter(name, u"%s" % (value,))
@@ -462,7 +540,7 @@ init 999 python in live_voices:
         """Speak one piece of text. Returns the bytes of a WAV file."""
         if S.app:
             return ask_app(key)
-        voice, pitch, speed, text = key
+        voice, pitch, speed, text = as_mixed(key)
         request = S.Request()
         request.silence_scale = 1.0
         request.voice = voice
@@ -654,6 +732,9 @@ init 999 python in live_voices:
     FEMALE = r"(?u)\b(woman|girl|lady|queen|princess|mother|mom|mum|sister|aunt|grandma|mrs|miss|ms|madam|witch|wife|waitress|headmistress|mistress|she)\b"
     MALE = r"(?u)\b(man|boy|guy|king|prince|father|dad|brother|uncle|grandpa|mr|sir|husband|waiter|wizard|headmaster|master|lord|he)\b"
 
+    # Everyone else is taken to be in their twenties.
+    OLDER = r"(?u)\b(mr|mrs|miss|ms|sir|madam|prof|professor|dr|doctor|mother|mom|mum|father|dad|aunt|uncle|grandma|grandpa|king|queen|lord|old|judge|principal|headmaster|headmistress|master|mistress|captain|chief|officer|nurse|teacher|coach|priest|mayor|boss|landlord|landlady)\b"
+
     HER_NAMES = """abby ada adele agnes alexa alexis alice alicia alison amanda amber amelia amy andrea angel angela anita ann
         anna anne annie april aria ariel ashley astrid audrey ava barbara beatrice becky bella beth betty bianca bonnie brenda
         bridget brooke camille carla carmen carol caroline carrie cassandra cassie catherine charlotte chloe christina cindy claire
@@ -726,12 +807,20 @@ init 999 python in live_voices:
             return tuple(chosen)
         if who == "narrator":
             return (14, 1.0, 1.0)
-        taken = [i[0] for i in CASTS.get(GAME, {}).values()] + [i[0] for i in persistent.live_voices_cast.values()] + [14]
-        first = 0 if sounds_female(name, who) else 14
-        voice = min(range(first, first + 14), key=lambda i: (taken.count(i), i))
-        pitch = (1.0, 0.95, 1.05)[min(2, taken.count(voice))]
-        persistent.live_voices_cast[who] = (voice, pitch, 1.0)
-        return (voice, pitch, 1.0)
+        if who not in persistent.live_voices_guesses:
+            taken = [14]
+            for cast in (CASTS.get(GAME, {}), persistent.live_voices_cast, persistent.live_voices_guesses):
+                taken += [i[0] for i in cast.values()]
+            older = bool(re.search(OLDER, name, re.I))
+            voice = min(GROUPS[sounds_female(name, who), not older], key=lambda i: (taken.count(i), i))
+            persistent.live_voices_guesses[who] = (voice, (1.0, 0.96, 1.03)[min(2, taken.count(voice))], 1.0)
+        return tuple(persistent.live_voices_guesses[who])
+
+    def group_of(voice):
+        """Whether this is a woman, whether they are younger, and the voices like it."""
+        for (woman, younger), voices in GROUPS.items():
+            if voice in voices:
+                return woman, younger, builtins.list(voices)
 
     def keys_for(who, name, what):
         if who == "narrator" and not persistent.live_voices_narrator:
@@ -1005,11 +1094,20 @@ init 999 python in live_voices:
         if not line:
             return
         value = builtins.list(voice_of(line.who, line.name))
-        if part == 0:
-            # The next one of the same sex. HALF switches to the other.
-            value[0] = (value[0] + by) % len(VOICES) if by == HALF else value[0] // HALF * HALF + (value[0] + by) % HALF
+        woman, younger, voices = group_of(value[0])
+        if part == "woman" or part == "younger":
+            if by == (woman if part == "woman" else younger):
+                return
+            place = voices.index(value[0])
+            voices = GROUPS[(by, younger) if part == "woman" else (woman, by)]
+            value[0] = voices[place % len(voices)]
+        elif part == 0:
+            value[0] = voices[(voices.index(value[0]) + by) % len(voices)]
         else:
-            value[part] = round(min(1.3, max(0.75, value[part] + by)), 2)
+            value[part] = round(max(0.75, value[part] + by), 2)
+        # Any higher, and a younger voice would no longer sound like an adult.
+        value[1] = min(value[1], 1.05 if group_of(value[0])[1] else 1.15)
+        value[2] = min(value[2], 1.3)
         persistent.live_voices_cast[owner(line.who)] = tuple(value)
         restart_line()
         remember()
@@ -1043,7 +1141,8 @@ init 999 python in live_voices:
 
     config.overlay_screens.append("live_voices")
 
-style live_voices_button:
+# Not based on the game's own buttons: The Headmaster makes those only 30 high.
+style live_voices_button is default:
     background "#1b2430cc"
     hover_background "#2f4058e6"
     selected_background "#1f7a4de6"
@@ -1089,19 +1188,16 @@ screen live_voices_panel(now):
         vbox:
             spacing live_voices.z(8)
             text live_voices.S.line.name style "live_voices_text" bold True substitute False
-            hbox:
-                spacing live_voices.z(8)
-                button:
-                    style "live_voices_button"
-                    selected now[0] < live_voices.HALF
-                    action (NullAction() if now[0] < live_voices.HALF else Function(live_voices.adjust, 0, live_voices.HALF))
-                    text "Female" style "live_voices_text"
-                button:
-                    style "live_voices_button"
-                    selected now[0] >= live_voices.HALF
-                    action (NullAction() if now[0] >= live_voices.HALF else Function(live_voices.adjust, 0, live_voices.HALF))
-                    text "Male" style "live_voices_text"
-            use live_voices_row("Voice", "%d of %d" % (now[0] % live_voices.HALF + 1, live_voices.HALF), 0, 1)
+            for part, choices in (("woman", (("Female", True), ("Male", False))), ("younger", (("Younger", True), ("Older", False)))):
+                hbox:
+                    spacing live_voices.z(8)
+                    for label, choice in choices:
+                        button:
+                            style "live_voices_button"
+                            selected live_voices.group_of(now[0])[0 if part == "woman" else 1] == choice
+                            action Function(live_voices.adjust, part, choice)
+                            text label style "live_voices_text"
+            use live_voices_row("Voice", "%d of %d" % (live_voices.group_of(now[0])[2].index(now[0]) + 1, len(live_voices.group_of(now[0])[2])), 0, 1)
             use live_voices_row("Pitch", "%d%%" % round(now[1] * 100), 1, 0.03)
             use live_voices_row("Speed", "%d%%" % round(now[2] * 100), 2, 0.05)
             hbox:

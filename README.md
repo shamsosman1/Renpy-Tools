@@ -12,7 +12,7 @@ This is an early version. It was tested on one phone (Samsung, Android 17) with 
 - **Backs up your saves** and brings them back, one at a time or all together.
 - **Presets:** set several values with one tap.
 - **Share editors** as small files, and add the ones others made.
-- **Voices** (you choose): reads the story aloud in any of your games, with a voice for each character. The speech is made by a computer, on the phone itself. English only.
+- **Voices** (you choose): reads the story aloud in any of your games, with a voice for each character. The speech is made by a computer, on the phone itself. There are 44 voices: women and men, younger and older adults. English only.
 
 ## Install
 

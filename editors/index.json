@@ -20,10 +20,10 @@
     {
       "name": "The Headmaster",
       "package": "com.altosherdone.theheadmaster",
-      "version": 1,
+      "version": 2,
       "made_for": "0.17.3.7",
       "file": "the-headmaster/zz_renpytools_editor.rpy",
-      "sha256": "7bb0bd55d3f7dc36c82611156c55c7c97108cbed0a860744ab4c6e0ef502b026"
+      "sha256": "ef3bf0dacdfaee7b2e1535f883830e43562b07a5e979ea772403360c19838091"
     }
   ]
 }
