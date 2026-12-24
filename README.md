@@ -2,13 +2,13 @@
 
 An Android app that edits Ren'Py games while you play them. A green **EDIT** button floats over the game. Tap it to change money, stats, items and more. Changes work at once, without a restart.
 
-This is an early version. It was tested on one phone (Samsung, Android 17) with two games: Summertime Saga and Witch Trainer Silver. Pairing was tested on that phone, and on virtual phones with Android 12 and 17.
+This is an early version. It was tested on one phone (Samsung, Android 17) with three games: Summertime Saga, Witch Trainer Silver and The Headmaster. Pairing was tested on that phone, and on virtual phones with Android 12 and 17.
 
 ## What it does
 
 - **Finds your Ren'Py games** and adds a small connector file to the ones you choose. It can take that file out again.
 - **Works in games without an editor of their own.** Search for a name such as `money`, or for the number you see on the screen. Change it, lock it, undo it, or save it for next time.
-- **Special editors for two games:** Summertime Saga (21.0.0-wip.8648) and Witch Trainer Silver (1.50.0).
+- **Special editors for three games:** Summertime Saga (21.0.0-wip.8648), Witch Trainer Silver (1.50.0) and The Headmaster (0.17.3.7).
 - **Backs up your saves** and brings them back, one at a time or all together.
 - **Presets:** set several values with one tap.
 - **Share editors** as small files, and add the ones others made.

@@ -48,6 +48,7 @@ init 999 python in live_voices:
     # The voices inside the pack, in order. The plain ones come first, then
     # blends of two.
     VOICES = ["Female %d" % i for i in range(1, 15)] + ["Male %d" % i for i in range(1, 15)]
+    HALF = len(VOICES) // 2
 
     # Casting: (voice number, pitch, speed). Characters not listed here get a
     # free voice of their own.
@@ -88,7 +89,26 @@ init 999 python in live_voices:
         "melody": (13, 1.0, 1.0),
         "lily": (2, 1.0, 1.0),
     }
-    SAME_PERSON = {"SAGA": {"mono": "anon"}, "WTS": {"nar": "narrator", "centered": "narrator", "anon": "sna", "femv": "her"}}
+    # The Headmaster: the men, and one woman. The others are guessed right.
+    CASTS["HEAD"] = {
+        "m": (15, 1.0, 1.0),
+        "pm": (18, 0.98, 0.95),
+        "cw": (17, 0.94, 0.93),
+        "mr_c": (22, 1.0, 1.0),
+        "gj": (16, 1.04, 1.03),
+        "b": (23, 0.95, 0.97),
+        "george": (20, 1.0, 1.0),
+        "weatherman": (19, 1.0, 1.03),
+        "radio_host": (21, 1.0, 1.05),
+        "sp": (9, 0.96, 0.97),
+    }
+    SAME_PERSON = {
+        "SAGA": {"mono": "anon"},
+        "HEAD": {"m_nvl": "m", "l_nvl": "lr", "pmc": "pm", "reilly1": "reilly", "nn": "nr"},
+        "WTS": {"nar": "narrator", "centered": "narrator", "anon": "sna", "femv": "her"},
+    }
+    # Games whose narrator is the player's character, thinking. Both share one voice.
+    THINKS = {"HEAD": "m"}
 
     # Everything that changes lives in S, so none of it ends up in saves.
     class Box(object):
@@ -135,6 +155,8 @@ init 999 python in live_voices:
         name = u" ".join(u"%s" % (i,) for i in (config.name, config.save_directory, config.window_title))
         if re.search(r"\bWTS|Witch ?Trainer", name, re.I):
             return "WTS"
+        if re.search(r"The ?Headmaster", name, re.I):
+            return "HEAD"
         return "SAGA" if re.search(r"Summertime ?Saga", name, re.I) else None
 
     GAME = safely(game_key)
@@ -145,6 +167,11 @@ init 999 python in live_voices:
         persistent.live_voices_narrator = True
     if persistent.live_voices_cast is None:
         persistent.live_voices_cast = {}
+    if GAME == "HEAD" and not persistent.live_voices_head:
+        # Before this game had a cast, guesses were stored, and wrong for the headmaster.
+        persistent.live_voices_head = True
+        for _key in CASTS["HEAD"]:
+            persistent.live_voices_cast.pop(_key, None)
 
     ############################################################ voice engine
 
@@ -624,8 +651,8 @@ init 999 python in live_voices:
             key = "name:" + name
         return SAME_PERSON.get(GAME, {}).get(key, key)
 
-    FEMALE = r"(?u)\b(woman|girl|lady|queen|princess|mother|mom|mum|sister|aunt|grandma|mrs|miss|ms|madam|witch|wife|waitress|she)\b"
-    MALE = r"(?u)\b(man|boy|guy|king|prince|father|dad|brother|uncle|grandpa|mr|sir|husband|waiter|wizard|he)\b"
+    FEMALE = r"(?u)\b(woman|girl|lady|queen|princess|mother|mom|mum|sister|aunt|grandma|mrs|miss|ms|madam|witch|wife|waitress|headmistress|mistress|she)\b"
+    MALE = r"(?u)\b(man|boy|guy|king|prince|father|dad|brother|uncle|grandpa|mr|sir|husband|waiter|wizard|headmaster|master|lord|he)\b"
 
     HER_NAMES = """abby ada adele agnes alexa alexis alice alicia alison amanda amber amelia amy andrea angel angela anita ann
         anna anne annie april aria ariel ashley astrid audrey ava barbara beatrice becky bella beth betty bianca bonnie brenda
@@ -638,7 +665,7 @@ init 999 python in live_voices:
         josephine joy joyce judith judy julia julie juliet june karen kate katherine kathy katie kayla kelly kim kimberly kristen
         lara laura lauren leah lena lily linda lisa liz lola lori louise lucy luna lydia lynn mabel madison maggie margaret maria
         marie marilyn marina martha mary maya megan melanie melissa mia michelle mildred minerva miranda molly monica nadia nancy
-        naomi natalie natasha nicole nina nora norma olivia pamela pansy patricia paula peggy penny phoebe rachel rebecca rose
+        naomi natalie natasha nicole nina nora norma olivia paige pamela pansy patricia paula peggy penny phoebe rachel rebecca rose
         rosie roxanne roxxy ruby ruth sally samantha sandra sara sarah scarlett selena sharon sheila shirley sophia sophie stacy
         stella stephanie sue susan suzy sylvia sylvie tammy tara teresa tiffany tina tracy valerie vanessa vera veronica vicky
         victoria violet virginia vivian wanda wendy yvonne zoe""".split()
@@ -674,7 +701,9 @@ init 999 python in live_voices:
             if word in HER_NAMES or word in HIS_NAMES:
                 return word in HER_NAMES
         she = he = 0
-        if len(name) > 2:
+        # A name the player types in is not in the script, or means something else there.
+        typed = "[" in u"%s" % (getattr(character(key), "name", None),)
+        if len(name) > 2 and not typed:
             near = re.compile(r"(?u)\b%s\b" % re.escape(name), re.I)
             for node in builtins.list(renpy.game.script.namemap.values()):
                 what = getattr(node, "what", None)
@@ -685,8 +714,13 @@ init 999 python in live_voices:
             return she > he
         return bool(words) and bool(re.search(r"(a|ie|ine|elle|ette|lyn|een|eth|ys)$", words[0]))
 
+    def owner(who):
+        """Whose voice this is."""
+        return THINKS.get(GAME, who) if who == "narrator" else who
+
     def voice_of(who, name):
         """(voice, pitch, speed), chosen once per character and then kept."""
+        who = owner(who)
         chosen = persistent.live_voices_cast.get(who) or CASTS.get(GAME, {}).get(who)
         if chosen:
             return tuple(chosen)
@@ -972,16 +1006,17 @@ init 999 python in live_voices:
             return
         value = builtins.list(voice_of(line.who, line.name))
         if part == 0:
-            value[0] = (value[0] + by) % len(VOICES)
+            # The next one of the same sex. HALF switches to the other.
+            value[0] = (value[0] + by) % len(VOICES) if by == HALF else value[0] // HALF * HALF + (value[0] + by) % HALF
         else:
             value[part] = round(min(1.3, max(0.75, value[part] + by)), 2)
-        persistent.live_voices_cast[line.who] = tuple(value)
+        persistent.live_voices_cast[owner(line.who)] = tuple(value)
         restart_line()
         remember()
 
     def reset_voice():
         if S.line:
-            persistent.live_voices_cast.pop(S.line.who, None)
+            persistent.live_voices_cast.pop(owner(S.line.who), None)
             restart_line()
             remember()
 
@@ -1054,7 +1089,19 @@ screen live_voices_panel(now):
         vbox:
             spacing live_voices.z(8)
             text live_voices.S.line.name style "live_voices_text" bold True substitute False
-            use live_voices_row("Voice", live_voices.VOICES[now[0]], 0, 1)
+            hbox:
+                spacing live_voices.z(8)
+                button:
+                    style "live_voices_button"
+                    selected now[0] < live_voices.HALF
+                    action (NullAction() if now[0] < live_voices.HALF else Function(live_voices.adjust, 0, live_voices.HALF))
+                    text "Female" style "live_voices_text"
+                button:
+                    style "live_voices_button"
+                    selected now[0] >= live_voices.HALF
+                    action (NullAction() if now[0] >= live_voices.HALF else Function(live_voices.adjust, 0, live_voices.HALF))
+                    text "Male" style "live_voices_text"
+            use live_voices_row("Voice", "%d of %d" % (now[0] % live_voices.HALF + 1, live_voices.HALF), 0, 1)
             use live_voices_row("Pitch", "%d%%" % round(now[1] * 100), 1, 0.03)
             use live_voices_row("Speed", "%d%%" % round(now[2] * 100), 2, 0.05)
             hbox:
