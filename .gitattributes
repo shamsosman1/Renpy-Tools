@@ -1,0 +1,5 @@
+# The app checks downloads by their SHA-256, so line ends must not change.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jks binary
+*.dat binary

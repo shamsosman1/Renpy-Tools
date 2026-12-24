@@ -1,0 +1,218 @@
+package io.github.shamsosman1.renpytools;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import android.view.View;
+import android.view.WindowInsets;
+import android.widget.LinearLayout;
+import android.widget.LinearLayout.LayoutParams;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+/** A screen of the app: a list of cards, and a line at the bottom that says what is going on. */
+abstract class Page extends Activity {
+
+    interface Job {
+        /** Returns what to tell the user, or null. */
+        String run() throws Exception;
+    }
+
+    interface FileJob {
+        void run(Uri file);
+    }
+
+    final Handler handler = new Handler(Looper.getMainLooper());
+    private LinearLayout list;
+    private LinearLayout card;
+    private TextView status;
+    private FileJob waiting;
+    /** Shared by all screens, because a job goes on when its screen is closed. */
+    private static String said = "";
+    private static boolean working;
+    private static Page shown;
+
+    /** Fills the screen with title(), card(), text() and button(). */
+    abstract void build();
+
+    @Override
+    protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        LinearLayout all = new LinearLayout(this);
+        all.setOrientation(LinearLayout.VERTICAL);
+        ScrollView scroll = new ScrollView(this);
+        list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        int gap = Ui.dp(this, 16);
+        list.setPadding(gap, gap, gap, gap);
+        scroll.addView(list);
+        all.addView(scroll, new LayoutParams(LayoutParams.MATCH_PARENT, 0, 1));
+        status = Ui.text(this, "", 15, Ui.LIGHT_GREEN);
+        status.setPadding(gap, Ui.dp(this, 10), gap, Ui.dp(this, 10));
+        status.setBackgroundColor(Ui.CARD);
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        all.addView(status);
+        // Newer versions of Android draw apps below the bars at the top and bottom.
+        all.setOnApplyWindowInsetsListener((v, insets) -> {
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            } else {
+                v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(), insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            }
+            return insets;
+        });
+        setContentView(all);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        shown = this;
+        refresh();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (shown == this) shown = null;
+    }
+
+    void refresh() {
+        list.removeAllViews();
+        card = list;
+        build();
+        showStatus();
+    }
+
+    private void showStatus() {
+        status.setText(said);
+        status.setTextColor(working ? Ui.WARN : Ui.LIGHT_GREEN);
+        status.setVisibility(said.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    // Pieces -----------------------------------------------------------------------
+
+    void title(String text) {
+        TextView view = Ui.bold(Ui.text(this, text, 26, Ui.TEXT));
+        view.setPadding(0, 0, 0, Ui.dp(this, 8));
+        if (android.os.Build.VERSION.SDK_INT >= 28) view.setAccessibilityHeading(true);
+        list.addView(view);
+    }
+
+    /** What follows goes into a new card. */
+    LinearLayout card(String title) {
+        card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        int pad = Ui.dp(this, 14);
+        card.setPadding(pad, pad, pad, pad);
+        card.setBackground(Ui.box(this, Ui.CARD, 12));
+        LayoutParams params = new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = Ui.dp(this, 12);
+        list.addView(card, params);
+        if (title != null) card.addView(Ui.bold(Ui.text(this, title, 18, Ui.TEXT)));
+        return card;
+    }
+
+    TextView text(String text) {
+        return text(text, Ui.DIM);
+    }
+
+    TextView text(String text, int color) {
+        TextView view = Ui.text(this, text, 15, color);
+        view.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
+        card.addView(view);
+        return view;
+    }
+
+    TextView button(String label, boolean main, Runnable action) {
+        TextView view = Ui.button(this, label, main ? Ui.GREEN : Ui.KEY, action);
+        LayoutParams params = new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+        params.topMargin = Ui.dp(this, 8);
+        card.addView(view, params);
+        return view;
+    }
+
+    // Doing things -------------------------------------------------------------------
+
+    /** Runs something that takes a while, one thing at a time. */
+    void job(String doing, Job job) {
+        if (working) {
+            say("Wait until this is done: " + said);
+            return;
+        }
+        working = true;
+        say(doing);
+        App.WORK.execute(() -> {
+            String result;
+            try {
+                result = job.run();
+            } catch (Exception e) {
+                Log.w("RenpyTools", e);
+                result = e.getMessage() == null ? e.toString() : e.getMessage();
+            }
+            String line = result == null ? "" : result;
+            new Handler(Looper.getMainLooper()).post(() -> {
+                working = false;
+                say(line);
+                if (shown != null) shown.refresh();
+            });
+        });
+    }
+
+    static void say(String line) {
+        if (!line.isEmpty()) App.log(line);
+        said = line;
+        if (shown != null) shown.showStatus();
+    }
+
+    /** Comes back to this app after a job had to open a game. */
+    void comeBack() {
+        startActivity(new Intent(this, getClass()).putExtras(getIntent()).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_NEW_TASK));
+    }
+
+    void ask(String title, String message, String yes, Runnable action) {
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle(title).setMessage(message)
+                .setPositiveButton(yes, (d, w) -> action.run()).setNegativeButton("Cancel", null).show();
+    }
+
+    void go(Intent intent) {
+        try {
+            startActivity(intent);
+        } catch (android.content.ActivityNotFoundException e) {
+            say("This phone has no app for that.");
+        }
+    }
+
+    /** Lets the user pick a file to read. */
+    void pick(String type, FileJob then) {
+        waiting = then;
+        request(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type));
+    }
+
+    /** Lets the user pick a place for a new file. */
+    void place(String type, String name, FileJob then) {
+        waiting = then;
+        request(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type).putExtra(Intent.EXTRA_TITLE, name));
+    }
+
+    private void request(Intent intent) {
+        try {
+            startActivityForResult(intent, 1);
+        } catch (android.content.ActivityNotFoundException e) {
+            say("This phone has no app for picking files.");
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        FileJob then = waiting;
+        waiting = null;
+        if (result == RESULT_OK && data != null && data.getData() != null && then != null) then.run(data.getData());
+    }
+}

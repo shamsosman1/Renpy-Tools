@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application' version '9.5.3'
+}
+
+// The key that signs releases is kept outside the repo. Without it, builds are
+// signed with the PC's own debug key and cannot update an installed release.
+def signing = new Properties()
+def signingFile = file(System.getenv('RENPYTOOLS_SIGNING') ?: '../../renpy-tools-signing/signing.properties')
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
+android {
+    namespace 'io.github.shamsosman1.renpytools'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'io.github.shamsosman1.renpytools'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1'
+    }
+    buildFeatures {
+        aidl true
+        buildConfig true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // The official editors come along, so they also work without internet.
+    sourceSets.main.assets.srcDirs += '../editors'
+
+    signingConfigs {
+        if (signingFile.exists()) release {
+            storeFile new File(signingFile.parentFile, signing.storeFile)
+            storePassword signing.storePassword
+            keyAlias signing.keyAlias
+            keyPassword signing.keyPassword
+        }
+    }
+    buildTypes {
+        // The same key for both, so that a test build can be replaced by a release.
+        debug {
+            signingConfig signingFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+        release {
+            signingConfig signingFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    implementation('dev.rikka.shizuku:api:13.1.5') { exclude group: 'androidx.annotation' }
+    implementation('dev.rikka.shizuku:provider:13.1.5') { exclude group: 'androidx.annotation' }
+}
