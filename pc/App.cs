@@ -13,8 +13,8 @@ using System.Windows;
 [assembly: AssemblyTitle("Renpy Tools")]
 [assembly: AssemblyProduct("Renpy Tools")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 shamsosman1, MIT License")]
-[assembly: AssemblyVersion(RenpyTools.App.Version + ".0.0")]
-[assembly: AssemblyFileVersion(RenpyTools.App.Version + ".0.0")]
+[assembly: AssemblyVersion(RenpyTools.App.Version + ".0")]
+[assembly: AssemblyFileVersion(RenpyTools.App.Version + ".0")]
 // Without this, Windows treats the program as one from 2010, with outdated encryption.
 [assembly: TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 
@@ -22,7 +22,7 @@ namespace RenpyTools
 {
     static class App
     {
-        public const string Version = "0.7";
+        public const string Version = "0.7.1";
 
         /// <summary>What the app keeps: its settings, a log, and backups of saves.</summary>
         public static readonly string Home = Path.Combine(Environment.GetEnvironmentVariable("APPDATA"), "RenpyTools");
