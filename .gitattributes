@@ -3,3 +3,4 @@
 *.bat text eol=crlf
 *.jks binary
 *.dat binary
+*.cmd text eol=crlf

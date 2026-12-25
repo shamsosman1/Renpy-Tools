@@ -6,3 +6,4 @@ local.properties
 *.keystore
 build-test/
 app/libs/
+pc/RenpyTools.exe

@@ -26,7 +26,7 @@ The file you get is your editor. Others open it with Renpy Tools. To give it pag
 
 ## 2. An editor with its own buttons
 
-This is a Ren'Py file that runs inside the game. [The guide for editors](editors/README.md#2-an-editor-with-code) shows a small one that works. The two in [`editors/`](editors) are full examples.
+This is a Ren'Py file that runs inside the game. [The guide for editors](editors/README.md#2-an-editor-with-code) shows a small one that works. Those in [`editors/`](editors) are full examples.
 
 To try it out:
 
@@ -52,6 +52,8 @@ You need a computer with [Android Studio](https://developer.android.com/studio),
 
 Before you share your app, make a signing key: **Build > Generate Signed App Bundle or APK**. Keep that file and its password safe. Without them, you can never update the app on anyone's phone. Never put them in a public repository.
 
+**For Windows** it is quicker: change what you like in the `pc` folder and double-click `build.cmd`. It uses the compiler that is part of Windows. Give your app its own name for the pipe, in `Link` in `pc/Game.cs` and in `PIPE` in the connector, and its own folder, in `Home` in `pc/App.cs`.
+
 Where things are:
 
 | File | What it does |
@@ -63,6 +65,7 @@ Where things are:
 | `Saves.java` | Backups |
 | `Editors.java` | Official and imported editors |
 | `Voices.java`, `VoiceProvider.java` | The download and the speech |
+| `pc/Overlay.cs`, `pc/Game.cs` | The same for Windows: the button and the panel, and the pipe to the game |
 | `zz_renpytools_link.rpy` | The part inside the game. It finds, changes and locks values |
 
 ## 4. A new tool from nothing

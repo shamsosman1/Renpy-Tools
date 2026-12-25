@@ -1,0 +1,613 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using Microsoft.Win32;
+
+namespace RenpyTools
+{
+    /// <summary>The games on this computer, a page for each, and the settings. A line at the bottom says what is going on.</summary>
+    sealed class MainWindow : Window
+    {
+        /// <summary>For messages that come from elsewhere.</summary>
+        public static MainWindow Shown;
+
+        readonly StackPanel list = new StackPanel { Margin = new Thickness(18), MaxWidth = 640 };
+        readonly ScrollViewer scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        readonly Border line = Ui.Box(null, Ui.Card, 0, new Thickness(18, 10, 18, 10));
+        readonly object jobs = new object();
+        StackPanel card;
+        Action page;
+        string said = "";
+        bool working, failed;
+        Dictionary<string, object> update;
+        /// <summary>Kept when sending fails, so that it does not have to be typed again.</summary>
+        string notes = "";
+
+        /// <summary>For a dark title bar. Older versions of Windows 10 just say no.</summary>
+        [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr window, int what, ref int value, int size);
+
+        public MainWindow()
+        {
+            Shown = this;
+            Title = "Renpy Tools";
+            Width = 560;
+            Height = Math.Min(820, SystemParameters.WorkArea.Height - 40);
+            MinWidth = 420;
+            MinHeight = 360;
+            Background = Ui.Back;
+            WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            var all = new DockPanel();
+            DockPanel.SetDock(line, Dock.Bottom);
+            all.Children.Add(line);
+            scroll.Content = list;
+            all.Children.Add(scroll);
+            Content = all;
+            AutomationProperties.SetLiveSetting(line, AutomationLiveSetting.Polite);
+            Go(Games);
+            SourceInitialized += (s, e) =>
+            {
+                int dark = 1;
+                DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 20, ref dark, 4);
+            };
+            // What a game says about itself, such as its name.
+            Game.Changed = () => Later(() => { if (!working) Refresh(); });
+        }
+
+        public void ToFront()
+        {
+            Show();
+            if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+            Activate();
+        }
+
+        // Pieces -------------------------------------------------------------------------
+
+        void Go(Action to)
+        {
+            page = to;
+            Refresh();
+            scroll.ScrollToTop();
+        }
+
+        void Refresh()
+        {
+            FlowDirection = Lang.Direction;
+            list.Children.Clear();
+            card = list;
+            page();
+            ShowLine();
+        }
+
+        void ShowLine()
+        {
+            line.Child = Ui.Words(said, 14, working || failed ? Ui.Warn : Ui.LightGreen);
+            line.Visibility = said == "" ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        void Heading(string text, Button before, Button after)
+        {
+            var row = new DockPanel { Margin = new Thickness(0, 0, 0, 14) };
+            if (before != null)
+            {
+                before.Margin = new Thickness(0, 0, 12, 0);
+                row.Children.Add(before);
+            }
+            if (after != null)
+            {
+                DockPanel.SetDock(after, Dock.Right);
+                row.Children.Add(after);
+            }
+            row.Children.Add(Ui.Words(text, 24, Ui.Text, true));
+            list.Children.Add(row);
+        }
+
+        /// <summary>What follows goes into a new card.</summary>
+        void Card(string title)
+        {
+            card = new StackPanel();
+            Border box = Ui.Box(card, Ui.Card, 12, new Thickness(16));
+            box.Margin = new Thickness(0, 0, 0, 12);
+            list.Children.Add(box);
+            if (title != null) card.Children.Add(Ui.Words(title, 17, Ui.Text, true));
+        }
+
+        void Text(string text, Brush color = null)
+        {
+            TextBlock view = Ui.Words(text, 14, color ?? Ui.Dim);
+            view.Margin = new Thickness(0, 5, 0, 3);
+            card.Children.Add(view);
+        }
+
+        Button Button(string label, bool main, Action action)
+        {
+            Button view = Ui.Button(label, main ? Ui.Green : Ui.Key, action);
+            view.Margin = new Thickness(0, 8, 0, 0);
+            card.Children.Add(view);
+            return view;
+        }
+
+        // Doing things ---------------------------------------------------------------------
+
+        public void Say(string text, bool wrong = false)
+        {
+            if (text != "") App.Log(text);
+            said = text;
+            failed = wrong;
+            ShowLine();
+        }
+
+        void Later(Action action)
+        {
+            Dispatcher.BeginInvoke(action);
+        }
+
+        /// <summary>Runs something that takes a while, one thing at a time. It returns what to tell the user.</summary>
+        void Job(string doing, Func<string> job)
+        {
+            if (working)
+            {
+                Say("Wait until this is done: " + said);
+                return;
+            }
+            working = true;
+            Say(doing);
+            new Thread(() =>
+            {
+                string result;
+                bool wrong = false;
+                try
+                {
+                    result = job();
+                }
+                catch (Exception e)
+                {
+                    App.Log(e.ToString());
+                    wrong = true;
+                    result = e.Message;
+                }
+                Later(() =>
+                {
+                    working = false;
+                    Say(result, wrong);
+                    Refresh();
+                });
+            }) { IsBackground = false, Name = "job" }.Start();
+        }
+
+        void Try(Action action)
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception e)
+            {
+                App.Log(e.ToString());
+                Say(e.Message, true);
+            }
+        }
+
+        static void Open(string link)
+        {
+            Process.Start(new ProcessStartInfo(link) { UseShellExecute = true });
+        }
+
+        string Pick(string title, string filter)
+        {
+            var pick = new OpenFileDialog { Title = Lang.T(title), Filter = filter };
+            return pick.ShowDialog(this) == true ? pick.FileName : null;
+        }
+
+        // The first page ---------------------------------------------------------------------
+
+        void Games()
+        {
+            Heading("Renpy Tools", null, Ui.Button("⚙  Settings", Ui.Key, () => Go(Options)));
+            List<Game> games = Game.All();
+            foreach (Game game in games) Row(game);
+            Card("Add a game");
+            Text("Choose the program (.exe) of a Ren'Py game. Other Ren'Py games in the same place then show up by themselves.");
+            Button("Choose a game", games.Count == 0, () =>
+            {
+                string file = Pick("Choose the program of a game", "Ren'Py|*.exe");
+                if (file == null) return;
+                string folder = Path.GetDirectoryName(file);
+                if (!Game.IsGame(folder))
+                {
+                    Say("This is not a Ren'Py game: " + Path.GetFileName(file), true);
+                    return;
+                }
+                Game game = Game.At(folder);
+                game.List();
+                Say("");
+                Go(() => One(game));
+            });
+
+            if (Voices.Any)
+            {
+                Card("Voices");
+                Text("The voices take 200 MB of storage. You can delete them and download them again later.");
+                Button("Delete the voices", false, () =>
+                {
+                    if (Ui.Sure(this, "Delete the voices?", "Games then play without voices.", "Delete")) Job("Deleting…", () =>
+                    {
+                        Voices.Delete();
+                        return "Deleted.";
+                    });
+                });
+            }
+
+            Card("Updates");
+            Text("This is version " + App.Version + ". Looking for updates asks GitHub, and sends nothing about you or your games.");
+            if (update != null)
+            {
+                Text("Version " + update.Text("version") + " is available.\n" + update.Text("body"), Ui.Text);
+                Button("Open the download page", true, () => Open(Web.Releases + "latest"));
+            }
+            Button("Look for updates", false, () => Job("Looking for updates…", () =>
+            {
+                string editors = Editors.Refresh();
+                update = Web.Update();
+                return (editors == "" ? "" : "New editors for: " + editors + ". Open the game's page to use them. ")
+                    + (update == null ? "The app is up to date." : "There is a new version of the app.");
+            }));
+
+            Card("Make your own tool");
+            Text("The code of this app is free for everyone. The guide shows how to make an editor for your game, or an app of your own.");
+            Button("Open the guide", false, () => Open(Web.Guide));
+        }
+
+        void Row(Game game)
+        {
+            bool added = game.Added, old = added && Editors.Outdated(game);
+            var row = new DockPanel();
+            var icon = new Image { Width = 44, Height = 44, Margin = new Thickness(0, 0, 12, 0), Source = Picture(game) };
+            row.Children.Add(icon);
+            if (added)
+            {
+                Button play = Ui.Button("Play", Ui.Green, () => Try(game.Play), game.Name + ": Play");
+                DockPanel.SetDock(play, Dock.Right);
+                row.Children.Add(play);
+            }
+            var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+            words.Children.Add(Ui.Words(game.Name, 16, Ui.Text, true));
+            words.Children.Add(Ui.Words(!added ? "Not added yet" : old ? "Needs an update: tap here" : "Ready", 13, !added ? Ui.Dim : old ? Ui.Warn : Ui.LightGreen));
+            row.Children.Add(words);
+            Button all = Ui.Button("", Ui.Card, () => Go(() => One(game)), game.Name);
+            all.Content = row;
+            all.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+            all.Padding = new Thickness(12);
+            all.Margin = new Thickness(0, 0, 0, 10);
+            list.Children.Add(all);
+        }
+
+        static readonly Dictionary<string, ImageSource> icons = new Dictionary<string, ImageSource>();
+
+        static ImageSource Picture(Game game)
+        {
+            ImageSource found;
+            if (icons.TryGetValue(game.Folder, out found)) return found;
+            try
+            {
+                using (System.Drawing.Icon icon = System.Drawing.Icon.ExtractAssociatedIcon(game.Exe))
+                    found = Imaging.CreateBitmapSourceFromHIcon(icon.Handle, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+            }
+            catch (Exception e)
+            {
+                App.Log("icon: " + e.Message);
+            }
+            return icons[game.Folder] = found;
+        }
+
+        // Settings ------------------------------------------------------------------------------
+
+        void Options()
+        {
+            Heading("Settings", Ui.Button("Back", Ui.Key, () => Go(Games)), null);
+            Card("Language");
+            Text("The app and the panel over the game use this language. Names that come from a game stay as they are, and the voices speak English.");
+            Choice("", "Same as Windows");
+            for (int i = 0; i < Lang.Codes.Length; i++) Choice(Lang.Codes[i], Lang.Names[i]);
+        }
+
+        void Choice(string code, string name)
+        {
+            Button(name, Lang.Chosen == code, () =>
+            {
+                Lang.Choose(code);
+                Refresh();
+            });
+        }
+
+        // One game ------------------------------------------------------------------------------
+
+        void One(Game game)
+        {
+            Heading(game.Name, Ui.Button("Back", Ui.Key, () => Go(Games)), null);
+            if (game.Exe == null)
+            {
+                Card(null);
+                Text("The folder of this game is gone: " + game.Folder, Ui.Warn);
+                Forget(game);
+                return;
+            }
+            if (!game.Added)
+            {
+                Card("Add Renpy Tools to this game");
+                Text("This puts one small file into the game's folder. The game itself and your saves are not changed, and you can take it out again.");
+                Button("Add", true, () => Job("Adding…", () =>
+                {
+                    Editors.AddTo(game);
+                    return "Added. Close the game fully if it is open, then tap Play.";
+                }));
+                Request(game);
+                SavesOf(game);
+                if (game.Listed)
+                {
+                    Card(null);
+                    Forget(game);
+                }
+                return;
+            }
+
+            Card(null);
+            Button("Play", true, () => Try(game.Play));
+            Text("Load a save, then tap the green EDIT button that floats over the game.");
+            Text("If you do not see the button, press F in the game to leave full screen.");
+            if (Editors.Outdated(game))
+            {
+                Text("This app brings a newer version of what is in the game.", Ui.Warn);
+                Button("Update the game's files", true, () => Job("Updating…", () =>
+                {
+                    Editors.AddTo(game);
+                    return "Updated. Close the game fully if it is open, then tap Play.";
+                }));
+            }
+            EditorsOf(game);
+            Request(game);
+            VoicesOf(game);
+            SavesOf(game);
+
+            Card("Remove");
+            Text("Takes our files out of the game. Backups of your saves stay in this app.");
+            Button("Remove Renpy Tools from this game", false, () =>
+            {
+                if (Ui.Sure(this, "Remove it from " + game.Name + "?", "Your saved values and imported editors for this game are deleted from this app too.", "Remove")) Job("Removing…", () =>
+                {
+                    Editors.RemoveFrom(game);
+                    game.List();
+                    return "Removed. Close the game fully if it is open.";
+                });
+            });
+        }
+
+        void Forget(Game game)
+        {
+            Button("Take it off the list", false, () =>
+            {
+                game.Forget();
+                Say("");
+                Go(Games);
+            });
+        }
+
+        void EditorsOf(Game game)
+        {
+            Card("Editors");
+            Dictionary<string, object> now = Editors.Now(game), official = Editors.Official(game);
+            if (now.Count > 0)
+            {
+                Text((now.Yes("official") ? "Official editor: " : "Editor with code: ") + now.Text("name"), Ui.Text);
+                Button("Turn off " + now.Text("name"), false, () => Job("Turning off…", () =>
+                {
+                    Editors.StopEditor(game);
+                    return "Turned off. The game notices the next time it starts.";
+                }));
+            }
+            if (official != null && !now.Yes("official"))
+            {
+                Text("There is an official editor for this game, made for version " + official.Text("made_for") + ".");
+                Button("Use the official editor", true, () => Job("Adding the editor…", () =>
+                {
+                    Editors.UseOfficial(game, official);
+                    return "Added. It starts the next time you open the game.";
+                }));
+            }
+            if (official == null && now.Count == 0) Text("There is no editor made for this game yet. You can still search for any value, change it, lock it and undo it.");
+            foreach (string name in game.KeptList("editors").Select(i => (i as Dictionary<string, object>).Text("name")))
+            {
+                string one = name;
+                Button("Remove " + one, false, () =>
+                {
+                    if (Ui.Sure(this, "Remove " + one + "?", "The editor is deleted from this app.", "Remove")) Job("Removing…", () =>
+                    {
+                        Editors.DropImported(game, one);
+                        return one + " is removed.";
+                    });
+                });
+            }
+            Button("Import an editor from a file", false, () => Import(game));
+            Button("Share my values and presets", false, () => Try(() =>
+            {
+                byte[] data = Editors.Export(game);
+                var place = new SaveFileDialog { FileName = game.Name + ".renpytools.json", Filter = "Renpy Tools|*.json" };
+                if (place.ShowDialog(this) != true) return;
+                File.WriteAllBytes(place.FileName, data);
+                Say("The file has the names of your values and your presets, but no saves.");
+            }));
+        }
+
+        void Import(Game game)
+        {
+            string file = Pick("Import an editor from a file", "Renpy Tools|*.json|*.*|*.*");
+            if (file == null) return;
+            Try(() =>
+            {
+                if (new FileInfo(file).Length > 4 << 20) throw new Exception("The file is too big.");
+                Dictionary<string, object> editor = Editors.Parse(File.ReadAllBytes(file)), official = Editors.Official(game);
+                string name = editor.Text("name"), author = editor.Text("author"), made = editor.Text("package");
+                bool code = editor.ContainsKey("code"), same = made == "pc." + game.Id || official != null && made == official.Text("package");
+                // The phone's names say nothing about a game on a computer, so only the user knows whether they belong together.
+                string about = (author == "" ? "" : Lang.T("By " + author + ".") + "\n\n")
+                    + (same ? "" : Lang.T("Look first whether this is the same game. The editor was made for: " + (editor.Text("game") == "" ? made : editor.Text("game"))) + "\n\n")
+                    + (code ? Lang.T("Careful: this editor contains program code. It runs inside the game, can do anything the game can, and can damage your saves. Only use it if you trust the person who made it.")
+                        : Lang.T("This editor is a list of values, without program code."));
+                if (Ui.Sure(this, "Add " + name + "?", about, code ? "I trust it, add it" : "Add")) Job("Adding " + name + "…", () => Editors.Use(game, editor));
+            });
+        }
+
+        /// <summary>For a game without an official editor: asks for one, once per computer and game.</summary>
+        void Request(Game game)
+        {
+            if (Editors.Official(game) != null) return;
+            Card("Request an editor");
+            string day = Requests.Sent(game);
+            if (day != null)
+            {
+                Text("You asked for an editor for this game on " + day + ". When there is one, \"Look for updates\" on the first screen finds it.", Ui.LightGreen);
+                return;
+            }
+            Text("Would you like an editor with buttons made for this game? You can ask for one, once for each game.");
+            Button("Request an editor", false, () =>
+            {
+                TextBox field = Ui.Field(notes, Requests.Notes);
+                field.AcceptsReturn = true;
+                field.TextWrapping = TextWrapping.Wrap;
+                field.MinLines = 3;
+                field.MaxLines = 8;
+                AutomationProperties.SetName(field, Lang.T("Your notes, if you like. For example: more money, skip a day, open all places"));
+                bool send = Ui.Ask(this, "Request an editor", Lang.T("The name and version of the game and your notes are sent through ntfy.sh to this app's page on GitHub. Everyone can read them there, so write nothing personal.")
+                    + "\n\n" + Lang.T("Your notes, if you like. For example: more money, skip a day, open all places"), new[] { "Send" }, false, field) == 0;
+                notes = field.Text.Trim();
+                if (send) Job("Sending…", () =>
+                {
+                    Requests.Send(game, notes);
+                    return "Sent. It shows up on the app's page within a few hours.";
+                });
+            });
+        }
+
+        void VoicesOf(Game game)
+        {
+            Card("Voices");
+            Text("Reads the story aloud, with a voice for each character. The speech is made by a computer, on this computer: nothing is sent anywhere.");
+            if (Voices.On(game))
+            {
+                Text("On. While someone talks, the game shows the buttons AUTO, VOICE and MORE. Under MORE you can choose another voice.", Ui.Text);
+                Button("Turn off voices", false, () => Job("Turning off the voices…", () =>
+                {
+                    Voices.TurnOff(game);
+                    return "Turned off. The game notices the next time it starts.";
+                }));
+            }
+            if (!Voices.Here(game))
+            {
+                Text("They need a download of " + Voices.Mb + " MB, once for all games.");
+                Button("Download the voices", false, () =>
+                {
+                    if (Ui.Sure(this, "Download the voices?", Voices.Mb + " MB from this app's page on GitHub.", "Download")) Job("Downloading the voices…", () =>
+                    {
+                        Voices.Download(percent => Later(() => { if (working) Say("Downloading the voices: " + percent + "%"); }));
+                        return "The voices are here. Now turn them on.";
+                    });
+                });
+            }
+            else if (!Voices.On(game))
+            {
+                if (Voices.Older(game)) Text("This game has an older voices file of its own. It is put aside when you turn these on.", Ui.Warn);
+                Button("Turn on voices", false, () => Job("Turning on the voices…", () =>
+                {
+                    Voices.TurnOn(game);
+                    return "Turned on. It starts the next time you open the game.";
+                }));
+            }
+        }
+
+        // Saves -----------------------------------------------------------------------------------
+
+        void SavesOf(Game game)
+        {
+            Card("Saves");
+            Text("Backups stay on this computer, inside this app.");
+            Button("Back up now", false, () => Job("Backing up…", () => "Backed up: " + Saves.In(Saves.BackUp(game, "")).Count + " saves."));
+            List<string> backups = Saves.Backups(game);
+            foreach (string backup in backups.Take(10))
+            {
+                string one = backup;
+                Button(Lang.T(NameOf(one)) + "  ·  " + (new FileInfo(one).Length / 1048576.0).ToString("0.0") + " MB", false, () => Choose(game, one));
+            }
+            if (backups.Count > 10) Button("Older backups (" + (backups.Count - 10) + ")", false, () =>
+            {
+                int n = Ui.Ask(this, "Older backups", "", backups.Skip(10).Select(NameOf), true);
+                if (n >= 0) Choose(game, backups[10 + n]);
+            });
+            Button("Add a backup from a file", false, () =>
+            {
+                string file = Pick("Add a backup from a file", "Zip|*.zip");
+                if (file != null) Job("Reading the file…", () =>
+                {
+                    Saves.Add(game, file);
+                    return "The backup is in the list now.";
+                });
+            });
+        }
+
+        static string NameOf(string backup)
+        {
+            return System.Text.RegularExpressions.Regex.Replace(Path.GetFileNameWithoutExtension(backup), @"(\d\d)\.(\d\d)\.\d\d", "$1:$2");
+        }
+
+        void Choose(Game game, string backup)
+        {
+            switch (Ui.Ask(this, NameOf(backup), "", new[] { "Restore one save", "Restore all saves", "Copy this backup to another place", "Delete this backup" }, true))
+            {
+                case 0:
+                    Try(() =>
+                    {
+                        List<string> names = Saves.In(backup);
+                        int n = Ui.Ask(this, "Which save?", "", names.Select(Saves.Title), true);
+                        if (n >= 0) Restore(game, backup, names.GetRange(n, 1), Saves.Title(names[n]));
+                    });
+                    break;
+                case 1:
+                    Try(() =>
+                    {
+                        List<string> names = Saves.In(backup);
+                        Restore(game, backup, names, "all " + names.Count + " saves");
+                    });
+                    break;
+                case 2:
+                    var place = new SaveFileDialog { FileName = game.Name + " " + Path.GetFileName(backup), Filter = "Zip|*.zip" };
+                    if (place.ShowDialog(this) == true) Job("Copying…", () =>
+                    {
+                        File.Copy(backup, place.FileName, true);
+                        return "Copied.";
+                    });
+                    break;
+                case 3:
+                    if (Ui.Sure(this, "Delete this backup?", Lang.T(NameOf(backup)) + "\n\n" + Lang.T("This cannot be undone."), "Delete")) Job("Deleting…", () =>
+                    {
+                        File.Delete(backup);
+                        return "Deleted.";
+                    });
+                    break;
+            }
+        }
+
+        void Restore(Game game, string backup, List<string> names, string what)
+        {
+            if (Ui.Sure(this, "Restore " + what + "?", "The saves in the game with the same place are replaced. The saves you have now are backed up first.", "Restore"))
+                Job("Restoring…", () => Saves.Restore(game, backup, names));
+        }
+    }
+}

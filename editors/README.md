@@ -44,7 +44,7 @@ To add a file, open it on the phone with Renpy Tools, or tap **Import an editor 
 
 ## 2. An editor with code
 
-The two official editors here are of this kind. They are Ren'Py files that run in the game, so they can do anything the game can, and can break it too. A shared file can hold one in a field named `code`. The app warns people before it adds such a file, and makes a backup of their saves first.
+The official editors here are of this kind. They are Ren'Py files that run in the game, so they can do anything the game can, and can break it too. A shared file can hold one in a field named `code`. The app warns people before it adds such a file, and makes a backup of their saves first.
 
 The file describes rows, and the app draws them:
 
@@ -78,6 +78,6 @@ The connector, `app/src/main/assets/zz_renpytools_link.rpy`, explains each of th
 
 ## Official editors
 
-`index.json` lists them, and the app looks there for updates. After a change, raise `version` in it and run `python tools/update-index.py`.
+`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. After a change, raise `version` in it and run `python tools/update-index.py`.
 
 Not accepted here: game files, art or scripts, and anything that makes characters minors or relatives in sexual content.

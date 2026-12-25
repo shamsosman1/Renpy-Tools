@@ -4302,3 +4302,463 @@ id %s diperbarui
 pt %s atualizado
 ru %s: обновлено
 zh %s 已更新
+
+= Add a game
+ar إضافة لعبة
+de Spiel hinzufügen
+es Añadir un juego
+fr Ajouter un jeu
+id Tambah game
+pt Adicionar um jogo
+ru Добавить игру
+zh 添加游戏
+
+= Choose a game
+ar اختيار لعبة
+de Spiel auswählen
+es Elegir un juego
+fr Choisir un jeu
+id Pilih game
+pt Escolher um jogo
+ru Выбрать игру
+zh 选择游戏
+
+= Choose the program (.exe) of a Ren'Py game. Other Ren'Py games in the same place then show up by themselves.
+ar اختر برنامج (.exe) لعبة Ren'Py. بعد ذلك تظهر ألعاب Ren'Py الأخرى في المكان نفسه تلقائيًا.
+de Wähle das Programm (.exe) eines Ren'Py-Spiels. Andere Ren'Py-Spiele am selben Ort erscheinen danach von selbst.
+es Elige el programa (.exe) de un juego de Ren'Py. Los demás juegos de Ren'Py del mismo lugar aparecerán solos.
+fr Choisissez le programme (.exe) d'un jeu Ren'Py. Les autres jeux Ren'Py du même endroit apparaîtront ensuite tout seuls.
+id Pilih program (.exe) dari sebuah game Ren'Py. Game Ren'Py lain di tempat yang sama lalu muncul sendiri.
+pt Escolha o programa (.exe) de um jogo Ren'Py. Os outros jogos Ren'Py do mesmo lugar aparecem sozinhos depois.
+ru Выберите программу (.exe) игры на Ren'Py. Другие игры на Ren'Py в том же месте появятся сами.
+zh 选择一个 Ren'Py 游戏的程序（.exe）。同一位置的其他 Ren'Py 游戏随后会自动出现。
+
+= Choose the program of a game
+ar اختر برنامج اللعبة
+de Programm eines Spiels auswählen
+es Elige el programa de un juego
+fr Choisissez le programme d'un jeu
+id Pilih program sebuah game
+pt Escolha o programa de um jogo
+ru Выберите программу игры
+zh 选择游戏的程序
+
+= This is not a Ren'Py game: %s
+ar هذه ليست لعبة Ren'Py: %s
+de Das ist kein Ren'Py-Spiel: %s
+es Esto no es un juego de Ren'Py: %s
+fr Ce n'est pas un jeu Ren'Py : %s
+id Ini bukan game Ren'Py: %s
+pt Isto não é um jogo Ren'Py: %s
+ru Это не игра на Ren'Py: %s
+zh 这不是 Ren'Py 游戏：%s
+
+= The folder of this game is gone: %s
+ar مجلد هذه اللعبة لم يعد موجودًا: %s
+de Der Ordner dieses Spiels ist weg: %s
+es La carpeta de este juego ya no está: %s
+fr Le dossier de ce jeu n'existe plus : %s
+id Folder game ini sudah tidak ada: %s
+pt A pasta deste jogo não existe mais: %s
+ru Папки этой игры больше нет: %s
+zh 这个游戏的文件夹已不存在：%s
+
+= Take it off the list
+ar إزالتها من القائمة
+de Aus der Liste nehmen
+es Quitarlo de la lista
+fr Retirer de la liste
+id Keluarkan dari daftar
+pt Tirar da lista
+ru Убрать из списка
+zh 从列表中移除
+
+= Same as Windows
+ar مثل ويندوز
+de Wie Windows
+es Igual que Windows
+fr Comme Windows
+id Sama dengan Windows
+pt Igual ao Windows
+ru Как в Windows
+zh 与 Windows 相同
+
+= If you do not see the button, press F in the game to leave full screen.
+ar إذا لم يظهر الزر، فاضغط F داخل اللعبة للخروج من ملء الشاشة.
+de Wenn du den Knopf nicht siehst, drücke im Spiel F, um den Vollbildmodus zu verlassen.
+es Si no ves el botón, pulsa F en el juego para salir de la pantalla completa.
+fr Si vous ne voyez pas le bouton, appuyez sur F dans le jeu pour quitter le plein écran.
+id Jika tombolnya tidak terlihat, tekan F di dalam game untuk keluar dari layar penuh.
+pt Se você não vir o botão, pressione F no jogo para sair da tela cheia.
+ru Если кнопки не видно, нажмите в игре F, чтобы выйти из полноэкранного режима.
+zh 如果看不到按钮，请在游戏中按 F 退出全屏。
+
+= Backups stay on this computer, inside this app.
+ar تبقى النسخ الاحتياطية على هذا الكمبيوتر داخل هذا التطبيق.
+de Sicherungen bleiben auf diesem Computer, in dieser App.
+es Las copias se quedan en este ordenador, dentro de esta aplicación.
+fr Les sauvegardes restent sur cet ordinateur, dans cette application.
+id Cadangan tetap di komputer ini, di dalam aplikasi ini.
+pt Os backups ficam neste computador, dentro deste aplicativo.
+ru Резервные копии остаются на этом компьютере, в этом приложении.
+zh 备份保留在这台电脑上，存放在本应用中。
+
+= Backing up…
+ar جارٍ النسخ الاحتياطي…
+de Wird gesichert…
+es Haciendo la copia…
+fr Sauvegarde en cours…
+id Mencadangkan…
+pt Fazendo backup…
+ru Создаётся копия…
+zh 正在备份…
+
+= Restoring…
+ar جارٍ الاستعادة…
+de Wird wiederhergestellt…
+es Restaurando…
+fr Restauration en cours…
+id Memulihkan…
+pt Restaurando…
+ru Восстановление…
+zh 正在恢复…
+
+= Start the game once with Renpy Tools, so that this app learns where its saves are.
+ar شغّل اللعبة مرة واحدة مع Renpy Tools ليعرف هذا التطبيق مكان ملفات الحفظ.
+de Starte das Spiel einmal mit Renpy Tools, damit diese App erfährt, wo seine Spielstände liegen.
+es Inicia el juego una vez con Renpy Tools para que esta aplicación sepa dónde están sus partidas.
+fr Lancez le jeu une fois avec Renpy Tools, pour que cette application sache où sont ses parties sauvegardées.
+id Jalankan game sekali dengan Renpy Tools, agar aplikasi ini tahu di mana simpanannya.
+pt Abra o jogo uma vez com o Renpy Tools, para que este aplicativo saiba onde ficam os saves.
+ru Запустите игру один раз с Renpy Tools, чтобы приложение узнало, где лежат её сохранения.
+zh 请先用 Renpy Tools 启动一次游戏，让本应用知道存档的位置。
+
+= Open the download page
+ar فتح صفحة التنزيل
+de Download-Seite öffnen
+es Abrir la página de descarga
+fr Ouvrir la page de téléchargement
+id Buka halaman unduhan
+pt Abrir a página de download
+ru Открыть страницу загрузки
+zh 打开下载页面
+
+= Reads the story aloud, with a voice for each character. The speech is made by a computer, on this computer: nothing is sent anywhere.
+ar يقرأ القصة بصوت عالٍ، بصوت لكل شخصية. الكلام مولّد آليًا على هذا الكمبيوتر، ولا يُرسل أي شيء إلى أي مكان.
+de Liest die Geschichte vor, mit einer Stimme für jede Figur. Die Sprache entsteht auf diesem Computer, nichts wird verschickt.
+es Lee la historia en voz alta, con una voz para cada personaje. El habla se genera en este ordenador: no se envía nada a ningún sitio.
+fr Lit l'histoire à voix haute, avec une voix pour chaque personnage. La parole est produite sur cet ordinateur : rien n'est envoyé.
+id Membacakan cerita dengan suara untuk setiap karakter. Suaranya dibuat di komputer ini: tidak ada yang dikirim ke mana pun.
+pt Lê a história em voz alta, com uma voz para cada personagem. A fala é gerada neste computador: nada é enviado para lugar nenhum.
+ru Читает историю вслух, у каждого персонажа свой голос. Речь создаётся на этом компьютере: никуда ничего не отправляется.
+zh 朗读故事，每个角色都有自己的声音。语音在这台电脑上生成，不会发送到任何地方。
+
+= The voices take 200 MB of storage. You can delete them and download them again later.
+ar تشغل الأصوات 200 ميغابايت من التخزين. يمكنك حذفها وتنزيلها مرة أخرى لاحقًا.
+de Die Stimmen belegen 200 MB Speicherplatz. Du kannst sie löschen und später wieder herunterladen.
+es Las voces ocupan 200 MB. Puedes borrarlas y volver a descargarlas más tarde.
+fr Les voix occupent 200 Mo. Vous pouvez les supprimer et les télécharger à nouveau plus tard.
+id Suara memakai 200 MB penyimpanan. Kamu bisa menghapusnya dan mengunduhnya lagi nanti.
+pt As vozes ocupam 200 MB. Você pode apagá-las e baixá-las de novo mais tarde.
+ru Голоса занимают 200 МБ. Их можно удалить и позже скачать снова.
+zh 语音占用 200 MB 存储空间。你可以删除，以后再重新下载。
+
+= This game has an older voices file of its own. It is put aside when you turn these on.
+ar لهذه اللعبة ملف أصوات أقدم خاص بها. سيوضع جانبًا عند تشغيل هذه الأصوات.
+de Dieses Spiel hat eine eigene, ältere Stimmendatei. Sie wird beiseitegelegt, wenn du diese einschaltest.
+es Este juego tiene su propio archivo de voces, más antiguo. Se aparta cuando activas estas.
+fr Ce jeu a déjà un ancien fichier de voix. Il est mis de côté quand vous activez celles-ci.
+id Game ini punya berkas suara lama sendiri. Berkas itu disisihkan saat kamu menyalakan suara ini.
+pt Este jogo tem um arquivo de vozes próprio, mais antigo. Ele é posto de lado quando você liga estas.
+ru У этой игры есть свой, более старый файл голосов. Он будет отложен, когда вы включите эти.
+zh 这个游戏自带一个较旧的语音文件。开启这些语音时，它会被搁置。
+
+= A game still uses the voices. Close it first.
+ar ما زالت لعبة تستخدم الأصوات. أغلقها أولًا.
+de Ein Spiel benutzt die Stimmen noch. Schließe es zuerst.
+es Un juego todavía usa las voces. Ciérralo primero.
+fr Un jeu utilise encore les voix. Fermez-le d'abord.
+id Sebuah game masih memakai suara. Tutup dulu gamenya.
+pt Um jogo ainda está usando as vozes. Feche-o primeiro.
+ru Какая-то игра ещё использует голоса. Сначала закройте её.
+zh 有游戏仍在使用语音，请先关闭它。
+
+= Windows does not let this app write into the game's folder. Move the game to a folder of your own, such as Documents.
+ar لا يسمح ويندوز لهذا التطبيق بالكتابة في مجلد اللعبة. انقل اللعبة إلى أحد مجلداتك، مثل المستندات.
+de Windows lässt diese App nicht in den Ordner des Spiels schreiben. Verschiebe das Spiel in einen eigenen Ordner, zum Beispiel Dokumente.
+es Windows no deja que esta aplicación escriba en la carpeta del juego. Mueve el juego a una carpeta tuya, por ejemplo Documentos.
+fr Windows ne laisse pas cette application écrire dans le dossier du jeu. Déplacez le jeu dans un dossier à vous, par exemple Documents.
+id Windows tidak mengizinkan aplikasi ini menulis ke folder game. Pindahkan game ke folder milikmu, misalnya Dokumen.
+pt O Windows não deixa este aplicativo gravar na pasta do jogo. Mova o jogo para uma pasta sua, como Documentos.
+ru Windows не даёт приложению записывать в папку игры. Переместите игру в свою папку, например в «Документы».
+zh Windows 不允许本应用写入游戏文件夹。请把游戏移到你自己的文件夹，例如“文档”。
+
+= Look first whether this is the same game. The editor was made for: %s
+ar تأكد أولًا أنها اللعبة نفسها. صُنع هذا المحرر من أجل: %s
+de Prüfe zuerst, ob es dasselbe Spiel ist. Der Editor ist gemacht für: %s
+es Mira primero si es el mismo juego. El editor se hizo para: %s
+fr Vérifiez d'abord que c'est le même jeu. L'éditeur a été fait pour : %s
+id Periksa dulu apakah ini game yang sama. Editor ini dibuat untuk: %s
+pt Veja primeiro se é o mesmo jogo. O editor foi feito para: %s
+ru Сначала проверьте, та ли это игра. Редактор сделан для: %s
+zh 请先确认是不是同一个游戏。这个编辑器是为以下游戏制作的：%s
+
+= By %s.
+ar بواسطة %s.
+de Von %s.
+es De %s.
+fr Par %s.
+id Oleh %s.
+pt Por %s.
+ru Автор: %s.
+zh 作者：%s。
+
+= Careful: this editor contains program code. It runs inside the game, can do anything the game can, and can damage your saves. Only use it if you trust the person who made it.
+ar احذر: يحتوي هذا المحرر على شفرة برمجية. تعمل داخل اللعبة وتستطيع فعل كل ما تستطيعه اللعبة، وقد تُتلف ملفات الحفظ. لا تستخدمه إلا إذا كنت تثق بمن صنعه.
+de Vorsicht: Dieser Editor enthält Programmcode. Er läuft im Spiel, kann alles, was das Spiel kann, und kann deine Spielstände beschädigen. Benutze ihn nur, wenn du der Person vertraust, die ihn gemacht hat.
+es Cuidado: este editor contiene código. Se ejecuta dentro del juego, puede hacer todo lo que hace el juego y puede dañar tus partidas. Úsalo solo si confías en quien lo hizo.
+fr Attention : cet éditeur contient du code. Il s'exécute dans le jeu, peut faire tout ce que fait le jeu et peut abîmer vos parties. Ne l'utilisez que si vous faites confiance à son auteur.
+id Hati-hati: editor ini berisi kode program. Kode berjalan di dalam game, bisa melakukan apa pun yang bisa dilakukan game, dan bisa merusak simpananmu. Pakai hanya jika kamu percaya pembuatnya.
+pt Cuidado: este editor contém código. Ele roda dentro do jogo, pode fazer tudo o que o jogo pode e pode danificar seus saves. Use só se confiar em quem o fez.
+ru Осторожно: в этом редакторе есть программный код. Он работает внутри игры, может всё, что может игра, и может испортить сохранения. Используйте его, только если доверяете автору.
+zh 注意：这个编辑器含有程序代码。它在游戏内运行，能做游戏能做的一切，也可能损坏存档。只有在信任作者时才使用。
+
+= Day of the week
+ar يوم الأسبوع
+de Wochentag
+es Día de la semana
+fr Jour de la semaine
+id Hari
+pt Dia da semana
+ru День недели
+zh 星期几
+
+= Do everything again
+ar فعل كل شيء مجددًا
+de Alles noch einmal
+es Hacer todo otra vez
+fr Tout refaire
+id Lakukan semua lagi
+pt Fazer tudo de novo
+ru Всё ещё раз
+zh 再做一次
+
+= Do everything again today
+ar فعل كل شيء مجددًا اليوم
+de Heute alles noch einmal
+es Hacer todo otra vez hoy
+fr Tout refaire aujourd'hui
+id Lakukan semua lagi hari ini
+pt Fazer tudo de novo hoje
+ru Сегодня всё ещё раз
+zh 今天再做一次
+
+= You can do everything again today
+ar يمكنك فعل كل شيء مجددًا اليوم
+de Du kannst heute alles noch einmal tun
+es Puedes hacer todo otra vez hoy
+fr Vous pouvez tout refaire aujourd'hui
+id Kamu bisa melakukan semua lagi hari ini
+pt Você pode fazer tudo de novo hoje
+ru Сегодня можно сделать всё ещё раз
+zh 今天可以再做一次所有事情
+
+= You can work, talk and use the restroom once more
+ar يمكنك العمل والتحدث واستخدام الحمّام مرة أخرى
+de Du kannst noch einmal arbeiten, reden und auf die Toilette gehen
+es Puedes trabajar, hablar e ir al baño una vez más
+fr Vous pouvez travailler, parler et aller aux toilettes encore une fois
+id Kamu bisa bekerja, mengobrol, dan ke kamar kecil sekali lagi
+pt Você pode trabalhar, conversar e usar o banheiro mais uma vez
+ru Можно ещё раз поработать, поговорить и сходить в туалет
+zh 可以再工作、聊天和去洗手间各一次
+
+= Work, talk to Sora, give gifts and use the restroom as often as you like
+ar اعمل وتحدث مع Sora وقدّم الهدايا واستخدم الحمّام كما تشاء
+de Arbeite, rede mit Sora, mach Geschenke und geh auf die Toilette, so oft du willst
+es Trabaja, habla con Sora, haz regalos y ve al baño tantas veces como quieras
+fr Travaillez, parlez à Sora, offrez des cadeaux et allez aux toilettes autant que vous voulez
+id Bekerja, mengobrol dengan Sora, memberi hadiah, dan ke kamar kecil sesukamu
+pt Trabalhe, converse com Sora, dê presentes e use o banheiro quantas vezes quiser
+ru Работайте, говорите с Sora, дарите подарки и ходите в туалет сколько угодно
+zh 工作、和 Sora 聊天、送礼物、去洗手间都不限次数
+
+= Sora does other things at the weekend
+ar يفعل Sora أشياء أخرى في عطلة نهاية الأسبوع
+de Sora macht am Wochenende andere Dinge
+es Sora hace otras cosas el fin de semana
+fr Sora fait autre chose le week-end
+id Sora melakukan hal lain di akhir pekan
+pt Sora faz outras coisas no fim de semana
+ru По выходным Sora занят другим
+zh Sora 在周末会做别的事
+
+= Sora's affection
+ar مودة Sora
+de Soras Zuneigung
+es Afecto de Sora
+fr Affection de Sora
+id Rasa sayang Sora
+pt Afeto de Sora
+ru Привязанность Sora
+zh Sora 的好感
+
+= It is %s now
+ar اليوم الآن %s
+de Jetzt ist %s
+es Ahora es %s
+fr C'est maintenant %s
+id Sekarang hari %s
+pt Agora é %s
+ru Теперь %s
+zh 现在是 %s
+
+= Your name
+ar اسمك
+de Dein Name
+es Tu nombre
+fr Votre nom
+id Namamu
+pt Seu nome
+ru Ваше имя
+zh 你的名字
+
+= You are %s
+ar أنت %s
+de Du bist %s
+es Eres %s
+fr Vous êtes %s
+id Kamu adalah %s
+pt Você é %s
+ru Вы %s
+zh 你是 %s
+
+= Get ready
+ar تجهيز
+de Vorbereiten
+es Preparar
+fr Préparer
+id Siapkan
+pt Preparar
+ru Подготовить
+zh 准备好
+
+= Seen
+ar شوهد
+de Gesehen
+es Visto
+fr Vu
+id Sudah dilihat
+pt Visto
+ru Просмотрено
+zh 已看过
+
+= Comes after the one before it
+ar يأتي بعد الذي قبله
+de Kommt nach dem davor
+es Viene después del anterior
+fr Vient après le précédent
+id Datang setelah yang sebelumnya
+pt Vem depois do anterior
+ru Идёт после предыдущего
+zh 在前一个之后
+
+= Not in this version of the game
+ar غير موجود في هذه النسخة من اللعبة
+de Nicht in dieser Version des Spiels
+es No está en esta versión del juego
+fr Pas dans cette version du jeu
+id Tidak ada di versi game ini
+pt Não está nesta versão do jogo
+ru Нет в этой версии игры
+zh 此版本的游戏中没有
+
+= This version of the game has no story events after this
+ar لا توجد أحداث قصة بعد هذا في هذه النسخة من اللعبة
+de Diese Version des Spiels hat danach keine Ereignisse mehr
+es Esta versión del juego no tiene más eventos después
+fr Cette version du jeu n'a plus d'événements après celui-ci
+id Versi game ini tidak punya kejadian cerita setelah ini
+pt Esta versão do jogo não tem eventos depois deste
+ru В этой версии игры дальше нет сюжетных событий
+zh 此版本的游戏之后没有剧情事件了
+
+= You have seen all the events it brings
+ar شاهدت كل الأحداث التي تأتي بها
+de Du hast alle Ereignisse gesehen, die sie bringt
+es Has visto todos los eventos que trae
+fr Vous avez vu tous les événements qu'elle apporte
+id Kamu sudah melihat semua kejadian yang dibawanya
+pt Você já viu todos os eventos que ele traz
+ru Вы видели все связанные с ней события
+zh 你已看过它带来的所有事件
+
+= The next story event, %s, comes at %s
+ar حدث القصة التالي، %s، يأتي عند %s
+de Das nächste Ereignis, %s, kommt bei %s
+es El próximo evento, %s, llega con %s
+fr Le prochain événement, %s, arrive à %s
+id Kejadian cerita berikutnya, %s, datang pada %s
+pt O próximo evento, %s, vem com %s
+ru Следующее событие, %s, наступит при %s
+zh 下一个剧情事件（%s）在 %s 时出现
+
+= Needs %s affection
+ar يحتاج إلى مودة %s
+de Braucht %s Zuneigung
+es Necesita %s de afecto
+fr Demande %s d'affection
+id Butuh rasa sayang %s
+pt Precisa de %s de afeto
+ru Нужна привязанность %s
+zh 需要 %s 好感
+
+= Needs %s affection and the cameras from the shop, for %s
+ar يحتاج إلى مودة %s وكاميرات المتجر بسعر %s
+de Braucht %s Zuneigung und die Kameras aus dem Laden, für %s
+es Necesita %s de afecto y las cámaras de la tienda, por %s
+fr Demande %s d'affection et les caméras du magasin, pour %s
+id Butuh rasa sayang %s dan kamera dari toko, seharga %s
+pt Precisa de %s de afeto e das câmeras da loja, por %s
+ru Нужна привязанность %s и камеры из магазина за %s
+zh 需要 %s 好感，以及商店里价格为 %s 的摄像头
+
+= Ready in the shop
+ar جاهز في المتجر
+de Bereit im Laden
+es Listo en la tienda
+fr Prêt dans le magasin
+id Siap di toko
+pt Pronto na loja
+ru Готово, ждёт в магазине
+zh 已在商店中就绪
+
+= Ready. Buy the cameras in the shop first.
+ar جاهز. اشترِ الكاميرات من المتجر أولًا.
+de Bereit. Kaufe zuerst die Kameras im Laden.
+es Listo. Compra primero las cámaras en la tienda.
+fr Prêt. Achetez d'abord les caméras dans le magasin.
+id Siap. Beli dulu kameranya di toko.
+pt Pronto. Compre primeiro as câmeras na loja.
+ru Готово. Сначала купите камеры в магазине.
+zh 已就绪。请先在商店购买摄像头。
+
+= Ready. The heart appears in the shop.
+ar جاهز. يظهر القلب في المتجر.
+de Bereit. Das Herz erscheint im Laden.
+es Listo. El corazón aparece en la tienda.
+fr Prêt. Le cœur apparaît dans le magasin.
+id Siap. Hatinya muncul di toko.
+pt Pronto. O coração aparece na loja.
+ru Готово. Сердце появится в магазине.
+zh 已就绪。爱心会出现在商店里。
+
+= When an event is ready, a heart appears in the shop. Tap it there to play the event.
+ar عندما يصبح الحدث جاهزًا، يظهر قلب في المتجر. اضغط عليه هناك لتشغيل الحدث.
+de Wenn ein Ereignis bereit ist, erscheint im Laden ein Herz. Tippe es dort an, um das Ereignis zu spielen.
+es Cuando un evento está listo, aparece un corazón en la tienda. Tócalo allí para ver el evento.
+fr Quand un événement est prêt, un cœur apparaît dans le magasin. Touchez-le pour jouer l'événement.
+id Saat sebuah kejadian siap, hati muncul di toko. Ketuk di sana untuk memainkannya.
+pt Quando um evento está pronto, um coração aparece na loja. Toque nele para jogar o evento.
+ru Когда событие готово, в магазине появляется сердце. Нажмите на него, чтобы начать событие.
+zh 事件就绪后，商店里会出现一颗爱心。点击它即可开始该事件。

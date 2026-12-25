@@ -1,0 +1,247 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+
+namespace RenpyTools
+{
+    /// <summary>The connector and the editors, and putting them into games. The same rules as in Editors.java.</summary>
+    static class Editors
+    {
+        public const string Folder = @"renpytools\";
+        public const string Link = "zz_renpytools_link.rpy";
+        const string Editor = "zz_renpytools_editor.rpy";
+        /// <summary>The highest version of the file format that this app understands.</summary>
+        const int Format = 1;
+
+        // The connector ------------------------------------------------------------------
+
+        /// <summary>Adds the connector, and the official editor when there is one. Also updates both.</summary>
+        public static void AddTo(Game game)
+        {
+            Put(game, Link, App.Asset(Link));
+            Dictionary<string, object> official = Official(game), now = Now(game);
+            if (official != null && (now.Count == 0 || now.Yes("official"))) UseOfficial(game, official);
+            if (Voices.On(game)) Voices.TurnOn(game);
+            game.List();
+        }
+
+        /// <summary>True when this app brings a newer connector or official editor than the game has.</summary>
+        public static bool Outdated(Game game)
+        {
+            if (!Same(game, Link) || Voices.Outdated(game)) return true;
+            Dictionary<string, object> official = Official(game), now = Now(game);
+            return official != null && now.Yes("official") && now.Number("version") < official.Number("version");
+        }
+
+        public static void RemoveFrom(Game game)
+        {
+            foreach (string name in new[] { Link, Editor }) Remove(game, name);
+            Voices.TurnOff(game);
+            string folder = game.InGame(Folder);
+            if (Directory.Exists(folder) && !Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);
+            game.Forget();
+        }
+
+        /// <summary>Whether the game has the file as this app brings it.</summary>
+        public static bool Same(Game game, string name)
+        {
+            string path = game.InGame(Folder + name);
+            return File.Exists(path) && File.ReadAllBytes(path).SequenceEqual(App.Asset(name));
+        }
+
+        public static void Put(Game game, string name, byte[] data)
+        {
+            if (!Directory.Exists(game.InGame(""))) throw new Exception("The folder of this game is gone: " + game.Folder);
+            try
+            {
+                Directory.CreateDirectory(game.InGame(Folder));
+                // Without the compiled copy, no game can run an old version by mistake.
+                File.Delete(game.InGame(Folder + name + "c"));
+                App.Write(game.InGame(Folder + name), data);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                throw new Exception("Windows does not let this app write into the game's folder. Move the game to a folder of your own, such as Documents.");
+            }
+        }
+
+        public static void Remove(Game game, string name)
+        {
+            if (!Directory.Exists(game.InGame(Folder))) return;
+            File.Delete(game.InGame(Folder + name));
+            File.Delete(game.InGame(Folder + name + "c"));
+        }
+
+        // Official editors -----------------------------------------------------------------
+
+        /// <summary>The editor with code that the game has now: name, version, official.</summary>
+        public static Dictionary<string, object> Now(Game game)
+        {
+            return File.Exists(game.InGame(Folder + Editor)) ? game.KeptObject("editor") : new Dictionary<string, object>();
+        }
+
+        /// <summary>The newest official editor for a game, or null.</summary>
+        public static Dictionary<string, object> Official(Game game)
+        {
+            Dictionary<string, object> inside = Find(Json.Parse(Encoding.UTF8.GetString(App.Asset("index.json"))), game);
+            Dictionary<string, object> newer = Settings.Copy("editors").Get(game.Id) as Dictionary<string, object>;
+            return newer != null && (inside == null || newer.Number("version") > inside.Number("version")) ? newer : inside;
+        }
+
+        static Dictionary<string, object> Find(Dictionary<string, object> index, Game game)
+        {
+            string id = game.Id;
+            return index.List("editors").OfType<Dictionary<string, object>>().FirstOrDefault(i =>
+                i.List("pc").Contains(id) && (i.Get("format") == null || i.Number("format") <= Format));
+        }
+
+        public static void UseOfficial(Game game, Dictionary<string, object> editor)
+        {
+            Put(game, Editor, editor.Get("code") == null ? App.Asset(editor.Text("file")) : Encoding.UTF8.GetBytes(editor.Text("code")));
+            game.Keep("editor", new Dictionary<string, object> { { "name", editor.Text("name") }, { "version", editor.Number("version") }, { "official", true } });
+        }
+
+        public static void StopEditor(Game game)
+        {
+            Remove(game, Editor);
+            game.Keep("editor", null);
+        }
+
+        /// <summary>Looks for newer official editors on GitHub. Returns what it found.</summary>
+        public static string Refresh()
+        {
+            Dictionary<string, object> index = Json.Parse(Encoding.UTF8.GetString(Web.Get(Web.Files + "editors/index.json", 1 << 20)));
+            var found = new List<string>();
+            foreach (Game game in Game.All())
+            {
+                Dictionary<string, object> there = Find(index, game), here = Official(game);
+                if (there == null || here != null && here.Number("version") >= there.Number("version")) continue;
+                byte[] code = Web.Get(Web.Files + "editors/" + there.Text("file"), 4 << 20);
+                if (App.Sha256(code) != there.Text("sha256")) throw new Exception("The download of the editor for " + game.Name + " is damaged.");
+                there["code"] = Encoding.UTF8.GetString(code);
+                Dictionary<string, object> all = Settings.Copy("editors");
+                all[game.Id] = there;
+                Settings.Set("editors", all);
+                found.Add(game.Name);
+            }
+            return string.Join(", ", found);
+        }
+
+        // Editors from files -----------------------------------------------------------------
+
+        /// <summary>Reads an editor file and refuses anything that is not exactly what it should be.</summary>
+        public static Dictionary<string, object> Parse(byte[] file)
+        {
+            Dictionary<string, object> from;
+            try
+            {
+                from = Json.Parse(Encoding.UTF8.GetString(file).TrimStart('\uFEFF'));
+                if (!from.ContainsKey("renpytools")) throw new Exception("");
+            }
+            catch (Exception)
+            {
+                throw new Exception("This is not an editor file for Renpy Tools.");
+            }
+            if (from.Number("renpytools") > Format) throw new Exception("This editor needs a newer version of Renpy Tools.");
+            var pages = new List<object>();
+            foreach (object page in from.List("pages"))
+            {
+                var values = new List<object>();
+                foreach (object value in (page as Dictionary<string, object>).List("values"))
+                {
+                    var one = value as Dictionary<string, object>;
+                    var clean = new Dictionary<string, object> { { "label", Need(one, "label") }, { "path", GoodPath(one.Get("path")) }, { "about", one.Text("about") } };
+                    foreach (string limit in new[] { "low", "high" }) if (one.Get(limit) != null) clean[limit] = Number(one.Get(limit), limit);
+                    clean["add"] = one.List("add").Select(i => Number(i, "add")).ToArray();
+                    values.Add(clean);
+                }
+                pages.Add(new Dictionary<string, object> { { "title", Need(page as Dictionary<string, object>, "title") }, { "values", values.ToArray() } });
+            }
+            var presets = new List<object>();
+            foreach (object preset in from.List("presets"))
+            {
+                var set = new List<object>();
+                foreach (object pair in (preset as Dictionary<string, object>).List("set"))
+                {
+                    var both = pair as object[];
+                    if (both == null || both.Length != 2 || both[1] == null || both[1] is object[] || both[1] is Dictionary<string, object>) throw Mistake("a value in a preset");
+                    set.Add(new[] { GoodPath(both[0]), both[1] });
+                }
+                presets.Add(new Dictionary<string, object> { { "name", Need(preset as Dictionary<string, object>, "name") }, { "set", set.ToArray() } });
+            }
+            var good = new Dictionary<string, object> {
+                { "renpytools", Format }, { "name", Need(from, "name") }, { "author", from.Text("author") }, { "package", Need(from, "package") },
+                { "game", from.Text("game") }, { "made_for", from.Text("made_for") }, { "pages", pages.ToArray() }, { "presets", presets.ToArray() },
+            };
+            if (from.Get("code") != null) good["code"] = Need(from, "code");
+            if (pages.Count + presets.Count == 0 && !good.ContainsKey("code")) throw Mistake("it is empty");
+            return good;
+        }
+
+        static Exception Mistake(string what)
+        {
+            return new Exception("There is a mistake in this editor file: " + what);
+        }
+
+        static string Need(Dictionary<string, object> from, string key)
+        {
+            if (from == null || !(from.Get(key) is string) || from.Text(key).Trim() == "") throw Mistake(key + " is empty");
+            return from.Text(key);
+        }
+
+        static object Number(object value, string key)
+        {
+            if (value is int || value is long || value is decimal || value is double) return value;
+            throw Mistake(key);
+        }
+
+        static object GoodPath(object value)
+        {
+            var path = value as object[];
+            if (path == null || path.Length < 2) throw Mistake("a path is too short");
+            for (int i = 0; i < path.Length; i++)
+            {
+                if (!(path[i] is string || i > 0 && path[i] is int)) throw Mistake("a path has a wrong part");
+                // Names such as __class__ lead out of the game's values.
+                if (path[i] is string && ((string)path[i]).StartsWith("__")) throw Mistake("a path has a hidden name");
+            }
+            return path;
+        }
+
+        /// <summary>Uses an editor file. One with code goes into the game's folder; the others only stay in this app.</summary>
+        public static string Use(Game game, Dictionary<string, object> editor)
+        {
+            string name = editor.Text("name");
+            if (editor.ContainsKey("code"))
+            {
+                if (Saves.Files(game).Count > 0) Saves.BackUp(game, " (before " + string.Concat(name.Where(i => char.IsLetterOrDigit(i) || " .-_".Contains(i))) + ")");
+                Put(game, Editor, Encoding.UTF8.GetBytes(editor.Text("code")));
+                game.Keep("editor", new Dictionary<string, object> { { "name", name }, { "version", 0 }, { "official", false } });
+                return name + " is added. It starts the next time you open the game.";
+            }
+            DropImported(game, name);
+            game.Keep("editors", game.KeptList("editors").Concat(new object[] { editor }).ToArray());
+            return name + " is added.";
+        }
+
+        public static void DropImported(Game game, string name)
+        {
+            game.Keep("editors", game.KeptList("editors").Where(i => (i as Dictionary<string, object>).Text("name") != name).ToArray());
+        }
+
+        /// <summary>The user's own values and presets as an editor file.</summary>
+        public static byte[] Export(Game game)
+        {
+            Dictionary<string, object> mine = game.KeptObject("mine"), official = Official(game);
+            if (mine.List("values").Length == 0) throw new Exception("Save some values in the game first: open the editor there, search, and tap Save.");
+            string name = "My values for " + game.Name;
+            return Encoding.UTF8.GetBytes(Json.Write(new Dictionary<string, object> {
+                { "renpytools", Format }, { "name", name }, { "package", official == null ? "pc." + game.Id : official.Text("package") }, { "game", game.Name }, { "made_for", game.KeptText("game") },
+                { "pages", new[] { new Dictionary<string, object> { { "title", name }, { "values", mine.List("values") } } } },
+                { "presets", mine.List("presets") },
+            }));
+        }
+    }
+}

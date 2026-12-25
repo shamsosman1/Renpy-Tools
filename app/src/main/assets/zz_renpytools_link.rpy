@@ -1,6 +1,6 @@
 # Renpy Tools connector.
-# Lets the Renpy Tools app on the same phone read and change values while the
-# game runs. It sends nothing anywhere else.
+# Lets the Renpy Tools app on the same phone or computer read and change values
+# while the game runs. It sends nothing anywhere else.
 # Remove: use the app, or delete the "renpytools" folder that holds this file.
 #
 # Runs in Ren'Py 7 (Python 2) and Ren'Py 8 (Python 3).
@@ -14,9 +14,11 @@ init python in live_editor:
 init 999 python in renpytools_link:
 
     import base64
+    import io
     import json
     import os
     import shutil
+    import struct
     import sys
     import threading
     import time
@@ -32,6 +34,7 @@ init 999 python in renpytools_link:
 
     VERSION = 2
     APP = "content://io.github.shamsosman1.renpytools.link"
+    PIPE = "\\\\.\\pipe\\renpytools"
 
     PY2 = sys.version_info[0] == 2
     NUMBER = (builtins.int, builtins.long, builtins.float) if PY2 else (builtins.int, builtins.float)
@@ -638,18 +641,63 @@ init 999 python in renpytools_link:
 
     # Talking to the app, on a thread of its own. ----------------------------------
 
-    def exchange(resolver, uri):
+    class Phone(builtins.object):
+        """The way to the app on Android."""
+
+        def __init__(self):
+            from jnius import autoclass
+            # Looked up here, because a thread cannot find the game's own classes.
+            autoclass("android.os.Bundle")
+            self.resolver = autoclass("org.renpy.android.PythonSDLActivity").mActivity.getContentResolver()
+            self.uri = autoclass("android.net.Uri").parse(APP)
+            self.about = new()
+
+        def ask(self, text):
+            # "Unstable" keeps Android from closing the game when it closes the app.
+            client = self.resolver.acquireUnstableContentProviderClient(self.uri)
+            if client is None:
+                raise Exception("the app is not there")
+            try:
+                return client.call("poll", text, None).getString("json")
+            finally:
+                client.close()
+
+    class Computer(builtins.object):
+        """The way to the app on Windows: a pipe, which only programs of the same
+        user on the same computer can open. Each message has its length in front."""
+
+        def __init__(self):
+            self.pipe = None
+            # So that the app knows which game this is, and where its window and saves are.
+            self.about = new(folder=config.basedir, name=config.name, pid=os.getpid(), saves=config.savedir and os.path.abspath(config.savedir))
+
+        def read(self, size):
+            data = b""
+            while len(data) < size:
+                part = self.pipe.read(size - len(data))
+                if not part:
+                    raise Exception("the app was closed")
+                data += part
+            return data
+
+        def ask(self, text):
+            try:
+                if self.pipe is None:
+                    self.pipe = io.open(PIPE, "r+b", buffering=0)
+                data = text.encode("utf-8")
+                self.pipe.write(struct.pack("<I", len(data)) + data)
+                return self.read(struct.unpack("<I", self.read(4))[0]).decode("utf-8")
+            except Exception:
+                if self.pipe is not None:
+                    pipe, self.pipe = self.pipe, None
+                    pipe.close()
+                raise
+
+    def exchange(app):
         with LOCK:
             results, mine = S["results"], S["report"].get("mine")
-            report = new(S["report"], results=results)
-        # "Unstable" keeps Android from closing the game when it closes the app.
-        client = resolver.acquireUnstableContentProviderClient(uri)
-        if client is None:
-            raise Exception("the app is not there")
-        try:
-            answer = json.loads(client.call("poll", json.dumps(report, default=str), None).getString("json"))
-        finally:
-            client.close()
+            report = new(S["report"], results=results, **app.about)
+        answer = json.loads(app.ask(json.dumps(report, default=str)))
         with LOCK:
             S["results"] = S["results"][len(results):]
             S["commands"] += one(answer["commands"])
@@ -657,14 +705,14 @@ init 999 python in renpytools_link:
             if mine is S["mine"]:
                 S["dirty"] = False
 
-    def talk(resolver, uri, token):
+    def talk(app, token):
         said = None
         while sys.renpytools_link is token:
             pause = S["pause"]
             # Stay quiet until the first tick, and while the game is paused.
             if S["report"] is not None and time.time() - S["ticked"] < 2:
                 try:
-                    exchange(resolver, uri)
+                    exchange(app)
                     now = "connected"
                 except Exception as e:
                     # The app is not there, or has not been opened yet.
@@ -676,15 +724,11 @@ init 999 python in renpytools_link:
             time.sleep(pause)
 
     def start():
-        from jnius import autoclass
-        # Looked up here, because a thread cannot find the game's own classes.
-        autoclass("android.os.Bundle")
-        resolver = autoclass("org.renpy.android.PythonSDLActivity").mActivity.getContentResolver()
-        uri = autoclass("android.net.Uri").parse(APP)
+        app = Phone() if renpy.android else Computer()
         # Ren'Py can run this file again without a restart. The old thread stops
         # once the token is no longer its own.
         sys.renpytools_link = token = builtins.object()
-        thread = threading.Thread(target=talk, args=(resolver, uri, token))
+        thread = threading.Thread(target=talk, args=(app, token))
         thread.daemon = True
         thread.start()
         print("renpytools: started")
@@ -724,12 +768,12 @@ init 999 python in renpytools_link:
         config.after_load_callbacks.append(clean_save)
         config.start_callbacks.append(forget)
 
-    if renpy.android:
+    if os.environ.get("RENPYTOOLS_TEST"):
+        hook()
+    elif renpy.android or renpy.windows:
         try:
             start()
             hook()
         except Exception:
             # A broken connector must never stop the game from starting.
             traceback.print_exc()
-    elif os.environ.get("RENPYTOOLS_TEST"):
-        hook()

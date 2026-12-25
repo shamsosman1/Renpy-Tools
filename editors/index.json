@@ -4,6 +4,9 @@
     {
       "name": "Summertime Saga",
       "package": "com.kompasproductions.summertimesaga",
+      "pc": [
+        "summertimesaga"
+      ],
       "version": 2,
       "made_for": "21.0.0-wip.8648",
       "file": "summertime-saga/zz_renpytools_editor.rpy",
@@ -12,6 +15,9 @@
     {
       "name": "Witch Trainer Silver",
       "package": "org.silverstudiogames.wts",
+      "pc": [
+        "wts"
+      ],
       "version": 2,
       "made_for": "1.50.0",
       "file": "witch-trainer-silver/zz_renpytools_editor.rpy",
@@ -20,10 +26,24 @@
     {
       "name": "The Headmaster",
       "package": "com.altosherdone.theheadmaster",
+      "pc": [
+        "theheadmaster"
+      ],
       "version": 2,
       "made_for": "0.17.3.7",
       "file": "the-headmaster/zz_renpytools_editor.rpy",
       "sha256": "ef3bf0dacdfaee7b2e1535f883830e43562b07a5e979ea772403360c19838091"
+    },
+    {
+      "name": "Midnight Shifts with Femboy",
+      "package": "com.icanfixthatgames.midnightshiftswithfemboydemo",
+      "pc": [
+        "midnightshiftswithfemboy"
+      ],
+      "version": 1,
+      "made_for": "1.0",
+      "file": "midnight-shifts/zz_renpytools_editor.rpy",
+      "sha256": "4fc16ea45b6ac3809970b2e6f3609beedac92c2c24e2633d726e307a304256bb"
     }
   ]
 }
