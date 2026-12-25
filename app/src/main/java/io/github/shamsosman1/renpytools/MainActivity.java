@@ -40,6 +40,7 @@ public final class MainActivity extends Page {
     @Override
     protected void onResume() {
         super.onResume();
+        Updates.lookQuietly();
         // A game that was force-closed has lost its access.
         LinkProvider.allow(this);
         if (PairReceiver.paired) {
@@ -93,6 +94,12 @@ public final class MainActivity extends Page {
     @Override
     void build() {
         title("Renpy Tools", Ui.button(this, "⚙  Settings", Ui.KEY, () -> startActivity(new Intent(this, SettingsActivity.class))));
+        Updates found = Updates.found;
+        if (found != null) {
+            card("Version " + found.version + " is available.");
+            installButton(found);
+            button("What is new", false, () -> startActivity(new Intent(this, SettingsActivity.class)));
+        }
         setup();
 
         List<Game> games = Game.installed(this);

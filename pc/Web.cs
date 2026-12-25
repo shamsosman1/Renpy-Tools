@@ -4,10 +4,12 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Net;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 
 namespace RenpyTools
 {
@@ -97,14 +99,20 @@ namespace RenpyTools
             Answer(request).Close();
         }
 
-        /// <summary>The newest release with a program for Windows, when it is newer than this one, or null.</summary>
+        /// <summary>The newest release with a program for Windows, when it is newer than this one, or null. "file" is that program.</summary>
         public static Dictionary<string, object> Update()
         {
             Dictionary<string, object> release = Json.Parse(Encoding.UTF8.GetString(Get(Latest, 1 << 20)));
             string version = release.Text("tag_name").TrimStart('v');
             release["version"] = version;
-            bool here = release.List("assets").OfType<Dictionary<string, object>>().Any(i => i.Text("name").EndsWith(".exe"));
-            return here && Compare(version, App.Version) > 0 ? release : null;
+            PortableExecutableKinds kind;
+            ImageFileMachine machine;
+            typeof(Web).Module.GetPEKind(out kind, out machine);
+            bool only32 = (kind & PortableExecutableKinds.Required32Bit) != 0;
+            // The 32-bit version stays one.
+            release["file"] = release.List("assets").OfType<Dictionary<string, object>>().Where(i => i.Text("name").EndsWith(".exe"))
+                .OrderBy(i => i.Text("name").Contains("32bit") != only32).FirstOrDefault();
+            return release["file"] != null && Compare(version, App.Version) > 0 ? release : null;
         }
 
         /// <summary>Compares "0.10" and "0.9" as numbers.</summary>
@@ -122,6 +130,77 @@ namespace RenpyTools
         static int[] Numbers(string version)
         {
             return Regex.Matches(version, @"\d+").Cast<Match>().Select(i => int.Parse(i.Value)).ToArray();
+        }
+    }
+
+    /// <summary>Newer versions of this app, which it puts in its own place.</summary>
+    static class Updates
+    {
+        /// <summary>What Web.Update found, or null.</summary>
+        public static Dictionary<string, object> Found;
+        public static bool Installed;
+
+        /// <summary>Looks for a new version and new editors. Returns the games with a new editor.</summary>
+        public static string Look()
+        {
+            Found = Web.Update();
+            return Editors.Refresh();
+        }
+
+        public static void Install()
+        {
+            var file = (Dictionary<string, object>)Found.Get("file");
+            string fresh = App.Exe + ".new";
+            try
+            {
+                Web.Download(file.Text("browser_download_url"), fresh, file.Text("digest").Replace("sha256:", ""), null);
+                Swap(App.Exe, fresh);
+                Installed = true;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                throw new Exception("Windows does not let the app change its own folder. Move the app to another folder, such as your desktop, and try again.");
+            }
+            finally
+            {
+                File.Delete(fresh);
+            }
+        }
+
+        /// <summary>Windows lets a program that is running be renamed, but not overwritten.</summary>
+        public static void Swap(string here, string fresh)
+        {
+            string old = here + ".old";
+            File.Delete(old);
+            File.Move(here, old);
+            try
+            {
+                File.Move(fresh, here);
+            }
+            catch (Exception)
+            {
+                File.Move(old, here);
+                throw;
+            }
+        }
+
+        /// <summary>Removes the version before this one, which may need a moment to end.</summary>
+        public static void Clean()
+        {
+            ThreadPool.QueueUserWorkItem(s =>
+            {
+                for (int i = 0; i < 20 && File.Exists(App.Exe + ".old"); i++)
+                {
+                    try
+                    {
+                        File.Delete(App.Exe + ".old");
+                    }
+                    catch (Exception)
+                    {
+                        Thread.Sleep(500);
+                    }
+                }
+            });
         }
     }
 

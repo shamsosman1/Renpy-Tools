@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -22,10 +23,12 @@ namespace RenpyTools
 {
     static class App
     {
-        public const string Version = "0.7.1";
+        public const string Version = "0.7.2";
 
         /// <summary>What the app keeps: its settings, a log, and backups of saves.</summary>
         public static readonly string Home = Path.Combine(Environment.GetEnvironmentVariable("APPDATA"), "RenpyTools");
+
+        public static readonly string Exe = Assembly.GetExecutingAssembly().Location;
 
         [STAThread]
         static void Main()
@@ -41,6 +44,7 @@ namespace RenpyTools
                     return;
                 }
                 Directory.CreateDirectory(Home);
+                Updates.Clean();
                 AppDomain.CurrentDomain.UnhandledException += (s, e) => Log("CRASH " + e.ExceptionObject);
                 var app = new Application();
                 app.DispatcherUnhandledException += (s, e) =>
@@ -57,6 +61,8 @@ namespace RenpyTools
                 ThreadPool.RegisterWaitForSingleObject(show, (s, late) => window.Dispatcher.BeginInvoke(new Action(window.ToFront)), null, -1, false);
                 app.Run(window);
             }
+            // Only now, because a second one would just bring this one to the front.
+            if (Updates.Installed) Process.Start(Exe);
         }
 
         static readonly object logging = new object();

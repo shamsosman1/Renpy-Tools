@@ -5,6 +5,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -18,6 +21,11 @@ import java.nio.file.Files;
 /** Newer versions of this app, from its page on GitHub. Not for the UI thread. */
 final class Updates {
 
+    private static final long HOUR = 3_600_000;
+    /** What look() found, or null. */
+    static volatile Updates found;
+    private static long looked = -HOUR;
+
     final String version;
     final String notes;
     private final String url;
@@ -28,8 +36,29 @@ final class Updates {
         this.url = url;
     }
 
+    /** Looks for a new version and new editors. Returns the games with a new editor. */
+    static String look() throws Exception {
+        found = newest();
+        return Editors.refresh();
+    }
+
+    /** When the app opens, and once an hour at most. Without internet it says nothing. */
+    static void lookQuietly() {
+        long now = SystemClock.elapsedRealtime();
+        if (now - looked < HOUR) return;
+        looked = now;
+        new Thread(() -> {
+            try {
+                String editors = look();
+                if (!editors.isEmpty() || found != null) new Handler(Looper.getMainLooper()).post(() -> Page.news(editors));
+            } catch (Exception e) {
+                App.log("updates: " + e.getMessage());
+            }
+        }, "updates").start();
+    }
+
     /** The newest version, or null when this is it. */
-    static Updates look() throws Exception {
+    private static Updates newest() throws Exception {
         JSONObject release = new JSONObject(new String(Web.get(Web.LATEST, 1 << 20), StandardCharsets.UTF_8));
         String version = release.getString("tag_name").replaceFirst("^v", "");
         if (compare(version, BuildConfig.VERSION_NAME) <= 0) return null;

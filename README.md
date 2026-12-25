@@ -45,7 +45,7 @@ You need Wi-Fi and the pairing only to add a game. After that the game can updat
 
 ## Install on Windows
 
-You need Windows 10 or 11. The app is one small file. There is nothing to install.
+You need Windows 10 or 11. The app is one small file. There is nothing to install. Keep it in a folder of your own, such as your desktop, so that it can update itself there.
 
 1. Download the newest `.exe` from [Releases](https://github.com/shamsosman1/Renpy-Tools/releases) and open it. The one with `32bit` in its name is only for a Windows with 32 bits. The normal one can also play the 32-bit version of a game. Windows may say that it does not know the program, because it has no paid certificate. Then click **More info** and **Run anyway**.
 2. Click **Choose a game** and pick the game's own `.exe`. Other Ren'Py games in the same place then show up by themselves.
@@ -57,7 +57,7 @@ To remove the app, first take it out of your games with the button on each game'
 ## Good to know
 
 - **Save your game before you change story values.** Money is harmless. Skipping story steps can leave a game stuck.
-- **Your saves and values never leave your phone or PC**, unless you share a file yourself. The app goes online only to look for updates on this page, to download the voices, and to send a request, each time when you tap a button for it. Moving saves goes straight from one of your devices to the other.
+- **Your saves and values never leave your phone or PC**, unless you share a file yourself. When you open the app, it looks on this page for updates, which sends nothing about you or your games. It downloads an update or the voices, and sends a request, only when you tap a button for it. Moving saves goes straight from one of your devices to the other.
 - **A request is public.** It holds the name and version of the game, your notes, and a code that is the same only for your device and this request, so that nobody can send the same one again and again. No name, no account and no save. It travels through [ntfy.sh](https://ntfy.sh), a free message service, and shows up under [Issues](https://github.com/shamsosman1/Renpy-Tools/issues) within a few hours.
 - **Editors that contain code** run inside the game and can damage saves. The app warns you before it adds one. Take them only from people you trust.
 - **The voices** need 137 MB to download and 400 MB of storage, once for all games. They stay on storage while they speak, so they take little memory. On Windows it is 153 MB to download and 600 MB of storage. The game shows **AUTO**, **VOICE** and **MORE** while someone talks. Android can cut off the app's contact with a game, for example after the phone restarts. The button then says "open Renpy Tools": do that once, and go back to the game.

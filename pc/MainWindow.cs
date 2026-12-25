@@ -29,7 +29,7 @@ namespace RenpyTools
         Action page;
         string said = "";
         bool working, failed;
-        Dictionary<string, object> update;
+        DateTime looked;
         /// <summary>Kept when sending fails, so that it does not have to be typed again.</summary>
         readonly Dictionary<string, string> notes = new Dictionary<string, string>();
 
@@ -217,6 +217,13 @@ namespace RenpyTools
         void Games()
         {
             Heading("Renpy Tools", null, Ui.Button("⚙  Settings", Ui.Key, () => Go(Options)));
+            LookQuietly();
+            if (Updates.Found != null)
+            {
+                Card("Version " + Updates.Found.Text("version") + " is available.");
+                InstallButton();
+                Button("What is new", false, () => Go(Options));
+            }
             List<Game> games = Game.All();
             foreach (Game game in games) Row(game);
             Card("Add a game");
@@ -314,23 +321,59 @@ namespace RenpyTools
             for (int i = 0; i < Lang.Codes.Length; i++) Choice(Lang.Codes[i], Lang.Names[i]);
 
             Card("Updates");
-            Text("This is version " + App.Version + ". Looking for updates asks GitHub, and sends nothing about you or your games.");
-            if (update != null)
+            Text("This is version " + App.Version + ". The app looks for updates by itself when you open it. That asks GitHub, and sends nothing about you or your games.");
+            if (Updates.Found != null)
             {
-                Text("Version " + update.Text("version") + " is available.\n" + update.Text("body"), Ui.Text);
-                Button("Open the download page", true, () => Open(Web.Releases + "latest"));
+                Text("Version " + Updates.Found.Text("version") + " is available.\n" + Updates.Found.Text("body"), Ui.Text);
+                InstallButton();
             }
-            Button("Look for updates", false, () => Job("Looking for updates…", () =>
-            {
-                string editors = Editors.Refresh();
-                update = Web.Update();
-                return (editors == "" ? "" : "New editors for: " + editors + ". Open the game's page to use them. ")
-                    + (update == null ? "The app is up to date." : "There is a new version of the app.");
-            }));
+            Button("Look for updates", false, () => Job("Looking for updates…", () => News(Updates.Look())
+                + (Updates.Found == null ? "The app is up to date." : "There is a new version of the app.")));
 
             Card("Make your own tool");
             Text("The code of this app is free for everyone. The guide shows how to make an editor for your game, or an app of your own.");
             Button("Open the guide", false, () => Open(Web.Guide));
+        }
+
+        static string News(string editors)
+        {
+            return editors == "" ? "" : "New editors for: " + editors + ". Open the game's page to use them. ";
+        }
+
+        /// <summary>When the app opens, and once an hour at most. Without internet it says nothing.</summary>
+        void LookQuietly()
+        {
+            if (DateTime.UtcNow - looked < TimeSpan.FromHours(1)) return;
+            looked = DateTime.UtcNow;
+            ThreadPool.QueueUserWorkItem(s =>
+            {
+                try
+                {
+                    string editors = Updates.Look();
+                    if (editors == "" && Updates.Found == null) return;
+                    Later(() =>
+                    {
+                        if (working) return;
+                        if (editors != "") Say(News(editors).Trim());
+                        Refresh();
+                    });
+                }
+                catch (Exception e)
+                {
+                    App.Log("updates: " + e.Message);
+                }
+            });
+        }
+
+        void InstallButton()
+        {
+            string version = Updates.Found.Text("version");
+            Button("Install version " + version, true, () => Job("Downloading version " + version + "…", () =>
+            {
+                Updates.Install();
+                Later(Application.Current.Shutdown);
+                return "Installed. The app opens again…";
+            }));
         }
 
         void Choice(string code, string name)

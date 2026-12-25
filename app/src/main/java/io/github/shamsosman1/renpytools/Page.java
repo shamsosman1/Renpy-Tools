@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.text.InputFilter;
 import android.text.InputType;
 import android.util.Log;
@@ -218,6 +219,31 @@ abstract class Page extends Activity {
     static void tell(String line) {
         say(line);
         if (shown != null) shown.refresh();
+    }
+
+    static String newEditors(String games) {
+        return games.isEmpty() ? "" : "New editors for: " + games + ". Open the game's page to use them. ";
+    }
+
+    /** What the app found by itself. A job that is running shows it when it is done. */
+    static void news(String editors) {
+        if (working) return;
+        if (!editors.isEmpty()) say(newEditors(editors).trim());
+        if (shown != null) shown.refresh();
+    }
+
+    void installButton(Updates found) {
+        button("Install version " + found.version, true, () -> {
+            if (!getPackageManager().canRequestPackageInstalls()) {
+                say("Allow Renpy Tools to install apps, go back, and tap Install again.");
+                go(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
+                return;
+            }
+            job("Downloading version " + found.version + "…", () -> {
+                found.install(this);
+                return "Downloaded. Android now asks whether to install it.";
+            });
+        });
     }
 
     /** Comes back to this app after a job had to open a game. */

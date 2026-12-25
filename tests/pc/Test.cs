@@ -120,6 +120,14 @@ namespace RenpyTools
             Check("tap is click", Lang.T("Tap it, tapping") == "Click it, tapping");
             Check("versions as numbers", Web.Compare("0.10", "0.9") > 0 && Web.Compare("0.6", "0.6.0") == 0 && Web.Compare("0.5", "0.6") < 0);
 
+            // An update takes the place of the program, and a failed one changes nothing
+            string program = Path.Combine(home, "app.exe"), fresh = program + ".new";
+            File.WriteAllText(program, "1");
+            File.WriteAllText(fresh, "2");
+            using (File.Open(program, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete)) Updates.Swap(program, fresh);
+            Check("the new program is in place", File.ReadAllText(program) == "2" && File.ReadAllText(program + ".old") == "1" && !File.Exists(fresh));
+            Check("without a new program the old one stays", Fails(() => Updates.Swap(program, fresh)) != "" && File.ReadAllText(program) == "2");
+
             // Finding a game
             Check("a game is found", Game.IsGame(folder) && !Game.IsGame(home));
             Game game = Game.At(folder.ToUpperInvariant() + "\\");

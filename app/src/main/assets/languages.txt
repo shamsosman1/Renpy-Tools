@@ -1303,15 +1303,15 @@ pt Atualizações
 ru Обновления
 zh 更新
 
-= This is version %s. Looking for updates asks GitHub, and sends nothing about you or your games.
-ar هذا هو الإصدار %s. البحث عن التحديثات يسأل GitHub، ولا يرسل أي شيء عنك أو عن ألعابك.
-de Das ist Version %s. Die Suche nach Updates fragt GitHub und sendet nichts über dich oder deine Spiele.
-es Esta es la versión %s. Buscar actualizaciones consulta GitHub y no envía nada sobre ti ni tus juegos.
-fr Ceci est la version %s. La recherche de mises à jour interroge GitHub et n'envoie rien sur vous ou vos jeux.
-id Ini versi %s. Mencari pembaruan bertanya ke GitHub, tanpa mengirim apa pun tentangmu atau game-mu.
-pt Esta é a versão %s. Procurar atualizações consulta o GitHub e não envia nada sobre você ou seus jogos.
-ru Это версия %s. Поиск обновлений обращается к GitHub и ничего не сообщает о вас и ваших играх.
-zh 当前版本 %s。查找更新会访问 GitHub，不会发送任何关于你或你的游戏的信息。
+= This is version %s. The app looks for updates by itself when you open it. That asks GitHub, and sends nothing about you or your games.
+ar هذا هو الإصدار %s. يبحث التطبيق عن التحديثات تلقائيًا عند فتحه. يسأل ذلك GitHub، ولا يرسل أي شيء عنك أو عن ألعابك.
+de Das ist Version %s. Die App sucht beim Öffnen selbst nach Updates. Das fragt GitHub und sendet nichts über dich oder deine Spiele.
+es Esta es la versión %s. La app busca actualizaciones por sí sola al abrirla. Eso consulta GitHub y no envía nada sobre ti ni tus juegos.
+fr Ceci est la version %s. L'application cherche elle-même les mises à jour quand vous l'ouvrez. Cela interroge GitHub et n'envoie rien sur vous ou vos jeux.
+id Ini versi %s. Aplikasi mencari pembaruan sendiri saat dibuka. Itu bertanya ke GitHub, dan tidak mengirim apa pun tentang Anda atau game Anda.
+pt Esta é a versão %s. O app procura atualizações sozinho quando você o abre. Isso consulta o GitHub e não envia nada sobre você ou seus jogos.
+ru Это версия %s. Приложение само ищет обновления, когда вы его открываете. Оно обращается к GitHub и ничего не отправляет о вас и ваших играх.
+zh 这是版本 %s。打开应用时会自动查找更新。这会访问 GitHub，不会发送任何关于你或你的游戏的信息。
 
 = Version %s is available.\n%s
 ar الإصدار %s متوفر.\n%s
@@ -4413,16 +4413,6 @@ pt Abra o jogo uma vez com o Renpy Tools, para que este aplicativo saiba onde fi
 ru Запустите игру один раз с Renpy Tools, чтобы приложение узнало, где лежат её сохранения.
 zh 请先用 Renpy Tools 启动一次游戏，让本应用知道存档的位置。
 
-= Open the download page
-ar فتح صفحة التنزيل
-de Download-Seite öffnen
-es Abrir la página de descarga
-fr Ouvrir la page de téléchargement
-id Buka halaman unduhan
-pt Abrir a página de download
-ru Открыть страницу загрузки
-zh 打开下载页面
-
 = Reads the story aloud, with a voice for each character. The speech is made by a computer, on this computer: nothing is sent anywhere.
 ar يقرأ القصة بصوت عالٍ، بصوت لكل شخصية. الكلام مولّد آليًا على هذا الكمبيوتر، ولا يُرسل أي شيء إلى أي مكان.
 de Liest die Geschichte vor, mit einer Stimme für jede Figur. Die Sprache entsteht auf diesem Computer, nichts wird verschickt.
@@ -7352,3 +7342,53 @@ id Jika game bahkan tidak bisa dibuka, atur dulu folder game di layar pertama. S
 pt Se o jogo nem iniciar, configure primeiro as pastas dos jogos na primeira tela. Assim isto também funciona com o jogo fechado.
 ru Если игра даже не запускается, сначала настройте папки игр на первом экране. Тогда это работает и при закрытой игре.
 zh 如果游戏根本无法启动，请先在首页设置游戏文件夹。之后即使游戏关闭也能使用此功能。
+
+= Version %s is available.
+ar الإصدار %s متوفر.
+de Version %s ist da.
+es Está disponible la versión %s.
+fr La version %s est disponible.
+id Versi %s tersedia.
+pt A versão %s está disponível.
+ru Доступна версия %s.
+zh 有新版本 %s。
+
+= New editors for: %s. Open the game's page to use them.
+ar محررات جديدة لـ: %s. افتح صفحة اللعبة لاستخدامها.
+de Neue Editoren für: %s. Öffne die Seite des Spiels, um sie zu benutzen.
+es Editores nuevos para: %s. Abre la página del juego para usarlos.
+fr Nouveaux éditeurs pour : %s. Ouvrez la page du jeu pour les utiliser.
+id Editor baru untuk: %s. Buka halaman game untuk memakainya.
+pt Editores novos para: %s. Abra a página do jogo para usá-los.
+ru Новые редакторы для: %s. Откройте страницу игры, чтобы их использовать.
+zh 有新编辑器：%s。打开游戏页面即可使用。
+
+= What is new
+ar ما الجديد
+de Was ist neu
+es Novedades
+fr Nouveautés
+id Yang baru
+pt Novidades
+ru Что нового
+zh 新增内容
+
+= Installed. The app opens again…
+ar تم التثبيت. سيُفتح التطبيق من جديد…
+de Installiert. Die App öffnet sich gleich wieder…
+es Instalada. La app se abre de nuevo…
+fr Installée. L'application s'ouvre à nouveau…
+id Terpasang. Aplikasi dibuka lagi…
+pt Instalada. O app abre de novo…
+ru Установлено. Приложение откроется снова…
+zh 已安装。应用将重新打开…
+
+= Windows does not let the app change its own folder. Move the app to another folder, such as your desktop, and try again.
+ar لا يسمح Windows للتطبيق بتغيير مجلده. انقل التطبيق إلى مجلد آخر، مثل سطح المكتب، وحاول مرة أخرى.
+de Windows lässt die App ihren eigenen Ordner nicht ändern. Verschiebe die App in einen anderen Ordner, zum Beispiel auf den Desktop, und versuche es noch einmal.
+es Windows no deja que la app cambie su propia carpeta. Mueve la app a otra carpeta, como el escritorio, e inténtalo de nuevo.
+fr Windows ne laisse pas l'application modifier son propre dossier. Déplacez l'application dans un autre dossier, par exemple sur le bureau, et réessayez.
+id Windows tidak mengizinkan aplikasi mengubah foldernya sendiri. Pindahkan aplikasi ke folder lain, misalnya desktop, lalu coba lagi.
+pt O Windows não deixa o app mudar a própria pasta. Mova o app para outra pasta, como a área de trabalho, e tente de novo.
+ru Windows не даёт приложению менять свою папку. Переместите приложение в другую папку, например на рабочий стол, и попробуйте снова.
+zh Windows 不允许应用更改自己的文件夹。请把应用移到其他文件夹（例如桌面），然后重试。
