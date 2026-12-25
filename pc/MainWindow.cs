@@ -227,15 +227,15 @@ namespace RenpyTools
             List<Game> games = Game.All();
             foreach (Game game in games) Row(game);
             Card("Add a game");
-            Text("Choose the program (.exe) of a Ren'Py game. Other Ren'Py games in the same place then show up by themselves.");
+            Text("Choose the program (.exe) of a Ren'Py or Unity game. Other games in the same place then show up by themselves.");
             Button("Choose a game", games.Count == 0, () =>
             {
-                string file = Pick("Choose the program of a game", "Ren'Py|*.exe");
+                string file = Pick("Choose the program of a game", "Ren'Py, Unity|*.exe");
                 if (file == null) return;
                 string folder = Path.GetDirectoryName(file);
                 if (!Game.IsGame(folder))
                 {
-                    Say("This is not a Ren'Py game: " + Path.GetFileName(file), true);
+                    Say((UnityGames.Is(file) ? UnityGames.Problem(file) : null) ?? "This is not a Ren'Py or Unity game: " + Path.GetFileName(file), true);
                     return;
                 }
                 Game game = Game.At(folder);
@@ -400,7 +400,8 @@ namespace RenpyTools
             if (!game.Added)
             {
                 Card("Add Renpy Tools to this game");
-                Text("This puts one small file into the game's folder. The game itself and your saves are not changed, and you can take it out again.");
+                Text(game.IsUnity ? "This puts one small file into the game's folder and adds it to the game's list of files to load. Your saves are not changed, and you can take it out again."
+                    : "This puts one small file into the game's folder. The game itself and your saves are not changed, and you can take it out again.");
                 Button("Add", true, () => Job("Adding…", () =>
                 {
                     Editors.AddTo(game);
@@ -420,7 +421,7 @@ namespace RenpyTools
             Button("Play", true, () => Play(game));
             if (game.Exe32 != null) Button("Play the 32-bit version", false, () => Play(game, true));
             Text("Load a save, then tap the green EDIT button that floats over the game.");
-            Text("If you do not see the button, press F in the game to leave full screen.");
+            Text(game.IsUnity ? "If you do not see the button, press Alt and Enter in the game to leave full screen." : "If you do not see the button, press F in the game to leave full screen.");
             if (Editors.Outdated(game))
             {
                 Text("This app brings a newer version of what is in the game.", Ui.Warn);
@@ -432,9 +433,9 @@ namespace RenpyTools
             }
             EditorsOf(game);
             Request(game);
-            VoicesOf(game);
+            if (!game.IsUnity) VoicesOf(game);
             SavesOf(game);
-            ModsOf(game);
+            if (!game.IsUnity) ModsOf(game);
 
             Card("Remove");
             Text("Takes our files out of the game. Backups of your saves stay in this app.");
@@ -481,7 +482,8 @@ namespace RenpyTools
                     return "Added. It starts the next time you open the game.";
                 }));
             }
-            if (official == null && now.Count == 0) Text("This game uses the automatic basic editor. Nobody has made a special editor with buttons for it yet. You can still search for any value, change it, lock it and undo it, and use the tools.", Ui.Text);
+            if (game.IsUnity) Text("This game uses the automatic basic editor. You can search for any value, change it, lock it and undo it. Values you save stay on the page \"My values\".", Ui.Text);
+            else if (official == null && now.Count == 0) Text("This game uses the automatic basic editor. Nobody has made a special editor with buttons for it yet. You can still search for any value, change it, lock it and undo it, and use the tools.", Ui.Text);
             foreach (string name in game.KeptList("editors").Select(i => (i as Dictionary<string, object>).Text("name")))
             {
                 string one = name;
@@ -636,7 +638,8 @@ namespace RenpyTools
         {
             Card("Saves");
             Text("Backups stay on this computer, inside this app.");
-            Button("Back up now", false, () => Job("Backing up…", () => "Backed up: " + Saves.In(Saves.BackUp(game, "")).Count + " saves."));
+            if (game.IsUnity) Text("Some Unity games keep a part of their progress in the settings of Windows instead of in files. That part is not in a backup.");
+            Button("Back up now", false, () => Job("Backing up…", () => "Backed up: " + Saves.In(game, Saves.BackUp(game, "")).Count + (game.IsUnity ? " files." : " saves.")));
             List<string> backups = Saves.Backups(game);
             foreach (string backup in backups.Take(10))
             {
@@ -648,7 +651,7 @@ namespace RenpyTools
                 int n = Ui.Ask(this, "Older backups", "", backups.Skip(10).Select(NameOf), true);
                 if (n >= 0) Choose(game, backups[10 + n]);
             });
-            Button("Move saves to or from the phone", false, () => Phone(game));
+            if (!game.IsUnity) Button("Move saves to or from the phone", false, () => Phone(game));
             Button("Add a backup from a file", false, () =>
             {
                 string file = Pick("Add a backup from a file", "Zip|*.zip");
@@ -708,7 +711,7 @@ namespace RenpyTools
                 case 0:
                     Try(() =>
                     {
-                        List<string> names = Saves.In(backup);
+                        List<string> names = Saves.In(game, backup);
                         int n = Ui.Ask(this, "Which save?", "", names.Select(Saves.Title), true);
                         if (n >= 0) Restore(game, backup, names.GetRange(n, 1), Saves.Title(names[n]));
                     });
@@ -716,7 +719,7 @@ namespace RenpyTools
                 case 1:
                     Try(() =>
                     {
-                        List<string> names = Saves.In(backup);
+                        List<string> names = Saves.In(game, backup);
                         Restore(game, backup, names, "all " + names.Count + " saves");
                     });
                     break;

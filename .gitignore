@@ -7,3 +7,4 @@ local.properties
 build-test/
 app/libs/
 pc/RenpyTools.exe
+pc/RenpyToolsUnity.dll

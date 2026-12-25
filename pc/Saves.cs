@@ -12,7 +12,8 @@ namespace RenpyTools
     {
         /// <summary>
         /// On a computer, Ren'Py keeps every save twice: next to the game, and in the user's own
-        /// folder. It loads the newer one, so a restored save has to go into both.
+        /// folder. It loads the newer one, so a restored save has to go into both. A Unity game has
+        /// one folder, with files and folders of its own choice.
         /// </summary>
         static List<string> Places(Game game)
         {
@@ -23,12 +24,15 @@ namespace RenpyTools
         public static Dictionary<string, FileInfo> Files(Game game)
         {
             var found = new Dictionary<string, FileInfo>(StringComparer.OrdinalIgnoreCase);
-            foreach (FileInfo file in Places(game).SelectMany(i => new DirectoryInfo(i).GetFiles()))
-            {
-                if (file.Extension == ".tmp" || file.Extension == ".new") continue;
-                FileInfo other;
-                if (!found.TryGetValue(file.Name, out other) || file.LastWriteTimeUtc > other.LastWriteTimeUtc) found[file.Name] = file;
-            }
+            bool unity = game.IsUnity;
+            foreach (DirectoryInfo place in Places(game).Select(i => new DirectoryInfo(i)))
+                foreach (FileInfo file in place.GetFiles("*", unity ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly))
+                {
+                    string name = file.FullName.Substring(place.FullName.TrimEnd('\\').Length + 1).Replace('\\', '/');
+                    if (file.Extension == ".tmp" || file.Extension == ".new" || unity && Regex.IsMatch(name, @"\.log$|^(Unity|Crashes|com\.unity\.addressables)/")) continue;
+                    FileInfo other;
+                    if (!found.TryGetValue(name, out other) || file.LastWriteTimeUtc > other.LastWriteTimeUtc) found[name] = file;
+                }
             return found;
         }
 
@@ -61,7 +65,7 @@ namespace RenpyTools
             try
             {
                 using (ZipArchive zip = ZipFile.Open(part, ZipArchiveMode.Create))
-                    foreach (FileInfo file in files.Values) zip.CreateEntryFromFile(file.FullName, file.Name);
+                    foreach (KeyValuePair<string, FileInfo> file in files) zip.CreateEntryFromFile(file.Value.FullName, file.Key);
                 File.Move(part, done);
             }
             finally
@@ -72,11 +76,12 @@ namespace RenpyTools
             return done;
         }
 
-        /// <summary>The saves in a backup. The game's settings are in the backup too, but are not offered.</summary>
-        public static List<string> In(string backup)
+        /// <summary>The saves in a backup. A Ren'Py game's settings are in the backup too, but are not offered.</summary>
+        public static List<string> In(Game game, string backup)
         {
             using (ZipArchive zip = ZipFile.OpenRead(backup))
-                return zip.Entries.Select(i => i.FullName).Where(i => Regex.IsMatch(i, @"^[^/\\:]+\.save$")).OrderBy(i => i, StringComparer.Ordinal).ToList();
+                return zip.Entries.Select(i => i.FullName).Where(i => game.IsUnity ? Regex.IsMatch(i, @"^[^/\\:]+(/[^/\\:]+)*$") && !i.Split('/').Contains("..") : Regex.IsMatch(i, @"^[^/\\:]+\.save$"))
+                    .OrderBy(i => i, StringComparer.Ordinal).ToList();
         }
 
         /// <summary>"1-6-LT1.save" is page 1, slot 6.</summary>
@@ -96,6 +101,8 @@ namespace RenpyTools
         {
             List<string> places = Places(game);
             if (places.Count == 0) throw new Exception("Start the game once with Renpy Tools, so that this app learns where its saves are.");
+            // A Unity game does not look at its saves again while it is open, and would write over them.
+            if (game.IsUnity && game.Open() != 0) throw new Exception("Close the game first.");
             if (Files(game).Count > 0) BackUp(game, " (before a restore)");
             using (ZipArchive zip = ZipFile.OpenRead(backup))
             {
@@ -105,6 +112,7 @@ namespace RenpyTools
                     foreach (string place in places)
                     {
                         string target = Path.Combine(place, name), part = target + ".tmp";
+                        Directory.CreateDirectory(Path.GetDirectoryName(target));
                         entry.ExtractToFile(part, true);  // keeps the time, by which games find the newest save
                         if (File.Exists(target)) File.Replace(part, target, null);
                         else File.Move(part, target);
@@ -124,7 +132,7 @@ namespace RenpyTools
             bool good;
             try
             {
-                good = In(file).Count > 0;
+                good = In(game, file).Count > 0;
             }
             catch (InvalidDataException)
             {

@@ -4303,15 +4303,15 @@ pt Escolher um jogo
 ru Выбрать игру
 zh 选择游戏
 
-= Choose the program (.exe) of a Ren'Py game. Other Ren'Py games in the same place then show up by themselves.
-ar اختر برنامج (.exe) لعبة Ren'Py. بعد ذلك تظهر ألعاب Ren'Py الأخرى في المكان نفسه تلقائيًا.
-de Wähle das Programm (.exe) eines Ren'Py-Spiels. Andere Ren'Py-Spiele am selben Ort erscheinen danach von selbst.
-es Elige el programa (.exe) de un juego de Ren'Py. Los demás juegos de Ren'Py del mismo lugar aparecerán solos.
-fr Choisissez le programme (.exe) d'un jeu Ren'Py. Les autres jeux Ren'Py du même endroit apparaîtront ensuite tout seuls.
-id Pilih program (.exe) dari sebuah game Ren'Py. Game Ren'Py lain di tempat yang sama lalu muncul sendiri.
-pt Escolha o programa (.exe) de um jogo Ren'Py. Os outros jogos Ren'Py do mesmo lugar aparecem sozinhos depois.
-ru Выберите программу (.exe) игры на Ren'Py. Другие игры на Ren'Py в том же месте появятся сами.
-zh 选择一个 Ren'Py 游戏的程序（.exe）。同一位置的其他 Ren'Py 游戏随后会自动出现。
+= Choose the program (.exe) of a Ren'Py or Unity game. Other games in the same place then show up by themselves.
+ar اختر برنامج (.exe) لعبة Ren'Py أو Unity. بعد ذلك تظهر الألعاب الأخرى في المكان نفسه تلقائيًا.
+de Wähle das Programm (.exe) eines Ren'Py- oder Unity-Spiels. Andere Spiele am selben Ort erscheinen danach von selbst.
+es Elige el programa (.exe) de un juego de Ren'Py o Unity. Los demás juegos del mismo lugar aparecerán solos.
+fr Choisissez le programme (.exe) d'un jeu Ren'Py ou Unity. Les autres jeux du même endroit apparaîtront ensuite tout seuls.
+id Pilih program (.exe) dari sebuah game Ren'Py atau Unity. Game lain di tempat yang sama lalu muncul sendiri.
+pt Escolha o programa (.exe) de um jogo Ren'Py ou Unity. Os outros jogos do mesmo lugar aparecem sozinhos depois.
+ru Выберите программу (.exe) игры на Ren'Py или Unity. Другие игры в том же месте появятся сами.
+zh 选择一个 Ren'Py 或 Unity 游戏的程序（.exe）。同一位置的其他游戏随后会自动出现。
 
 = Choose the program of a game
 ar اختر برنامج اللعبة
@@ -4323,15 +4323,15 @@ pt Escolha o programa de um jogo
 ru Выберите программу игры
 zh 选择游戏的程序
 
-= This is not a Ren'Py game: %s
-ar هذه ليست لعبة Ren'Py: %s
-de Das ist kein Ren'Py-Spiel: %s
-es Esto no es un juego de Ren'Py: %s
-fr Ce n'est pas un jeu Ren'Py : %s
-id Ini bukan game Ren'Py: %s
-pt Isto não é um jogo Ren'Py: %s
-ru Это не игра на Ren'Py: %s
-zh 这不是 Ren'Py 游戏：%s
+= This is not a Ren'Py or Unity game: %s
+ar هذه ليست لعبة Ren'Py أو Unity: %s
+de Das ist kein Ren'Py- oder Unity-Spiel: %s
+es Esto no es un juego de Ren'Py ni de Unity: %s
+fr Ce n'est pas un jeu Ren'Py ou Unity : %s
+id Ini bukan game Ren'Py atau Unity: %s
+pt Isto não é um jogo Ren'Py nem Unity: %s
+ru Это не игра на Ren'Py или Unity: %s
+zh 这不是 Ren'Py 或 Unity 游戏：%s
 
 = The folder of this game is gone: %s
 ar مجلد هذه اللعبة لم يعد موجودًا: %s
@@ -7392,3 +7392,133 @@ id Windows tidak mengizinkan aplikasi mengubah foldernya sendiri. Pindahkan apli
 pt O Windows não deixa o app mudar a própria pasta. Mova o app para outra pasta, como a área de trabalho, e tente de novo.
 ru Windows не даёт приложению менять свою папку. Переместите приложение в другую папку, например на рабочий стол, и попробуйте снова.
 zh Windows 不允许应用更改自己的文件夹。请把应用移到其他文件夹（例如桌面），然后重试。
+
+= This is an online game. Renpy Tools stays out of those: changed values are unfair to other players and can get you banned.
+ar هذه لعبة عبر الإنترنت. لا يتدخل Renpy Tools في هذه الألعاب: تغيير القيم غير عادل للاعبين الآخرين وقد يؤدي إلى حظرك.
+de Das ist ein Online-Spiel. Renpy Tools hält sich da heraus: Geänderte Werte sind unfair gegenüber anderen und können zu einer Sperre führen.
+es Este es un juego en línea. Renpy Tools no toca esos juegos: cambiar valores es injusto para los demás jugadores y pueden expulsarte.
+fr C'est un jeu en ligne. Renpy Tools n'y touche pas : changer des valeurs est injuste pour les autres joueurs et peut vous faire bannir.
+id Ini game online. Renpy Tools tidak menyentuhnya: nilai yang diubah tidak adil bagi pemain lain dan bisa membuat Anda diblokir.
+pt Este é um jogo online. O Renpy Tools fica fora desses: valores alterados são injustos com os outros jogadores e podem fazer você ser banido.
+ru Это онлайн-игра. Renpy Tools в такие не вмешивается: изменённые значения нечестны по отношению к другим игрокам и могут привести к блокировке.
+zh 这是在线游戏。Renpy Tools 不会介入这类游戏：更改数值对其他玩家不公平，还可能导致你被封号。
+
+= This Unity game was built in a way (IL2CPP) that this app cannot open yet.
+ar بُنيت لعبة Unity هذه بطريقة (IL2CPP) لا يستطيع هذا التطبيق فتحها بعد.
+de Dieses Unity-Spiel wurde auf eine Art gebaut (IL2CPP), die diese App noch nicht öffnen kann.
+es Este juego de Unity está hecho de una forma (IL2CPP) que esta app todavía no puede abrir.
+fr Ce jeu Unity a été construit d'une façon (IL2CPP) que cette application ne sait pas encore ouvrir.
+id Game Unity ini dibuat dengan cara (IL2CPP) yang belum bisa dibuka aplikasi ini.
+pt Este jogo Unity foi feito de um jeito (IL2CPP) que este app ainda não consegue abrir.
+ru Эта игра на Unity собрана способом (IL2CPP), который приложение пока не умеет открывать.
+zh 这个 Unity 游戏的构建方式（IL2CPP）本应用暂时无法打开。
+
+= This Unity game is too old for this app.
+ar لعبة Unity هذه قديمة جدًا بالنسبة لهذا التطبيق.
+de Dieses Unity-Spiel ist zu alt für diese App.
+es Este juego de Unity es demasiado antiguo para esta app.
+fr Ce jeu Unity est trop ancien pour cette application.
+id Game Unity ini terlalu lama untuk aplikasi ini.
+pt Este jogo Unity é antigo demais para este app.
+ru Эта игра на Unity слишком старая для этого приложения.
+zh 这个 Unity 游戏对本应用来说太旧了。
+
+= The lists of this Unity game look different from what this app knows.
+ar قوائم لعبة Unity هذه تختلف عما يعرفه هذا التطبيق.
+de Die Listen dieses Unity-Spiels sehen anders aus, als diese App sie kennt.
+es Las listas de este juego de Unity son distintas de las que esta app conoce.
+fr Les listes de ce jeu Unity sont différentes de celles que cette application connaît.
+id Daftar milik game Unity ini berbeda dari yang dikenal aplikasi ini.
+pt As listas deste jogo Unity são diferentes das que este app conhece.
+ru Списки этой игры на Unity выглядят не так, как известно приложению.
+zh 这个 Unity 游戏的列表与本应用所知的不同。
+
+= Close the game first.
+ar أغلق اللعبة أولًا.
+de Schließe zuerst das Spiel.
+es Cierra primero el juego.
+fr Fermez d'abord le jeu.
+id Tutup game-nya dulu.
+pt Feche o jogo primeiro.
+ru Сначала закройте игру.
+zh 请先关闭游戏。
+
+= This editor contains program code for a Ren'Py game, and this is a Unity game.
+ar يحتوي هذا المحرر على شيفرة برمجية للعبة Ren'Py، وهذه لعبة Unity.
+de Dieser Editor enthält Programmcode für ein Ren'Py-Spiel, und das hier ist ein Unity-Spiel.
+es Este editor contiene código para un juego de Ren'Py, y este es un juego de Unity.
+fr Cet éditeur contient du code pour un jeu Ren'Py, et ceci est un jeu Unity.
+id Editor ini berisi kode program untuk game Ren'Py, sedangkan ini game Unity.
+pt Este editor contém código para um jogo Ren'Py, e este é um jogo Unity.
+ru Этот редактор содержит программный код для игры на Ren'Py, а это игра на Unity.
+zh 此编辑器包含用于 Ren'Py 游戏的程序代码，而这是 Unity 游戏。
+
+= This puts one small file into the game's folder and adds it to the game's list of files to load. Your saves are not changed, and you can take it out again.
+ar يضع هذا ملفًا صغيرًا واحدًا في مجلد اللعبة ويضيفه إلى قائمة الملفات التي تحمّلها اللعبة. لا تتغير ملفات الحفظ، ويمكنك إزالته لاحقًا.
+de Das legt eine kleine Datei in den Ordner des Spiels und trägt sie in die Liste der Dateien ein, die das Spiel lädt. Deine Spielstände werden nicht geändert, und du kannst sie wieder herausnehmen.
+es Esto pone un pequeño archivo en la carpeta del juego y lo añade a la lista de archivos que carga el juego. Tus partidas no cambian y puedes quitarlo después.
+fr Cela met un petit fichier dans le dossier du jeu et l'ajoute à la liste des fichiers que le jeu charge. Vos sauvegardes ne changent pas, et vous pouvez le retirer.
+id Ini menaruh satu file kecil di folder game dan menambahkannya ke daftar file yang dimuat game. Simpanan Anda tidak diubah, dan file itu bisa dikeluarkan lagi.
+pt Isto põe um pequeno arquivo na pasta do jogo e o adiciona à lista de arquivos que o jogo carrega. Seus saves não mudam, e você pode tirá-lo depois.
+ru Один маленький файл кладётся в папку игры и добавляется в список файлов, которые она загружает. Сохранения не меняются, и файл можно убрать.
+zh 这会在游戏文件夹中放入一个小文件，并把它加入游戏要加载的文件列表。你的存档不会改变，也可以随时移除。
+
+= If you do not see the button, press Alt and Enter in the game to leave full screen.
+ar إذا لم ترَ الزر، فاضغط Alt وEnter داخل اللعبة للخروج من ملء الشاشة.
+de Wenn du den Knopf nicht siehst, drücke im Spiel Alt und Enter, um das Vollbild zu verlassen.
+es Si no ves el botón, pulsa Alt y Enter en el juego para salir de la pantalla completa.
+fr Si vous ne voyez pas le bouton, appuyez sur Alt et Entrée dans le jeu pour quitter le plein écran.
+id Jika tombolnya tidak terlihat, tekan Alt dan Enter di dalam game untuk keluar dari layar penuh.
+pt Se você não vir o botão, aperte Alt e Enter no jogo para sair da tela cheia.
+ru Если кнопки не видно, нажмите в игре Alt и Enter, чтобы выйти из полноэкранного режима.
+zh 如果看不到按钮，请在游戏中按 Alt 和 Enter 退出全屏。
+
+= This game uses the automatic basic editor. You can search for any value, change it, lock it and undo it. Values you save stay on the page "My values".
+ar تستخدم هذه اللعبة المحرر الأساسي التلقائي. يمكنك البحث عن أي قيمة وتغييرها وقفلها والتراجع عنها. القيم التي تحفظها تبقى في صفحة "قيمي".
+de Dieses Spiel benutzt den automatischen Basis-Editor. Du kannst jeden Wert suchen, ändern, sperren und rückgängig machen. Gespeicherte Werte bleiben auf der Seite "Meine Werte".
+es Este juego usa el editor básico automático. Puedes buscar cualquier valor, cambiarlo, bloquearlo y deshacerlo. Los valores que guardes se quedan en la página "Mis valores".
+fr Ce jeu utilise l'éditeur de base automatique. Vous pouvez chercher n'importe quelle valeur, la changer, la verrouiller et annuler. Les valeurs enregistrées restent sur la page "Mes valeurs".
+id Game ini memakai editor dasar otomatis. Anda bisa mencari nilai apa pun, mengubahnya, menguncinya, dan membatalkannya. Nilai yang Anda simpan ada di halaman "Nilai saya".
+pt Este jogo usa o editor básico automático. Você pode procurar qualquer valor, mudar, travar e desfazer. Os valores que você salva ficam na página "Meus valores".
+ru Эта игра использует автоматический базовый редактор. Любое значение можно найти, изменить, закрепить и вернуть назад. Сохранённые значения остаются на странице "Мои значения".
+zh 这个游戏使用自动的基本编辑器。你可以搜索任何数值，更改、锁定和撤销。你保存的数值会留在“我的数值”页面。
+
+= Some Unity games keep a part of their progress in the settings of Windows instead of in files. That part is not in a backup.
+ar تحتفظ بعض ألعاب Unity بجزء من تقدمك في إعدادات Windows بدلًا من الملفات. هذا الجزء غير موجود في النسخة الاحتياطية.
+de Manche Unity-Spiele behalten einen Teil des Fortschritts in den Einstellungen von Windows statt in Dateien. Dieser Teil ist nicht in einer Sicherung.
+es Algunos juegos de Unity guardan parte del progreso en los ajustes de Windows en lugar de en archivos. Esa parte no está en la copia.
+fr Certains jeux Unity gardent une partie de la progression dans les réglages de Windows au lieu de fichiers. Cette partie n'est pas dans une copie.
+id Beberapa game Unity menyimpan sebagian kemajuan di pengaturan Windows, bukan di file. Bagian itu tidak ada di dalam cadangan.
+pt Alguns jogos Unity guardam parte do progresso nas configurações do Windows em vez de em arquivos. Essa parte não está no backup.
+ru Некоторые игры на Unity хранят часть прогресса в настройках Windows, а не в файлах. Этой части в резервной копии нет.
+zh 有些 Unity 游戏把部分进度保存在 Windows 设置中，而不是文件里。这部分不在备份中。
+
+= Backed up: %s files.
+ar تم النسخ الاحتياطي: %s من الملفات.
+de Gesichert: %s Dateien.
+es Copia hecha: %s archivos.
+fr Copie faite : %s fichiers.
+id Dicadangkan: %s file.
+pt Backup feito: %s arquivos.
+ru Скопировано файлов: %s.
+zh 已备份：%s 个文件。
+
+= %s stays at %s until you unlock it or close the game
+ar يبقى %s على %s حتى تلغي القفل أو تغلق اللعبة
+de %s bleibt bei %s, bis du es entsperrst oder das Spiel schließt
+es %s se queda en %s hasta que lo desbloquees o cierres el juego
+fr %s reste à %s jusqu'à ce que vous le déverrouilliez ou fermiez le jeu
+id %s tetap %s sampai Anda membuka kuncinya atau menutup game
+pt %s fica em %s até você destravar ou fechar o jogo
+ru %s остаётся на %s, пока вы не снимете закрепление или не закроете игру
+zh %s 保持为 %s，直到你解锁或关闭游戏
+
+= The game cannot hold a number of this size.
+ar لا تستطيع اللعبة استيعاب رقم بهذا الحجم.
+de Eine so große Zahl kann das Spiel nicht speichern.
+es El juego no puede guardar un número de este tamaño.
+fr Le jeu ne peut pas contenir un nombre de cette taille.
+id Game tidak bisa menampung angka sebesar ini.
+pt O jogo não consegue guardar um número deste tamanho.
+ru Игра не может хранить число такого размера.
+zh 游戏无法保存这么大的数字。

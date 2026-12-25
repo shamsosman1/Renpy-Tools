@@ -58,7 +58,7 @@ def read(message):
 def written(ask):
     """The text of the issue or comment. Four spaces make GitHub show the notes as they are."""
     notes = "\n".join("    " + i for i in ask["notes"].split("\n")) if ask["notes"] else "No notes."
-    about = "**A tool for all games**" if ask["kind"] == "tool" else "**%s** `%s`, version %s, Ren'Py %s" % (ask["game"], ask["package"], ask["version"] or "?", ask["renpy"] or "?")
+    about = "**A tool for all games**" if ask["kind"] == "tool" else "**%s** `%s`, version %s, %s" % (ask["game"], ask["package"], ask["version"] or "?", ask["renpy"] if ask["renpy"].startswith("Unity") else "Ren'Py " + (ask["renpy"] or "?"))
     return "<!-- request %s %s -->\n%s\n\n%s\n\nSent with Renpy Tools %s.\n" % (ask["package"], ask["id"], about, notes, ask["app"] or "?")
 
 

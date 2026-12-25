@@ -15,12 +15,18 @@ namespace RenpyTools
         const string Editor = "zz_renpytools_editor.rpy";
         /// <summary>The highest version of the file format that this app understands.</summary>
         const int Format = 1;
+        public const string NoAccess = "Windows does not let this app write into the game's folder. Move the game to a folder of your own, such as Documents.";
 
         // The connector ------------------------------------------------------------------
 
         /// <summary>Adds the connector, and the official editor when there is one. Also updates both.</summary>
         public static void AddTo(Game game)
         {
+            if (game.IsUnity)
+            {
+                UnityGames.AddTo(game);
+                return;
+            }
             Put(game, Link, App.Asset(Link));
             Put(game, Tools, App.Asset(Tools));
             Dictionary<string, object> official = Official(game), now = Now(game);
@@ -32,6 +38,7 @@ namespace RenpyTools
         /// <summary>True when this app brings a newer connector or official editor than the game has.</summary>
         public static bool Outdated(Game game)
         {
+            if (game.IsUnity) return UnityGames.Outdated(game);
             if (!Same(game, Link) || !Same(game, Tools) || Voices.Outdated(game)) return true;
             Dictionary<string, object> official = Official(game), now = Now(game);
             return official != null && now.Yes("official") && now.Number("version") < official.Number("version");
@@ -39,6 +46,12 @@ namespace RenpyTools
 
         public static void RemoveFrom(Game game)
         {
+            if (game.IsUnity)
+            {
+                UnityGames.RemoveFrom(game);
+                game.Forget();
+                return;
+            }
             foreach (string name in new[] { Link, Tools, Editor }) Remove(game, name);
             Voices.TurnOff(game);
             string folder = game.InGame(Folder);
@@ -65,7 +78,7 @@ namespace RenpyTools
             }
             catch (UnauthorizedAccessException)
             {
-                throw new Exception("Windows does not let this app write into the game's folder. Move the game to a folder of your own, such as Documents.");
+                throw new Exception(NoAccess);
             }
         }
 
@@ -218,6 +231,7 @@ namespace RenpyTools
             string name = editor.Text("name");
             if (editor.ContainsKey("code"))
             {
+                if (game.IsUnity) throw new Exception("This editor contains program code for a Ren'Py game, and this is a Unity game.");
                 if (Saves.Files(game).Count > 0) Saves.BackUp(game, " (before " + string.Concat(name.Where(i => char.IsLetterOrDigit(i) || " .-_".Contains(i))) + ")");
                 Put(game, Editor, Encoding.UTF8.GetBytes(editor.Text("code")));
                 game.Keep("editor", new Dictionary<string, object> { { "name", name }, { "version", 0 }, { "official", false } });

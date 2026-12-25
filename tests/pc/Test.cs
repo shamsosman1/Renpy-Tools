@@ -191,7 +191,7 @@ namespace RenpyTools
             File.SetLastWriteTime(Path.Combine(near, "1-2-LT1.save"), then);
             File.WriteAllText(Path.Combine(near, "persistent"), "p");
             string backup = Saves.BackUp(game, "");
-            Check("a backup holds the saves", string.Join(" ", Saves.In(backup)) == "1-1-LT1.save 1-2-LT1.save");
+            Check("a backup holds the saves", string.Join(" ", Saves.In(game, backup)) == "1-1-LT1.save 1-2-LT1.save");
             using (ZipArchive zip = ZipFile.OpenRead(backup))
             using (var read = new StreamReader(zip.GetEntry("1-2-LT1.save").Open())) Check("and the newer of two", read.ReadToEnd() == "newer");
             File.WriteAllText(Path.Combine(own, "1-1-LT1.save"), "later");
@@ -200,13 +200,53 @@ namespace RenpyTools
             Saves.Restore(game, backup, new List<string> { "1-1-LT1.save" });
             Check("restored in both places, with its time", new[] { near, own }.All(i => File.ReadAllText(Path.Combine(i, "1-1-LT1.save")) == "first" && File.GetLastWriteTime(Path.Combine(i, "1-1-LT1.save")) == then));
             Check("other saves stay, and nothing half-done is left", File.ReadAllText(Path.Combine(own, "1-3-LT1.save")) == "stays" && !Directory.GetFiles(folder, "*.tmp", SearchOption.AllDirectories).Any());
-            Check("the replaced saves were backed up", Saves.Backups(game).Count == 2 && Saves.In(Saves.Backups(game)[0]).Contains("1-3-LT1.save"));
+            Check("the replaced saves were backed up", Saves.Backups(game).Count == 2 && Saves.In(game, Saves.Backups(game)[0]).Contains("1-3-LT1.save"));
             File.WriteAllText(Path.Combine(home, "no.zip"), "x");
             Check("a wrong backup file is refused", Fails(() => Saves.Add(game, Path.Combine(home, "no.zip"))) == "There are no saves in this file.");
             Check("names of saves", Saves.Title("1-6-LT1.save") == "Page 1, slot 6" && Saves.Title("_reload-1-LT1.save") == "Where the game was closed (1)");
 
             Editors.RemoveFrom(game);
             Check("removed without a trace", !Directory.Exists(game.InGame("renpytools")) && !game.Listed && File.Exists(Path.Combine(own, "1-1-LT1.save")));
+
+            // A Unity game
+            string unity = Path.Combine(home, "Dragons"), data = Path.Combine(unity, "Dragon_Data"), kept = Path.Combine(unity, "own");
+            foreach (string name in new[] { "Managed", "Plugins" }) Directory.CreateDirectory(Path.Combine(data, name));
+            foreach (string name in new[] { "Dragon.exe", "UnityCrashHandler64.exe", "Dragon_Data\\globalgamemanagers", "Dragon_Data\\Managed\\Assembly-CSharp.dll" }) File.WriteAllText(Path.Combine(unity, name), "");
+            string names = Path.Combine(data, "ScriptingAssemblies.json"), starts = Path.Combine(data, "RuntimeInitializeOnLoads.json");
+            string named = "{\"names\":[\"A.dll\",\"B.dll\"],\"types\":[2,16]}", started = "{\"root\":[{\"assemblyName\":\"A\",\"loadTypes\":[1]}]}\r\n";
+            Check("a Unity game that is too old", !Game.IsGame(unity) && UnityGames.Problem(Path.Combine(unity, "Dragon.exe")).Contains("too old"));
+            File.WriteAllText(names, named);
+            File.WriteAllText(starts, started);
+            Game dragon = Game.At(unity);
+            Check("a Unity game is found", Game.IsGame(unity) && dragon.IsUnity && !game.IsUnity && dragon.Id == "dragon" && !dragon.Added && dragon.Exe32 == null);
+            foreach (string online in new[] { "EasyAntiCheat", "Dragon_Data\\Managed\\Photon3Unity3D.dll", "GameAssembly.dll" })
+            {
+                File.WriteAllText(Path.Combine(unity, online), "");
+                Check("left alone with " + Path.GetFileName(online), !Game.IsGame(unity) && Fails(() => Editors.AddTo(dragon)).Contains(online == "GameAssembly.dll" ? "IL2CPP" : "online"));
+                File.Delete(Path.Combine(unity, online));
+            }
+            for (int i = 0; i < 2; i++) Editors.AddTo(dragon);
+            Dictionary<string, object> listed = Json.Parse(File.ReadAllText(names));
+            Check("it loads our part once, as the last one", dragon.Added && !Editors.Outdated(dragon) && string.Join(" ", listed.List("names")) == "A.dll B.dll RenpyToolsUnity.dll" && string.Join(" ", listed.List("types")) == "2 16 16");
+            Check("and starts it", string.Join(" ", Json.Parse(File.ReadAllText(starts)).List("root").Select(i => (i as Dictionary<string, object>).Text("assemblyName"))) == "A RenpyToolsUnity");
+            File.WriteAllText(names, named);
+            Check("an update of the game is noticed", dragon.Added && Editors.Outdated(dragon));
+            Editors.AddTo(dragon);
+            Check("no editor with Ren'Py code", Fails(() => Editors.Use(dragon, Editors.Parse(Bytes("{'renpytools':1,'name':'E','package':'a.b','code':'x'}")))).Contains("Unity"));
+            Directory.CreateDirectory(Path.Combine(kept, "slot 1"));
+            foreach (string name in new[] { "slot 1\\save.dat", "options", "Player.log" }) File.WriteAllText(Path.Combine(kept, name), "first");
+            dragon.Keep("saves", kept);
+            backup = Saves.BackUp(dragon, "");
+            Check("a backup with folders, without logs", string.Join("|", Saves.In(dragon, backup)) == "options|slot 1/save.dat");
+            Directory.Delete(Path.Combine(kept, "slot 1"), true);
+            Thread.Sleep(1100);
+            Saves.Restore(dragon, backup, Saves.In(dragon, backup));
+            Check("and restored", File.ReadAllText(Path.Combine(kept, "slot 1\\save.dat")) == "first");
+            string bad1 = Path.Combine(home, "bad.zip");
+            using (ZipArchive zip = ZipFile.Open(bad1, ZipArchiveMode.Create)) foreach (string name in new[] { "../out.txt", "a/../../out.txt", "/out.txt", "C:/out.txt", "a\\out.txt" }) zip.CreateEntry(name);
+            Check("a backup cannot lead out of the folder", Saves.In(dragon, bad1).Count == 0 && Fails(() => Saves.Add(dragon, bad1)) != "");
+            Editors.RemoveFrom(dragon);
+            Check("taken out, the lists are as before", !dragon.Added && File.ReadAllText(names) == named && File.ReadAllText(starts) == started && Directory.GetFiles(Path.Combine(data, "Managed")).Length == 1);
             Console.WriteLine(bad == 0 ? "all good" : bad + " FAILED");
             return bad;
         }

@@ -13,7 +13,7 @@ using System.Threading;
 
 namespace RenpyTools
 {
-    /// <summary>A Ren'Py game on this computer, what the app keeps for it, and what its connector last said. Used from several threads.</summary>
+    /// <summary>A Ren'Py or Unity game on this computer, what the app keeps for it, and what its connector last said. Used from several threads.</summary>
     sealed class Game
     {
         static readonly Dictionary<string, Game> known = new Dictionary<string, Game>(StringComparer.OrdinalIgnoreCase);
@@ -54,10 +54,11 @@ namespace RenpyTools
 
         public static bool IsGame(string folder)
         {
-            return Directory.Exists(Path.Combine(folder, "game")) && Directory.Exists(Path.Combine(folder, "renpy")) && ExeOf(folder) != null;
+            string exe = ExeOf(folder);
+            return exe != null && (UnityGames.Is(exe) ? UnityGames.Problem(exe) == null : Directory.Exists(Path.Combine(folder, "game")) && Directory.Exists(Path.Combine(folder, "renpy")));
         }
 
-        /// <summary>Ren'Py puts a script with the same name next to each game's program.</summary>
+        /// <summary>Ren'Py puts a script with the same name next to each game's program, and Unity a folder.</summary>
         static string ExeOf(string folder)
         {
             return ExesOf(folder).OrderBy(i => Narrow(i) == Environment.Is64BitOperatingSystem).FirstOrDefault();
@@ -65,7 +66,7 @@ namespace RenpyTools
 
         static IEnumerable<string> ExesOf(string folder)
         {
-            return Directory.GetFiles(folder, "*.exe").Where(i => File.Exists(Regex.Replace(i, @"(-32)?\.exe$", ".py", RegexOptions.IgnoreCase)));
+            return Directory.GetFiles(folder, "*.exe").Where(i => File.Exists(Regex.Replace(i, @"(-32)?\.exe$", ".py", RegexOptions.IgnoreCase)) || UnityGames.Is(i));
         }
 
         /// <summary>Some games bring a second program, for Windows with 32 bits.</summary>
@@ -120,6 +121,11 @@ namespace RenpyTools
             get { return Directory.Exists(Folder) ? ExeOf(Folder) : null; }
         }
 
+        public bool IsUnity
+        {
+            get { return Exe != null && UnityGames.Is(Exe); }
+        }
+
         /// <summary>The 32-bit program of a game that has both, or null.</summary>
         public string Exe32
         {
@@ -153,7 +159,7 @@ namespace RenpyTools
 
         public bool Added
         {
-            get { return File.Exists(InGame(Editors.Folder + Editors.Link)); }
+            get { return IsUnity ? UnityGames.Added(Exe) : File.Exists(InGame(Editors.Folder + Editors.Link)); }
         }
 
         /// <summary>Whether the user or a connector told us about it, not just because it lies next to another game.</summary>
@@ -281,7 +287,7 @@ namespace RenpyTools
                         if (report.Text(key) == "" || report.Text(key) == kept.Text(key)) continue;
                         kept[key] = report.Text(key);
                     }
-                    App.Log(Name + " connected: Ren'Py " + report.Text("renpy") + ", game " + report.Text("game"));
+                    App.Log(Name + " connected: " + (IsUnity ? "" : "Ren'Py ") + report.Text("renpy") + ", game " + report.Text("game"));
                 }
                 if (report.Get("mine") is Dictionary<string, object>)
                 {
@@ -333,7 +339,7 @@ namespace RenpyTools
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr process, int kind, StringBuilder name, ref int size);
 
         /// <summary>The program of this game that is open now, no matter who started it, or 0.</summary>
-        int Open()
+        public int Open()
         {
             string start = Folder + "\\";
             foreach (string exe in ExesOf(Folder))
