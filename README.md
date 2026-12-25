@@ -1,6 +1,6 @@
 # Renpy Tools
 
-An app for Android and Windows that edits Ren'Py games while you play them. A green **EDIT** button floats over the game. Tap it to change money, stats, items and more. Changes work at once, without a restart.
+An app for Android and Windows that edits Ren'Py games while you play them. A green **EDIT** button floats over the game. Tap it to change money, stats, items and more. Changes work at once, without a restart. On Windows it also works in many games made with Unity.
 
 This is an early version. On Android it was tested on one phone (Samsung, Android 17) with four games. Pairing was tested on that phone, and on virtual phones with Android 12 and 17. On Windows it was tested on one computer (Windows 11) with nine games, made with Ren'Py 7.4 to 8.6.
 
@@ -8,6 +8,7 @@ This is an early version. On Android it was tested on one phone (Samsung, Androi
 
 - **Finds your Ren'Py games** and adds a small connector file to the ones you choose. It can take that file out again.
 - **Works in every game, with an automatic basic editor.** Search for a name such as `money`, or for the number you see on the screen. Change it, lock it, undo it, or save it for next time.
+- **Unity games, on Windows** (new, a first step): search, change, lock and undo values, keep them for next time, and back up your saves. It was tested with two games, made with Unity 2022.3 and 6.3. Many Unity games are built in another way (IL2CPP), which does not work yet: the app says so when you choose one. Online games are refused, because changed values are unfair there and can get you banned.
 - **Special editors for nine games:** Summertime Saga (21.0.0-wip.8648), Witch Trainer Silver (1.50.0), The Headmaster (0.17.3.7), Midnight Shifts with Femboy (the Android demo and the PC version), and for the PC versions of Harem Hotel (0.19.1), Lust Hunter (0.132.2), Indecent Wife Hana (0.6.32), NTR'd By Clumsiness (1.0.0) and ProjectERP (0.21.0, only the practice against the computer).
 - **Outfits without the stats:** in Witch Trainer Silver, Harem Hotel and Lust Hunter, change what a character wears. No level or value changes, so nothing else in the story unlocks.
 - **Tools for every game,** in the panel over the game:
@@ -48,14 +49,15 @@ You need Wi-Fi and the pairing only to add a game. After that the game can updat
 You need Windows 10 or 11. The app is one small file. There is nothing to install. Keep it in a folder of your own, such as your desktop, so that it can update itself there.
 
 1. Download the newest `.exe` from [Releases](https://github.com/shamsosman1/Renpy-Tools/releases) and open it. The one with `32bit` in its name is only for a Windows with 32 bits. The normal one can also play the 32-bit version of a game. Windows may say that it does not know the program, because it has no paid certificate. Then click **More info** and **Run anyway**.
-2. Click **Choose a game** and pick the game's own `.exe`. Other Ren'Py games in the same place then show up by themselves.
+2. Click **Choose a game** and pick the game's own `.exe`. Other games in the same place then show up by themselves.
 3. Click the game, then **Add**, then **Play**.
-4. Load a save and click the green button. If you do not see it, press **F** in the game to leave full screen.
+4. Load a save and click the green button. If you do not see it, press **F** in the game to leave full screen. In a Unity game that is **Alt+Enter**, and if the game holds on to the mouse, open its menu first.
 
 To remove the app, first take it out of your games with the button on each game's page. Then delete the file, and the folder `%APPDATA%\RenpyTools`, which holds your settings and the backups of your saves.
 
 ## Good to know
 
+- **In a Unity game, save before you change something.** A wrong value can make the game close, for example when you lock a clock that the game needs. It starts normally again, because changes are only in memory until you save.
 - **Save your game before you change story values.** Money is harmless. Skipping story steps can leave a game stuck.
 - **Your saves and values never leave your phone or PC**, unless you share a file yourself. When you open the app, it looks on this page for updates, which sends nothing about you or your games. It downloads an update or the voices, and sends a request, only when you tap a button for it. Moving saves goes straight from one of your devices to the other.
 - **A request is public.** It holds the name and version of the game, your notes, and a code that is the same only for your device and this request, so that nobody can send the same one again and again. No name, no account and no save. It travels through [ntfy.sh](https://ntfy.sh), a free message service, and shows up under [Issues](https://github.com/shamsosman1/Renpy-Tools/issues) within a few hours.
@@ -80,6 +82,7 @@ Do you use an AI assistant? Give it [the Ren'Py guide for AI assistants](AI-GUID
 | `app/src/main/assets/zz_renpytools_link.rpy` | The connector that goes into a game. It holds the automatic editor. |
 | `app/src/main/assets/zz_renpytools_tools.rpy` | The tools for every game. |
 | `app/src/main/assets/zz_voices.rpy` | The voices. On a phone the app makes the speech. On a PC this file does it alone, with the engine and voices that the app downloads. |
+| `unity/Connector.cs` | The same for Unity games. `build.cmd` builds it into the Windows app. |
 | `app/src/main/assets/languages.txt` | The app's texts in all languages. Corrections are welcome: change a line and send it. |
 | `tools/` | Makes the list of official editors and the download with the voices, checks the translations, and turns requests for editors into issues. |
 | `editors/` | The official editors, and [how to make your own](editors/README.md). |
@@ -87,6 +90,7 @@ Do you use an AI assistant? Give it [the Ren'Py guide for AI assistants](AI-GUID
 | `test-app/` | The small app this began with: a good example to start from. |
 | `tests/connector/` | Runs the connector and the tools in the engine of any Ren'Py game on a PC. |
 | `tests/pc/` | Checks the Windows app without its windows. |
+| `tests/unity/` | Checks the part for Unity games, without Unity and without a game. |
 | `tests/share/` | Moves files between the phone's code and the Windows app's code. |
 
 The connector asks the app for work: on Android through a content provider, on Windows through a named pipe that only your own programs can open. So nothing goes over the network, and a game needs no internet permission for it. It works with Ren'Py 7 and 8. It adds nothing to your saves, so they still open after you remove it.

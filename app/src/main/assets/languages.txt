@@ -7522,3 +7522,23 @@ id Game tidak bisa menampung angka sebesar ini.
 pt O jogo não consegue guardar um número deste tamanho.
 ru Игра не может хранить число такого размера.
 zh 游戏无法保存这么大的数字。
+
+= If the game holds on to the mouse, open the game's menu first.
+ar إذا كانت اللعبة تتحكم بالفأرة، فافتح قائمة اللعبة أولًا.
+de Wenn das Spiel die Maus festhält, öffne zuerst das Menü des Spiels.
+es Si el juego retiene el ratón, abre primero el menú del juego.
+fr Si le jeu garde la souris pour lui, ouvrez d'abord le menu du jeu.
+id Jika game menahan mouse, buka menu game dulu.
+pt Se o jogo prender o mouse, abra primeiro o menu do jogo.
+ru Если игра удерживает мышь, сначала откройте меню игры.
+zh 如果游戏占用了鼠标，请先打开游戏菜单。
+
+= Save in the game before you change something. A wrong value can make a Unity game close.
+ar احفظ في اللعبة قبل أن تغيّر شيئًا. قد تؤدي قيمة خاطئة إلى إغلاق لعبة Unity.
+de Speichere im Spiel, bevor du etwas änderst. Ein falscher Wert kann ein Unity-Spiel beenden.
+es Guarda en el juego antes de cambiar algo. Un valor incorrecto puede cerrar un juego de Unity.
+fr Sauvegardez dans le jeu avant de changer quelque chose. Une mauvaise valeur peut fermer un jeu Unity.
+id Simpan di dalam game sebelum mengubah sesuatu. Nilai yang salah bisa membuat game Unity tertutup.
+pt Salve no jogo antes de mudar algo. Um valor errado pode fechar um jogo Unity.
+ru Сохранитесь в игре, прежде чем что-то менять. Неверное значение может закрыть игру на Unity.
+zh 更改之前请先在游戏中存档。错误的数值可能会让 Unity 游戏关闭。

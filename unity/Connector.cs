@@ -789,7 +789,25 @@ namespace RenpyTools
             Type type = field.FieldType;
             if (field.IsLiteral || type.IsPointer || typeof(Delegate).IsAssignableFrom(type) || type.IsEnum || typeof(MemberInfo).IsAssignableFrom(type)) return false;
             if (Unity.Object.IsAssignableFrom(type)) return false;  // it is found by itself
+            if (Shared(type)) return false;
             return !(field.IsInitOnly && (type.IsPrimitive || type == typeof(string)));
+        }
+
+        static readonly Dictionary<Type, bool> shared = new Dictionary<Type, bool>();
+
+        /// <summary>
+        /// Work that Unity gives to several processor cores, and memory outside of .NET. A changed number
+        /// in there does not fit the others any more, and Unity then ends the game at once.
+        /// </summary>
+        static bool Shared(Type type)
+        {
+            bool yes;
+            if (!type.IsValueType || type.IsPrimitive) return false;
+            if (shared.TryGetValue(type, out yes)) return yes;
+            foreach (Type one in type.GetInterfaces()) yes |= one.Namespace == "Unity.Jobs" || one.Namespace == "UnityEngine.Jobs";
+            foreach (FieldInfo field in type.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
+                yes |= field.FieldType.IsPointer || (field.FieldType.Namespace ?? "").StartsWith("Unity.Collections", StringComparison.Ordinal);
+            return shared[type] = yes;
         }
 
         /// <summary>What a value holds, when it is worth looking inside.</summary>

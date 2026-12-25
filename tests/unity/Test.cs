@@ -39,8 +39,13 @@ namespace UnityEngine
     }
 }
 
+namespace Unity.Jobs { public interface IJob { } }
+namespace Unity.Collections { public struct NativeArray { public int length; } }
+
 namespace TheGame
 {
+    public struct Physics : Unity.Jobs.IJob { public int step; }
+    public struct Cloth { public Unity.Collections.NativeArray points; public int step; }
     public struct Stats { public int strength; public float luck; }
     public class Item { public string title; public int count; public Item next; }
     public class Player : UnityEngine.MonoBehaviour
@@ -56,6 +61,8 @@ namespace TheGame
         public Stats stats = new Stats { strength = 31, luck = 0.5f };
         public Dictionary<string, int> items = new Dictionary<string, int> { { "apple", 41 }, { "pear", 42 } };
         public List<Stats> teams = new List<Stats> { new Stats { strength = 1 }, new Stats { strength = 2 } };
+        public Physics physics = new Physics { step = 811 };
+        public Cloth cloth = new Cloth { step = 812 };
         public Item bag = new Item { title = "Sword", count = 3 };
         public Player friend;
         public Player() { bag.next = bag; Speed = 2.5; }
@@ -179,6 +186,7 @@ namespace TheGame
             Check("a value of a class", Find("900", "TheGame.Bank.money") != null && Find("901", "TheGame.Bank.most") == null && Find("902", "TheGame.Bank.fixedOne") == null);
             Check("a data file", Find("77", "TheGame.Shop.price") != null);
             Check("no class is woken up", Find("903", "TheGame.Careful.secret") == null && !Sleeper.awake);
+            Check("nothing that several cores work on", Find("811", "Nothing found") != null && Find("812", "Nothing found") != null);
             Check("text, and things that hold themselves", (string)Find("sword", "TheGame.Player.bag.title")["value"] == "Sword");
 
             Type(Find("strength", "TheGame.Player.stats.strength  (Hero)"), "50");

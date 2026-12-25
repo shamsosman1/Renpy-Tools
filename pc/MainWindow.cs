@@ -422,6 +422,11 @@ namespace RenpyTools
             if (game.Exe32 != null) Button("Play the 32-bit version", false, () => Play(game, true));
             Text("Load a save, then tap the green EDIT button that floats over the game.");
             Text(game.IsUnity ? "If you do not see the button, press Alt and Enter in the game to leave full screen." : "If you do not see the button, press F in the game to leave full screen.");
+            if (game.IsUnity)
+            {
+                Text("If the game holds on to the mouse, open the game's menu first.");
+                Text("Save in the game before you change something. A wrong value can make a Unity game close.");
+            }
             if (Editors.Outdated(game))
             {
                 Text("This app brings a newer version of what is in the game.", Ui.Warn);

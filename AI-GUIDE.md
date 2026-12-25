@@ -23,7 +23,7 @@ This page holds what an AI assistant needs to make anything that was made in thi
 | [13](#13-testing) | Testing without disturbing the person |
 | [14](#14-building-and-publishing) | Building and publishing |
 | [15](#15-problem-cause-fix) | Problem, cause, fix |
-| [16](#16-not-made-yet) | Not made yet: translator, Unity |
+| [16](#16-unity-and-what-is-not-made-yet) | Unity games, and what is not made yet |
 | [17](#17-before-you-say-it-is-done) | Checklist before you say it is done |
 
 ---
@@ -69,7 +69,7 @@ Many people who ask for this are not programmers. Do the work for them, use plai
 | Dialogue read aloud | `zz_voices.rpy` | [9](#9-voices) |
 | Something in the phone app or the PC app | Java or C# | 6, 10 or 11, 14 |
 | Their own app | Rename it first: see [Make your own tool, part 3](MAKE-YOUR-OWN-TOOL.md#3-your-own-version-of-the-app) | 10, 11, 14 |
-| Another engine, such as Unity | Not made yet | [16](#16-not-made-yet) |
+| A Unity game on Windows | The basic editor works in Mono games. An editor is a list of values | [16](#16-unity-and-what-is-not-made-yet) |
 
 **How the parts belong together**
 
@@ -655,7 +655,7 @@ An error in an action is shown as the note. So `raise Exception("Finish the curr
 | **Reading** | Ren'Py's own accessibility settings, and one added line in the styles of the text box, taken out again later | Depends on the version |
 | **Speed** | No transitions, 30 pictures a second, `less_updates`, a smaller picture cache. The old values are kept in `persistent` | - |
 | **Picture** | Draws the scene once more without the screens for dialogue and buttons, and takes that as a screenshot | - |
-| **Translate** | The page is ready, the translator is not | See [part 16](#16-not-made-yet) |
+| **Translate** | The page is ready, the translator is not | See [part 16](#16-unity-and-what-is-not-made-yet) |
 
 Rules for a new tool: it works in both Python versions, does its work in pieces, can be switched off without a trace, and shows a sentence instead of crashing when the game is different.
 
@@ -1004,14 +1004,32 @@ The voices are in a release of their own, `voices-1`, marked as a prerelease. So
 
 ---
 
-## 16. Not made yet
+## 16. Unity, and what is not made yet
+
+### 16.1 Unity games on Windows
+
+`unity/Connector.cs` is the connector for Unity games, and `pc/Unity.cs` puts it into a game. It speaks the same JSON through the same pipe as the Ren'Py one ([6](#6-the-connector)), so the button, the panel and the languages are shared.
+
+- **Two kinds of games.** `<Game>_Data/Managed/Assembly-CSharp.dll` means Mono: this works. `GameAssembly.dll` next to the game means IL2CPP: it does not work yet, see below.
+- **The way in needs no mod loader.** `<Game>_Data` has two lists as JSON. `ScriptingAssemblies.json` names the code files (`names`, and in `types` a 16 for each one of the game). `RuntimeInitializeOnLoads.json` names static methods to start (`loadTypes` 1 is before the first scene). Our DLL goes into `Managed`, with one entry at the end of each list. Removing the entries leaves the lists byte for byte as they were. An update of the game brings new lists: the app notices, and offers to add it again. Games from before about 2020 do not have these lists.
+- **One DLL for all versions.** It uses only `mscorlib` and reaches Unity by reflection. Games come with cut-down libraries, so no LINQ, no `HashSet`, no `Regex`.
+- **The main thread:** `SynchronizationContext.Current` in the start method is Unity's. A callback that posts itself again runs once in every picture. `Application.runInBackground` must be true, or the game stops while the panel is in front.
+- **The pipe** is opened with `CreateFileW` from `kernel32`, on a thread of its own. Unity's `NamedPipeClientStream` does not work in all versions.
+- **Where values are:** static fields of the game's own classes, and live scripts and data files from `Resources.FindObjectsOfTypeAll`, without prefabs (`gameObject.scene.IsValid()`). From there through fields, lists, dictionaries and structs. A class with a static constructor is left alone, because reading it would start it.
+- **Paths:** `["static", "Namespace.Class", "field", ...]`, or `["object", "Namespace.Class", "Name of the thing", 0, "field", ...]`, where the number says which one of that name. An editor file ([7.1](#71-a-list-of-values)) with such paths works.
+- **Writing:** a struct is a copy, so it goes back into its owner afterwards. When a private field `_gold` has a property `Gold`, the property is set, so that the screen of the game notices.
+- **A crash to know:** Unity's jobs with Burst end the whole game on an error. Locking the clock of a physics library did that ("Time difference is zero, cannot interpolate"). Structs that are jobs or hold `NativeArray` are left out of the search, but other clocks can still do it. Tell people to save first.
+- **Saves** are in `Application.persistentDataPath`, with folders. Some games keep progress in the registry (`PlayerPrefs`) instead: that is not in a backup.
+- **Online games are refused:** EasyAntiCheat, BattlEye, Photon, Mirror, FishNet, Netcode. Keep it that way.
+- **Testing:** `tests\unity\run.cmd` plays the few parts of Unity that are needed. Before you start a copy of a real game, change the maker's name inside its `globalgamemanagers` (same length). Saves and settings are kept under that name, not under the one in `app.info`, so the copy would write into the person's real saves.
+
+### 16.2 Not made yet
 
 **A translator for the dialogue.** The page in the tools and the way for a line to the app are there (`line` in the report, `languages` in `about`). The plan: small OPUS-MT models (`Xenova/opus-mt-en-...`), about 110 MB per language, run by the ONNX Runtime that comes with the voices, on the device. The app has to show the text, because fonts of games lack many letters.
 
-**Unity.** Only researched, nothing built:
+**Unity games of the IL2CPP kind, and Unity on Android.** Only researched, nothing built:
 
-- `GameAssembly.dll` next to the game means IL2CPP. `<Game>_Data/Managed/Assembly-CSharp.dll` means Mono, which is much easier.
-- The way in on Windows is [BepInEx](https://github.com/BepInEx/BepInEx): version 5 for Mono, version 6 for IL2CPP. A small plugin would take the place of the connector and speak the same JSON through the same pipe. The panel would not need to change.
+- An IL2CPP game is machine code. The way in on Windows is [BepInEx](https://github.com/BepInEx/BepInEx) 6, which works out the names again. A small plugin would take the place of the connector.
 - Editing save files is not enough: in most games we looked at, they were packed or locked.
 - On Android, Unity does not read extra files from a folder. It would need a changed copy of the game, which cannot replace the original without removing it, and with it perhaps the saves.
 - UnityExplorer and RuntimeUnityEditor are GPL. Learn from them, but do not copy their code into this MIT project.
