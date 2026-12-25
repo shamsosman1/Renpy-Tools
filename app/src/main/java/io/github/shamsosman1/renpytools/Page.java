@@ -2,12 +2,14 @@ package io.github.shamsosman1.renpytools;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
 import android.widget.LinearLayout;
@@ -38,13 +40,23 @@ abstract class Page extends Activity {
     private static boolean failed;
     private static Page shown;
 
+    private String language;
+
     /** Fills the screen with title(), card(), text() and button(). */
     abstract void build();
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        Lang.load();
+        language = Lang.now();
+        super.attachBaseContext(Lang.wrap(base));
+    }
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         LinearLayout all = new LinearLayout(this);
+        all.setLayoutDirection(Lang.direction());
         all.setOrientation(LinearLayout.VERTICAL);
         ScrollView scroll = new ScrollView(this);
         list = new LinearLayout(this);
@@ -74,6 +86,10 @@ abstract class Page extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (!language.equals(Lang.now())) {
+            recreate();
+            return;
+        }
         shown = this;
         refresh();
     }
@@ -92,18 +108,23 @@ abstract class Page extends Activity {
     }
 
     private void showStatus() {
-        status.setText(said);
+        status.setText(Lang.t(said));
         status.setTextColor(working || failed ? Ui.WARN : Ui.LIGHT_GREEN);
         status.setVisibility(said.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     // Pieces -----------------------------------------------------------------------
 
-    void title(String text) {
+    void title(String text, View... beside) {
         TextView view = Ui.bold(Ui.text(this, text, 26, Ui.TEXT));
-        view.setPadding(0, 0, 0, Ui.dp(this, 8));
         if (android.os.Build.VERSION.SDK_INT >= 28) view.setAccessibilityHeading(true);
-        list.addView(view);
+        LinearLayout line = new LinearLayout(this);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        line.setBaselineAligned(false);
+        line.addView(view, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
+        for (View one : beside) line.addView(one);
+        line.setPadding(0, 0, 0, Ui.dp(this, 8));
+        list.addView(line);
     }
 
     /** What follows goes into a new card. */
@@ -188,8 +209,8 @@ abstract class Page extends Activity {
     }
 
     void ask(String title, String message, String yes, Runnable action) {
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle(title).setMessage(message)
-                .setPositiveButton(yes, (d, w) -> action.run()).setNegativeButton("Cancel", null).show();
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle(Lang.t(title)).setMessage(Lang.t(message))
+                .setPositiveButton(Lang.t(yes), (d, w) -> action.run()).setNegativeButton(Lang.t("Cancel"), null).show();
     }
 
     void go(Intent intent) {

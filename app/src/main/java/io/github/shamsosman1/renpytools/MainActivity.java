@@ -93,7 +93,7 @@ public final class MainActivity extends Page {
 
     @Override
     void build() {
-        title("Renpy Tools");
+        title("Renpy Tools", Ui.button(this, "⚙  Settings", Ui.KEY, () -> startActivity(new Intent(this, SettingsActivity.class))));
         setup();
 
         List<Game> games = Game.installed(this);
@@ -201,7 +201,7 @@ public final class MainActivity extends Page {
         line.addView(icon, new LinearLayout.LayoutParams(size, size));
         LinearLayout words = new LinearLayout(this);
         words.setOrientation(LinearLayout.VERTICAL);
-        words.setPadding(Ui.dp(this, 14), 0, 0, 0);
+        words.setPaddingRelative(Ui.dp(this, 14), 0, 0, 0);
         words.addView(Ui.bold(Ui.text(this, game.name, 18, Ui.TEXT)));
         words.addView(Ui.text(this, !game.added() ? "Not added yet" : Editors.outdated(game) ? "Needs an update: tap here" : "Ready", 14,
                 !game.added() ? Ui.DIM : Editors.outdated(game) ? Ui.WARN : Ui.LIGHT_GREEN));

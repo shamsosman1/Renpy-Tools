@@ -7,6 +7,11 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.InputFilter;
+import android.text.InputType;
+import android.view.Gravity;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -15,6 +20,7 @@ import java.io.File;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
+import java.util.Arrays;
 import java.util.List;
 
 /** Everything about one game: adding it, its editors, and its saves. */
@@ -22,6 +28,8 @@ public final class GameActivity extends Page {
 
     private static final int DIALOG = android.R.style.Theme_DeviceDefault_Dialog_Alert;
     private Game game;
+    /** Kept when sending fails, so that it does not have to be typed again. */
+    private String notes = "";
 
     static Intent of(Context context, Game game) {
         return new Intent(context, GameActivity.class).putExtra("game", game.id);
@@ -46,6 +54,7 @@ public final class GameActivity extends Page {
                 Editors.addTo(game);
                 return "Added. Close the game fully if it is open, then tap Play.";
             }));
+            request();
             saves();
             return;
         }
@@ -62,6 +71,7 @@ public final class GameActivity extends Page {
         }
 
         editors();
+        request();
         voices();
         saves();
 
@@ -106,6 +116,41 @@ public final class GameActivity extends Page {
         button("Share my values and presets", false, this::share);
     }
 
+    /** For a game without an official editor: asks for one, once per phone and game. */
+    private void request() {
+        if (Editors.official(game) != null) return;
+        card("Request an editor");
+        String day = Requests.sent(game);
+        if (day != null) {
+            text("You asked for an editor for this game on " + day + ". When there is one, \"Look for updates\" on the first screen finds it.", Ui.LIGHT_GREEN);
+            return;
+        }
+        text("Would you like an editor with buttons made for this game? You can ask for one, once for each game.");
+        button("Request an editor", false, () -> {
+            EditText field = new EditText(this);
+            field.setText(notes);
+            field.setHint(Lang.t("Your notes, if you like. For example: more money, skip a day, open all places"));
+            field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+            field.setMinLines(3);
+            field.setMaxLines(8);
+            field.setGravity(Gravity.TOP | Gravity.START);
+            field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Requests.NOTES)});
+            FrameLayout around = new FrameLayout(this);
+            int gap = Ui.dp(this, 20);
+            around.setPadding(gap, 0, gap, 0);
+            around.addView(field);
+            new AlertDialog.Builder(this, DIALOG).setTitle(Lang.t("Request an editor"))
+                    .setMessage(Lang.t("The name and version of the game and your notes are sent through ntfy.sh to this app's page on GitHub. Everyone can read them there, so write nothing personal."))
+                    .setView(around).setNegativeButton(Lang.t("Cancel"), null).setPositiveButton(Lang.t("Send"), (d, w) -> {
+                        notes = field.getText().toString().trim();
+                        job("Sending…", () -> {
+                            Requests.send(game, notes);
+                            return "Sent. It shows up on the app's page within a few hours.";
+                        });
+                    }).show();
+        });
+    }
+
     private void importEditor(Uri file) {
         job("Reading the file…", () -> {
             JSONObject editor;
@@ -139,7 +184,7 @@ public final class GameActivity extends Page {
             Uri uri = LinkProvider.uriOf(this, file);
             Intent send = new Intent(Intent.ACTION_SEND).setType("application/json").putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             send.setClipData(ClipData.newRawUri(null, uri));
-            handler.post(() -> go(Intent.createChooser(send, "Share your values")));
+            handler.post(() -> go(Intent.createChooser(send, Lang.t("Share your values"))));
             return "The file has the names of your values and your presets, but no saves.";
         });
     }
@@ -187,11 +232,11 @@ public final class GameActivity extends Page {
         }));
         List<File> backups = Saves.backups(game);
         for (File backup : backups.subList(0, Math.min(10, backups.size()))) {
-            button(name(backup) + "  ·  " + String.format("%.1f MB", backup.length() / 1048576.0), false, () -> choose(backup));
+            button(Lang.t(name(backup)) + "  ·  " + String.format("%.1f MB", backup.length() / 1048576.0), false, () -> choose(backup));
         }
         if (backups.size() > 10) button("Older backups (" + (backups.size() - 10) + ")", false, () -> {
-            String[] names = backups.stream().skip(10).map(GameActivity::name).toArray(String[]::new);
-            new AlertDialog.Builder(this, DIALOG).setTitle("Older backups").setItems(names, (d, i) -> choose(backups.get(10 + i))).show();
+            String[] names = backups.stream().skip(10).map(GameActivity::name).map(Lang::t).toArray(String[]::new);
+            new AlertDialog.Builder(this, DIALOG).setTitle(Lang.t("Older backups")).setItems(names, (d, i) -> choose(backups.get(10 + i))).show();
         });
         button("Add a backup from a file", false, () -> pick("application/zip", file -> job("Reading the file…", () -> {
             try (InputStream in = getContentResolver().openInputStream(file)) {
@@ -207,7 +252,7 @@ public final class GameActivity extends Page {
 
     private void choose(File backup) {
         String[] choices = {"Restore one save", "Restore all saves", "Copy this backup to another place", "Delete this backup"};
-        new AlertDialog.Builder(this, DIALOG).setTitle(name(backup)).setItems(choices, (d, which) -> {
+        new AlertDialog.Builder(this, DIALOG).setTitle(Lang.t(name(backup))).setItems(Arrays.stream(choices).map(Lang::t).toArray(String[]::new), (d, which) -> {
             switch (which) {
                 case 0 -> one(backup);
                 case 1 -> job("Reading the backup…", () -> {
@@ -221,7 +266,7 @@ public final class GameActivity extends Page {
                     }
                     return "Copied.";
                 }));
-                default -> ask("Delete this backup?", name(backup) + "\n\nThis cannot be undone.", "Delete", () -> job("Deleting…", () -> {
+                default -> ask("Delete this backup?", Lang.t(name(backup)) + "\n\n" + Lang.t("This cannot be undone."), "Delete", () -> job("Deleting…", () -> {
                     Files.delete(backup.toPath());
                     return "Deleted.";
                 }));
@@ -232,8 +277,8 @@ public final class GameActivity extends Page {
     private void one(File backup) {
         job("Reading the backup…", () -> {
             List<String> names = Saves.saves(backup);
-            handler.post(() -> new AlertDialog.Builder(this, DIALOG).setTitle("Which save?")
-                    .setItems(names.stream().map(Saves::title).toArray(String[]::new), (d, i) -> restore(backup, names.subList(i, i + 1), Saves.title(names.get(i)))).show());
+            handler.post(() -> new AlertDialog.Builder(this, DIALOG).setTitle(Lang.t("Which save?"))
+                    .setItems(names.stream().map(Saves::title).map(Lang::t).toArray(String[]::new), (d, i) -> restore(backup, names.subList(i, i + 1), Saves.title(names.get(i)))).show());
             return null;
         });
     }

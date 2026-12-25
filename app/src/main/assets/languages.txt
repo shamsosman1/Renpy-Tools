@@ -1,0 +1,4304 @@
+The texts of the app in other languages. "= " starts the English text as it stands in the code, and
+the lines below it are the translations. %s stands for a name or a number, \n for a new line. When a
+language needs another order, %2$s is the second one. A text without a translation stays English.
+"python tools/languages.py" finds mistakes and missing texts.
+
+= %s: %s
+ar %s: %s
+de %s: %s
+es %s: %s
+fr %s : %s
+id %s: %s
+pt %s: %s
+ru %s: %s
+zh %s：%s
+
+= Cancel
+ar إلغاء
+de Abbrechen
+es Cancelar
+fr Annuler
+id Batal
+pt Cancelar
+ru Отмена
+zh 取消
+
+= OK
+ar موافق
+de OK
+es Aceptar
+fr OK
+id OK
+pt OK
+ru ОК
+zh 确定
+
+= Settings
+ar الإعدادات
+de Einstellungen
+es Ajustes
+fr Paramètres
+id Setelan
+pt Configurações
+ru Настройки
+zh 设置
+
+= ⚙  Settings
+ar ⚙  الإعدادات
+de ⚙  Einstellungen
+es ⚙  Ajustes
+fr ⚙  Paramètres
+id ⚙  Setelan
+pt ⚙  Configurações
+ru ⚙  Настройки
+zh ⚙  设置
+
+= Language
+ar اللغة
+de Sprache
+es Idioma
+fr Langue
+id Bahasa
+pt Idioma
+ru Язык
+zh 语言
+
+= The app and the panel over the game use this language. Names that come from a game stay as they are, and the voices speak English.
+ar يستخدم التطبيق واللوحة التي تظهر فوق اللعبة هذه اللغة. الأسماء القادمة من اللعبة تبقى كما هي، والأصوات تتكلم بالإنجليزية.
+de Die App und das Fenster über dem Spiel benutzen diese Sprache. Namen aus einem Spiel bleiben, wie sie sind, und die Stimmen sprechen Englisch.
+es La app y el panel sobre el juego usan este idioma. Los nombres que vienen de un juego se quedan como están, y las voces hablan en inglés.
+fr L'application et le panneau au-dessus du jeu utilisent cette langue. Les noms qui viennent d'un jeu restent tels quels, et les voix parlent anglais.
+id Aplikasi dan panel di atas game memakai bahasa ini. Nama yang berasal dari game tetap seperti aslinya, dan suaranya berbahasa Inggris.
+pt O app e o painel sobre o jogo usam este idioma. Os nomes que vêm de um jogo ficam como estão, e as vozes falam inglês.
+ru Приложение и панель поверх игры используют этот язык. Названия из самой игры остаются как есть, а голоса говорят по-английски.
+zh 应用和游戏上方的面板会使用此语言。来自游戏的名称保持不变，语音只说英语。
+
+= Same as the phone
+ar مثل لغة الهاتف
+de Wie das Handy
+es Igual que el teléfono
+fr Comme le téléphone
+id Sama dengan ponsel
+pt Igual ao celular
+ru Как в телефоне
+zh 跟随手机
+
+= Request an editor
+ar اطلب محررًا
+de Editor wünschen
+es Pedir un editor
+fr Demander un éditeur
+id Minta editor
+pt Pedir um editor
+ru Попросить редактор
+zh 请求制作编辑器
+
+= Would you like an editor with buttons made for this game? You can ask for one, once for each game.
+ar هل تريد محررًا بأزرار مصنوعة لهذه اللعبة؟ يمكنك طلبه مرة واحدة لكل لعبة.
+de Möchtest du einen Editor mit eigenen Tasten für dieses Spiel? Du kannst ihn dir wünschen, einmal pro Spiel.
+es ¿Quieres un editor con botones hechos para este juego? Puedes pedirlo, una vez por juego.
+fr Voulez-vous un éditeur avec des boutons faits pour ce jeu ? Vous pouvez en demander un, une fois par jeu.
+id Ingin editor dengan tombol khusus untuk game ini? Kamu bisa memintanya, satu kali untuk tiap game.
+pt Quer um editor com botões feitos para este jogo? Você pode pedir um, uma vez por jogo.
+ru Хотите редактор с кнопками специально для этой игры? Его можно попросить, один раз для каждой игры.
+zh 想要一个专为这款游戏制作的编辑器吗？每款游戏可以请求一次。
+
+= You asked for an editor for this game on %s. When there is one, "Look for updates" on the first screen finds it.
+ar لقد طلبت محررًا لهذه اللعبة بتاريخ %s. عندما يصبح جاهزًا ستجده عبر زر "البحث عن تحديثات" في الشاشة الأولى.
+de Du hast dir am %s einen Editor für dieses Spiel gewünscht. Wenn es ihn gibt, findet ihn "Nach Updates suchen" auf der ersten Seite.
+es Pediste un editor para este juego el %s. Cuando exista, "Buscar actualizaciones" en la primera pantalla lo encontrará.
+fr Vous avez demandé un éditeur pour ce jeu le %s. Quand il existera, « Chercher des mises à jour » sur le premier écran le trouvera.
+id Kamu meminta editor untuk game ini pada %s. Kalau sudah ada, "Cari pembaruan" di layar pertama akan menemukannya.
+pt Você pediu um editor para este jogo em %s. Quando ele existir, "Procurar atualizações" na primeira tela vai encontrá-lo.
+ru Вы попросили редактор для этой игры %s. Когда он появится, его найдёт кнопка «Искать обновления» на первом экране.
+zh 你已于 %s 为这款游戏请求了编辑器。制作完成后，点第一个页面的“查找更新”就能找到。
+
+= Your notes, if you like. For example: more money, skip a day, open all places
+ar ملاحظاتك إن أردت. مثلًا: مال أكثر، تخطي يوم، فتح كل الأماكن
+de Deine Wünsche, wenn du magst. Zum Beispiel: mehr Geld, einen Tag überspringen, alle Orte öffnen
+es Tus notas, si quieres. Por ejemplo: más dinero, saltar un día, abrir todos los lugares
+fr Vos notes, si vous voulez. Par exemple : plus d'argent, passer un jour, ouvrir tous les lieux
+id Catatanmu, kalau mau. Misalnya: uang lebih banyak, lewati hari, buka semua tempat
+pt Suas notas, se quiser. Por exemplo: mais dinheiro, pular um dia, abrir todos os lugares
+ru Ваши пожелания, если хотите. Например: больше денег, пропустить день, открыть все места
+zh 可以写下你的想法（选填）。例如：更多金钱、跳过一天、开放所有地点
+
+= The name and version of the game and your notes are sent through ntfy.sh to this app's page on GitHub. Everyone can read them there, so write nothing personal.
+ar يُرسَل اسم اللعبة وإصدارها وملاحظاتك عبر ntfy.sh إلى صفحة هذا التطبيق على GitHub. يستطيع الجميع قراءتها هناك، فلا تكتب أي شيء شخصي.
+de Name und Version des Spiels und deine Wünsche gehen über ntfy.sh an die Seite dieser App auf GitHub. Dort kann sie jeder lesen, schreibe also nichts Persönliches.
+es El nombre y la versión del juego y tus notas se envían a través de ntfy.sh a la página de esta app en GitHub. Allí todos pueden leerlas, así que no escribas nada personal.
+fr Le nom et la version du jeu et vos notes sont envoyés par ntfy.sh à la page de cette application sur GitHub. Tout le monde peut les y lire : n'écrivez rien de personnel.
+id Nama dan versi game serta catatanmu dikirim lewat ntfy.sh ke halaman aplikasi ini di GitHub. Semua orang bisa membacanya di sana, jadi jangan tulis hal pribadi.
+pt O nome e a versão do jogo e suas notas são enviados pelo ntfy.sh para a página deste app no GitHub. Todos podem ler lá, então não escreva nada pessoal.
+ru Название и версия игры и ваши пожелания отправляются через ntfy.sh на страницу приложения на GitHub. Там их может прочитать каждый, поэтому не пишите ничего личного.
+zh 游戏的名称、版本和你写的内容会通过 ntfy.sh 发送到本应用的 GitHub 页面。所有人都能看到，请不要写任何个人信息。
+
+= Send
+ar إرسال
+de Senden
+es Enviar
+fr Envoyer
+id Kirim
+pt Enviar
+ru Отправить
+zh 发送
+
+= Sending…
+ar جارٍ الإرسال…
+de Wird gesendet…
+es Enviando…
+fr Envoi…
+id Mengirim…
+pt Enviando…
+ru Отправка…
+zh 正在发送…
+
+= Sent. It shows up on the app's page within a few hours.
+ar تم الإرسال. سيظهر طلبك في صفحة التطبيق خلال ساعات قليلة.
+de Gesendet. Dein Wunsch erscheint in ein paar Stunden auf der Seite der App.
+es Enviado. Aparecerá en la página de la app en unas horas.
+fr Envoyé. La demande apparaîtra sur la page de l'application d'ici quelques heures.
+id Terkirim. Permintaanmu muncul di halaman aplikasi dalam beberapa jam.
+pt Enviado. Vai aparecer na página do app em algumas horas.
+ru Отправлено. Просьба появится на странице приложения в течение нескольких часов.
+zh 已发送。几小时内会出现在应用的页面上。
+
+= It was not sent (error %s). Try again later.
+ar لم يتم الإرسال (خطأ %s). حاول لاحقًا.
+de Es wurde nicht gesendet (Fehler %s). Versuche es später noch einmal.
+es No se envió (error %s). Inténtalo más tarde.
+fr Ce n'est pas parti (erreur %s). Réessayez plus tard.
+id Tidak terkirim (galat %s). Coba lagi nanti.
+pt Não foi enviado (erro %s). Tente mais tarde.
+ru Не отправлено (ошибка %s). Попробуйте позже.
+zh 未能发送（错误 %s）。请稍后再试。
+
+= There is no internet connection.
+ar لا يوجد اتصال بالإنترنت.
+de Es gibt keine Internetverbindung.
+es No hay conexión a internet.
+fr Il n'y a pas de connexion internet.
+id Tidak ada koneksi internet.
+pt Não há conexão com a internet.
+ru Нет подключения к интернету.
+zh 没有网络连接。
+
+= Nothing is published there yet.
+ar لم يُنشر شيء هناك بعد.
+de Dort ist noch nichts veröffentlicht.
+es Todavía no hay nada publicado allí.
+fr Rien n'y est encore publié.
+id Belum ada yang diterbitkan di sana.
+pt Ainda não há nada publicado lá.
+ru Там пока ничего не опубликовано.
+zh 那里还没有发布任何内容。
+
+= GitHub answered with error %s. Try again later.
+ar أجاب GitHub بالخطأ %s. حاول لاحقًا.
+de GitHub meldet den Fehler %s. Versuche es später noch einmal.
+es GitHub respondió con el error %s. Inténtalo más tarde.
+fr GitHub a répondu par l'erreur %s. Réessayez plus tard.
+id GitHub menjawab dengan galat %s. Coba lagi nanti.
+pt O GitHub respondeu com o erro %s. Tente mais tarde.
+ru GitHub ответил ошибкой %s. Попробуйте позже.
+zh GitHub 返回错误 %s。请稍后再试。
+
+= Add Renpy Tools to this game
+ar أضف Renpy Tools إلى هذه اللعبة
+de Renpy Tools zu diesem Spiel hinzufügen
+es Añadir Renpy Tools a este juego
+fr Ajouter Renpy Tools à ce jeu
+id Tambahkan Renpy Tools ke game ini
+pt Adicionar o Renpy Tools a este jogo
+ru Добавить Renpy Tools в эту игру
+zh 把 Renpy Tools 加入这款游戏
+
+= This puts one small file into the game's folder. The game itself and your saves are not changed, and you can take it out again.
+ar يضع هذا ملفًا صغيرًا واحدًا في مجلد اللعبة. لا تتغير اللعبة نفسها ولا حفظاتك، ويمكنك إزالته لاحقًا.
+de Das legt eine kleine Datei in den Ordner des Spiels. Das Spiel und deine Spielstände ändern sich nicht, und du kannst sie wieder entfernen.
+es Esto pone un archivo pequeño en la carpeta del juego. El juego y tus partidas no cambian, y puedes quitarlo cuando quieras.
+fr Cela met un petit fichier dans le dossier du jeu. Le jeu et vos sauvegardes ne changent pas, et vous pouvez le retirer.
+id Ini menaruh satu file kecil di folder game. Game dan simpananmu tidak berubah, dan kamu bisa mencabutnya lagi.
+pt Isto coloca um arquivo pequeno na pasta do jogo. O jogo e seus saves não mudam, e você pode tirá-lo depois.
+ru В папку игры добавится один маленький файл. Сама игра и ваши сохранения не меняются, и файл можно убрать.
+zh 这会在游戏文件夹里放入一个小文件。游戏本身和你的存档不会改变，之后也可以取出。
+
+= Add
+ar إضافة
+de Hinzufügen
+es Añadir
+fr Ajouter
+id Tambah
+pt Adicionar
+ru Добавить
+zh 添加
+
+= Adding…
+ar جارٍ الإضافة…
+de Wird hinzugefügt…
+es Añadiendo…
+fr Ajout…
+id Menambahkan…
+pt Adicionando…
+ru Добавление…
+zh 正在添加…
+
+= Added. Close the game fully if it is open, then tap Play.
+ar تمت الإضافة. أغلق اللعبة تمامًا إن كانت مفتوحة، ثم اضغط "العب".
+de Hinzugefügt. Schließe das Spiel ganz, falls es offen ist, und tippe dann auf Spielen.
+es Añadido. Cierra el juego por completo si está abierto y toca Jugar.
+fr Ajouté. Fermez complètement le jeu s'il est ouvert, puis touchez Jouer.
+id Ditambahkan. Tutup game sepenuhnya jika terbuka, lalu ketuk Main.
+pt Adicionado. Feche o jogo por completo se estiver aberto e toque em Jogar.
+ru Добавлено. Полностью закройте игру, если она открыта, и нажмите «Играть».
+zh 已添加。如果游戏开着，请完全关闭，然后点“开始游戏”。
+
+= Play
+ar العب
+de Spielen
+es Jugar
+fr Jouer
+id Main
+pt Jogar
+ru Играть
+zh 开始游戏
+
+= Load a save, then tap the green EDIT button that floats over the game.
+ar حمّل حفظة، ثم اضغط زر EDIT الأخضر العائم فوق اللعبة.
+de Lade einen Spielstand und tippe dann auf die grüne Taste EDIT über dem Spiel.
+es Carga una partida y toca el botón verde EDIT que flota sobre el juego.
+fr Chargez une sauvegarde, puis touchez le bouton vert EDIT au-dessus du jeu.
+id Muat simpanan, lalu ketuk tombol hijau EDIT yang melayang di atas game.
+pt Carregue um save e toque no botão verde EDIT que flutua sobre o jogo.
+ru Загрузите сохранение и нажмите зелёную кнопку EDIT поверх игры.
+zh 读取存档，然后点游戏上方的绿色 EDIT 按钮。
+
+= This app brings a newer version of what is in the game.
+ar يحمل هذا التطبيق نسخة أحدث مما هو موجود في اللعبة.
+de Diese App bringt eine neuere Version von dem mit, was im Spiel ist.
+es Esta app trae una versión más nueva de lo que hay en el juego.
+fr Cette application apporte une version plus récente de ce qui est dans le jeu.
+id Aplikasi ini membawa versi yang lebih baru dari yang ada di game.
+pt Este app traz uma versão mais nova do que está no jogo.
+ru В приложении есть более новая версия того, что стоит в игре.
+zh 本应用带有比游戏里更新的版本。
+
+= Update the game's files
+ar حدّث ملفات اللعبة
+de Dateien im Spiel aktualisieren
+es Actualizar los archivos del juego
+fr Mettre à jour les fichiers du jeu
+id Perbarui file di game
+pt Atualizar os arquivos do jogo
+ru Обновить файлы в игре
+zh 更新游戏里的文件
+
+= Updating…
+ar جارٍ التحديث…
+de Wird aktualisiert…
+es Actualizando…
+fr Mise à jour…
+id Memperbarui…
+pt Atualizando…
+ru Обновление…
+zh 正在更新…
+
+= Updated. Close the game fully if it is open, then tap Play.
+ar تم التحديث. أغلق اللعبة تمامًا إن كانت مفتوحة، ثم اضغط "العب".
+de Aktualisiert. Schließe das Spiel ganz, falls es offen ist, und tippe dann auf Spielen.
+es Actualizado. Cierra el juego por completo si está abierto y toca Jugar.
+fr Mis à jour. Fermez complètement le jeu s'il est ouvert, puis touchez Jouer.
+id Diperbarui. Tutup game sepenuhnya jika terbuka, lalu ketuk Main.
+pt Atualizado. Feche o jogo por completo se estiver aberto e toque em Jogar.
+ru Обновлено. Полностью закройте игру, если она открыта, и нажмите «Играть».
+zh 已更新。如果游戏开着，请完全关闭，然后点“开始游戏”。
+
+= Remove
+ar إزالة
+de Entfernen
+es Quitar
+fr Retirer
+id Hapus
+pt Remover
+ru Убрать
+zh 移除
+
+= Takes our files out of the game. Backups of your saves stay in this app.
+ar يزيل ملفاتنا من اللعبة. تبقى النسخ الاحتياطية من حفظاتك في هذا التطبيق.
+de Nimmt unsere Dateien aus dem Spiel. Sicherungen deiner Spielstände bleiben in dieser App.
+es Quita nuestros archivos del juego. Las copias de tus partidas se quedan en esta app.
+fr Retire nos fichiers du jeu. Les copies de vos sauvegardes restent dans cette application.
+id Mencabut file kami dari game. Cadangan simpananmu tetap ada di aplikasi ini.
+pt Tira nossos arquivos do jogo. As cópias dos seus saves ficam neste app.
+ru Убирает наши файлы из игры. Копии ваших сохранений остаются в приложении.
+zh 从游戏里取出我们的文件。你的存档备份会留在本应用中。
+
+= Remove Renpy Tools from this game
+ar أزل Renpy Tools من هذه اللعبة
+de Renpy Tools aus diesem Spiel entfernen
+es Quitar Renpy Tools de este juego
+fr Retirer Renpy Tools de ce jeu
+id Cabut Renpy Tools dari game ini
+pt Remover o Renpy Tools deste jogo
+ru Убрать Renpy Tools из этой игры
+zh 从这款游戏移除 Renpy Tools
+
+= Remove it from %s?
+ar هل تريد إزالته من %s؟
+de Aus %s entfernen?
+es ¿Quitarlo de %s?
+fr Le retirer de %s ?
+id Cabut dari %s?
+pt Remover de %s?
+ru Убрать из %s?
+zh 从 %s 中移除？
+
+= Your saved values and imported editors for this game are deleted from this app too.
+ar ستُحذف أيضًا من هذا التطبيق القيم التي حفظتها والمحررات المستوردة لهذه اللعبة.
+de Deine gespeicherten Werte und importierten Editoren für dieses Spiel werden auch aus dieser App gelöscht.
+es También se borran de esta app tus valores guardados y los editores importados de este juego.
+fr Vos valeurs enregistrées et les éditeurs importés pour ce jeu sont aussi supprimés de cette application.
+id Nilai tersimpan dan editor impor untuk game ini juga dihapus dari aplikasi ini.
+pt Seus valores salvos e os editores importados deste jogo também são apagados deste app.
+ru Ваши сохранённые значения и импортированные редакторы для этой игры тоже удалятся из приложения.
+zh 你为这款游戏保存的数值和导入的编辑器也会从本应用中删除。
+
+= Removing…
+ar جارٍ الإزالة…
+de Wird entfernt…
+es Quitando…
+fr Retrait…
+id Menghapus…
+pt Removendo…
+ru Удаление…
+zh 正在移除…
+
+= Removed. Close the game fully if it is open.
+ar تمت الإزالة. أغلق اللعبة تمامًا إن كانت مفتوحة.
+de Entfernt. Schließe das Spiel ganz, falls es offen ist.
+es Quitado. Cierra el juego por completo si está abierto.
+fr Retiré. Fermez complètement le jeu s'il est ouvert.
+id Dihapus. Tutup game sepenuhnya jika terbuka.
+pt Removido. Feche o jogo por completo se estiver aberto.
+ru Убрано. Полностью закройте игру, если она открыта.
+zh 已移除。如果游戏开着，请完全关闭。
+
+= Editors
+ar المحررات
+de Editoren
+es Editores
+fr Éditeurs
+id Editor
+pt Editores
+ru Редакторы
+zh 编辑器
+
+= Official editor: %s
+ar المحرر الرسمي: %s
+de Offizieller Editor: %s
+es Editor oficial: %s
+fr Éditeur officiel : %s
+id Editor resmi: %s
+pt Editor oficial: %s
+ru Официальный редактор: %s
+zh 官方编辑器：%s
+
+= Editor with code: %s
+ar محرر يحتوي على برمجة: %s
+de Editor mit Programmcode: %s
+es Editor con código: %s
+fr Éditeur avec du code : %s
+id Editor berisi kode: %s
+pt Editor com código: %s
+ru Редактор с кодом: %s
+zh 含代码的编辑器：%s
+
+= Turn off
+ar إيقاف
+de Ausschalten
+es Apagar
+fr Désactiver
+id Matikan
+pt Desligar
+ru Выключить
+zh 关闭
+
+= Turn off %s
+ar أوقف %s
+de %s ausschalten
+es Apagar %s
+fr Désactiver %s
+id Matikan %s
+pt Desligar %s
+ru Выключить %s
+zh 关闭 %s
+
+= Turning off…
+ar جارٍ الإيقاف…
+de Wird ausgeschaltet…
+es Apagando…
+fr Désactivation…
+id Mematikan…
+pt Desligando…
+ru Выключение…
+zh 正在关闭…
+
+= Turned off. The game notices the next time it starts.
+ar تم الإيقاف. ستلاحظ اللعبة ذلك عند تشغيلها في المرة القادمة.
+de Ausgeschaltet. Das Spiel merkt es beim nächsten Start.
+es Apagado. El juego lo nota la próxima vez que se abra.
+fr Désactivé. Le jeu le remarquera à son prochain démarrage.
+id Dimatikan. Game mengetahuinya saat dibuka lagi.
+pt Desligado. O jogo percebe na próxima vez que abrir.
+ru Выключено. Игра заметит это при следующем запуске.
+zh 已关闭。游戏下次启动时生效。
+
+= There is an official editor for this game, made for version %s.
+ar يوجد محرر رسمي لهذه اللعبة، مصنوع للإصدار %s.
+de Für dieses Spiel gibt es einen offiziellen Editor, gemacht für Version %s.
+es Hay un editor oficial para este juego, hecho para la versión %s.
+fr Il existe un éditeur officiel pour ce jeu, fait pour la version %s.
+id Ada editor resmi untuk game ini, dibuat untuk versi %s.
+pt Há um editor oficial para este jogo, feito para a versão %s.
+ru Для этой игры есть официальный редактор, сделанный для версии %s.
+zh 这款游戏有官方编辑器，适用于版本 %s。
+
+= Use the official editor
+ar استخدم المحرر الرسمي
+de Offiziellen Editor benutzen
+es Usar el editor oficial
+fr Utiliser l'éditeur officiel
+id Pakai editor resmi
+pt Usar o editor oficial
+ru Использовать официальный редактор
+zh 使用官方编辑器
+
+= Adding the editor…
+ar جارٍ إضافة المحرر…
+de Editor wird hinzugefügt…
+es Añadiendo el editor…
+fr Ajout de l'éditeur…
+id Menambahkan editor…
+pt Adicionando o editor…
+ru Добавление редактора…
+zh 正在添加编辑器…
+
+= Added. It starts the next time you open the game.
+ar تمت الإضافة. سيبدأ العمل عند فتح اللعبة في المرة القادمة.
+de Hinzugefügt. Er startet, wenn du das Spiel das nächste Mal öffnest.
+es Añadido. Empieza la próxima vez que abras el juego.
+fr Ajouté. Il démarre à la prochaine ouverture du jeu.
+id Ditambahkan. Mulai bekerja saat game dibuka lagi.
+pt Adicionado. Começa na próxima vez que você abrir o jogo.
+ru Добавлено. Заработает при следующем запуске игры.
+zh 已添加。下次打开游戏时生效。
+
+= There is no editor made for this game yet. You can still search for any value, change it, lock it and undo it.
+ar لا يوجد محرر مصنوع لهذه اللعبة بعد. ما زال بإمكانك البحث عن أي قيمة وتغييرها وتثبيتها والتراجع عنها.
+de Für dieses Spiel gibt es noch keinen eigenen Editor. Du kannst trotzdem jeden Wert suchen, ändern, festhalten und zurücknehmen.
+es Todavía no hay un editor hecho para este juego. Aun así puedes buscar cualquier valor, cambiarlo, fijarlo y deshacerlo.
+fr Il n'y a pas encore d'éditeur fait pour ce jeu. Vous pouvez quand même chercher une valeur, la changer, la verrouiller et annuler.
+id Belum ada editor khusus untuk game ini. Kamu tetap bisa mencari nilai apa pun, mengubah, mengunci, dan membatalkannya.
+pt Ainda não há um editor feito para este jogo. Mesmo assim você pode buscar qualquer valor, mudá-lo, travá-lo e desfazer.
+ru Для этой игры пока нет своего редактора. Но можно найти любое значение, изменить его, закрепить и отменить.
+zh 这款游戏还没有专门的编辑器。你仍然可以搜索任何数值，修改、锁定或撤销。
+
+= Remove %s
+ar أزل %s
+de %s entfernen
+es Quitar %s
+fr Retirer %s
+id Hapus %s
+pt Remover %s
+ru Убрать %s
+zh 移除 %s
+
+= Remove %s?
+ar هل تريد إزالة %s؟
+de %s entfernen?
+es ¿Quitar %s?
+fr Retirer %s ?
+id Hapus %s?
+pt Remover %s?
+ru Убрать %s?
+zh 移除 %s？
+
+= The editor is deleted from this app.
+ar سيُحذف المحرر من هذا التطبيق.
+de Der Editor wird aus dieser App gelöscht.
+es El editor se borra de esta app.
+fr L'éditeur est supprimé de cette application.
+id Editor dihapus dari aplikasi ini.
+pt O editor é apagado deste app.
+ru Редактор удалится из приложения.
+zh 该编辑器会从本应用中删除。
+
+= %s is removed.
+ar تمت إزالة %s.
+de %s ist entfernt.
+es Se quitó %s.
+fr %s est retiré.
+id %s sudah dihapus.
+pt %s foi removido.
+ru %s: убрано.
+zh %s 已移除。
+
+= Import an editor from a file
+ar استورد محررًا من ملف
+de Editor aus einer Datei importieren
+es Importar un editor de un archivo
+fr Importer un éditeur depuis un fichier
+id Impor editor dari file
+pt Importar um editor de um arquivo
+ru Импортировать редактор из файла
+zh 从文件导入编辑器
+
+= Reading the file…
+ar جارٍ قراءة الملف…
+de Datei wird gelesen…
+es Leyendo el archivo…
+fr Lecture du fichier…
+id Membaca file…
+pt Lendo o arquivo…
+ru Чтение файла…
+zh 正在读取文件…
+
+= This editor is for another game: %s
+ar هذا المحرر للعبة أخرى: %s
+de Dieser Editor ist für ein anderes Spiel: %s
+es Este editor es para otro juego: %s
+fr Cet éditeur est pour un autre jeu : %s
+id Editor ini untuk game lain: %s
+pt Este editor é para outro jogo: %s
+ru Этот редактор для другой игры: %s
+zh 这个编辑器属于另一款游戏：%s
+
+= This editor is for a game that is not on this phone: %s
+ar هذا المحرر للعبة غير موجودة على هذا الهاتف: %s
+de Dieser Editor ist für ein Spiel, das nicht auf diesem Handy ist: %s
+es Este editor es para un juego que no está en este teléfono: %s
+fr Cet éditeur est pour un jeu absent de ce téléphone : %s
+id Editor ini untuk game yang tidak ada di ponsel ini: %s
+pt Este editor é para um jogo que não está neste celular: %s
+ru Этот редактор для игры, которой нет на телефоне: %s
+zh 这个编辑器对应的游戏不在本手机上：%s
+
+= By %s.\n\n%s
+ar بواسطة %s.\n\n%s
+de Von %s.\n\n%s
+es De %s.\n\n%s
+fr Par %s.\n\n%s
+id Oleh %s.\n\n%s
+pt Por %s.\n\n%s
+ru Автор: %s.\n\n%s
+zh 作者：%s。\n\n%s
+
+= Careful: this editor contains program code. It runs inside the game, can do anything the game can, and can damage your saves. Only use it if you trust the person who made it.\n\nYour saves are backed up first. For some games, the game opens for that.
+ar انتبه: يحتوي هذا المحرر على برمجة. يعمل داخل اللعبة، ويستطيع فعل كل ما تستطيعه اللعبة، وقد يُتلف حفظاتك. لا تستخدمه إلا إذا كنت تثق بمن صنعه.\n\nسيتم نسخ حفظاتك احتياطيًا أولًا. في بعض الألعاب تُفتح اللعبة من أجل ذلك.
+de Vorsicht: Dieser Editor enthält Programmcode. Er läuft im Spiel, kann alles, was das Spiel kann, und kann deine Spielstände beschädigen. Benutze ihn nur, wenn du der Person vertraust, die ihn gemacht hat.\n\nDeine Spielstände werden zuerst gesichert. Bei manchen Spielen öffnet sich dafür das Spiel.
+es Cuidado: este editor contiene código. Se ejecuta dentro del juego, puede hacer todo lo que el juego puede y puede dañar tus partidas. Úsalo solo si confías en quien lo hizo.\n\nPrimero se copian tus partidas. En algunos juegos, el juego se abre para eso.
+fr Attention : cet éditeur contient du code. Il s'exécute dans le jeu, peut faire tout ce que le jeu peut faire et peut abîmer vos sauvegardes. Utilisez-le seulement si vous faites confiance à son auteur.\n\nVos sauvegardes sont d'abord copiées. Pour certains jeux, le jeu s'ouvre pour cela.
+id Hati-hati: editor ini berisi kode program. Ia berjalan di dalam game, bisa melakukan apa pun yang bisa dilakukan game, dan bisa merusak simpananmu. Pakai hanya jika kamu percaya pembuatnya.\n\nSimpananmu dicadangkan dulu. Pada beberapa game, game akan terbuka untuk itu.
+pt Cuidado: este editor contém código. Ele roda dentro do jogo, pode fazer tudo que o jogo pode e pode danificar seus saves. Use só se confiar em quem o fez.\n\nPrimeiro é feita uma cópia dos seus saves. Em alguns jogos, o jogo se abre para isso.
+ru Осторожно: в этом редакторе есть программный код. Он работает внутри игры, может всё то же, что и игра, и может испортить сохранения. Используйте его, только если доверяете автору.\n\nСначала будет сделана копия ваших сохранений. Для этого некоторые игры откроются.
+zh 注意：这个编辑器包含程序代码。它在游戏内运行，能做游戏能做的任何事，也可能损坏你的存档。只有在你信任作者时才使用。\n\n会先备份你的存档。有些游戏会为此自动打开。
+
+= This editor is a list of values, without program code.
+ar هذا المحرر مجرد قائمة قيم، بدون أي برمجة.
+de Dieser Editor ist eine Liste von Werten, ohne Programmcode.
+es Este editor es una lista de valores, sin código.
+fr Cet éditeur est une liste de valeurs, sans code.
+id Editor ini hanya daftar nilai, tanpa kode program.
+pt Este editor é uma lista de valores, sem código.
+ru Этот редактор — список значений, без программного кода.
+zh 这个编辑器只是数值列表，不含程序代码。
+
+= Add %s?
+ar هل تريد إضافة %s؟
+de %s hinzufügen?
+es ¿Añadir %s?
+fr Ajouter %s ?
+id Tambahkan %s?
+pt Adicionar %s?
+ru Добавить %s?
+zh 添加 %s？
+
+= I trust it, add it
+ar أثق به، أضفه
+de Ich vertraue ihm, hinzufügen
+es Confío, añádelo
+fr J'ai confiance, ajouter
+id Saya percaya, tambahkan
+pt Confio, adicionar
+ru Доверяю, добавить
+zh 我信任，添加
+
+= Adding %s…
+ar جارٍ إضافة %s…
+de %s wird hinzugefügt…
+es Añadiendo %s…
+fr Ajout de %s…
+id Menambahkan %s…
+pt Adicionando %s…
+ru Добавление: %s…
+zh 正在添加 %s…
+
+= %s is added.
+ar تمت إضافة %s.
+de %s ist hinzugefügt.
+es Se añadió %s.
+fr %s est ajouté.
+id %s sudah ditambahkan.
+pt %s foi adicionado.
+ru %s: добавлено.
+zh %s 已添加。
+
+= %s is added. It starts the next time you open the game.
+ar تمت إضافة %s. سيبدأ العمل عند فتح اللعبة في المرة القادمة.
+de %s ist hinzugefügt. Er startet, wenn du das Spiel das nächste Mal öffnest.
+es Se añadió %s. Empieza la próxima vez que abras el juego.
+fr %s est ajouté. Il démarre à la prochaine ouverture du jeu.
+id %s sudah ditambahkan. Mulai bekerja saat game dibuka lagi.
+pt %s foi adicionado. Começa na próxima vez que você abrir o jogo.
+ru %s: добавлено. Заработает при следующем запуске игры.
+zh %s 已添加。下次打开游戏时生效。
+
+= Share my values and presets
+ar شارك قيمي ومجموعاتي الجاهزة
+de Meine Werte und Voreinstellungen teilen
+es Compartir mis valores y ajustes
+fr Partager mes valeurs et préréglages
+id Bagikan nilai dan preset saya
+pt Compartilhar meus valores e predefinições
+ru Поделиться значениями и наборами
+zh 分享我的数值和预设
+
+= Share your values
+ar شارك قيمك
+de Deine Werte teilen
+es Compartir tus valores
+fr Partager vos valeurs
+id Bagikan nilaimu
+pt Compartilhar seus valores
+ru Поделиться значениями
+zh 分享你的数值
+
+= Making the file…
+ar جارٍ إنشاء الملف…
+de Datei wird erstellt…
+es Creando el archivo…
+fr Création du fichier…
+id Membuat file…
+pt Criando o arquivo…
+ru Создание файла…
+zh 正在生成文件…
+
+= The file has the names of your values and your presets, but no saves.
+ar يحتوي الملف على أسماء قيمك ومجموعاتك الجاهزة، بدون أي حفظات.
+de Die Datei enthält die Namen deiner Werte und deine Voreinstellungen, aber keine Spielstände.
+es El archivo tiene los nombres de tus valores y tus ajustes, pero ninguna partida.
+fr Le fichier contient les noms de vos valeurs et vos préréglages, mais aucune sauvegarde.
+id File ini berisi nama nilai dan presetmu, tanpa simpanan game.
+pt O arquivo tem os nomes dos seus valores e suas predefinições, mas nenhum save.
+ru В файле названия ваших значений и наборы, но не сохранения.
+zh 文件包含你的数值名称和预设，但不包含存档。
+
+= Save some values in the game first: open the editor there, search, and tap Save.
+ar احفظ بعض القيم في اللعبة أولًا: افتح المحرر هناك، وابحث، ثم اضغط "احفظ".
+de Merke dir zuerst Werte im Spiel: Öffne dort den Editor, suche und tippe auf Merken.
+es Primero guarda algunos valores en el juego: abre allí el editor, busca y toca Guardar.
+fr Enregistrez d'abord des valeurs dans le jeu : ouvrez l'éditeur, cherchez et touchez Garder.
+id Simpan dulu beberapa nilai di game: buka editor di sana, cari, lalu ketuk Simpan.
+pt Salve primeiro alguns valores no jogo: abra o editor lá, busque e toque em Salvar.
+ru Сначала сохраните значения в игре: откройте там редактор, найдите их и нажмите «Сохранить».
+zh 请先在游戏里保存一些数值：打开编辑器，搜索，然后点“保存”。
+
+= Voices
+ar الأصوات
+de Stimmen
+es Voces
+fr Voix
+id Suara
+pt Vozes
+ru Голоса
+zh 语音
+
+= Reads the story aloud, with a voice for each character. The speech is made by a computer, on this phone: nothing is sent anywhere.
+ar يقرأ القصة بصوت مسموع، بصوت لكل شخصية. الكلام يصنعه الحاسوب على هذا الهاتف، ولا يُرسَل أي شيء إلى أي مكان.
+de Liest die Geschichte vor, mit einer Stimme für jede Figur. Die Sprache macht ein Computer, auf diesem Handy: Nichts wird verschickt.
+es Lee la historia en voz alta, con una voz para cada personaje. La voz la hace un ordenador, en este teléfono: no se envía nada.
+fr Lit l'histoire à voix haute, avec une voix par personnage. La parole est faite par ordinateur, sur ce téléphone : rien n'est envoyé.
+id Membacakan cerita, dengan suara untuk tiap karakter. Suaranya dibuat komputer di ponsel ini: tidak ada yang dikirim ke mana pun.
+pt Lê a história em voz alta, com uma voz para cada personagem. A fala é feita por computador, neste celular: nada é enviado.
+ru Читает историю вслух, у каждого персонажа свой голос. Речь создаётся на самом телефоне: ничего никуда не отправляется.
+zh 朗读剧情，每个角色都有自己的声音。语音由本手机上的程序合成，不会发送任何内容。
+
+= On. While someone talks, the game shows the buttons AUTO, VOICE and MORE. Under MORE you can choose another voice.
+ar تعمل. عندما تتكلم شخصية، تعرض اللعبة الأزرار AUTO و VOICE و MORE. من MORE يمكنك اختيار صوت آخر.
+de An. Während jemand spricht, zeigt das Spiel die Tasten AUTO, VOICE und MORE. Unter MORE kannst du eine andere Stimme wählen.
+es Activadas. Mientras alguien habla, el juego muestra los botones AUTO, VOICE y MORE. En MORE puedes elegir otra voz.
+fr Activées. Quand quelqu'un parle, le jeu montre les boutons AUTO, VOICE et MORE. Sous MORE, vous pouvez choisir une autre voix.
+id Aktif. Saat seseorang berbicara, game menampilkan tombol AUTO, VOICE, dan MORE. Di MORE kamu bisa memilih suara lain.
+pt Ligadas. Enquanto alguém fala, o jogo mostra os botões AUTO, VOICE e MORE. Em MORE você pode escolher outra voz.
+ru Включены. Когда кто-то говорит, игра показывает кнопки AUTO, VOICE и MORE. В MORE можно выбрать другой голос.
+zh 已开启。有人说话时，游戏会显示 AUTO、VOICE 和 MORE 按钮。在 MORE 里可以选择其他声音。
+
+= Turn off voices
+ar أوقف الأصوات
+de Stimmen ausschalten
+es Apagar las voces
+fr Désactiver les voix
+id Matikan suara
+pt Desligar as vozes
+ru Выключить голоса
+zh 关闭语音
+
+= Turning off the voices…
+ar جارٍ إيقاف الأصوات…
+de Stimmen werden ausgeschaltet…
+es Apagando las voces…
+fr Désactivation des voix…
+id Mematikan suara…
+pt Desligando as vozes…
+ru Выключение голосов…
+zh 正在关闭语音…
+
+= Turn on voices
+ar شغّل الأصوات
+de Stimmen einschalten
+es Activar las voces
+fr Activer les voix
+id Nyalakan suara
+pt Ligar as vozes
+ru Включить голоса
+zh 开启语音
+
+= Turning on the voices…
+ar جارٍ تشغيل الأصوات…
+de Stimmen werden eingeschaltet…
+es Activando las voces…
+fr Activation des voix…
+id Menyalakan suara…
+pt Ligando as vozes…
+ru Включение голосов…
+zh 正在开启语音…
+
+= Turned on. It starts the next time you open the game.
+ar تم التشغيل. سيبدأ العمل عند فتح اللعبة في المرة القادمة.
+de Eingeschaltet. Es startet, wenn du das Spiel das nächste Mal öffnest.
+es Activado. Empieza la próxima vez que abras el juego.
+fr Activé. Cela démarre à la prochaine ouverture du jeu.
+id Dinyalakan. Mulai bekerja saat game dibuka lagi.
+pt Ligado. Começa na próxima vez que você abrir o jogo.
+ru Включено. Заработает при следующем запуске игры.
+zh 已开启。下次打开游戏时生效。
+
+= They need a download of %s MB, once for all games.
+ar تحتاج إلى تنزيل %s ميغابايت، مرة واحدة لكل الألعاب.
+de Sie brauchen einen Download von %s MB, einmal für alle Spiele.
+es Necesitan una descarga de %s MB, una vez para todos los juegos.
+fr Elles demandent un téléchargement de %s Mo, une fois pour tous les jeux.
+id Perlu mengunduh %s MB, sekali untuk semua game.
+pt Precisam de um download de %s MB, uma vez para todos os jogos.
+ru Нужно скачать %s МБ, один раз для всех игр.
+zh 需要下载 %s MB，所有游戏只需一次。
+
+= Download the voices
+ar نزّل الأصوات
+de Stimmen herunterladen
+es Descargar las voces
+fr Télécharger les voix
+id Unduh suara
+pt Baixar as vozes
+ru Скачать голоса
+zh 下载语音
+
+= Download the voices?
+ar هل تريد تنزيل الأصوات؟
+de Stimmen herunterladen?
+es ¿Descargar las voces?
+fr Télécharger les voix ?
+id Unduh suara?
+pt Baixar as vozes?
+ru Скачать голоса?
+zh 下载语音？
+
+= %s MB from this app's page on GitHub. Use Wi-Fi if you can, and keep this screen open until it is done.
+ar %s ميغابايت من صفحة هذا التطبيق على GitHub. استخدم Wi-Fi إن أمكن، وأبقِ هذه الشاشة مفتوحة حتى ينتهي التنزيل.
+de %s MB von der Seite dieser App auf GitHub. Benutze möglichst WLAN und lass diese Seite offen, bis es fertig ist.
+es %s MB de la página de esta app en GitHub. Usa Wi-Fi si puedes y deja esta pantalla abierta hasta que termine.
+fr %s Mo depuis la page de cette application sur GitHub. Utilisez le Wi-Fi si possible et gardez cet écran ouvert jusqu'à la fin.
+id %s MB dari halaman aplikasi ini di GitHub. Pakai Wi-Fi jika bisa, dan biarkan layar ini terbuka sampai selesai.
+pt %s MB da página deste app no GitHub. Use Wi-Fi se puder e deixe esta tela aberta até terminar.
+ru %s МБ со страницы приложения на GitHub. По возможности используйте Wi-Fi и не закрывайте этот экран до конца.
+zh 从本应用的 GitHub 页面下载 %s MB。请尽量使用 Wi-Fi，并保持此页面打开直到完成。
+
+= Download
+ar تنزيل
+de Herunterladen
+es Descargar
+fr Télécharger
+id Unduh
+pt Baixar
+ru Скачать
+zh 下载
+
+= Downloading the voices…
+ar جارٍ تنزيل الأصوات…
+de Stimmen werden heruntergeladen…
+es Descargando las voces…
+fr Téléchargement des voix…
+id Mengunduh suara…
+pt Baixando as vozes…
+ru Скачивание голосов…
+zh 正在下载语音…
+
+= Downloading the voices: %s
+ar جارٍ تنزيل الأصوات: %s
+de Stimmen werden heruntergeladen: %s
+es Descargando las voces: %s
+fr Téléchargement des voix : %s
+id Mengunduh suara: %s
+pt Baixando as vozes: %s
+ru Скачивание голосов: %s
+zh 正在下载语音：%s
+
+= Preparing the voices for this phone…
+ar جارٍ تجهيز الأصوات لهذا الهاتف…
+de Stimmen werden für dieses Handy vorbereitet…
+es Preparando las voces para este teléfono…
+fr Préparation des voix pour ce téléphone…
+id Menyiapkan suara untuk ponsel ini…
+pt Preparando as vozes para este celular…
+ru Подготовка голосов для этого телефона…
+zh 正在为本手机准备语音…
+
+= The voices are here. Now turn them on.
+ar الأصوات جاهزة. شغّلها الآن.
+de Die Stimmen sind da. Schalte sie jetzt ein.
+es Las voces ya están aquí. Ahora actívalas.
+fr Les voix sont là. Activez-les maintenant.
+id Suara sudah ada. Sekarang nyalakan.
+pt As vozes chegaram. Agora ligue-as.
+ru Голоса загружены. Теперь включите их.
+zh 语音已就绪。现在可以开启了。
+
+= The voices take 400 MB of storage, so that they need less memory. You can delete them and download them again later.
+ar تشغل الأصوات 400 ميغابايت من مساحة التخزين كي تستهلك ذاكرة أقل. يمكنك حذفها وتنزيلها مرة أخرى لاحقًا.
+de Die Stimmen belegen 400 MB Speicherplatz, damit sie weniger Arbeitsspeicher brauchen. Du kannst sie löschen und später wieder herunterladen.
+es Las voces ocupan 400 MB de almacenamiento, para gastar menos memoria. Puedes borrarlas y volver a descargarlas más tarde.
+fr Les voix prennent 400 Mo de stockage, pour utiliser moins de mémoire vive. Vous pouvez les supprimer et les télécharger de nouveau plus tard.
+id Suara memakai 400 MB penyimpanan supaya butuh lebih sedikit memori. Kamu bisa menghapusnya dan mengunduhnya lagi nanti.
+pt As vozes ocupam 400 MB de armazenamento, para gastar menos memória. Você pode apagá-las e baixá-las de novo depois.
+ru Голоса занимают 400 МБ хранилища, зато нужно меньше оперативной памяти. Их можно удалить и потом скачать снова.
+zh 语音占用 400 MB 存储空间，这样运行时更省内存。你可以删除，以后再重新下载。
+
+= Delete the voices
+ar احذف الأصوات
+de Stimmen löschen
+es Borrar las voces
+fr Supprimer les voix
+id Hapus suara
+pt Apagar as vozes
+ru Удалить голоса
+zh 删除语音
+
+= Delete the voices?
+ar هل تريد حذف الأصوات؟
+de Stimmen löschen?
+es ¿Borrar las voces?
+fr Supprimer les voix ?
+id Hapus suara?
+pt Apagar as vozes?
+ru Удалить голоса?
+zh 删除语音？
+
+= Games then play without voices.
+ar ستعمل الألعاب بعدها بدون أصوات.
+de Spiele laufen dann ohne Stimmen.
+es Los juegos funcionarán sin voces.
+fr Les jeux fonctionneront alors sans voix.
+id Game lalu berjalan tanpa suara karakter.
+pt Os jogos vão rodar sem vozes.
+ru Игры будут работать без голосов.
+zh 之后游戏将没有语音。
+
+= Saves
+ar الحفظات
+de Spielstände
+es Partidas
+fr Sauvegardes
+id Simpanan
+pt Saves
+ru Сохранения
+zh 存档
+
+= Backups stay on this phone, inside this app.
+ar تبقى النسخ الاحتياطية على هذا الهاتف، داخل هذا التطبيق.
+de Sicherungen bleiben auf diesem Handy, in dieser App.
+es Las copias se quedan en este teléfono, dentro de esta app.
+fr Les copies restent sur ce téléphone, dans cette application.
+id Cadangan tetap di ponsel ini, di dalam aplikasi ini.
+pt As cópias ficam neste celular, dentro deste app.
+ru Копии остаются на этом телефоне, внутри приложения.
+zh 备份保存在本手机的本应用中。
+
+= Back up now
+ar انسخ احتياطيًا الآن
+de Jetzt sichern
+es Hacer una copia ahora
+fr Sauvegarder maintenant
+id Cadangkan sekarang
+pt Fazer uma cópia agora
+ru Сделать копию
+zh 立即备份
+
+= Backing up. The game may open for this…
+ar جارٍ النسخ الاحتياطي. قد تُفتح اللعبة من أجل ذلك…
+de Wird gesichert. Dafür öffnet sich vielleicht das Spiel…
+es Haciendo la copia. Puede que se abra el juego…
+fr Copie en cours. Le jeu peut s'ouvrir pour cela…
+id Mencadangkan. Game mungkin terbuka untuk ini…
+pt Fazendo a cópia. O jogo pode se abrir para isso…
+ru Создание копии. Для этого может открыться игра…
+zh 正在备份。游戏可能会为此打开…
+
+= Backed up: %s saves.
+ar تم النسخ الاحتياطي. عدد الحفظات: %s.
+de Gesichert: %s Spielstände.
+es Copia hecha: %s partidas.
+fr Copié : %s sauvegardes.
+id Dicadangkan: %s simpanan.
+pt Cópia feita: %s saves.
+ru Скопировано сохранений: %s.
+zh 已备份 %s 个存档。
+
+= Older backups
+ar نسخ احتياطية أقدم
+de Ältere Sicherungen
+es Copias más antiguas
+fr Copies plus anciennes
+id Cadangan lama
+pt Cópias mais antigas
+ru Старые копии
+zh 更早的备份
+
+= Older backups (%s)
+ar نسخ احتياطية أقدم (%s)
+de Ältere Sicherungen (%s)
+es Copias más antiguas (%s)
+fr Copies plus anciennes (%s)
+id Cadangan lama (%s)
+pt Cópias mais antigas (%s)
+ru Старые копии (%s)
+zh 更早的备份（%s）
+
+= Add a backup from a file
+ar أضف نسخة احتياطية من ملف
+de Sicherung aus einer Datei hinzufügen
+es Añadir una copia desde un archivo
+fr Ajouter une copie depuis un fichier
+id Tambahkan cadangan dari file
+pt Adicionar uma cópia de um arquivo
+ru Добавить копию из файла
+zh 从文件添加备份
+
+= The backup is in the list now.
+ar النسخة الاحتياطية موجودة الآن في القائمة.
+de Die Sicherung steht jetzt in der Liste.
+es La copia ya está en la lista.
+fr La copie est maintenant dans la liste.
+id Cadangan sudah ada di daftar.
+pt A cópia já está na lista.
+ru Копия теперь в списке.
+zh 备份已加入列表。
+
+= Restore one save
+ar استعد حفظة واحدة
+de Einen Spielstand zurückholen
+es Recuperar una partida
+fr Restaurer une sauvegarde
+id Pulihkan satu simpanan
+pt Recuperar um save
+ru Вернуть одно сохранение
+zh 恢复一个存档
+
+= Restore all saves
+ar استعد كل الحفظات
+de Alle Spielstände zurückholen
+es Recuperar todas las partidas
+fr Restaurer toutes les sauvegardes
+id Pulihkan semua simpanan
+pt Recuperar todos os saves
+ru Вернуть все сохранения
+zh 恢复所有存档
+
+= Copy this backup to another place
+ar انسخ هذه النسخة إلى مكان آخر
+de Diese Sicherung an einen anderen Ort kopieren
+es Copiar esta copia a otro lugar
+fr Copier cette copie ailleurs
+id Salin cadangan ini ke tempat lain
+pt Copiar esta cópia para outro lugar
+ru Скопировать эту копию в другое место
+zh 把此备份复制到其他位置
+
+= Delete this backup
+ar احذف هذه النسخة
+de Diese Sicherung löschen
+es Borrar esta copia
+fr Supprimer cette copie
+id Hapus cadangan ini
+pt Apagar esta cópia
+ru Удалить эту копию
+zh 删除此备份
+
+= Delete this backup?
+ar هل تريد حذف هذه النسخة؟
+de Diese Sicherung löschen?
+es ¿Borrar esta copia?
+fr Supprimer cette copie ?
+id Hapus cadangan ini?
+pt Apagar esta cópia?
+ru Удалить эту копию?
+zh 删除此备份？
+
+= This cannot be undone.
+ar لا يمكن التراجع عن هذا.
+de Das lässt sich nicht rückgängig machen.
+es Esto no se puede deshacer.
+fr C'est irréversible.
+id Ini tidak bisa dibatalkan.
+pt Isto não pode ser desfeito.
+ru Это нельзя отменить.
+zh 此操作无法撤销。
+
+= Delete
+ar حذف
+de Löschen
+es Borrar
+fr Supprimer
+id Hapus
+pt Apagar
+ru Удалить
+zh 删除
+
+= Deleting…
+ar جارٍ الحذف…
+de Wird gelöscht…
+es Borrando…
+fr Suppression…
+id Menghapus…
+pt Apagando…
+ru Удаление…
+zh 正在删除…
+
+= Deleted.
+ar تم الحذف.
+de Gelöscht.
+es Borrado.
+fr Supprimé.
+id Dihapus.
+pt Apagado.
+ru Удалено.
+zh 已删除。
+
+= Reading the backup…
+ar جارٍ قراءة النسخة الاحتياطية…
+de Sicherung wird gelesen…
+es Leyendo la copia…
+fr Lecture de la copie…
+id Membaca cadangan…
+pt Lendo a cópia…
+ru Чтение копии…
+zh 正在读取备份…
+
+= Copying…
+ar جارٍ النسخ…
+de Wird kopiert…
+es Copiando…
+fr Copie…
+id Menyalin…
+pt Copiando…
+ru Копирование…
+zh 正在复制…
+
+= Copied.
+ar تم النسخ.
+de Kopiert.
+es Copiado.
+fr Copié.
+id Disalin.
+pt Copiado.
+ru Скопировано.
+zh 已复制。
+
+= Which save?
+ar أي حفظة؟
+de Welcher Spielstand?
+es ¿Qué partida?
+fr Quelle sauvegarde ?
+id Simpanan yang mana?
+pt Qual save?
+ru Какое сохранение?
+zh 哪个存档？
+
+= Restore
+ar استعادة
+de Zurückholen
+es Recuperar
+fr Restaurer
+id Pulihkan
+pt Recuperar
+ru Вернуть
+zh 恢复
+
+= Restore %s?
+ar هل تريد استعادة %s؟
+de %s zurückholen?
+es ¿Recuperar %s?
+fr Restaurer %s ?
+id Pulihkan %s?
+pt Recuperar %s?
+ru Вернуть: %s?
+zh 恢复 %s？
+
+= all %s saves
+ar كل الحفظات (%s)
+de alle %s Spielstände
+es las %s partidas
+fr les %s sauvegardes
+id semua %s simpanan
+pt todos os %s saves
+ru все сохранения (%s)
+zh 全部 %s 个存档
+
+= The saves in the game with the same place are replaced. The saves you have now are backed up first.
+ar ستُستبدل الحفظات الموجودة في اللعبة في نفس الخانات. سيتم نسخ حفظاتك الحالية احتياطيًا أولًا.
+de Spielstände am selben Platz im Spiel werden ersetzt. Deine jetzigen Spielstände werden zuerst gesichert.
+es Se reemplazan las partidas del juego que están en el mismo sitio. Antes se hace una copia de las que tienes ahora.
+fr Les sauvegardes du jeu au même emplacement sont remplacées. Vos sauvegardes actuelles sont d'abord copiées.
+id Simpanan di game pada tempat yang sama akan diganti. Simpanan yang ada sekarang dicadangkan dulu.
+pt Os saves do jogo no mesmo lugar são substituídos. Antes é feita uma cópia dos que você tem agora.
+ru Сохранения игры на тех же местах будут заменены. Сначала будет сделана копия нынешних сохранений.
+zh 游戏中相同位置的存档会被替换。会先备份你现在的存档。
+
+= Restoring. The game may open for this…
+ar جارٍ الاستعادة. قد تُفتح اللعبة من أجل ذلك…
+de Wird zurückgeholt. Dafür öffnet sich vielleicht das Spiel…
+es Recuperando. Puede que se abra el juego…
+fr Restauration. Le jeu peut s'ouvrir pour cela…
+id Memulihkan. Game mungkin terbuka untuk ini…
+pt Recuperando. O jogo pode se abrir para isso…
+ru Восстановление. Для этого может открыться игра…
+zh 正在恢复。游戏可能会为此打开…
+
+= %s is restored.
+ar تمت استعادة %s.
+de %s ist zurückgeholt.
+es Se recuperó: %s.
+fr Restauré : %s.
+id %s sudah dipulihkan.
+pt Recuperado: %s.
+ru Восстановлено: %s.
+zh %s 已恢复。
+
+= %s saves are restored.
+ar تمت الاستعادة. عدد الحفظات: %s.
+de %s Spielstände sind zurückgeholt.
+es Se recuperaron %s partidas.
+fr %s sauvegardes sont restaurées.
+id %s simpanan sudah dipulihkan.
+pt %s saves foram recuperados.
+ru Восстановлено сохранений: %s.
+zh 已恢复 %s 个存档。
+
+= Page %s, slot %s
+ar الصفحة %s، الخانة %s
+de Seite %s, Platz %s
+es Página %s, espacio %s
+fr Page %s, emplacement %s
+id Halaman %s, slot %s
+pt Página %s, espaço %s
+ru Страница %s, ячейка %s
+zh 第 %s 页，位置 %s
+
+= Autosave %s
+ar حفظ تلقائي %s
+de Automatischer Spielstand %s
+es Guardado automático %s
+fr Sauvegarde automatique %s
+id Simpanan otomatis %s
+pt Save automático %s
+ru Автосохранение %s
+zh 自动存档 %s
+
+= Quick save %s
+ar حفظ سريع %s
+de Schneller Spielstand %s
+es Guardado rápido %s
+fr Sauvegarde rapide %s
+id Simpanan cepat %s
+pt Save rápido %s
+ru Быстрое сохранение %s
+zh 快速存档 %s
+
+= Where the game was closed (%s)
+ar موضع إغلاق اللعبة (%s)
+de Wo das Spiel geschlossen wurde (%s)
+es Donde se cerró el juego (%s)
+fr Où le jeu a été fermé (%s)
+id Saat game ditutup (%s)
+pt Onde o jogo foi fechado (%s)
+ru Место, где игру закрыли (%s)
+zh 游戏关闭时的位置（%s）
+
+= %s (before a restore)
+ar %s (قبل استعادة)
+de %s (vor dem Zurückholen)
+es %s (antes de recuperar)
+fr %s (avant une restauration)
+id %s (sebelum pemulihan)
+pt %s (antes de recuperar)
+ru %s (перед восстановлением)
+zh %s（恢复前）
+
+= %s (before %s)
+ar %s (قبل %s)
+de %s (vor %s)
+es %s (antes de %s)
+fr %s (avant %s)
+id %s (sebelum %s)
+pt %s (antes de %s)
+ru %s (перед: %s)
+zh %s（%s 之前）
+
+= %s (added from a file)
+ar %s (أُضيفت من ملف)
+de %s (aus einer Datei)
+es %s (añadida desde un archivo)
+fr %s (ajoutée depuis un fichier)
+id %s (ditambahkan dari file)
+pt %s (adicionada de um arquivo)
+ru %s (добавлено из файла)
+zh %s（从文件添加）
+
+= %s has no saves yet.
+ar لا توجد حفظات في %s بعد.
+de %s hat noch keine Spielstände.
+es %s todavía no tiene partidas.
+fr %s n'a pas encore de sauvegarde.
+id %s belum punya simpanan.
+pt %s ainda não tem saves.
+ru В %s пока нет сохранений.
+zh %s 还没有存档。
+
+= There are no saves in this file.
+ar لا توجد حفظات في هذا الملف.
+de In dieser Datei sind keine Spielstände.
+es No hay partidas en este archivo.
+fr Il n'y a pas de sauvegarde dans ce fichier.
+id Tidak ada simpanan di file ini.
+pt Não há saves neste arquivo.
+ru В этом файле нет сохранений.
+zh 这个文件里没有存档。
+
+= Open %s once first, so that it makes its save folder.
+ar افتح %s مرة واحدة أولًا كي تُنشئ مجلد حفظاتها.
+de Öffne %s zuerst einmal, damit es seinen Ordner für Spielstände anlegt.
+es Abre primero %s una vez, para que cree su carpeta de partidas.
+fr Ouvrez d'abord %s une fois, pour qu'il crée son dossier de sauvegardes.
+id Buka %s sekali dulu, supaya folder simpanannya dibuat.
+pt Abra %s uma vez primeiro, para que crie sua pasta de saves.
+ru Сначала один раз откройте %s, чтобы появилась папка сохранений.
+zh 请先打开一次 %s，让它创建存档文件夹。
+
+= Updates
+ar التحديثات
+de Updates
+es Actualizaciones
+fr Mises à jour
+id Pembaruan
+pt Atualizações
+ru Обновления
+zh 更新
+
+= This is version %s. Looking for updates asks GitHub, and sends nothing about you or your games.
+ar هذا هو الإصدار %s. البحث عن التحديثات يسأل GitHub، ولا يرسل أي شيء عنك أو عن ألعابك.
+de Das ist Version %s. Die Suche nach Updates fragt GitHub und sendet nichts über dich oder deine Spiele.
+es Esta es la versión %s. Buscar actualizaciones consulta GitHub y no envía nada sobre ti ni tus juegos.
+fr Ceci est la version %s. La recherche de mises à jour interroge GitHub et n'envoie rien sur vous ou vos jeux.
+id Ini versi %s. Mencari pembaruan bertanya ke GitHub, tanpa mengirim apa pun tentangmu atau game-mu.
+pt Esta é a versão %s. Procurar atualizações consulta o GitHub e não envia nada sobre você ou seus jogos.
+ru Это версия %s. Поиск обновлений обращается к GitHub и ничего не сообщает о вас и ваших играх.
+zh 当前版本 %s。查找更新会访问 GitHub，不会发送任何关于你或你的游戏的信息。
+
+= Version %s is available.\n%s
+ar الإصدار %s متوفر.\n%s
+de Version %s ist da.\n%s
+es Está disponible la versión %s.\n%s
+fr La version %s est disponible.\n%s
+id Versi %s tersedia.\n%s
+pt A versão %s está disponível.\n%s
+ru Доступна версия %s.\n%s
+zh 有新版本 %s。\n%s
+
+= Install version %s
+ar ثبّت الإصدار %s
+de Version %s installieren
+es Instalar la versión %s
+fr Installer la version %s
+id Pasang versi %s
+pt Instalar a versão %s
+ru Установить версию %s
+zh 安装版本 %s
+
+= Look for updates
+ar البحث عن تحديثات
+de Nach Updates suchen
+es Buscar actualizaciones
+fr Chercher des mises à jour
+id Cari pembaruan
+pt Procurar atualizações
+ru Искать обновления
+zh 查找更新
+
+= Looking for updates…
+ar جارٍ البحث عن تحديثات…
+de Suche nach Updates…
+es Buscando actualizaciones…
+fr Recherche de mises à jour…
+id Mencari pembaruan…
+pt Procurando atualizações…
+ru Поиск обновлений…
+zh 正在查找更新…
+
+= New editors for: %s. Open the game's page to use them. %s
+ar محررات جديدة لـ: %s. افتح صفحة اللعبة لاستخدامها. %s
+de Neue Editoren für: %s. Öffne die Seite des Spiels, um sie zu benutzen. %s
+es Editores nuevos para: %s. Abre la página del juego para usarlos. %s
+fr Nouveaux éditeurs pour : %s. Ouvrez la page du jeu pour les utiliser. %s
+id Editor baru untuk: %s. Buka halaman game untuk memakainya. %s
+pt Editores novos para: %s. Abra a página do jogo para usá-los. %s
+ru Новые редакторы для: %s. Откройте страницу игры, чтобы их использовать. %s
+zh 有新编辑器：%s。打开游戏页面即可使用。%s
+
+= The app is up to date.
+ar التطبيق محدّث.
+de Die App ist aktuell.
+es La app está al día.
+fr L'application est à jour.
+id Aplikasi sudah versi terbaru.
+pt O app está atualizado.
+ru Установлена последняя версия.
+zh 应用已是最新版本。
+
+= There is a new version of the app.
+ar يوجد إصدار جديد من التطبيق.
+de Es gibt eine neue Version der App.
+es Hay una versión nueva de la app.
+fr Il y a une nouvelle version de l'application.
+id Ada versi baru aplikasi ini.
+pt Há uma versão nova do app.
+ru Есть новая версия приложения.
+zh 应用有新版本。
+
+= Downloading version %s…
+ar جارٍ تنزيل الإصدار %s…
+de Version %s wird heruntergeladen…
+es Descargando la versión %s…
+fr Téléchargement de la version %s…
+id Mengunduh versi %s…
+pt Baixando a versão %s…
+ru Скачивание версии %s…
+zh 正在下载版本 %s…
+
+= Downloaded. Android now asks whether to install it.
+ar تم التنزيل. سيسألك Android الآن إن كنت تريد تثبيته.
+de Heruntergeladen. Android fragt jetzt, ob es installiert werden soll.
+es Descargada. Android ahora pregunta si quieres instalarla.
+fr Téléchargée. Android demande maintenant s'il faut l'installer.
+id Sudah diunduh. Android kini bertanya apakah mau dipasang.
+pt Baixada. O Android agora pergunta se quer instalar.
+ru Скачано. Теперь Android спросит, установить ли её.
+zh 已下载。Android 会询问是否安装。
+
+= Allow Renpy Tools to install apps, go back, and tap Install again.
+ar اسمح لـ Renpy Tools بتثبيت التطبيقات، ثم ارجع واضغط زر التثبيت مرة أخرى.
+de Erlaube Renpy Tools, Apps zu installieren, geh zurück und tippe noch einmal auf Installieren.
+es Permite que Renpy Tools instale apps, vuelve y toca Instalar otra vez.
+fr Autorisez Renpy Tools à installer des applications, revenez et touchez encore Installer.
+id Izinkan Renpy Tools memasang aplikasi, kembali, lalu ketuk Pasang lagi.
+pt Permita que o Renpy Tools instale apps, volte e toque em Instalar de novo.
+ru Разрешите Renpy Tools устанавливать приложения, вернитесь и снова нажмите «Установить».
+zh 请允许 Renpy Tools 安装应用，然后返回并再次点安装。
+
+= The update was not installed: %s
+ar لم يتم تثبيت التحديث: %s
+de Das Update wurde nicht installiert: %s
+es La actualización no se instaló: %s
+fr La mise à jour n'a pas été installée : %s
+id Pembaruan tidak terpasang: %s
+pt A atualização não foi instalada: %s
+ru Обновление не установлено: %s
+zh 更新未安装：%s
+
+= The download is damaged. Try again.
+ar الملف الذي تم تنزيله تالف. حاول مرة أخرى.
+de Der Download ist beschädigt. Versuche es noch einmal.
+es La descarga está dañada. Inténtalo de nuevo.
+fr Le téléchargement est abîmé. Réessayez.
+id Unduhan rusak. Coba lagi.
+pt O download está danificado. Tente de novo.
+ru Скачанный файл повреждён. Попробуйте ещё раз.
+zh 下载的文件已损坏。请重试。
+
+= The download of the editor for %s is damaged.
+ar ملف المحرر الذي تم تنزيله لـ %s تالف.
+de Der Download des Editors für %s ist beschädigt.
+es La descarga del editor para %s está dañada.
+fr Le téléchargement de l'éditeur pour %s est abîmé.
+id Unduhan editor untuk %s rusak.
+pt O download do editor para %s está danificado.
+ru Скачанный редактор для %s повреждён.
+zh %s 的编辑器下载已损坏。
+
+= Make your own tool
+ar اصنع أداتك الخاصة
+de Mach dein eigenes Werkzeug
+es Haz tu propia herramienta
+fr Créez votre propre outil
+id Buat alatmu sendiri
+pt Faça sua própria ferramenta
+ru Сделайте свой инструмент
+zh 制作你自己的工具
+
+= The code of this app is free for everyone. The guide shows how to make an editor for your game, or an app of your own.
+ar شيفرة هذا التطبيق مجانية للجميع. يشرح الدليل كيف تصنع محررًا للعبتك، أو تطبيقًا خاصًا بك.
+de Der Code dieser App ist frei für alle. Die Anleitung zeigt, wie du einen Editor für dein Spiel oder eine eigene App machst.
+es El código de esta app es libre para todos. La guía explica cómo hacer un editor para tu juego, o una app propia.
+fr Le code de cette application est libre pour tous. Le guide montre comment faire un éditeur pour votre jeu, ou votre propre application.
+id Kode aplikasi ini bebas untuk semua orang. Panduannya menunjukkan cara membuat editor untuk game-mu, atau aplikasimu sendiri.
+pt O código deste app é livre para todos. O guia mostra como fazer um editor para o seu jogo, ou um app seu.
+ru Код приложения открыт для всех. В руководстве показано, как сделать редактор для своей игры или своё приложение.
+zh 本应用的代码对所有人开放。指南会教你为自己的游戏制作编辑器，或制作自己的应用。
+
+= Open the guide
+ar افتح الدليل
+de Anleitung öffnen
+es Abrir la guía
+fr Ouvrir le guide
+id Buka panduan
+pt Abrir o guia
+ru Открыть руководство
+zh 打开指南
+
+= No Ren'Py games found
+ar لم يتم العثور على ألعاب Ren'Py
+de Keine Ren'Py-Spiele gefunden
+es No se encontraron juegos de Ren'Py
+fr Aucun jeu Ren'Py trouvé
+id Tidak ada game Ren'Py
+pt Nenhum jogo Ren'Py encontrado
+ru Игры на Ren'Py не найдены
+zh 没有找到 Ren'Py 游戏
+
+= Install a Ren'Py game on this phone, then open this app again.
+ar ثبّت لعبة Ren'Py على هذا الهاتف، ثم افتح هذا التطبيق مرة أخرى.
+de Installiere ein Ren'Py-Spiel auf diesem Handy und öffne dann diese App noch einmal.
+es Instala un juego de Ren'Py en este teléfono y vuelve a abrir esta app.
+fr Installez un jeu Ren'Py sur ce téléphone, puis rouvrez cette application.
+id Pasang game Ren'Py di ponsel ini, lalu buka aplikasi ini lagi.
+pt Instale um jogo Ren'Py neste celular e abra este app de novo.
+ru Установите на телефон игру на Ren'Py и снова откройте приложение.
+zh 请先在本手机上安装 Ren'Py 游戏，再重新打开本应用。
+
+= Not added yet
+ar لم تُضَف بعد
+de Noch nicht hinzugefügt
+es Aún no añadido
+fr Pas encore ajouté
+id Belum ditambahkan
+pt Ainda não adicionado
+ru Ещё не добавлена
+zh 尚未添加
+
+= Needs an update: tap here
+ar تحتاج إلى تحديث: اضغط هنا
+de Braucht ein Update: hier tippen
+es Necesita una actualización: toca aquí
+fr Mise à jour nécessaire : touchez ici
+id Perlu diperbarui: ketuk di sini
+pt Precisa de atualização: toque aqui
+ru Нужно обновить: нажмите здесь
+zh 需要更新：点这里
+
+= Ready
+ar جاهزة
+de Bereit
+es Listo
+fr Prêt
+id Siap
+pt Pronto
+ru Готово
+zh 就绪
+
+= Set up: the editor button
+ar الإعداد: زر المحرر
+de Einrichten: die Editor-Taste
+es Preparación: el botón del editor
+fr Installation : le bouton de l'éditeur
+id Persiapan: tombol editor
+pt Preparação: o botão do editor
+ru Настройка: кнопка редактора
+zh 设置：编辑器按钮
+
+= The button that floats over your game needs a permission. In the list that opens, find Renpy Tools and turn it on.
+ar يحتاج الزر العائم فوق لعبتك إلى إذن. في القائمة التي ستُفتح، ابحث عن Renpy Tools وفعّله.
+de Die Taste über deinem Spiel braucht eine Erlaubnis. Suche in der Liste, die sich öffnet, Renpy Tools und schalte es ein.
+es El botón que flota sobre tu juego necesita un permiso. En la lista que se abre, busca Renpy Tools y actívalo.
+fr Le bouton au-dessus du jeu a besoin d'une autorisation. Dans la liste qui s'ouvre, cherchez Renpy Tools et activez-le.
+id Tombol yang melayang di atas game butuh izin. Di daftar yang terbuka, cari Renpy Tools dan nyalakan.
+pt O botão que flutua sobre o jogo precisa de uma permissão. Na lista que se abre, ache o Renpy Tools e ligue.
+ru Кнопке поверх игры нужно разрешение. В открывшемся списке найдите Renpy Tools и включите его.
+zh 悬浮在游戏上的按钮需要权限。在打开的列表中找到 Renpy Tools 并开启。
+
+= Allow the button
+ar اسمح بالزر
+de Taste erlauben
+es Permitir el botón
+fr Autoriser le bouton
+id Izinkan tombol
+pt Permitir o botão
+ru Разрешить кнопку
+zh 允许按钮
+
+= Set up: the folders of games
+ar الإعداد: مجلدات الألعاب
+de Einrichten: die Ordner der Spiele
+es Preparación: las carpetas de los juegos
+fr Installation : les dossiers des jeux
+id Persiapan: folder game
+pt Preparação: as pastas dos jogos
+ru Настройка: папки игр
+zh 设置：游戏文件夹
+
+= Set up: Shizuku
+ar الإعداد: Shizuku
+de Einrichten: Shizuku
+es Preparación: Shizuku
+fr Installation : Shizuku
+id Persiapan: Shizuku
+pt Preparação: Shizuku
+ru Настройка: Shizuku
+zh 设置：Shizuku
+
+= Android's Wireless debugging is off. Turn it on, then come back.\nYou only need it to add games, not while you play.
+ar ميزة "تصحيح الأخطاء اللاسلكي" (Wireless debugging) في Android متوقفة. شغّلها ثم ارجع.\nتحتاجها فقط لإضافة الألعاب، وليس أثناء اللعب.
+de "Debugging über WLAN" (Wireless debugging) ist in Android ausgeschaltet. Schalte es ein und komm zurück.\nDu brauchst es nur, um Spiele hinzuzufügen, nicht beim Spielen.
+es La "Depuración inalámbrica" (Wireless debugging) de Android está apagada. Enciéndela y vuelve.\nSolo la necesitas para añadir juegos, no mientras juegas.
+fr Le « Débogage sans fil » (Wireless debugging) d'Android est désactivé. Activez-le, puis revenez.\nIl ne sert qu'à ajouter des jeux, pas pendant que vous jouez.
+id "Proses debug nirkabel" (Wireless debugging) di Android mati. Nyalakan, lalu kembali.\nIni hanya perlu untuk menambah game, bukan saat bermain.
+pt A "Depuração por Wi-Fi" (Wireless debugging) do Android está desligada. Ligue e volte.\nVocê só precisa dela para adicionar jogos, não enquanto joga.
+ru «Отладка по Wi-Fi» (Wireless debugging) в Android выключена. Включите её и вернитесь.\nОна нужна только для добавления игр, а не во время игры.
+zh Android 的“无线调试”(Wireless debugging) 已关闭。请开启后返回。\n只在添加游戏时需要，玩游戏时不需要。
+
+= Open Developer options
+ar افتح خيارات المطوّرين
+de Entwickleroptionen öffnen
+es Abrir Opciones de desarrollador
+fr Ouvrir les Options pour les développeurs
+id Buka Opsi pengembang
+pt Abrir Opções do desenvolvedor
+ru Открыть параметры разработчика
+zh 打开开发者选项
+
+= Android keeps the folders of games closed. A free app called Shizuku opens them, without a computer. It is only needed to add games and for backups, not while you play.
+ar يُبقي Android مجلدات الألعاب مغلقة. يفتحها تطبيق مجاني اسمه Shizuku بدون حاسوب. تحتاجه فقط لإضافة الألعاب وللنسخ الاحتياطي، وليس أثناء اللعب.
+de Android hält die Ordner der Spiele verschlossen. Eine kostenlose App namens Shizuku öffnet sie, ohne Computer. Du brauchst sie nur, um Spiele hinzuzufügen und für Sicherungen, nicht beim Spielen.
+es Android mantiene cerradas las carpetas de los juegos. Una app gratuita llamada Shizuku las abre, sin ordenador. Solo hace falta para añadir juegos y para las copias, no mientras juegas.
+fr Android garde fermés les dossiers des jeux. Une application gratuite, Shizuku, les ouvre sans ordinateur. Elle ne sert qu'à ajouter des jeux et aux copies, pas pendant que vous jouez.
+id Android menutup folder game. Aplikasi gratis bernama Shizuku membukanya, tanpa komputer. Hanya perlu untuk menambah game dan mencadangkan, bukan saat bermain.
+pt O Android mantém as pastas dos jogos fechadas. Um app gratuito chamado Shizuku as abre, sem computador. Só é preciso para adicionar jogos e para as cópias, não enquanto joga.
+ru Android держит папки игр закрытыми. Бесплатное приложение Shizuku открывает их без компьютера. Оно нужно только для добавления игр и для копий, а не во время игры.
+zh Android 不开放游戏文件夹。免费应用 Shizuku 可以打开它们，无需电脑。只在添加游戏和备份时需要，玩游戏时不需要。
+
+= Get Shizuku
+ar احصل على Shizuku
+de Shizuku holen
+es Obtener Shizuku
+fr Obtenir Shizuku
+id Dapatkan Shizuku
+pt Baixar o Shizuku
+ru Скачать Shizuku
+zh 获取 Shizuku
+
+= Shizuku is not running. It stops each time the phone restarts. Open it, tap Start under Wireless debugging, then come back.\nYou only need it to add games and for backups, not while you play.
+ar تطبيق Shizuku لا يعمل. يتوقف في كل مرة يُعاد فيها تشغيل الهاتف. افتحه، واضغط Start تحت Wireless debugging، ثم ارجع.\nتحتاجه فقط لإضافة الألعاب وللنسخ الاحتياطي، وليس أثناء اللعب.
+de Shizuku läuft nicht. Es stoppt bei jedem Neustart des Handys. Öffne es, tippe unter Wireless debugging auf Start und komm zurück.\nDu brauchst es nur, um Spiele hinzuzufügen und für Sicherungen, nicht beim Spielen.
+es Shizuku no está en marcha. Se para cada vez que el teléfono se reinicia. Ábrelo, toca Start en Wireless debugging y vuelve.\nSolo lo necesitas para añadir juegos y para las copias, no mientras juegas.
+fr Shizuku ne tourne pas. Il s'arrête à chaque redémarrage du téléphone. Ouvrez-le, touchez Start sous Wireless debugging, puis revenez.\nIl ne sert qu'à ajouter des jeux et aux copies, pas pendant que vous jouez.
+id Shizuku tidak berjalan. Ia berhenti tiap kali ponsel dimulai ulang. Buka, ketuk Start di bawah Wireless debugging, lalu kembali.\nHanya perlu untuk menambah game dan mencadangkan, bukan saat bermain.
+pt O Shizuku não está rodando. Ele para sempre que o celular reinicia. Abra-o, toque em Start em Wireless debugging e volte.\nVocê só precisa dele para adicionar jogos e para as cópias, não enquanto joga.
+ru Shizuku не работает. Он останавливается при каждой перезагрузке телефона. Откройте его, нажмите Start в разделе Wireless debugging и вернитесь.\nОн нужен только для добавления игр и для копий, а не во время игры.
+zh Shizuku 未运行。手机每次重启后它都会停止。请打开它，在 Wireless debugging 下点 Start，然后返回。\n只在添加游戏和备份时需要，玩游戏时不需要。
+
+= Open Shizuku
+ar افتح Shizuku
+de Shizuku öffnen
+es Abrir Shizuku
+fr Ouvrir Shizuku
+id Buka Shizuku
+pt Abrir o Shizuku
+ru Открыть Shizuku
+zh 打开 Shizuku
+
+= Shizuku is running. Allow Renpy Tools to use it.
+ar تطبيق Shizuku يعمل. اسمح لـ Renpy Tools باستخدامه.
+de Shizuku läuft. Erlaube Renpy Tools, es zu benutzen.
+es Shizuku está en marcha. Permite que Renpy Tools lo use.
+fr Shizuku tourne. Autorisez Renpy Tools à l'utiliser.
+id Shizuku berjalan. Izinkan Renpy Tools memakainya.
+pt O Shizuku está rodando. Permita que o Renpy Tools o use.
+ru Shizuku работает. Разрешите Renpy Tools им пользоваться.
+zh Shizuku 正在运行。请允许 Renpy Tools 使用它。
+
+= Allow
+ar سماح
+de Erlauben
+es Permitir
+fr Autoriser
+id Izinkan
+pt Permitir
+ru Разрешить
+zh 允许
+
+= Android keeps the folders of games closed. To open them, pair Renpy Tools with this phone. It takes a minute, needs Wi-Fi, and no other app.\nYou only need it to add games, not while you play.
+ar يُبقي Android مجلدات الألعاب مغلقة. لفتحها، اقرن Renpy Tools بهذا الهاتف. يستغرق ذلك دقيقة، ويحتاج إلى Wi-Fi، ولا يحتاج إلى تطبيق آخر.\nتحتاجه فقط لإضافة الألعاب، وليس أثناء اللعب.
+de Android hält die Ordner der Spiele verschlossen. Um sie zu öffnen, kopple Renpy Tools mit diesem Handy. Das dauert eine Minute und braucht WLAN, aber keine andere App.\nDu brauchst es nur, um Spiele hinzuzufügen, nicht beim Spielen.
+es Android mantiene cerradas las carpetas de los juegos. Para abrirlas, vincula Renpy Tools con este teléfono. Tarda un minuto, necesita Wi-Fi y ninguna otra app.\nSolo hace falta para añadir juegos, no mientras juegas.
+fr Android garde fermés les dossiers des jeux. Pour les ouvrir, associez Renpy Tools à ce téléphone. Cela prend une minute et demande le Wi-Fi, mais aucune autre application.\nCela ne sert qu'à ajouter des jeux, pas pendant que vous jouez.
+id Android menutup folder game. Untuk membukanya, pasangkan Renpy Tools dengan ponsel ini. Butuh satu menit dan Wi-Fi, tanpa aplikasi lain.\nHanya perlu untuk menambah game, bukan saat bermain.
+pt O Android mantém as pastas dos jogos fechadas. Para abri-las, pareie o Renpy Tools com este celular. Leva um minuto, precisa de Wi-Fi e de nenhum outro app.\nSó é preciso para adicionar jogos, não enquanto joga.
+ru Android держит папки игр закрытыми. Чтобы открыть их, свяжите Renpy Tools с этим телефоном. Это займёт минуту, нужен Wi-Fi и никаких других приложений.\nЭто нужно только для добавления игр, а не во время игры.
+zh Android 不开放游戏文件夹。要打开它们，请将 Renpy Tools 与本手机配对。只需一分钟和 Wi-Fi，不需要其他应用。\n只在添加游戏时需要，玩游戏时不需要。
+
+= First turn on Android's Developer options:\n1. Tap the button below.\n2. Find "Build number". On Samsung phones it is under "Software information".\n3. Tap it 7 times, then come back here.
+ar أولًا شغّل خيارات المطوّرين في Android:\n1. اضغط الزر أدناه.\n2. ابحث عن "رقم الإصدار" (Build number). في هواتف Samsung تجده داخل "معلومات البرنامج" (Software information).\n3. اضغط عليه 7 مرات، ثم ارجع إلى هنا.
+de Schalte zuerst Androids Entwickleroptionen ein:\n1. Tippe auf die Taste unten.\n2. Suche "Build-Nummer" (Build number). Bei Samsung steht sie unter "Softwareinformationen" (Software information).\n3. Tippe 7-mal darauf und komm hierher zurück.
+es Primero activa las Opciones de desarrollador de Android:\n1. Toca el botón de abajo.\n2. Busca "Número de compilación" (Build number). En los Samsung está en "Información de software" (Software information).\n3. Tócalo 7 veces y vuelve aquí.
+fr Activez d'abord les Options pour les développeurs d'Android :\n1. Touchez le bouton ci-dessous.\n2. Cherchez « Numéro de build » (Build number). Sur les Samsung, il est sous « Informations sur le logiciel » (Software information).\n3. Touchez-le 7 fois, puis revenez ici.
+id Nyalakan dulu Opsi pengembang Android:\n1. Ketuk tombol di bawah.\n2. Cari "Nomor versi" (Build number). Di ponsel Samsung ada di "Informasi perangkat lunak" (Software information).\n3. Ketuk 7 kali, lalu kembali ke sini.
+pt Primeiro ligue as Opções do desenvolvedor do Android:\n1. Toque no botão abaixo.\n2. Ache "Número da versão" (Build number). Nos Samsung fica em "Informações do software" (Software information).\n3. Toque nele 7 vezes e volte aqui.
+ru Сначала включите в Android параметры разработчика:\n1. Нажмите кнопку ниже.\n2. Найдите «Номер сборки» (Build number). На Samsung он в разделе «Сведения о ПО» (Software information).\n3. Нажмите на него 7 раз и вернитесь сюда.
+zh 首先开启 Android 的开发者选项：\n1. 点下面的按钮。\n2. 找到“版本号”(Build number)。三星手机在“软件信息”(Software information) 里。\n3. 连点 7 次，然后回到这里。
+
+= Open About phone
+ar افتح "حول الهاتف"
+de Telefoninfo öffnen
+es Abrir Acerca del teléfono
+fr Ouvrir À propos du téléphone
+id Buka Tentang ponsel
+pt Abrir Sobre o telefone
+ru Открыть «О телефоне»
+zh 打开“关于手机”
+
+= You type a code into a notification of Renpy Tools, so allow its notifications first.
+ar ستكتب رمزًا داخل إشعار من Renpy Tools، لذلك اسمح بإشعاراته أولًا.
+de Du tippst einen Code in eine Benachrichtigung von Renpy Tools. Erlaube deshalb zuerst seine Benachrichtigungen.
+es Vas a escribir un código en una notificación de Renpy Tools, así que permite primero sus notificaciones.
+fr Vous allez taper un code dans une notification de Renpy Tools : autorisez d'abord ses notifications.
+id Kamu akan mengetik kode di notifikasi Renpy Tools, jadi izinkan dulu notifikasinya.
+pt Você vai digitar um código em uma notificação do Renpy Tools, então permita primeiro as notificações dele.
+ru Код нужно ввести в уведомлении Renpy Tools, поэтому сначала разрешите его уведомления.
+zh 你需要在 Renpy Tools 的通知里输入配对码，所以请先允许它的通知。
+
+= Allow notifications
+ar اسمح بالإشعارات
+de Benachrichtigungen erlauben
+es Permitir las notificaciones
+fr Autoriser les notifications
+id Izinkan notifikasi
+pt Permitir as notificações
+ru Разрешить уведомления
+zh 允许通知
+
+= 1. Tap the button below. Android's Developer options open.\n2. Turn on "Wireless debugging". If Android asks about your network, tick "Always allow" and tap Allow.\n3. Tap the words "Wireless debugging", then "Pair device with pairing code". Android shows 6 digits. Leave them open.\n4. Swipe down from the top of the screen. In the notification of Renpy Tools, tap "Type the code" and type the 6 digits.\n5. Tap the notification to come back.
+ar 1. اضغط الزر أدناه. ستُفتح خيارات المطوّرين في Android.\n2. شغّل "تصحيح الأخطاء اللاسلكي" (Wireless debugging). إذا سألك Android عن الشبكة، ضع علامة على "السماح دائمًا" (Always allow) ثم اضغط "سماح" (Allow).\n3. اضغط على عبارة "تصحيح الأخطاء اللاسلكي" نفسها، ثم "إقران الجهاز باستخدام رمز الإقران" (Pair device with pairing code). سيعرض Android ستة أرقام. اتركها مفتوحة.\n4. اسحب من أعلى الشاشة إلى الأسفل. في إشعار Renpy Tools اضغط "اكتب الرمز" واكتب الأرقام الستة.\n5. اضغط الإشعار للعودة.
+de 1. Tippe auf die Taste unten. Androids Entwickleroptionen öffnen sich.\n2. Schalte "Debugging über WLAN" (Wireless debugging) ein. Wenn Android nach deinem Netzwerk fragt, setze den Haken bei "Immer zulassen" (Always allow) und tippe auf Zulassen (Allow).\n3. Tippe auf die Worte "Debugging über WLAN", dann auf "Gerät mit Kopplungscode koppeln" (Pair device with pairing code). Android zeigt 6 Ziffern. Lass sie offen.\n4. Wische vom oberen Rand nach unten. Tippe in der Benachrichtigung von Renpy Tools auf "Code eingeben" und gib die 6 Ziffern ein.\n5. Tippe auf die Benachrichtigung, um zurückzukommen.
+es 1. Toca el botón de abajo. Se abren las Opciones de desarrollador de Android.\n2. Activa "Depuración inalámbrica" (Wireless debugging). Si Android pregunta por tu red, marca "Permitir siempre" (Always allow) y toca Permitir (Allow).\n3. Toca las palabras "Depuración inalámbrica" y luego "Vincular dispositivo con código" (Pair device with pairing code). Android muestra 6 dígitos. Déjalos abiertos.\n4. Desliza hacia abajo desde arriba de la pantalla. En la notificación de Renpy Tools, toca "Escribir el código" y escribe los 6 dígitos.\n5. Toca la notificación para volver.
+fr 1. Touchez le bouton ci-dessous. Les Options pour les développeurs s'ouvrent.\n2. Activez « Débogage sans fil » (Wireless debugging). Si Android parle de votre réseau, cochez « Toujours autoriser » (Always allow) et touchez Autoriser (Allow).\n3. Touchez les mots « Débogage sans fil », puis « Associer l'appareil avec un code » (Pair device with pairing code). Android montre 6 chiffres. Laissez-les ouverts.\n4. Glissez depuis le haut de l'écran. Dans la notification de Renpy Tools, touchez « Taper le code » et tapez les 6 chiffres.\n5. Touchez la notification pour revenir.
+id 1. Ketuk tombol di bawah. Opsi pengembang Android terbuka.\n2. Nyalakan "Proses debug nirkabel" (Wireless debugging). Jika Android bertanya soal jaringanmu, centang "Selalu izinkan" (Always allow) lalu ketuk Izinkan (Allow).\n3. Ketuk tulisan "Proses debug nirkabel", lalu "Sambungkan perangkat dengan kode" (Pair device with pairing code). Android menampilkan 6 angka. Biarkan terbuka.\n4. Usap dari atas layar ke bawah. Di notifikasi Renpy Tools, ketuk "Ketik kode" dan ketik 6 angka itu.\n5. Ketuk notifikasi untuk kembali.
+pt 1. Toque no botão abaixo. As Opções do desenvolvedor do Android se abrem.\n2. Ligue a "Depuração por Wi-Fi" (Wireless debugging). Se o Android perguntar sobre sua rede, marque "Sempre permitir" (Always allow) e toque em Permitir (Allow).\n3. Toque nas palavras "Depuração por Wi-Fi" e depois em "Parear dispositivo com código" (Pair device with pairing code). O Android mostra 6 dígitos. Deixe-os abertos.\n4. Deslize de cima da tela para baixo. Na notificação do Renpy Tools, toque em "Digitar o código" e digite os 6 dígitos.\n5. Toque na notificação para voltar.
+ru 1. Нажмите кнопку ниже. Откроются параметры разработчика Android.\n2. Включите «Отладку по Wi-Fi» (Wireless debugging). Если Android спросит о вашей сети, отметьте «Всегда разрешать» (Always allow) и нажмите «Разрешить» (Allow).\n3. Нажмите на слова «Отладка по Wi-Fi», затем «Подключить устройство с помощью кода» (Pair device with pairing code). Android покажет 6 цифр. Не закрывайте их.\n4. Проведите вниз от верхнего края экрана. В уведомлении Renpy Tools нажмите «Ввести код» и введите 6 цифр.\n5. Нажмите на уведомление, чтобы вернуться.
+zh 1. 点下面的按钮，打开 Android 的开发者选项。\n2. 开启“无线调试”(Wireless debugging)。如果 Android 询问你的网络，勾选“始终允许”(Always allow) 并点“允许”(Allow)。\n3. 点“无线调试”这几个字，再点“使用配对码配对设备”(Pair device with pairing code)。Android 会显示 6 位数字，不要关闭。\n4. 从屏幕顶部下滑。在 Renpy Tools 的通知里点“输入配对码”，输入这 6 位数字。\n5. 点通知返回。
+
+= Android forgets this after 7 days. Games you have added keep working, and you only pair again to add another one.
+ar ينسى Android هذا الإقران بعد 7 أيام. الألعاب التي أضفتها تستمر في العمل، ولا تحتاج إلى الإقران مجددًا إلا لإضافة لعبة أخرى.
+de Android vergisst das nach 7 Tagen. Hinzugefügte Spiele laufen weiter, und du koppelst nur neu, um ein weiteres hinzuzufügen.
+es Android olvida esto a los 7 días. Los juegos añadidos siguen funcionando, y solo vuelves a vincular para añadir otro.
+fr Android oublie cela après 7 jours. Les jeux ajoutés continuent de marcher, et vous n'associez de nouveau que pour en ajouter un autre.
+id Android melupakan ini setelah 7 hari. Game yang sudah ditambahkan tetap berfungsi, dan kamu hanya perlu memasangkan lagi untuk menambah game lain.
+pt O Android esquece isso depois de 7 dias. Os jogos adicionados continuam funcionando, e você só pareia de novo para adicionar outro.
+ru Android забывает это через 7 дней. Добавленные игры продолжают работать, а снова связывать нужно только для новой игры.
+zh 7 天后 Android 会忘记配对。已添加的游戏照常使用，只有再添加游戏时才需要重新配对。
+
+= Start
+ar ابدأ
+de Los
+es Empezar
+fr Commencer
+id Mulai
+pt Começar
+ru Начать
+zh 开始
+
+= Tap Pair device with pairing code, then type the 6 digits here.
+ar اضغط "إقران الجهاز باستخدام رمز الإقران" (Pair device with pairing code)، ثم اكتب الأرقام الستة هنا.
+de Tippe auf "Gerät mit Kopplungscode koppeln" (Pair device with pairing code) und gib die 6 Ziffern hier ein.
+es Toca "Vincular dispositivo con código" (Pair device with pairing code) y escribe aquí los 6 dígitos.
+fr Touchez « Associer l'appareil avec un code » (Pair device with pairing code), puis tapez les 6 chiffres ici.
+id Ketuk "Sambungkan perangkat dengan kode" (Pair device with pairing code), lalu ketik 6 angkanya di sini.
+pt Toque em "Parear dispositivo com código" (Pair device with pairing code) e digite aqui os 6 dígitos.
+ru Нажмите «Подключить устройство с помощью кода» (Pair device with pairing code) и введите 6 цифр здесь.
+zh 点“使用配对码配对设备”(Pair device with pairing code)，然后在这里输入 6 位数字。
+
+= Trying it out. If Android asks something, tap Allow…
+ar جارٍ التجربة. إذا سألك Android شيئًا، اضغط "سماح"…
+de Wird ausprobiert. Wenn Android etwas fragt, tippe auf Zulassen…
+es Probando. Si Android pregunta algo, toca Permitir…
+fr Essai en cours. Si Android demande quelque chose, touchez Autoriser…
+id Mencoba. Jika Android bertanya, ketuk Izinkan…
+pt Testando. Se o Android perguntar algo, toque em Permitir…
+ru Проверка. Если Android что-то спросит, нажмите «Разрешить»…
+zh 正在测试。如果 Android 询问，请点“允许”…
+
+= It works. You can add your games now.
+ar نجح الأمر. يمكنك إضافة ألعابك الآن.
+de Es klappt. Du kannst jetzt deine Spiele hinzufügen.
+es Funciona. Ya puedes añadir tus juegos.
+fr Ça marche. Vous pouvez maintenant ajouter vos jeux.
+id Berhasil. Sekarang kamu bisa menambahkan game.
+pt Funciona. Agora você pode adicionar seus jogos.
+ru Работает. Теперь можно добавлять игры.
+zh 成功了。现在可以添加游戏了。
+
+= Type the 6-digit code here
+ar اكتب الرمز المكوّن من 6 أرقام هنا
+de Hier den 6-stelligen Code eingeben
+es Escribe aquí el código de 6 dígitos
+fr Tapez ici le code à 6 chiffres
+id Ketik kode 6 angka di sini
+pt Digite aqui o código de 6 dígitos
+ru Введите здесь 6-значный код
+zh 在这里输入 6 位配对码
+
+= Pairing
+ar الإقران
+de Kopplung
+es Vinculación
+fr Association
+id Pemasangan
+pt Pareamento
+ru Связывание
+zh 配对
+
+= Type the code
+ar اكتب الرمز
+de Code eingeben
+es Escribir el código
+fr Taper le code
+id Ketik kode
+pt Digitar o código
+ru Ввести код
+zh 输入配对码
+
+= 6 digits
+ar 6 أرقام
+de 6 Ziffern
+es 6 dígitos
+fr 6 chiffres
+id 6 angka
+pt 6 dígitos
+ru 6 цифр
+zh 6 位数字
+
+= Paired
+ar تم الإقران
+de Gekoppelt
+es Vinculado
+fr Associé
+id Terpasang
+pt Pareado
+ru Связано
+zh 已配对
+
+= Tap here to go back to Renpy Tools.
+ar اضغط هنا للعودة إلى Renpy Tools.
+de Tippe hier, um zu Renpy Tools zurückzukehren.
+es Toca aquí para volver a Renpy Tools.
+fr Touchez ici pour revenir à Renpy Tools.
+id Ketuk di sini untuk kembali ke Renpy Tools.
+pt Toque aqui para voltar ao Renpy Tools.
+ru Нажмите здесь, чтобы вернуться в Renpy Tools.
+zh 点这里返回 Renpy Tools。
+
+= That did not work. Try again.
+ar لم ينجح ذلك. حاول مرة أخرى.
+de Das hat nicht geklappt. Versuche es noch einmal.
+es No funcionó. Inténtalo de nuevo.
+fr Cela n'a pas marché. Réessayez.
+id Tidak berhasil. Coba lagi.
+pt Não funcionou. Tente de novo.
+ru Не получилось. Попробуйте ещё раз.
+zh 没有成功。请重试。
+
+= Android's window with the code is not open. Tap Pair device with pairing code, and type the new code here.
+ar نافذة الرمز في Android ليست مفتوحة. اضغط "إقران الجهاز باستخدام رمز الإقران" (Pair device with pairing code) واكتب الرمز الجديد هنا.
+de Androids Fenster mit dem Code ist nicht offen. Tippe auf "Gerät mit Kopplungscode koppeln" (Pair device with pairing code) und gib den neuen Code hier ein.
+es La ventana de Android con el código no está abierta. Toca "Vincular dispositivo con código" (Pair device with pairing code) y escribe aquí el código nuevo.
+fr La fenêtre d'Android avec le code n'est pas ouverte. Touchez « Associer l'appareil avec un code » (Pair device with pairing code) et tapez le nouveau code ici.
+id Jendela kode Android tidak terbuka. Ketuk "Sambungkan perangkat dengan kode" (Pair device with pairing code), lalu ketik kode barunya di sini.
+pt A janela do Android com o código não está aberta. Toque em "Parear dispositivo com código" (Pair device with pairing code) e digite aqui o código novo.
+ru Окно Android с кодом не открыто. Нажмите «Подключить устройство с помощью кода» (Pair device with pairing code) и введите здесь новый код.
+zh Android 的配对码窗口没有打开。请点“使用配对码配对设备”(Pair device with pairing code)，然后在这里输入新的配对码。
+
+= Android did not take this code. Look at the code again and type it here.
+ar لم يقبل Android هذا الرمز. انظر إلى الرمز مرة أخرى واكتبه هنا.
+de Android hat diesen Code nicht angenommen. Sieh noch einmal nach und gib ihn hier ein.
+es Android no aceptó este código. Míralo otra vez y escríbelo aquí.
+fr Android n'a pas accepté ce code. Regardez-le encore et tapez-le ici.
+id Android tidak menerima kode ini. Lihat lagi kodenya dan ketik di sini.
+pt O Android não aceitou este código. Olhe de novo e digite aqui.
+ru Android не принял этот код. Посмотрите на него ещё раз и введите здесь.
+zh Android 没有接受这个配对码。请再看一遍并重新输入。
+
+= Connect to Wi-Fi first. Android only opens the folders of games then.
+ar اتصل بشبكة Wi-Fi أولًا. لا يفتح Android مجلدات الألعاب إلا عندها.
+de Verbinde dich zuerst mit dem WLAN. Nur dann öffnet Android die Ordner der Spiele.
+es Conéctate primero al Wi-Fi. Android solo abre entonces las carpetas de los juegos.
+fr Connectez-vous d'abord au Wi-Fi. Android n'ouvre les dossiers des jeux qu'à ce moment-là.
+id Sambungkan ke Wi-Fi dulu. Android baru mau membuka folder game setelah itu.
+pt Conecte-se ao Wi-Fi primeiro. Só assim o Android abre as pastas dos jogos.
+ru Сначала подключитесь к Wi-Fi. Только тогда Android открывает папки игр.
+zh 请先连接 Wi-Fi，Android 才会开放游戏文件夹。
+
+= Android's Wireless debugging did not answer. Turn it off and on again. If Android asks about this network, tick Always allow and tap Allow. Then try again.
+ar لم تستجب ميزة Wireless debugging في Android. أوقفها ثم شغّلها. إذا سألك Android عن هذه الشبكة، ضع علامة على "السماح دائمًا" واضغط "سماح". ثم حاول مرة أخرى.
+de Androids Wireless debugging hat nicht geantwortet. Schalte es aus und wieder ein. Wenn Android nach diesem Netzwerk fragt, setze den Haken bei "Immer zulassen" und tippe auf Zulassen. Versuche es dann noch einmal.
+es Wireless debugging de Android no respondió. Apágalo y enciéndelo. Si Android pregunta por esta red, marca "Permitir siempre" y toca Permitir. Luego inténtalo de nuevo.
+fr Le Wireless debugging d'Android n'a pas répondu. Désactivez-le et réactivez-le. Si Android parle de ce réseau, cochez « Toujours autoriser » et touchez Autoriser. Puis réessayez.
+id Wireless debugging Android tidak menjawab. Matikan lalu nyalakan lagi. Jika Android bertanya soal jaringan ini, centang "Selalu izinkan" dan ketuk Izinkan. Lalu coba lagi.
+pt O Wireless debugging do Android não respondeu. Desligue e ligue de novo. Se o Android perguntar sobre esta rede, marque "Sempre permitir" e toque em Permitir. Depois tente de novo.
+ru Wireless debugging в Android не отвечает. Выключите и снова включите. Если Android спросит об этой сети, отметьте «Всегда разрешать» и нажмите «Разрешить». Затем попробуйте ещё раз.
+zh Android 的无线调试没有响应。请关闭后重新开启。如果 Android 询问此网络，勾选“始终允许”并点“允许”，然后重试。
+
+= Android's Wireless debugging did not answer. Try again.
+ar لم تستجب ميزة Wireless debugging في Android. حاول مرة أخرى.
+de Androids Wireless debugging hat nicht geantwortet. Versuche es noch einmal.
+es Wireless debugging de Android no respondió. Inténtalo de nuevo.
+fr Le Wireless debugging d'Android n'a pas répondu. Réessayez.
+id Wireless debugging Android tidak menjawab. Coba lagi.
+pt O Wireless debugging do Android não respondeu. Tente de novo.
+ru Wireless debugging в Android не отвечает. Попробуйте ещё раз.
+zh Android 的无线调试没有响应。请重试。
+
+= Android has forgotten Renpy Tools. Pair it once more: follow the steps on the first screen.
+ar نسي Android تطبيق Renpy Tools. اقرنه مرة أخرى: اتبع الخطوات في الشاشة الأولى.
+de Android hat Renpy Tools vergessen. Kopple es noch einmal: Folge den Schritten auf der ersten Seite.
+es Android olvidó Renpy Tools. Vincúlalo otra vez: sigue los pasos de la primera pantalla.
+fr Android a oublié Renpy Tools. Associez-le encore une fois : suivez les étapes du premier écran.
+id Android sudah melupakan Renpy Tools. Pasangkan sekali lagi: ikuti langkah di layar pertama.
+pt O Android esqueceu o Renpy Tools. Pareie mais uma vez: siga os passos da primeira tela.
+ru Android забыл Renpy Tools. Свяжите ещё раз: следуйте шагам на первом экране.
+zh Android 已忘记 Renpy Tools。请按第一个页面的步骤重新配对。
+
+= Android did not start the file access. Try again.
+ar لم يبدأ Android الوصول إلى الملفات. حاول مرة أخرى.
+de Android hat den Dateizugriff nicht gestartet. Versuche es noch einmal.
+es Android no inició el acceso a los archivos. Inténtalo de nuevo.
+fr Android n'a pas lancé l'accès aux fichiers. Réessayez.
+id Android tidak memulai akses file. Coba lagi.
+pt O Android não iniciou o acesso aos arquivos. Tente de novo.
+ru Android не открыл доступ к файлам. Попробуйте ещё раз.
+zh Android 没有启动文件访问。请重试。
+
+= The connection to Android broke off. Try again.
+ar انقطع الاتصال مع Android. حاول مرة أخرى.
+de Die Verbindung zu Android ist abgebrochen. Versuche es noch einmal.
+es Se cortó la conexión con Android. Inténtalo de nuevo.
+fr La connexion avec Android a été coupée. Réessayez.
+id Sambungan ke Android terputus. Coba lagi.
+pt A conexão com o Android caiu. Tente de novo.
+ru Связь с Android прервалась. Попробуйте ещё раз.
+zh 与 Android 的连接中断。请重试。
+
+= Renpy Tools cannot open the folders of games yet. Follow the setup steps on its first screen.
+ar لا يستطيع Renpy Tools فتح مجلدات الألعاب بعد. اتبع خطوات الإعداد في الشاشة الأولى.
+de Renpy Tools kann die Ordner der Spiele noch nicht öffnen. Folge den Schritten auf der ersten Seite.
+es Renpy Tools aún no puede abrir las carpetas de los juegos. Sigue los pasos de la primera pantalla.
+fr Renpy Tools ne peut pas encore ouvrir les dossiers des jeux. Suivez les étapes du premier écran.
+id Renpy Tools belum bisa membuka folder game. Ikuti langkah persiapan di layar pertama.
+pt O Renpy Tools ainda não pode abrir as pastas dos jogos. Siga os passos da primeira tela.
+ru Renpy Tools пока не может открыть папки игр. Следуйте шагам на первом экране.
+zh Renpy Tools 还不能打开游戏文件夹。请按第一个页面的步骤设置。
+
+= Shizuku did not answer. Restart it and try again.
+ar لم يستجب Shizuku. أعد تشغيله وحاول مرة أخرى.
+de Shizuku hat nicht geantwortet. Starte es neu und versuche es noch einmal.
+es Shizuku no respondió. Reinícialo e inténtalo de nuevo.
+fr Shizuku n'a pas répondu. Relancez-le et réessayez.
+id Shizuku tidak menjawab. Mulai ulang dan coba lagi.
+pt O Shizuku não respondeu. Reinicie-o e tente de novo.
+ru Shizuku не отвечает. Перезапустите его и попробуйте ещё раз.
+zh Shizuku 没有响应。请重启它再试。
+
+= This phone keeps the folders of games closed, even now. It needs Android 12 or newer.
+ar يُبقي هذا الهاتف مجلدات الألعاب مغلقة حتى الآن. يلزم Android 12 أو أحدث.
+de Dieses Handy hält die Ordner der Spiele auch jetzt verschlossen. Nötig ist Android 12 oder neuer.
+es Este teléfono mantiene cerradas las carpetas de los juegos, incluso ahora. Hace falta Android 12 o más nuevo.
+fr Ce téléphone garde les dossiers des jeux fermés, même maintenant. Il faut Android 12 ou plus récent.
+id Ponsel ini tetap menutup folder game. Diperlukan Android 12 atau lebih baru.
+pt Este celular mantém as pastas dos jogos fechadas, mesmo agora. É preciso Android 12 ou mais novo.
+ru Этот телефон всё равно не открывает папки игр. Нужен Android 12 или новее.
+zh 本手机仍不开放游戏文件夹。需要 Android 12 或更高版本。
+
+= Open the game once first, so that it makes its folder.
+ar افتح اللعبة مرة واحدة أولًا كي تُنشئ مجلدها.
+de Öffne das Spiel zuerst einmal, damit es seinen Ordner anlegt.
+es Abre primero el juego una vez, para que cree su carpeta.
+fr Ouvrez d'abord le jeu une fois, pour qu'il crée son dossier.
+id Buka game sekali dulu, supaya foldernya dibuat.
+pt Abra o jogo uma vez primeiro, para que crie sua pasta.
+ru Сначала один раз откройте игру, чтобы появилась её папка.
+zh 请先打开一次游戏，让它创建文件夹。
+
+= %s did not answer. Is it open?
+ar لم تستجب %s. هل هي مفتوحة؟
+de %s hat nicht geantwortet. Ist es offen?
+es %s no respondió. ¿Está abierto?
+fr %s n'a pas répondu. Est-il ouvert ?
+id %s tidak menjawab. Apakah game terbuka?
+pt %s não respondeu. Está aberto?
+ru %s не отвечает. Игра открыта?
+zh %s 没有响应。它打开了吗？
+
+= %s is not installed any more.
+ar لم تعد %s مثبتة.
+de %s ist nicht mehr installiert.
+es %s ya no está instalado.
+fr %s n'est plus installé.
+id %s sudah tidak terpasang.
+pt %s não está mais instalado.
+ru %s больше не установлена.
+zh %s 已不再安装。
+
+= %s did not connect. Close it fully, open it again and retry.
+ar لم تتصل %s. أغلقها تمامًا، ثم افتحها مجددًا وحاول مرة أخرى.
+de %s hat sich nicht verbunden. Schließe es ganz, öffne es wieder und versuche es noch einmal.
+es %s no se conectó. Ciérralo por completo, ábrelo e inténtalo de nuevo.
+fr %s ne s'est pas connecté. Fermez-le complètement, rouvrez-le et réessayez.
+id %s tidak tersambung. Tutup sepenuhnya, buka lagi, lalu coba lagi.
+pt %s não se conectou. Feche por completo, abra de novo e tente outra vez.
+ru %s не подключилась. Полностью закройте её, откройте снова и повторите.
+zh %s 没有连接。请完全关闭后重新打开再试。
+
+= Close %s fully, open it again and retry.
+ar أغلق %s تمامًا، ثم افتحها مجددًا وحاول مرة أخرى.
+de Schließe %s ganz, öffne es wieder und versuche es noch einmal.
+es Cierra %s por completo, ábrelo e inténtalo de nuevo.
+fr Fermez complètement %s, rouvrez-le et réessayez.
+id Tutup %s sepenuhnya, buka lagi, lalu coba lagi.
+pt Feche %s por completo, abra de novo e tente outra vez.
+ru Полностью закройте %s, откройте снова и повторите.
+zh 请完全关闭 %s，重新打开后再试。
+
+= %s was not written correctly. Is the phone full?
+ar لم يُكتب %s بشكل صحيح. هل مساحة الهاتف ممتلئة؟
+de %s wurde nicht richtig geschrieben. Ist das Handy voll?
+es %s no se escribió bien. ¿Está lleno el teléfono?
+fr %s n'a pas été écrit correctement. Le téléphone est-il plein ?
+id %s tidak tertulis dengan benar. Apakah ponsel penuh?
+pt %s não foi gravado corretamente. O celular está cheio?
+ru %s: записано с ошибкой. На телефоне нет места?
+zh %s 没有正确写入。手机存储满了吗？
+
+= This is not an editor file for Renpy Tools.
+ar هذا ليس ملف محرر لـ Renpy Tools.
+de Das ist keine Editor-Datei für Renpy Tools.
+es Esto no es un archivo de editor para Renpy Tools.
+fr Ce n'est pas un fichier d'éditeur pour Renpy Tools.
+id Ini bukan file editor untuk Renpy Tools.
+pt Este não é um arquivo de editor para o Renpy Tools.
+ru Это не файл редактора для Renpy Tools.
+zh 这不是 Renpy Tools 的编辑器文件。
+
+= This editor needs a newer version of Renpy Tools.
+ar يحتاج هذا المحرر إلى إصدار أحدث من Renpy Tools.
+de Dieser Editor braucht eine neuere Version von Renpy Tools.
+es Este editor necesita una versión más nueva de Renpy Tools.
+fr Cet éditeur a besoin d'une version plus récente de Renpy Tools.
+id Editor ini butuh Renpy Tools versi lebih baru.
+pt Este editor precisa de uma versão mais nova do Renpy Tools.
+ru Этому редактору нужна более новая версия Renpy Tools.
+zh 这个编辑器需要更新版本的 Renpy Tools。
+
+= There is a mistake in this editor file: %s
+ar يوجد خطأ في ملف المحرر هذا: %s
+de In dieser Editor-Datei ist ein Fehler: %s
+es Hay un error en este archivo de editor: %s
+fr Il y a une erreur dans ce fichier d'éditeur : %s
+id Ada kesalahan di file editor ini: %s
+pt Há um erro neste arquivo de editor: %s
+ru В этом файле редактора ошибка: %s
+zh 这个编辑器文件有错误：%s
+
+= The file is too big.
+ar الملف كبير جدًا.
+de Die Datei ist zu groß.
+es El archivo es demasiado grande.
+fr Le fichier est trop gros.
+id File terlalu besar.
+pt O arquivo é grande demais.
+ru Файл слишком большой.
+zh 文件太大。
+
+= The voices do not work on this phone.
+ar الأصوات لا تعمل على هذا الهاتف.
+de Die Stimmen funktionieren auf diesem Handy nicht.
+es Las voces no funcionan en este teléfono.
+fr Les voix ne fonctionnent pas sur ce téléphone.
+id Suara tidak berfungsi di ponsel ini.
+pt As vozes não funcionam neste celular.
+ru На этом телефоне голоса не работают.
+zh 语音无法在本手机上使用。
+
+= The voices need 500 MB of free storage.
+ar تحتاج الأصوات إلى 500 ميغابايت من المساحة الفارغة.
+de Die Stimmen brauchen 500 MB freien Speicherplatz.
+es Las voces necesitan 500 MB de espacio libre.
+fr Les voix demandent 500 Mo d'espace libre.
+id Suara butuh ruang kosong 500 MB.
+pt As vozes precisam de 500 MB livres.
+ru Голосам нужно 500 МБ свободного места.
+zh 语音需要 500 MB 可用空间。
+
+= Wait until this is done: %s
+ar انتظر حتى ينتهي هذا: %s
+de Warte, bis das fertig ist: %s
+es Espera a que termine esto: %s
+fr Attendez que ceci soit fini : %s
+id Tunggu sampai ini selesai: %s
+pt Espere isto terminar: %s
+ru Подождите, пока закончится: %s
+zh 请等待完成：%s
+
+= This phone has no app for that.
+ar لا يوجد تطبيق لذلك على هذا الهاتف.
+de Dieses Handy hat keine App dafür.
+es Este teléfono no tiene una app para eso.
+fr Ce téléphone n'a pas d'application pour cela.
+id Ponsel ini tidak punya aplikasi untuk itu.
+pt Este celular não tem um app para isso.
+ru На телефоне нет приложения для этого.
+zh 本手机没有可用的应用。
+
+= This phone has no app for picking files.
+ar لا يوجد تطبيق لاختيار الملفات على هذا الهاتف.
+de Dieses Handy hat keine App, um Dateien auszuwählen.
+es Este teléfono no tiene una app para elegir archivos.
+fr Ce téléphone n'a pas d'application pour choisir des fichiers.
+id Ponsel ini tidak punya aplikasi untuk memilih file.
+pt Este celular não tem um app para escolher arquivos.
+ru На телефоне нет приложения для выбора файлов.
+zh 本手机没有选择文件的应用。
+
+= Editor button
+ar زر المحرر
+de Editor-Taste
+es Botón del editor
+fr Bouton de l'éditeur
+id Tombol editor
+pt Botão do editor
+ru Кнопка редактора
+zh 编辑器按钮
+
+= The editor button is on
+ar زر المحرر يعمل
+de Die Editor-Taste ist an
+es El botón del editor está activado
+fr Le bouton de l'éditeur est activé
+id Tombol editor aktif
+pt O botão do editor está ligado
+ru Кнопка редактора включена
+zh 编辑器按钮已开启
+
+= It shows over a game that has Renpy Tools added.
+ar يظهر فوق كل لعبة أضفت إليها Renpy Tools.
+de Sie erscheint über Spielen, denen Renpy Tools hinzugefügt ist.
+es Aparece sobre los juegos que tienen Renpy Tools.
+fr Il apparaît au-dessus des jeux où Renpy Tools est ajouté.
+id Muncul di atas game yang sudah ditambahi Renpy Tools.
+pt Aparece sobre os jogos que têm o Renpy Tools.
+ru Она видна поверх игр, в которые добавлен Renpy Tools.
+zh 它会显示在已加入 Renpy Tools 的游戏上方。
+
+= Open the editor
+ar افتح المحرر
+de Editor öffnen
+es Abrir el editor
+fr Ouvrir l'éditeur
+id Buka editor
+pt Abrir o editor
+ru Открыть редактор
+zh 打开编辑器
+
+= Close the editor
+ar أغلق المحرر
+de Editor schließen
+es Cerrar el editor
+fr Fermer l'éditeur
+id Tutup editor
+pt Fechar o editor
+ru Закрыть редактор
+zh 关闭编辑器
+
+= tap to change
+ar اضغط للتغيير
+de zum Ändern tippen
+es toca para cambiar
+fr touchez pour changer
+id ketuk untuk mengubah
+pt toque para mudar
+ru нажмите, чтобы изменить
+zh 点击修改
+
+= Undo
+ar تراجع
+de Zurück
+es Deshacer
+fr Annuler
+id Urungkan
+pt Desfazer
+ru Отменить
+zh 撤销
+
+= New value
+ar القيمة الجديدة
+de Neuer Wert
+es Valor nuevo
+fr Nouvelle valeur
+id Nilai baru
+pt Valor novo
+ru Новое значение
+zh 新数值
+
+= Type here
+ar اكتب هنا
+de Hier tippen
+es Escribe aquí
+fr Tapez ici
+id Ketik di sini
+pt Digite aqui
+ru Введите здесь
+zh 在这里输入
+
+= On
+ar يعمل
+de An
+es Sí
+fr Oui
+id Aktif
+pt Sim
+ru Вкл.
+zh 开
+
+= Off
+ar متوقف
+de Aus
+es No
+fr Non
+id Mati
+pt Não
+ru Выкл.
+zh 关
+
+= Type a number.
+ar اكتب رقمًا.
+de Gib eine Zahl ein.
+es Escribe un número.
+fr Tapez un nombre.
+id Ketik sebuah angka.
+pt Digite um número.
+ru Введите число.
+zh 请输入数字。
+
+= %s is not there right now.
+ar %s غير موجود الآن.
+de %s ist gerade nicht da.
+es %s no está ahora.
+fr %s n'est pas là en ce moment.
+id %s sedang tidak ada.
+pt %s não está aí agora.
+ru %s: сейчас этого нет.
+zh %s 现在不存在。
+
+= Not there right now
+ar غير موجود الآن
+de Gerade nicht da
+es No está ahora
+fr Pas là en ce moment
+id Sedang tidak ada
+pt Não está aí agora
+ru Сейчас этого нет
+zh 现在不存在
+
+= %s is back to %s
+ar عاد %s إلى %s
+de %s ist wieder %s
+es %s vuelve a ser %s
+fr %s est revenu à %s
+id %s kembali ke %s
+pt %s voltou para %s
+ru %s: снова %s
+zh %s 已恢复为 %s
+
+= %s is now %s
+ar أصبح %s الآن %s
+de %s ist jetzt %s
+es %s ahora es %s
+fr %s vaut maintenant %s
+id %s sekarang %s
+pt %s agora é %s
+ru %s: теперь %s
+zh %s 现在是 %s
+
+= Lock
+ar تثبيت
+de Festhalten
+es Fijar
+fr Verrouiller
+id Kunci
+pt Travar
+ru Закрепить
+zh 锁定
+
+= Locked
+ar مثبّت
+de Fest
+es Fijo
+fr Verrouillé
+id Terkunci
+pt Travado
+ru Закреплено
+zh 已锁定
+
+= Search
+ar بحث
+de Suche
+es Buscar
+fr Recherche
+id Cari
+pt Busca
+ru Поиск
+zh 搜索
+
+= A name such as money, or the number you see in the game
+ar اسم مثل money، أو الرقم الذي تراه في اللعبة
+de Ein Name wie money oder die Zahl, die du im Spiel siehst
+es Un nombre como money, o el número que ves en el juego
+fr Un nom comme money, ou le nombre que vous voyez dans le jeu
+id Nama seperti money, atau angka yang kamu lihat di game
+pt Um nome como money, ou o número que você vê no jogo
+ru Имя, например money, или число, которое видно в игре
+zh 名称（如 money），或你在游戏里看到的数字
+
+= %s found
+ar النتائج: %s
+de %s gefunden
+es %s encontrados
+fr %s trouvés
+id %s ditemukan
+pt %s encontrados
+ru Найдено: %s
+zh 找到 %s 个
+
+= Too many? Change the value in the game, then search these for its new number.
+ar النتائج كثيرة؟ غيّر القيمة داخل اللعبة، ثم ابحث في هذه النتائج عن الرقم الجديد.
+de Zu viele? Ändere den Wert im Spiel und suche dann hier nach der neuen Zahl.
+es ¿Demasiados? Cambia el valor en el juego y busca entre estos el número nuevo.
+fr Trop de résultats ? Changez la valeur dans le jeu, puis cherchez le nouveau nombre parmi eux.
+id Terlalu banyak? Ubah nilainya di game, lalu cari angka barunya di antara ini.
+pt Muitos? Mude o valor no jogo e busque entre estes o número novo.
+ru Слишком много? Измените значение в игре и поищите среди этих новое число.
+zh 太多了？先在游戏里改变这个数值，再在这些结果里搜索新数字。
+
+= Search these
+ar ابحث في هذه
+de Hier suchen
+es Buscar en estos
+fr Chercher parmi eux
+id Cari di sini
+pt Buscar nestes
+ru Искать среди этих
+zh 在结果中搜索
+
+= Nothing found
+ar لا توجد نتائج
+de Nichts gefunden
+es No se encontró nada
+fr Rien trouvé
+id Tidak ditemukan
+pt Nada encontrado
+ru Ничего не найдено
+zh 没有找到
+
+= The game may use another word for it. Try the number itself.
+ar قد تستخدم اللعبة كلمة أخرى. جرّب الرقم نفسه.
+de Vielleicht heißt es im Spiel anders. Versuche es mit der Zahl.
+es Puede que el juego use otra palabra. Prueba con el número.
+fr Le jeu utilise peut-être un autre mot. Essayez avec le nombre.
+id Mungkin game memakai kata lain. Coba angkanya langsung.
+pt O jogo pode usar outra palavra. Tente o próprio número.
+ru Возможно, в игре это называется иначе. Попробуйте само число.
+zh 游戏可能用了别的词。试试直接搜索数字。
+
+= Save
+ar احفظ
+de Merken
+es Guardar
+fr Garder
+id Simpan
+pt Salvar
+ru Сохранить
+zh 保存
+
+= Saved
+ar محفوظ
+de Gemerkt
+es Guardado
+fr Gardé
+id Tersimpan
+pt Salvo
+ru Сохранено
+zh 已保存
+
+= %s more. Type more letters to see them.
+ar %s نتيجة أخرى. اكتب حروفًا أكثر لرؤيتها.
+de Noch %s. Gib mehr Buchstaben ein, um sie zu sehen.
+es %s más. Escribe más letras para verlos.
+fr Encore %s. Tapez plus de lettres pour les voir.
+id %s lagi. Ketik lebih banyak huruf untuk melihatnya.
+pt Mais %s. Digite mais letras para vê-los.
+ru Ещё %s. Введите больше букв, чтобы их увидеть.
+zh 还有 %s 个。多输入几个字母即可看到。
+
+= Nothing saved yet
+ar لا شيء محفوظ بعد
+de Noch nichts gemerkt
+es Nada guardado todavía
+fr Rien de gardé pour l'instant
+id Belum ada yang disimpan
+pt Nada salvo ainda
+ru Пока ничего не сохранено
+zh 还没有保存任何内容
+
+= Search for a value and tap Save to keep it here.
+ar ابحث عن قيمة واضغط "احفظ" للاحتفاظ بها هنا.
+de Suche einen Wert und tippe auf Merken, um ihn hier zu behalten.
+es Busca un valor y toca Guardar para tenerlo aquí.
+fr Cherchez une valeur et touchez Garder pour la retrouver ici.
+id Cari sebuah nilai dan ketuk Simpan supaya ada di sini.
+pt Busque um valor e toque em Salvar para tê-lo aqui.
+ru Найдите значение и нажмите «Сохранить», чтобы оно осталось здесь.
+zh 搜索一个数值，点“保存”即可留在这里。
+
+= Presets
+ar المجموعات الجاهزة
+de Voreinstellungen
+es Ajustes
+fr Préréglages
+id Preset
+pt Predefinições
+ru Наборы
+zh 预设
+
+= A preset is all the values above, as they are now. Tap one later to set them again.
+ar المجموعة الجاهزة هي كل القيم أعلاه كما هي الآن. اضغطها لاحقًا لإعادة ضبطها.
+de Eine Voreinstellung sind alle Werte oben, so wie sie jetzt sind. Tippe später darauf, um sie wieder zu setzen.
+es Un ajuste guarda todos los valores de arriba, tal como están ahora. Tócalo más tarde para ponerlos otra vez.
+fr Un préréglage garde toutes les valeurs ci-dessus, telles qu'elles sont. Touchez-le plus tard pour les remettre.
+id Preset berisi semua nilai di atas seperti sekarang. Ketuk nanti untuk memasangnya lagi.
+pt Uma predefinição guarda todos os valores acima, como estão agora. Toque nela depois para colocá-los de novo.
+ru Набор — это все значения выше, какие они сейчас. Нажмите на него позже, чтобы вернуть их.
+zh 预设就是上面所有数值的当前状态。以后点一下即可重新设置。
+
+= Use
+ar استخدم
+de Benutzen
+es Usar
+fr Utiliser
+id Pakai
+pt Usar
+ru Применить
+zh 使用
+
+= Delete the preset %s?
+ar هل تريد حذف المجموعة %s؟
+de Voreinstellung %s löschen?
+es ¿Borrar el ajuste %s?
+fr Supprimer le préréglage %s ?
+id Hapus preset %s?
+pt Apagar a predefinição %s?
+ru Удалить набор %s?
+zh 删除预设 %s？
+
+= New preset
+ar مجموعة جديدة
+de Neue Voreinstellung
+es Ajuste nuevo
+fr Nouveau préréglage
+id Preset baru
+pt Nova predefinição
+ru Новый набор
+zh 新预设
+
+= Preset
+ar مجموعة
+de Voreinstellung
+es Ajuste
+fr Préréglage
+id Preset
+pt Predefinição
+ru Набор
+zh 预设
+
+= Give it a name
+ar أعطها اسمًا
+de Gib ihr einen Namen
+es Ponle un nombre
+fr Donnez-lui un nom
+id Beri nama
+pt Dê um nome
+ru Дайте ему название
+zh 起个名字
+
+= %s: presets
+ar %s: المجموعات الجاهزة
+de %s: Voreinstellungen
+es %s: ajustes
+fr %s : préréglages
+id %s: preset
+pt %s: predefinições
+ru %s: наборы
+zh %s：预设
+
+= My values
+ar قيمي
+de Meine Werte
+es Mis valores
+fr Mes valeurs
+id Nilai saya
+pt Meus valores
+ru Мои значения
+zh 我的数值
+
+= %s is unlocked
+ar أُلغي تثبيت %s
+de %s ist nicht mehr fest
+es %s ya no está fijo
+fr %s est déverrouillé
+id %s tidak terkunci lagi
+pt %s foi destravado
+ru %s: больше не закреплено
+zh %s 已解锁
+
+= %s stays at %s until you load a save
+ar سيبقى %s عند %s حتى تحمّل حفظة
+de %s bleibt bei %s, bis du einen Spielstand lädst
+es %s se queda en %s hasta que cargues una partida
+fr %s reste à %s jusqu'au chargement d'une sauvegarde
+id %s tetap %s sampai kamu memuat simpanan
+pt %s fica em %s até você carregar um save
+ru %s: останется %s до загрузки сохранения
+zh %s 会保持为 %s，直到你读取存档
+
+= Saved. You find it under My values.
+ar تم الحفظ. ستجده في "قيمي".
+de Gemerkt. Du findest es unter Meine Werte.
+es Guardado. Está en Mis valores.
+fr Gardé. Vous le trouverez dans Mes valeurs.
+id Tersimpan. Lihat di Nilai saya.
+pt Salvo. Está em Meus valores.
+ru Сохранено. Ищите в разделе «Мои значения».
+zh 已保存。可在“我的数值”中找到。
+
+= Removed from My values
+ar أُزيل من "قيمي"
+de Aus Meine Werte entfernt
+es Quitado de Mis valores
+fr Retiré de Mes valeurs
+id Dihapus dari Nilai saya
+pt Removido de Meus valores
+ru Убрано из раздела «Мои значения»
+zh 已从“我的数值”移除
+
+= Added: %s
+ar تمت الإضافة: %s
+de Hinzugefügt: %s
+es Añadido: %s
+fr Ajouté : %s
+id Ditambahkan: %s
+pt Adicionado: %s
+ru Добавлено: %s
+zh 已添加：%s
+
+= None of these values are there right now.
+ar لا توجد أي من هذه القيم الآن.
+de Keiner dieser Werte ist gerade da.
+es Ninguno de estos valores está ahora.
+fr Aucune de ces valeurs n'est là en ce moment.
+id Tidak satu pun nilai ini ada sekarang.
+pt Nenhum destes valores está aí agora.
+ru Сейчас нет ни одного из этих значений.
+zh 这些数值现在都不存在。
+
+= %s is undone
+ar تم التراجع عن %s
+de %s ist zurückgenommen
+es Se deshizo %s
+fr %s est annulé
+id %s sudah diurungkan
+pt %s foi desfeito
+ru %s: отменено
+zh %s 已撤销
+
+= %s undone
+ar تم التراجع عن %s
+de %s zurückgenommen
+es Se deshizo %s
+fr %s annulé
+id %s diurungkan
+pt %s desfeito
+ru %s: отменено
+zh %s 已撤销
+
+= %s: undone
+ar %s: تم التراجع
+de %s: zurückgenommen
+es %s: deshecho
+fr %s : annulé
+id %s: diurungkan
+pt %s: desfeito
+ru %s: отменено
+zh %s：已撤销
+
+= %s: set %s of %s values
+ar %s: ضُبطت %s من %s قيم
+de %s: %s von %s Werten gesetzt
+es %s: %s de %s valores puestos
+fr %s : %s valeurs sur %s mises
+id %s: %s dari %s nilai dipasang
+pt %s: %s de %s valores definidos
+ru %s: установлено значений: %s из %s
+zh %s：已设置 %s / %s 个数值
+
+= Load a game first
+ar حمّل لعبة محفوظة أولًا
+de Lade zuerst ein Spiel
+es Carga una partida primero
+fr Chargez d'abord une partie
+id Muat permainan dulu
+pt Carregue um jogo primeiro
+ru Сначала загрузите игру
+zh 请先读取游戏
+
+= Start or load a game. The values appear here then.
+ar ابدأ لعبة أو حمّل حفظة. ستظهر القيم هنا بعدها.
+de Starte oder lade ein Spiel. Dann erscheinen hier die Werte.
+es Empieza o carga una partida. Los valores aparecerán aquí.
+fr Commencez ou chargez une partie. Les valeurs apparaîtront ici.
+id Mulai atau muat permainan. Nilainya akan muncul di sini.
+pt Comece ou carregue um jogo. Os valores aparecem aqui.
+ru Начните или загрузите игру. Тогда здесь появятся значения.
+zh 开始或读取游戏后，数值会显示在这里。
+
+= This page does not work in this version of the game
+ar هذه الصفحة لا تعمل في هذا الإصدار من اللعبة
+de Diese Seite funktioniert in dieser Version des Spiels nicht
+es Esta página no funciona en esta versión del juego
+fr Cette page ne marche pas dans cette version du jeu
+id Halaman ini tidak berfungsi di versi game ini
+pt Esta página não funciona nesta versão do jogo
+ru Эта страница не работает в этой версии игры
+zh 此页面在这个游戏版本中无法使用
+
+= Money
+ar المال
+de Geld
+es Dinero
+fr Argent
+id Uang
+pt Dinheiro
+ru Деньги
+zh 金钱
+
+= Items
+ar الأغراض
+de Gegenstände
+es Objetos
+fr Objets
+id Barang
+pt Itens
+ru Предметы
+zh 物品
+
+= People
+ar الشخصيات
+de Personen
+es Personas
+fr Personnages
+id Orang
+pt Pessoas
+ru Люди
+zh 人物
+
+= Time
+ar الوقت
+de Zeit
+es Tiempo
+fr Temps
+id Waktu
+pt Tempo
+ru Время
+zh 时间
+
+= Rules
+ar القواعد
+de Regeln
+es Reglas
+fr Règles
+id Aturan
+pt Regras
+ru Правила
+zh 规则
+
+= School
+ar المدرسة
+de Schule
+es Escuela
+fr École
+id Sekolah
+pt Escola
+ru Школа
+zh 学校
+
+= Shop
+ar المتجر
+de Laden
+es Tienda
+fr Magasin
+id Toko
+pt Loja
+ru Магазин
+zh 商店
+
+= Days
+ar الأيام
+de Tage
+es Días
+fr Jours
+id Hari
+pt Dias
+ru Дни
+zh 日子
+
+= Grades
+ar الدرجات
+de Noten
+es Notas
+fr Notes
+id Nilai pelajaran
+pt Notas
+ru Оценки
+zh 成绩
+
+= Discipline
+ar الانضباط
+de Disziplin
+es Disciplina
+fr Discipline
+id Disiplin
+pt Disciplina
+ru Дисциплина
+zh 纪律
+
+= Popularity
+ar الشعبية
+de Beliebtheit
+es Popularidad
+fr Popularité
+id Popularitas
+pt Popularidade
+ru Популярность
+zh 人气
+
+= Influence
+ar النفوذ
+de Einfluss
+es Influencia
+fr Influence
+id Pengaruh
+pt Influência
+ru Влияние
+zh 影响力
+
+= Horniness
+ar الإثارة
+de Erregung
+es Excitación
+fr Excitation
+id Gairah
+pt Excitação
+ru Возбуждение
+zh 欲望
+
+= Money never runs out
+ar المال لا ينفد أبدًا
+de Geld geht nie aus
+es El dinero nunca se acaba
+fr L'argent ne manque jamais
+id Uang tidak pernah habis
+pt O dinheiro nunca acaba
+ru Деньги не кончаются
+zh 金钱用不完
+
+= What you spend comes back
+ar ما تنفقه يعود إليك
+de Was du ausgibst, kommt zurück
+es Lo que gastas vuelve
+fr Ce que vous dépensez revient
+id Yang kamu belanjakan kembali lagi
+pt O que você gasta volta
+ru Потраченное возвращается
+zh 花掉的钱会回来
+
+= School values never drop
+ar قيم المدرسة لا تنخفض أبدًا
+de Schulwerte sinken nie
+es Los valores de la escuela nunca bajan
+fr Les valeurs de l'école ne baissent jamais
+id Nilai sekolah tidak pernah turun
+pt Os valores da escola nunca caem
+ru Показатели школы не падают
+zh 学校数值不会下降
+
+= Grades, discipline, popularity and influence only go up
+ar الدرجات والانضباط والشعبية والنفوذ ترتفع فقط
+de Noten, Disziplin, Beliebtheit und Einfluss steigen nur
+es Notas, disciplina, popularidad e influencia solo suben
+fr Notes, discipline, popularité et influence ne font que monter
+id Nilai pelajaran, disiplin, popularitas, dan pengaruh hanya naik
+pt Notas, disciplina, popularidade e influência só sobem
+ru Оценки, дисциплина, популярность и влияние только растут
+zh 成绩、纪律、人气和影响力只升不降
+
+= Swimming pool
+ar المسبح
+de Schwimmbad
+es Piscina
+fr Piscine
+id Kolam renang
+pt Piscina
+ru Бассейн
+zh 游泳池
+
+= Cafeteria
+ar الكافتيريا
+de Cafeteria
+es Cafetería
+fr Cafétéria
+id Kantin
+pt Cantina
+ru Столовая
+zh 食堂
+
+= Your pay
+ar راتبك
+de Dein Lohn
+es Tu sueldo
+fr Votre salaire
+id Gajimu
+pt Seu salário
+ru Ваша зарплата
+zh 你的薪水
+
+= What you earn each week
+ar ما تكسبه كل أسبوع
+de Was du jede Woche verdienst
+es Lo que ganas cada semana
+fr Ce que vous gagnez chaque semaine
+id Yang kamu dapat tiap minggu
+pt O que você ganha por semana
+ru Сколько вы получаете в неделю
+zh 你每周的收入
+
+= Grades of 100 or more can finish the second chapter. Save first.
+ar الدرجات من 100 فأكثر قد تُنهي الفصل الثاني. احفظ اللعبة أولًا.
+de Noten ab 100 können das zweite Kapitel beenden. Speichere zuerst.
+es Con notas de 100 o más puede terminar el segundo capítulo. Guarda antes la partida.
+fr Des notes de 100 ou plus peuvent finir le deuxième chapitre. Sauvegardez d'abord.
+id Nilai pelajaran 100 ke atas bisa mengakhiri bab kedua. Simpan game dulu.
+pt Notas de 100 ou mais podem encerrar o segundo capítulo. Salve o jogo antes.
+ru Оценки от 100 могут завершить вторую главу. Сначала сохраните игру.
+zh 成绩达到 100 或以上可能会结束第二章。请先存档。
+
+= Your first name
+ar اسمك الأول
+de Dein Vorname
+es Tu nombre
+fr Votre prénom
+id Nama depanmu
+pt Seu nome
+ru Ваше имя
+zh 你的名字
+
+= Your last name
+ar اسم عائلتك
+de Dein Nachname
+es Tu apellido
+fr Votre nom
+id Nama belakangmu
+pt Seu sobrenome
+ru Ваша фамилия
+zh 你的姓氏
+
+= Name
+ar الاسم
+de Name
+es Nombre
+fr Nom
+id Nama
+pt Nome
+ru Имя
+zh 名字
+
+= You are %s %s
+ar أنت %s %s
+de Du bist %s %s
+es Eres %s %s
+fr Vous êtes %s %s
+id Kamu adalah %s %s
+pt Você é %s %s
+ru Вы — %s %s
+zh 你是 %s %s
+
+= On, in every save, until you turn it off
+ar تعمل في كل الحفظات حتى توقفها
+de An, in jedem Spielstand, bis du es ausschaltest
+es Activa en todas las partidas, hasta que la apagues
+fr Activée dans toutes les sauvegardes, jusqu'à ce que vous la désactiviez
+id Aktif di semua simpanan, sampai kamu matikan
+pt Ligada em todos os saves, até você desligar
+ru Действует во всех сохранениях, пока не выключите
+zh 已开启，对所有存档有效，直到你关闭
+
+= Rules count in every save, until you turn them off.
+ar تسري القواعد على كل الحفظات حتى توقفها.
+de Regeln gelten in jedem Spielstand, bis du sie ausschaltest.
+es Las reglas valen en todas las partidas, hasta que las apagues.
+fr Les règles valent dans toutes les sauvegardes, jusqu'à ce que vous les désactiviez.
+id Aturan berlaku di semua simpanan, sampai kamu matikan.
+pt As regras valem em todos os saves, até você desligar.
+ru Правила действуют во всех сохранениях, пока вы их не выключите.
+zh 规则对所有存档有效，直到你关闭它们。
+
+= Orders are free here. The game delivers them itself on another day, as usual, so the story stays in order.
+ar الطلبات مجانية هنا. تسلّمها اللعبة بنفسها في يوم آخر كالمعتاد، فتبقى القصة بترتيبها.
+de Bestellungen sind hier gratis. Das Spiel liefert sie wie immer selbst an einem anderen Tag, damit die Geschichte stimmt.
+es Aquí los pedidos son gratis. El juego los entrega otro día, como siempre, para que la historia siga su orden.
+fr Les commandes sont gratuites ici. Le jeu les livre lui-même un autre jour, comme d'habitude, pour garder l'ordre de l'histoire.
+id Pesanan di sini gratis. Game mengirimnya sendiri di hari lain seperti biasa, supaya cerita tetap urut.
+pt Aqui os pedidos são grátis. O jogo os entrega em outro dia, como sempre, para a história seguir a ordem.
+ru Заказы здесь бесплатны. Игра доставит их сама в другой день, как обычно, поэтому порядок истории не нарушится.
+zh 这里下单免费。游戏会像平常一样在另一天送达，所以剧情顺序不会乱。
+
+= You have it
+ar لديك
+de Hast du
+es Ya lo tienes
+fr Vous l'avez
+id Kamu punya
+pt Você já tem
+ru Уже есть
+zh 已拥有
+
+= On its way
+ar في الطريق
+de Unterwegs
+es En camino
+fr En route
+id Sedang dikirim
+pt A caminho
+ru В пути
+zh 运送中
+
+= Order
+ar اطلب
+de Bestellen
+es Pedir
+fr Commander
+id Pesan
+pt Pedir
+ru Заказать
+zh 订购
+
+= The shop has nothing for you yet. It opens after the first day.
+ar لا يوجد شيء في المتجر بعد. يفتح بعد اليوم الأول.
+de Der Laden hat noch nichts für dich. Er öffnet nach dem ersten Tag.
+es La tienda aún no tiene nada para ti. Abre después del primer día.
+fr Le magasin n'a encore rien pour vous. Il ouvre après le premier jour.
+id Toko belum punya apa-apa. Buka setelah hari pertama.
+pt A loja ainda não tem nada para você. Abre depois do primeiro dia.
+ru В магазине пока ничего нет. Он откроется после первого дня.
+zh 商店暂时没有商品。第一天过后才开放。
+
+= %s: on its way
+ar %s: في الطريق
+de %s: unterwegs
+es %s: en camino
+fr %s : en route
+id %s: sedang dikirim
+pt %s: a caminho
+ru %s: в пути
+zh %s：运送中
+
+= %s, day %s
+ar %s، اليوم %s
+de %s, Tag %s
+es %s, día %s
+fr %s, jour %s
+id %s, hari ke-%s
+pt %s, dia %s
+ru %s, день %s
+zh %s，第 %s 天
+
+= Monday
+ar الاثنين
+de Montag
+es Lunes
+fr Lundi
+id Senin
+pt Segunda
+ru Понедельник
+zh 星期一
+
+= Tuesday
+ar الثلاثاء
+de Dienstag
+es Martes
+fr Mardi
+id Selasa
+pt Terça
+ru Вторник
+zh 星期二
+
+= Wednesday
+ar الأربعاء
+de Mittwoch
+es Miércoles
+fr Mercredi
+id Rabu
+pt Quarta
+ru Среда
+zh 星期三
+
+= Thursday
+ar الخميس
+de Donnerstag
+es Jueves
+fr Jeudi
+id Kamis
+pt Quinta
+ru Четверг
+zh 星期四
+
+= Friday
+ar الجمعة
+de Freitag
+es Viernes
+fr Vendredi
+id Jumat
+pt Sexta
+ru Пятница
+zh 星期五
+
+= Saturday
+ar السبت
+de Samstag
+es Sábado
+fr Samedi
+id Sabtu
+pt Sábado
+ru Суббота
+zh 星期六
+
+= Sunday
+ar الأحد
+de Sonntag
+es Domingo
+fr Dimanche
+id Minggu
+pt Domingo
+ru Воскресенье
+zh 星期日
+
+= Morning
+ar الصباح
+de Morgen
+es Mañana
+fr Matin
+id Pagi
+pt Manhã
+ru Утро
+zh 早晨
+
+= Afternoon
+ar بعد الظهر
+de Nachmittag
+es Tarde
+fr Après-midi
+id Siang
+pt Tarde
+ru День
+zh 下午
+
+= Evening
+ar المساء
+de Abend
+es Atardecer
+fr Soir
+id Sore
+pt Anoitecer
+ru Вечер
+zh 傍晚
+
+= Night
+ar الليل
+de Nacht
+es Noche
+fr Nuit
+id Malam
+pt Noite
+ru Ночь
+zh 夜晚
+
+= daytime
+ar نهار
+de Tag
+es de día
+fr de jour
+id siang
+pt de dia
+ru день
+zh 白天
+
+= night
+ar ليل
+de Nacht
+es de noche
+fr de nuit
+id malam
+pt de noite
+ru ночь
+zh 夜晚
+
+= Talk again today
+ar تحدّث مجددًا اليوم
+de Heute noch einmal reden
+es Hablar otra vez hoy
+fr Reparler aujourd'hui
+id Bicara lagi hari ini
+pt Conversar de novo hoje
+ru Поговорить ещё раз сегодня
+zh 今天再次交谈
+
+= Talk again
+ar تحدّث مجددًا
+de Noch einmal reden
+es Hablar otra vez
+fr Reparler
+id Bicara lagi
+pt Conversar de novo
+ru Поговорить снова
+zh 再次交谈
+
+= Everyone you have talked to today has time for you again
+ar كل من تحدثت معه اليوم لديه وقت لك مجددًا
+de Alle, mit denen du heute geredet hast, haben wieder Zeit für dich
+es Todos con los que hablaste hoy vuelven a tener tiempo para ti
+fr Tous ceux à qui vous avez parlé aujourd'hui ont de nouveau du temps
+id Semua yang sudah kamu ajak bicara hari ini punya waktu lagi
+pt Todos com quem você falou hoje têm tempo para você de novo
+ru Все, с кем вы сегодня говорили, снова свободны
+zh 今天和你谈过的人又有空了
+
+= Everyone has time for you again
+ar الجميع لديه وقت لك مجددًا
+de Alle haben wieder Zeit für dich
+es Todos vuelven a tener tiempo para ti
+fr Tout le monde a de nouveau du temps pour vous
+id Semua orang punya waktu lagi untukmu
+pt Todos têm tempo para você de novo
+ru Все снова свободны для вас
+zh 大家又有空了
+
+= Do it
+ar نفّذ
+de Los
+es Hacerlo
+fr Faire
+id Lakukan
+pt Fazer
+ru Сделать
+zh 执行
+
+= Building work
+ar أعمال البناء
+de Bauarbeiten
+es Obras
+fr Travaux
+id Pembangunan
+pt Obras
+ru Стройка
+zh 施工
+
+= Finished
+ar انتهى
+de Fertig
+es Terminado
+fr Terminé
+id Selesai
+pt Terminado
+ru Готово
+zh 已完成
+
+= %s of %s days
+ar %s من %s أيام
+de %s von %s Tagen
+es %s de %s días
+fr %s jours sur %s
+id %s dari %s hari
+pt %s de %s dias
+ru %s из %s дней
+zh %s / %s 天
+
+= Not ordered yet
+ar لم يُطلب بعد
+de Noch nicht bestellt
+es Aún no pedido
+fr Pas encore commandé
+id Belum dipesan
+pt Ainda não pedido
+ru Ещё не заказано
+zh 尚未订购
+
+= Ready tomorrow
+ar جاهز غدًا
+de Morgen fertig
+es Listo mañana
+fr Prêt demain
+id Siap besok
+pt Pronto amanhã
+ru Будет готово завтра
+zh 明天完成
+
+= %s: ready tomorrow
+ar %s: جاهز غدًا
+de %s: morgen fertig
+es %s: listo mañana
+fr %s : prêt demain
+id %s: siap besok
+pt %s: pronto amanhã
+ru %s: будет готово завтра
+zh %s：明天完成
+
+= Gold
+ar الذهب
+de Gold
+es Oro
+fr Or
+id Emas
+pt Ouro
+ru Золото
+zh 金币
+
+= Tokens
+ar القطع الرمزية
+de Marken
+es Fichas
+fr Jetons
+id Token
+pt Fichas
+ru Жетоны
+zh 代币
+
+= Gifts
+ar الهدايا
+de Geschenke
+es Regalos
+fr Cadeaux
+id Hadiah
+pt Presentes
+ru Подарки
+zh 礼物
+
+= Ingredients
+ar المكونات
+de Zutaten
+es Ingredientes
+fr Ingrédients
+id Bahan
+pt Ingredientes
+ru Ингредиенты
+zh 材料
+
+= Potions
+ar الجرعات
+de Tränke
+es Pociones
+fr Potions
+id Ramuan
+pt Poções
+ru Зелья
+zh 药水
+
+= Books
+ar الكتب
+de Bücher
+es Libros
+fr Livres
+id Buku
+pt Livros
+ru Книги
+zh 书籍
+
+= Decorations
+ar الزينة
+de Dekorationen
+es Decoraciones
+fr Décorations
+id Dekorasi
+pt Decorações
+ru Украшения
+zh 装饰
+
+= Quest
+ar المهمة
+de Quest
+es Misión
+fr Quête
+id Misi
+pt Missão
+ru Квест
+zh 任务
+
+= Quests
+ar المهام
+de Quests
+es Misiones
+fr Quêtes
+id Misi
+pt Missões
+ru Квесты
+zh 任务
+
+= Level
+ar المستوى
+de Stufe
+es Nivel
+fr Niveau
+id Level
+pt Nível
+ru Уровень
+zh 等级
+
+= Reputation
+ar السمعة
+de Ruf
+es Reputación
+fr Réputation
+id Reputasi
+pt Reputação
+ru Репутация
+zh 声望
+
+= Stage
+ar المرحلة
+de Phase
+es Etapa
+fr Étape
+id Tahap
+pt Etapa
+ru Этап
+zh 阶段
+
+= Bad mood
+ar المزاج السيئ
+de Schlechte Laune
+es Mal humor
+fr Mauvaise humeur
+id Suasana hati buruk
+pt Mau humor
+ru Плохое настроение
+zh 坏心情
+
+= Can be summoned
+ar يمكن استدعاؤها
+de Kann gerufen werden
+es Se puede llamar
+fr Peut être convoquée
+id Bisa dipanggil
+pt Pode ser chamada
+ru Можно позвать
+zh 可以召唤
+
+= Favours
+ar الخدمات
+de Gefallen
+es Favores
+fr Faveurs
+id Bantuan
+pt Favores
+ru Услуги
+zh 帮忙
+
+= Requests
+ar الطلبات
+de Bitten
+es Peticiones
+fr Demandes
+id Permintaan
+pt Pedidos
+ru Просьбы
+zh 请求
+
+= Wardrobe
+ar خزانة الملابس
+de Kleiderschrank
+es Armario
+fr Garde-robe
+id Lemari pakaian
+pt Guarda-roupa
+ru Гардероб
+zh 衣橱
+
+= No daily limits
+ar بلا حدود يومية
+de Keine Tagesgrenzen
+es Sin límites diarios
+fr Pas de limite par jour
+id Tanpa batas harian
+pt Sem limites diários
+ru Без дневных ограничений
+zh 没有每日限制
+
+= Talk, gift and summon as often as you like in one day
+ar تحدّث وأهدِ واستدعِ بقدر ما تشاء في اليوم الواحد
+de Rede, schenke und rufe so oft du willst an einem Tag
+es Habla, regala y llama tantas veces como quieras en un día
+fr Parlez, offrez et convoquez autant que vous voulez en un jour
+id Bicara, beri hadiah, dan panggil sesukamu dalam sehari
+pt Converse, presenteie e chame quantas vezes quiser em um dia
+ru Говорите, дарите и зовите сколько угодно раз в день
+zh 一天内可以随意交谈、送礼和召唤
+
+= Always in a good mood
+ar مزاج جيد دائمًا
+de Immer gute Laune
+es Siempre de buen humor
+fr Toujours de bonne humeur
+id Selalu senang
+pt Sempre de bom humor
+ru Всегда хорошее настроение
+zh 总是好心情
+
+= Nobody stays annoyed with you
+ar لا أحد يبقى منزعجًا منك
+de Niemand bleibt sauer auf dich
+es Nadie sigue enfadado contigo
+fr Personne ne reste fâché contre vous
+id Tidak ada yang terus kesal padamu
+pt Ninguém fica irritado com você
+ru Никто не сердится на вас долго
+zh 没有人会一直生你的气
+
+= Items never run out
+ar الأغراض لا تنفد أبدًا
+de Gegenstände gehen nie aus
+es Los objetos nunca se acaban
+fr Les objets ne manquent jamais
+id Barang tidak pernah habis
+pt Os itens nunca acabam
+ru Предметы не кончаются
+zh 物品用不完
+
+= Gifts, ingredients and potions refill after use
+ar تعود الهدايا والمكونات والجرعات بعد استخدامها
+de Geschenke, Zutaten und Tränke füllen sich nach Gebrauch auf
+es Regalos, ingredientes y pociones se rellenan tras usarlos
+fr Cadeaux, ingrédients et potions se remplissent après usage
+id Hadiah, bahan, dan ramuan terisi lagi setelah dipakai
+pt Presentes, ingredientes e poções voltam depois do uso
+ru Подарки, ингредиенты и зелья восполняются после использования
+zh 礼物、材料和药水使用后会补满
+
+= Instant mail
+ar بريد فوري
+de Sofortige Post
+es Correo inmediato
+fr Courrier immédiat
+id Surat instan
+pt Correio imediato
+ru Мгновенная почта
+zh 即时邮件
+
+= Letters and parcels don't make you wait
+ar الرسائل والطرود تصل بلا انتظار
+de Briefe und Pakete lassen dich nicht warten
+es Las cartas y paquetes no te hacen esperar
+fr Lettres et colis arrivent sans attendre
+id Surat dan paket tiba tanpa menunggu
+pt Cartas e pacotes chegam sem espera
+ru Письма и посылки приходят без ожидания
+zh 信件和包裹无需等待
+
+= Hold the weather
+ar ثبّت الطقس
+de Wetter festhalten
+es Mantener el clima
+fr Garder la météo
+id Tahan cuaca
+pt Manter o clima
+ru Удерживать погоду
+zh 固定天气
+
+= Keeps the weather you have now
+ar يُبقي الطقس كما هو الآن
+de Behält das jetzige Wetter
+es Mantiene el clima de ahora
+fr Garde la météo actuelle
+id Mempertahankan cuaca sekarang
+pt Mantém o clima de agora
+ru Оставляет нынешнюю погоду
+zh 保持现在的天气
+
+= Can't lose the wand duel
+ar لا يمكن خسارة مبارزة العصا
+de Zauberduell nicht verlieren
+es No puedes perder el duelo de varitas
+fr Impossible de perdre le duel de baguettes
+id Tidak bisa kalah duel tongkat
+pt Não dá para perder o duelo de varinhas
+ru Нельзя проиграть дуэль на палочках
+zh 魔杖决斗不会输
+
+= Your health stays full in the duel with Snape. Not for card games
+ar تبقى صحتك كاملة في المبارزة مع Snape. لا يشمل ألعاب الورق
+de Deine Gesundheit bleibt im Duell mit Snape voll. Nicht für Kartenspiele
+es Tu salud sigue llena en el duelo con Snape. No vale para las cartas
+fr Votre santé reste pleine dans le duel avec Snape. Pas pour les jeux de cartes
+id Kesehatanmu tetap penuh saat duel dengan Snape. Tidak untuk permainan kartu
+pt Sua saúde fica cheia no duelo com Snape. Não vale para jogos de cartas
+ru Здоровье остаётся полным в дуэли со Snape. Не для карточных игр
+zh 与 Snape 决斗时生命值保持全满。不适用于卡牌游戏
+
+= Quest items can confuse the story. Save first.
+ar قد تُربك أغراض المهام القصة. احفظ اللعبة أولًا.
+de Quest-Gegenstände können die Geschichte durcheinanderbringen. Speichere zuerst.
+es Los objetos de misión pueden confundir la historia. Guarda antes.
+fr Les objets de quête peuvent embrouiller l'histoire. Sauvegardez d'abord.
+id Barang misi bisa mengacaukan cerita. Simpan game dulu.
+pt Itens de missão podem confundir a história. Salve antes.
+ru Квестовые предметы могут сбить сюжет. Сначала сохраните игру.
+zh 任务物品可能会打乱剧情。请先存档。
+
+= All of these
+ar كل هذه
+de Alle davon
+es Todos estos
+fr Tous ceux-ci
+id Semua ini
+pt Todos estes
+ru Все сразу
+zh 全部
+
+= Ten of each, or as many as you can have
+ar عشرة من كل نوع، أو أقصى ما يمكنك حمله
+de Zehn von jedem, oder so viele wie möglich
+es Diez de cada uno, o todos los que puedas tener
+fr Dix de chaque, ou autant que possible
+id Sepuluh dari tiap jenis, atau sebanyak yang bisa
+pt Dez de cada, ou quantos você puder ter
+ru По десять каждого или сколько можно иметь
+zh 每种十个，或你能拥有的上限
+
+= Added to %s items
+ar أُضيف إلى %s من الأغراض
+de Zu %s Gegenständen hinzugefügt
+es Añadido a %s objetos
+fr Ajouté à %s objets
+id Ditambahkan ke %s barang
+pt Adicionado a %s itens
+ru Добавлено к предметам: %s
+zh 已添加到 %s 种物品
+
+= Skip to night
+ar انتقل إلى الليل
+de Zur Nacht springen
+es Saltar a la noche
+fr Passer à la nuit
+id Lewati ke malam
+pt Pular para a noite
+ru Перейти к ночи
+zh 跳到夜晚
+
+= Skip to the next day
+ar انتقل إلى اليوم التالي
+de Zum nächsten Tag springen
+es Saltar al día siguiente
+fr Passer au jour suivant
+id Lewati ke hari berikutnya
+pt Pular para o dia seguinte
+ru Перейти к следующему дню
+zh 跳到下一天
+
+= Day %s, %s
+ar اليوم %s، %s
+de Tag %s, %s
+es Día %s, %s
+fr Jour %s, %s
+id Hari ke-%s, %s
+pt Dia %s, %s
+ru День %s, %s
+zh 第 %s 天，%s
+
+= Day %s, %s, %s
+ar اليوم %s، %s، %s
+de Tag %s, %s, %s
+es Día %s, %s, %s
+fr Jour %s, %s, %s
+id Hari ke-%s, %s, %s
+pt Dia %s, %s, %s
+ru День %s, %s, %s
+zh 第 %s 天，%s，%s
+
+= Go back to the office to use these two.
+ar ارجع إلى المكتب لاستخدام هذين.
+de Geh zurück ins Büro, um diese beiden zu benutzen.
+es Vuelve al despacho para usar estos dos.
+fr Retournez au bureau pour utiliser ces deux-là.
+id Kembali ke kantor untuk memakai keduanya.
+pt Volte ao escritório para usar estes dois.
+ru Вернитесь в кабинет, чтобы ими воспользоваться.
+zh 回到办公室才能使用这两项。
+
+= Game's own cheat menu
+ar قائمة الغش الخاصة باللعبة
+de Cheat-Menü des Spiels
+es Menú de trucos del juego
+fr Menu de triche du jeu
+id Menu cheat bawaan game
+pt Menu de trapaças do jogo
+ru Чит-меню самой игры
+zh 游戏自带的作弊菜单
+
+= Day number
+ar رقم اليوم
+de Tag Nummer
+es Número de día
+fr Numéro du jour
+id Nomor hari
+pt Número do dia
+ru Номер дня
+zh 天数
+
+= Changes the counter only, nothing plays
+ar يغيّر العدّاد فقط، ولا يُشغَّل أي حدث
+de Ändert nur den Zähler, es wird nichts abgespielt
+es Solo cambia el contador, no pasa nada más
+fr Change seulement le compteur, rien ne se joue
+id Hanya mengubah penghitung, tidak ada adegan yang diputar
+pt Só muda o contador, nada acontece
+ru Меняет только счётчик, сцены не проигрываются
+zh 只改变计数，不会播放剧情
+
+= Weather
+ar الطقس
+de Wetter
+es Clima
+fr Météo
+id Cuaca
+pt Clima
+ru Погода
+zh 天气
+
+= Stage decides which events can appear. Going up a stage skips the events before it, so save first.
+ar تحدد المرحلة الأحداث التي يمكن أن تظهر. رفع المرحلة يتخطى الأحداث السابقة، لذلك احفظ اللعبة أولًا.
+de Die Phase bestimmt, welche Ereignisse kommen können. Eine höhere Phase überspringt die davor, also speichere zuerst.
+es La etapa decide qué eventos pueden aparecer. Subir de etapa salta los anteriores, así que guarda antes.
+fr L'étape décide des événements possibles. Monter d'une étape saute les précédents : sauvegardez d'abord.
+id Tahap menentukan kejadian yang bisa muncul. Naik tahap melewati kejadian sebelumnya, jadi simpan dulu.
+pt A etapa decide quais eventos podem aparecer. Subir de etapa pula os anteriores, então salve antes.
+ru Этап решает, какие события могут появиться. Переход выше пропускает прежние события, поэтому сначала сохранитесь.
+zh 阶段决定会出现哪些事件。提升阶段会跳过之前的事件，请先存档。
+
+= Free again today
+ar متاحة مجددًا اليوم
+de Heute wieder frei
+es Libre otra vez hoy
+fr De nouveau libre aujourd'hui
+id Bebas lagi hari ini
+pt Livre de novo hoje
+ru Снова свободна сегодня
+zh 今天重新有空
+
+= Clears what %s has already done today
+ar يمسح ما فعلته %s اليوم
+de Löscht, was %s heute schon getan hat
+es Borra lo que %s ya ha hecho hoy
+fr Efface ce que %s a déjà fait aujourd'hui
+id Menghapus yang sudah dilakukan %s hari ini
+pt Limpa o que %s já fez hoje
+ru Сбрасывает то, что %s уже сделала сегодня
+zh 清除 %s 今天已做过的事
+
+= %s is free again today
+ar %s متاحة مجددًا اليوم
+de %s ist heute wieder frei
+es %s está libre otra vez hoy
+fr %s est de nouveau libre aujourd'hui
+id %s bebas lagi hari ini
+pt %s está livre de novo hoje
+ru %s снова свободна сегодня
+zh %s 今天又有空了
+
+= Time & places
+ar الوقت والأماكن
+de Zeit & Orte
+es Tiempo y lugares
+fr Temps et lieux
+id Waktu & tempat
+pt Tempo e lugares
+ru Время и места
+zh 时间与地点
+
+= Contacts
+ar جهات الاتصال
+de Kontakte
+es Contactos
+fr Contacts
+id Kontak
+pt Contatos
+ru Контакты
+zh 联系人
+
+= Games & scenes
+ar الألعاب والمشاهد
+de Spiele & Szenen
+es Juegos y escenas
+fr Jeux et scènes
+id Game & adegan
+pt Jogos e cenas
+ru Игры и сцены
+zh 小游戏与场景
+
+= Pregnancy
+ar الحمل
+de Schwangerschaft
+es Embarazo
+fr Grossesse
+id Kehamilan
+pt Gravidez
+ru Беременность
+zh 怀孕
+
+= Cash
+ar نقود
+de Bargeld
+es Efectivo
+fr Espèces
+id Uang tunai
+pt Dinheiro vivo
+ru Наличные
+zh 现金
+
+= Bank
+ar البنك
+de Bank
+es Banco
+fr Banque
+id Bank
+pt Banco
+ru Банк
+zh 银行
+
+= Strength
+ar القوة
+de Stärke
+es Fuerza
+fr Force
+id Kekuatan
+pt Força
+ru Сила
+zh 力量
+
+= Dexterity
+ar المهارة
+de Geschick
+es Destreza
+fr Dextérité
+id Ketangkasan
+pt Destreza
+ru Ловкость
+zh 敏捷
+
+= Intelligence
+ar الذكاء
+de Intelligenz
+es Inteligencia
+fr Intelligence
+id Kecerdasan
+pt Inteligência
+ru Интеллект
+zh 智力
+
+= Charm
+ar الجاذبية
+de Charme
+es Encanto
+fr Charme
+id Pesona
+pt Charme
+ru Обаяние
+zh 魅力
+
+= Main story
+ar القصة الرئيسية
+de Hauptgeschichte
+es Historia principal
+fr Histoire principale
+id Cerita utama
+pt História principal
+ru Главный сюжет
+zh 主线剧情
+
+= Story
+ar القصة
+de Geschichte
+es Historia
+fr Histoire
+id Cerita
+pt História
+ru Сюжет
+zh 剧情
+
+= None
+ar لا يوجد
+de Keine
+es Ninguno
+fr Aucun
+id Tidak ada
+pt Nenhum
+ru Нет
+zh 无
+
+= Boy
+ar ولد
+de Junge
+es Niño
+fr Garçon
+id Laki-laki
+pt Menino
+ru Мальчик
+zh 男孩
+
+= Girl
+ar بنت
+de Mädchen
+es Niña
+fr Fille
+id Perempuan
+pt Menina
+ru Девочка
+zh 女孩
+
+= Twins
+ar توأم
+de Zwillinge
+es Gemelos
+fr Jumeaux
+id Kembar
+pt Gêmeos
+ru Двойня
+zh 双胞胎
+
+= Finish or leave the current scene first.
+ar أنهِ المشهد الحالي أو اخرج منه أولًا.
+de Beende oder verlasse zuerst die jetzige Szene.
+es Termina o deja primero la escena actual.
+fr Terminez ou quittez d'abord la scène en cours.
+id Selesaikan atau tinggalkan adegan ini dulu.
+pt Termine ou saia da cena atual primeiro.
+ru Сначала завершите или покиньте текущую сцену.
+zh 请先完成或离开当前场景。
+
+= Have it
+ar لديك
+de Vorhanden
+es Lo tienes
+fr Possédé
+id Punya
+pt Você tem
+ru Есть
+zh 已拥有
+
+= In use
+ar مستخدم
+de In Gebrauch
+es En uso
+fr Utilisé
+id Dipakai
+pt Em uso
+ru Используется
+zh 使用中
+
+= %s removed
+ar أُزيل %s
+de %s entfernt
+es %s quitado
+fr %s retiré
+id %s dihapus
+pt %s removido
+ru %s: убрано
+zh %s 已移除
+
+= Skipping works while you walk around, not during a scene. At night, use your bed to start the next day.
+ar يعمل التخطي أثناء تجولك، وليس خلال مشهد. في الليل استخدم سريرك لبدء اليوم التالي.
+de Überspringen geht, während du herumläufst, nicht in einer Szene. Nachts beginnt der nächste Tag über dein Bett.
+es Puedes saltar mientras paseas, no durante una escena. De noche, usa tu cama para empezar el día siguiente.
+fr On peut passer le temps en se promenant, pas pendant une scène. La nuit, utilisez votre lit pour commencer le jour suivant.
+id Melewati waktu bisa saat berjalan-jalan, bukan saat adegan. Malam hari, pakai tempat tidurmu untuk memulai hari berikutnya.
+pt Dá para pular enquanto você anda, não durante uma cena. À noite, use sua cama para começar o dia seguinte.
+ru Пропуск работает, пока вы гуляете, но не во время сцены. Ночью используйте кровать, чтобы начать новый день.
+zh 自由走动时可以跳过，剧情中不行。晚上请用床开始第二天。
+
+= Skip to next part of day
+ar انتقل إلى الجزء التالي من اليوم
+de Zur nächsten Tageszeit springen
+es Saltar a la siguiente parte del día
+fr Passer à la suite de la journée
+id Lewati ke waktu berikutnya
+pt Pular para a próxima parte do dia
+ru К следующей части дня
+zh 跳到下一个时段
+
+= Locked places
+ar الأماكن المغلقة
+de Verschlossene Orte
+es Lugares cerrados
+fr Lieux fermés
+id Tempat terkunci
+pt Lugares fechados
+ru Закрытые места
+zh 未开放的地点
+
+= Every place is unlocked
+ar كل الأماكن مفتوحة
+de Alle Orte sind offen
+es Todos los lugares están abiertos
+fr Tous les lieux sont ouverts
+id Semua tempat sudah terbuka
+pt Todos os lugares estão abertos
+ru Все места открыты
+zh 所有地点已开放
+
+= Save first: unlocking early can skip story steps.
+ar احفظ اللعبة أولًا: الفتح المبكر قد يتخطى خطوات من القصة.
+de Speichere zuerst: Frühes Öffnen kann Schritte der Geschichte überspringen.
+es Guarda antes: abrir pronto puede saltar pasos de la historia.
+fr Sauvegardez d'abord : ouvrir trop tôt peut sauter des étapes de l'histoire.
+id Simpan game dulu: membuka terlalu awal bisa melewati langkah cerita.
+pt Salve antes: abrir cedo pode pular passos da história.
+ru Сначала сохранитесь: раннее открытие может пропустить шаги сюжета.
+zh 请先存档：过早开放可能会跳过剧情步骤。
+
+= Unlock
+ar افتح
+de Öffnen
+es Abrir
+fr Ouvrir
+id Buka
+pt Abrir
+ru Открыть
+zh 开放
+
+= %s locked again
+ar أُغلق %s مجددًا
+de %s wieder verschlossen
+es %s cerrado otra vez
+fr %s refermé
+id %s terkunci lagi
+pt %s fechado de novo
+ru %s: снова закрыто
+zh %s 已重新关闭
+
+= Unlocked: %s
+ar تم فتح: %s
+de Geöffnet: %s
+es Abierto: %s
+fr Ouvert : %s
+id Terbuka: %s
+pt Aberto: %s
+ru Открыто: %s
+zh 已开放：%s
+
+= %s's home: %s
+ar منزل %s: %s
+de Zuhause von %s: %s
+es Casa de %s: %s
+fr Chez %s : %s
+id Rumah %s: %s
+pt Casa de %s: %s
+ru Дом %s: %s
+zh %s 的家：%s
+
+= Directions and the week ahead:
+ar الاتجاهات والأسبوع القادم:
+de Wege und die kommende Woche:
+es Cómo llegar y la semana que viene:
+fr Itinéraires et semaine à venir :
+id Petunjuk arah dan minggu ini:
+pt Caminhos e a próxima semana:
+ru Как пройти и неделя вперёд:
+zh 路线与未来一周：
+
+= Not around right now
+ar ليس موجودًا الآن
+de Gerade nicht da
+es No está por aquí ahora
+fr Pas dans les parages
+id Sedang tidak ada
+pt Não está por aqui agora
+ru Сейчас нигде нет
+zh 现在不在
+
+= Find
+ar ابحث
+de Finden
+es Encontrar
+fr Trouver
+id Cari
+pt Achar
+ru Найти
+zh 寻找
+
+= Now: %s
+ar الآن: %s
+de Jetzt: %s
+es Ahora: %s
+fr Maintenant : %s
+id Sekarang: %s
+pt Agora: %s
+ru Сейчас: %s
+zh 现在：%s
+
+= %s (still locked on your map)
+ar %s (ما زال مغلقًا على خريطتك)
+de %s (auf deiner Karte noch verschlossen)
+es %s (aún cerrado en tu mapa)
+fr %s (encore fermé sur votre carte)
+id %s (masih terkunci di petamu)
+pt %s (ainda fechado no seu mapa)
+ru %s (ещё закрыто на карте)
+zh %s（地图上尚未开放）
+
+= Back
+ar رجوع
+de Zurück
+es Volver
+fr Retour
+id Kembali
+pt Voltar
+ru Назад
+zh 返回
+
+= Finish or leave the current scene first to see the week ahead.
+ar أنهِ المشهد الحالي أو اخرج منه أولًا لرؤية الأسبوع القادم.
+de Beende oder verlasse zuerst die jetzige Szene, um die kommende Woche zu sehen.
+es Termina o deja la escena actual para ver la semana que viene.
+fr Terminez ou quittez la scène en cours pour voir la semaine à venir.
+id Selesaikan atau tinggalkan adegan ini dulu untuk melihat minggu ini.
+pt Termine ou saia da cena atual para ver a próxima semana.
+ru Сначала завершите или покиньте сцену, чтобы увидеть неделю вперёд.
+zh 请先完成或离开当前场景，才能查看未来一周。
+
+= A forecast from the game's own rules. Story events can change it.
+ar توقّع مبني على قواعد اللعبة نفسها. قد تغيّره أحداث القصة.
+de Eine Vorschau nach den Regeln des Spiels. Ereignisse der Geschichte können sie ändern.
+es Una previsión según las reglas del juego. La historia puede cambiarla.
+fr Une prévision selon les règles du jeu. L'histoire peut la changer.
+id Perkiraan dari aturan game sendiri. Kejadian cerita bisa mengubahnya.
+pt Uma previsão pelas regras do jogo. A história pode mudá-la.
+ru Прогноз по правилам самой игры. События сюжета могут его изменить.
+zh 根据游戏自身规则的预测。剧情事件可能会改变它。
+
+= Today
+ar اليوم
+de Heute
+es Hoy
+fr Aujourd'hui
+id Hari ini
+pt Hoje
+ru Сегодня
+zh 今天
+
+= Save first. Skipped steps don't play, and you don't get their items or unlocks.
+ar احفظ اللعبة أولًا. الخطوات المتخطاة لا تُعرض، ولن تحصل على أغراضها أو ما تفتحه.
+de Speichere zuerst. Übersprungene Schritte werden nicht gespielt, und du bekommst ihre Gegenstände und Freischaltungen nicht.
+es Guarda antes. Los pasos saltados no se ven, y no recibes sus objetos ni lo que abren.
+fr Sauvegardez d'abord. Les étapes sautées ne se jouent pas, et vous n'avez ni leurs objets ni ce qu'elles ouvrent.
+id Simpan game dulu. Langkah yang dilewati tidak diputar, dan kamu tidak mendapat barang atau pembukaannya.
+pt Salve antes. Os passos pulados não aparecem, e você não ganha os itens nem o que eles abrem.
+ru Сначала сохранитесь. Пропущенные шаги не показываются, и вы не получите их предметы и открытия.
+zh 请先存档。跳过的步骤不会播放，也得不到其中的物品和解锁内容。
+
+= Next step
+ar الخطوة التالية
+de Nächster Schritt
+es Paso siguiente
+fr Étape suivante
+id Langkah berikutnya
+pt Próximo passo
+ru Следующий шаг
+zh 下一步
+
+= Next chapter
+ar الفصل التالي
+de Nächstes Kapitel
+es Capítulo siguiente
+fr Chapitre suivant
+id Bab berikutnya
+pt Próximo capítulo
+ru Следующая глава
+zh 下一章
+
+= Finish
+ar إنهاء
+de Beenden
+es Terminar
+fr Finir
+id Selesaikan
+pt Terminar
+ru Завершить
+zh 完成
+
+= %s: back to where it was
+ar %s: عاد إلى ما كان عليه
+de %s: wieder wie vorher
+es %s: como estaba antes
+fr %s : comme avant
+id %s: kembali seperti semula
+pt %s: de volta como estava
+ru %s: всё как было
+zh %s：已恢复原状
+
+= %s: finished
+ar %s: انتهى
+de %s: beendet
+es %s: terminado
+fr %s : terminé
+id %s: selesai
+pt %s: terminado
+ru %s: завершено
+zh %s：已完成
+
+= %s: moved to %s
+ar %s: انتقل إلى %s
+de %s: jetzt bei %s
+es %s: pasó al %s
+fr %s : passé à %s
+id %s: pindah ke %s
+pt %s: foi para %s
+ru %s: теперь %s
+zh %s：已移到 %s
+
+= Tap again to remove. New contacts only have messages once the story sends them.
+ar اضغط مجددًا للإزالة. لا تظهر رسائل لجهات الاتصال الجديدة إلا عندما ترسلها القصة.
+de Tippe noch einmal zum Entfernen. Neue Kontakte haben erst Nachrichten, wenn die Geschichte sie schickt.
+es Toca otra vez para quitar. Los contactos nuevos solo tienen mensajes cuando la historia los envía.
+fr Touchez encore pour retirer. Les nouveaux contacts n'ont de messages que quand l'histoire les envoie.
+id Ketuk lagi untuk menghapus. Kontak baru hanya punya pesan setelah cerita mengirimnya.
+pt Toque de novo para remover. Contatos novos só têm mensagens quando a história as envia.
+ru Нажмите ещё раз, чтобы убрать. У новых контактов сообщения появятся, только когда их пришлёт сюжет.
+zh 再点一次即可移除。新联系人只有在剧情发送后才会有消息。
+
+= Added
+ar مضاف
+de Hinzugefügt
+es Añadido
+fr Ajouté
+id Ditambahkan
+pt Adicionado
+ru Добавлено
+zh 已添加
+
+= %s added to contacts
+ar أُضيف %s إلى جهات الاتصال
+de %s zu den Kontakten hinzugefügt
+es %s añadido a los contactos
+fr %s ajouté aux contacts
+id %s ditambahkan ke kontak
+pt %s adicionado aos contatos
+ru %s: добавлено в контакты
+zh %s 已添加到联系人
+
+= %s removed from contacts
+ar أُزيل %s من جهات الاتصال
+de %s aus den Kontakten entfernt
+es %s quitado de los contactos
+fr %s retiré des contacts
+id %s dihapus dari kontak
+pt %s removido dos contatos
+ru %s: убрано из контактов
+zh %s 已从联系人移除
+
+= Mini-games
+ar الألعاب المصغّرة
+de Minispiele
+es Minijuegos
+fr Mini-jeux
+id Minigame
+pt Minijogos
+ru Мини-игры
+zh 小游戏
+
+= Just for fun: money, items and progress stay as they were. To leave, open the editor again and tap Stop.
+ar للتسلية فقط: يبقى المال والأغراض والتقدم كما كانت. للخروج افتح المحرر مجددًا واضغط "إيقاف اللعبة".
+de Nur zum Spaß: Geld, Gegenstände und Fortschritt bleiben, wie sie waren. Zum Verlassen öffne den Editor wieder und tippe auf Stopp.
+es Solo por diversión: dinero, objetos y progreso quedan como estaban. Para salir, abre el editor otra vez y toca Parar.
+fr Juste pour le plaisir : argent, objets et progrès restent comme avant. Pour sortir, rouvrez l'éditeur et touchez Arrêter.
+id Hanya untuk bersenang-senang: uang, barang, dan kemajuan tetap sama. Untuk keluar, buka editor lagi dan ketuk Berhenti.
+pt Só por diversão: dinheiro, itens e progresso ficam como estavam. Para sair, abra o editor de novo e toque em Parar.
+ru Просто для удовольствия: деньги, предметы и прогресс не меняются. Чтобы выйти, снова откройте редактор и нажмите «Стоп».
+zh 只为娱乐：金钱、物品和进度保持不变。要离开，请再次打开编辑器并点“停止”。
+
+= Stop
+ar إيقاف اللعبة
+de Stopp
+es Parar
+fr Arrêter
+id Berhenti
+pt Parar
+ru Стоп
+zh 停止
+
+= A mini-game is running
+ar لعبة مصغّرة تعمل الآن
+de Ein Minispiel läuft
+es Hay un minijuego en marcha
+fr Un mini-jeu est en cours
+id Sebuah minigame sedang berjalan
+pt Um minijogo está rodando
+ru Идёт мини-игра
+zh 小游戏正在运行
+
+= Scene gallery
+ar معرض المشاهد
+de Szenen-Galerie
+es Galería de escenas
+fr Galerie de scènes
+id Galeri adegan
+pt Galeria de cenas
+ru Галерея сцен
+zh 场景画廊
+
+= The game's own switch for all scenes. Watching one there does not change your save.
+ar مفتاح اللعبة نفسها لكل المشاهد. مشاهدة أحدها هناك لا تغيّر حفظتك.
+de Der eigene Schalter des Spiels für alle Szenen. Dort eine anzusehen ändert deinen Spielstand nicht.
+es El interruptor del propio juego para todas las escenas. Ver una allí no cambia tu partida.
+fr L'interrupteur du jeu pour toutes les scènes. En regarder une là-bas ne change pas votre sauvegarde.
+id Sakelar bawaan game untuk semua adegan. Menontonnya di sana tidak mengubah simpananmu.
+pt O interruptor do próprio jogo para todas as cenas. Ver uma ali não muda seu save.
+ru Собственный переключатель игры для всех сцен. Просмотр там не меняет сохранение.
+zh 游戏自带的全部场景开关。在那里观看不会改变你的存档。
+
+= Unlock all
+ar افتح الكل
+de Alle öffnen
+es Abrir todas
+fr Tout ouvrir
+id Buka semua
+pt Abrir todas
+ru Открыть все
+zh 全部解锁
+
+= All unlocked
+ar الكل مفتوح
+de Alle offen
+es Todas abiertas
+fr Tout est ouvert
+id Semua terbuka
+pt Todas abertas
+ru Все открыты
+zh 已全部解锁
+
+= All scenes unlocked.
+ar كل المشاهد مفتوحة.
+de Alle Szenen sind offen.
+es Todas las escenas están abiertas.
+fr Toutes les scènes sont ouvertes.
+id Semua adegan terbuka.
+pt Todas as cenas estão abertas.
+ru Все сцены открыты.
+zh 所有场景已解锁。
+
+= Only scenes you have seen.
+ar المشاهد التي رأيتها فقط.
+de Nur Szenen, die du gesehen hast.
+es Solo las escenas que has visto.
+fr Seulement les scènes déjà vues.
+id Hanya adegan yang sudah kamu lihat.
+pt Só as cenas que você viu.
+ru Только увиденные сцены.
+zh 仅限你看过的场景。
+
+= Open the Cookie Jar
+ar افتح Cookie Jar
+de Cookie Jar öffnen
+es Abrir el Cookie Jar
+fr Ouvrir le Cookie Jar
+id Buka Cookie Jar
+pt Abrir o Cookie Jar
+ru Открыть Cookie Jar
+zh 打开 Cookie Jar
+
+= Save first. This sets the state only, and doesn't play the story scenes for it.
+ar احفظ اللعبة أولًا. هذا يضبط الحالة فقط، ولا يعرض مشاهد القصة الخاصة بها.
+de Speichere zuerst. Das setzt nur den Zustand und spielt die Szenen dazu nicht ab.
+es Guarda antes. Esto solo cambia el estado, sin mostrar sus escenas.
+fr Sauvegardez d'abord. Cela change seulement l'état, sans jouer les scènes correspondantes.
+id Simpan game dulu. Ini hanya mengubah keadaan, tanpa memutar adegan ceritanya.
+pt Salve antes. Isto só muda o estado, sem mostrar as cenas da história.
+ru Сначала сохранитесь. Это меняет только состояние и не показывает сцены сюжета.
+zh 请先存档。这只会设置状态，不会播放相应的剧情场景。
+
+= %s updated
+ar تم تحديث %s
+de %s geändert
+es %s actualizado
+fr %s mis à jour
+id %s diperbarui
+pt %s atualizado
+ru %s: обновлено
+zh %s 已更新

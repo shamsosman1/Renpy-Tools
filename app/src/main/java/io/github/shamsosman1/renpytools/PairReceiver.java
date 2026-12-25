@@ -11,6 +11,8 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 
+import java.util.stream.Collectors;
+
 /**
  * A notification to type the pairing code into. Android's window with the code closes when the user
  * leaves it for another app, but not for the notifications.
@@ -27,21 +29,21 @@ public final class PairReceiver extends BroadcastReceiver {
 
     private static void show(Context context, String title, String line, boolean ask) {
         NotificationManager notifications = context.getSystemService(NotificationManager.class);
-        notifications.createNotificationChannel(new NotificationChannel("pair", "Pairing", NotificationManager.IMPORTANCE_HIGH));
+        notifications.createNotificationChannel(new NotificationChannel("pair", Lang.t("Pairing"), NotificationManager.IMPORTANCE_HIGH));
         PendingIntent open = PendingIntent.getActivity(context, 0, new Intent(context, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder made = new Notification.Builder(context, "pair")
                 .setSmallIcon(android.R.drawable.ic_menu_edit)
-                .setContentTitle(title)
-                .setContentText(line)
-                .setStyle(new Notification.BigTextStyle().bigText(line))
+                .setContentTitle(Lang.t(title))
+                .setContentText(Lang.t(line))
+                .setStyle(new Notification.BigTextStyle().bigText(Lang.t(line)))
                 .setContentIntent(open)
                 .setAutoCancel(true);
         if (ask) {
             // Android puts what the user types into it, so it has to be changeable.
             PendingIntent answer = PendingIntent.getBroadcast(context, 0, new Intent(context, PairReceiver.class),
                     PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0));
-            made.addAction(new Notification.Action.Builder(null, "Type the code", answer)
-                    .addRemoteInput(new RemoteInput.Builder("code").setLabel("6 digits").build()).build());
+            made.addAction(new Notification.Action.Builder(null, Lang.t("Type the code"), answer)
+                    .addRemoteInput(new RemoteInput.Builder("code").setLabel(Lang.t("6 digits")).build()).build());
         }
         notifications.notify(ID, made.build());
     }
@@ -54,7 +56,8 @@ public final class PairReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         Bundle typed = RemoteInput.getResultsFromIntent(intent);
         if (typed == null) return;
-        String code = String.valueOf(typed.getCharSequence("code")).replaceAll("\\D", "");
+        // An Arabic keyboard has digits of its own.
+        String code = String.valueOf(typed.getCharSequence("code")).chars().filter(Character::isDigit).mapToObj(c -> "" + Character.digit(c, 10)).collect(Collectors.joining());
         PendingResult result = goAsync();
         App.WORK.execute(() -> {
             try {

@@ -28,9 +28,11 @@ final class Ui {
 
     static TextView text(Context context, CharSequence text, float size, int color) {
         TextView view = new TextView(context);
-        view.setText(text);
+        view.setText(Lang.t(text.toString()));
         view.setTextSize(size);
         view.setTextColor(color);
+        // Texts that stay English begin on the right too.
+        if (Lang.rtl()) view.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         return view;
     }
 
@@ -48,6 +50,7 @@ final class Ui {
 
     static TextView button(Context context, String label, int color, Runnable action) {
         TextView view = text(context, label, 15, TEXT);
+        view.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         view.setGravity(Gravity.CENTER);
         view.setMinHeight(dp(context, 44));
         view.setMinWidth(dp(context, 48));
@@ -107,7 +110,8 @@ final class Ui {
                     y += line + gap;
                     line = 0;
                 }
-                if (place) child.layout(getPaddingLeft() + x, getPaddingTop() + y, getPaddingLeft() + x + w, getPaddingTop() + y + h);
+                int left = getPaddingLeft() + (getLayoutDirection() == LAYOUT_DIRECTION_RTL ? most - x - w : x);
+                if (place) child.layout(left, getPaddingTop() + y, left + w, getPaddingTop() + y + h);
                 x += w + gap;
                 widest = Math.max(widest, x - gap);
                 line = Math.max(line, h);

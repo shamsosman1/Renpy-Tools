@@ -48,9 +48,10 @@ init 999 python in live_voices:
     GAP = 0.3
 
     # The voices inside the pack, in order. The plain ones come first, then
-    # blends of two: 14 women, then 14 men. After those come 8 women and 8 men in
-    # their early twenties, mixed from the plain ones when the engine starts: how
-    # much of which, then pitch and speed. The app reads this table from here too.
+    # blends of two: 14 women, then 14 men. After those come 8 women, 8 men, 10 more
+    # women and 10 more men in their early twenties, mixed from the plain ones when
+    # the engine starts: how much of which, then pitch and speed. The app reads this
+    # table from here too. Phones remember the numbers, so new ones go to the end.
     YOUNGER = """
         F2 1 F1 .2 F5 -.2 / 1.0 1.02
         F1 1 F2 .4 F5 -.4 / 1.04 1.04
@@ -68,9 +69,31 @@ init 999 python in live_voices:
         M5 1 M1 .6 M2 -.6 / 1.06 1.08
         M3 .5 M1 .8 M2 -.3 / 1.0 1.02
         M4 .8 M3 .5 M5 -.3 / 1.06 1.04
+        F5 1 M1 .5 M4 .4 M5 -.9 / 1.04 1.1
+        F4 1 M4 .4 M5 -.4 / 1.0 1.1
+        F4 1.3 F5 -.3 M1 .5 M2 -.5 / 1.02 0.98
+        F4 .2 F5 .8 M4 .5 M5 -.5 / 1.04 1.1
+        F4 1 M1 .2 M2 -.2 / 1.06 0.98
+        F5 1 M1 .4 M5 -.4 / 1.06 1.06
+        F1 .5 F2 .25 F4 1.15 F5 -.9 / 1.06 1.1
+        F2 .4 F3 -.4 F4 .4 F5 .6 / 1.04 0.98
+        F2 .3 F3 -.3 F4 1 / 1.06 1.06
+        F1 .4 F3 .6 M1 .4 M2 -.4 / 1.02 0.98
+        M1 .4 M3 1.15 M4 .25 M5 -.8 / 1.07 1.1
+        F4 .5 F5 -.5 M2 .05 M3 .2 M4 .75 / 1.02 1.1
+        F2 .2 F5 -.2 M1 .6 M3 .4 / 1.02 0.98
+        F4 .4 F5 -.4 M1 .75 M2 -.5 M3 .75 / 1.0 1.06
+        F2 .4 F5 -.4 M1 .4 M3 .6 / 1.04 0.98
+        M2 .4 M3 .4 M4 1 M5 -.8 / 1.04 1.1
+        F4 .4 F5 -.4 M2 -.4 M4 .4 M5 1 / 1.07 0.98
+        M2 -.5 M4 1.1 M5 .4 / 1.07 1.06
+        F2 .5 F5 -.5 M1 .5 M2 -.5 M4 .4 M5 .6 / 1.0 1.02
+        F4 .2 F5 -.2 M1 1 M3 .2 M5 -.2 / 1.02 0.98
     """
     # (a woman, younger): the numbers of those voices
-    GROUPS = {(True, False): range(0, 14), (False, False): range(14, 28), (True, True): range(28, 36), (False, True): range(36, 44)}
+    GROUPS = {(True, False): range(0, 14), (False, False): range(14, 28),
+              (True, True): builtins.list(range(28, 36)) + builtins.list(range(44, 54)),
+              (False, True): builtins.list(range(36, 44)) + builtins.list(range(54, 64))}
 
     # Casting: (voice number, pitch, speed). Characters not listed here get a
     # free voice of their own.

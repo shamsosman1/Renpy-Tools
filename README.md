@@ -12,7 +12,9 @@ This is an early version. It was tested on one phone (Samsung, Android 17) with 
 - **Backs up your saves** and brings them back, one at a time or all together.
 - **Presets:** set several values with one tap.
 - **Share editors** as small files, and add the ones others made.
-- **Voices** (you choose): reads the story aloud in any of your games, with a voice for each character. The speech is made by a computer, on the phone itself. There are 44 voices: women and men, younger and older adults. English only.
+- **Voices** (you choose): reads the story aloud in any of your games, with a voice for each character. The speech is made by a computer, on the phone itself. There are 64 voices: women and men, younger and older adults. English only.
+- **Nine languages:** English, Arabic, Chinese, French, German, Indonesian, Portuguese, Russian and Spanish, for the app and the panel over the game. The app follows your phone, or choose one under Settings.
+- **Ask for an editor:** a game without one has a button for that on its page. The request appears in [this list](https://github.com/shamsosman1/Renpy-Tools/issues?q=label%3A%22editor+request%22).
 
 ## Install
 
@@ -33,7 +35,8 @@ You need Wi-Fi and the pairing only to add a game. After that the game can updat
 ## Good to know
 
 - **Save your game before you change story values.** Money is harmless. Skipping story steps can leave a game stuck.
-- **Your saves and values never leave the phone**, unless you share a file yourself. The app goes online only to look for updates on this page, and to download the voices when you ask for them.
+- **Your saves and values never leave the phone**, unless you share a file yourself. The app goes online only to look for updates on this page, to download the voices, and to send a request for an editor, each time when you tap a button for it.
+- **A request for an editor is public.** It holds the name and version of the game, your notes, and a code that is the same only for your phone and this game, so that each phone asks once. No name, no account and no save. It travels through [ntfy.sh](https://ntfy.sh), a free message service, and shows up under [Issues](https://github.com/shamsosman1/Renpy-Tools/issues) within a few hours.
 - **Editors that contain code** run inside the game and can damage saves. The app warns you before it adds one. Take them only from people you trust.
 - **The voices** need 137 MB to download and 400 MB of storage, once for all games. They stay on storage while they speak, so they take little memory. The game shows **AUTO**, **VOICE** and **MORE** while someone talks. Android can cut off the app's contact with a game, for example after the phone restarts. The button then says "open Renpy Tools": do that once, and go back to the game.
 - **What the pairing allows:** it uses Android's own Wireless debugging, which can do much more than open folders. Renpy Tools uses it only for the folders of your games. It switches Wireless debugging on when it needs it, and off again right after. The key stays locked in your phone. To take the access back, open Developer options, Wireless debugging, tap RenpyTools and then Forget.
@@ -51,7 +54,8 @@ You need Wi-Fi and the pairing only to add a game. After that the game can updat
 | `app/` | The Android app, in plain Java. `sh build.sh` builds it on Windows with Git Bash. It needs the voice engine in `app/libs/`: see `build.gradle`. |
 | `app/src/main/assets/zz_renpytools_link.rpy` | The connector that goes into a game. It holds the automatic editor. |
 | `app/src/main/assets/zz_voices.rpy` | The voices. On a phone the app makes the speech. On a PC this file does it alone, but it needs a file with the voice engine, which is not published here. |
-| `tools/` | Makes the list of official editors, and the download with the voices. |
+| `app/src/main/assets/languages.txt` | The app's texts in all languages. Corrections are welcome: change a line and send it. |
+| `tools/` | Makes the list of official editors and the download with the voices, checks the translations, and turns requests for editors into issues. |
 | `editors/` | The official editors, and [how to make your own](editors/README.md). |
 | `standalone/` | The same two editors as single files that work without the app, for example on a PC. Copy one into the `game` folder. |
 | `test-app/` | The small app this began with: a good example to start from. |

@@ -7,7 +7,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- Only for the list of editors and for app updates, both from this app's page on GitHub. -->
+    <!-- For the list of editors, app updates and the voices, all from this app's page on GitHub, and to send a request for an editor. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- To open the folders of games through this phone's own Wireless debugging, and to switch that off again. -->
@@ -32,6 +32,7 @@
         android:hasFragileUserData="true"
         android:icon="@drawable/icon"
         android:label="Renpy Tools"
+        android:supportsRtl="true"
         android:theme="@style/App">
 
         <activity
@@ -52,6 +53,10 @@
         </activity>
         <activity
             android:name=".GameActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false" />
+        <activity
+            android:name=".SettingsActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="false" />
 

@@ -46,7 +46,7 @@ init 999 python in renpytools_link:
     S = new(
         # talking to the app
         session="%d" % (time.time() * 1000), report=None, commands=(), results=(), pause=0.25,
-        ticks=0, ticked=0.0, begun=False, after=None, close=False,
+        ticks=0, ticked=0.0, begun=False, mobile_save=None, after=None, close=False,
         # the panel
         tab=None, note="", undo=many(), locks=new(), query="", found=(), more=0,
         # what the app keeps for this game: imported editors, and the user's own values
@@ -568,13 +568,24 @@ init 999 python in renpytools_link:
 
     def run(command):
         try:
+            if command["op"].startswith(("file_", "copy_", "put_")):
+                visit()
             return new(id=command["id"], ok=True, value=COMMANDS[command["op"]](*command.get("args", ())))
         except Exception as e:
             traceback.print_exc()
             return new(id=command["id"], ok=False, value="%s" % e)
 
     def begin():
+        if S["mobile_save"] is not None:
+            config.save_on_mobile_background, S["mobile_save"] = S["mobile_save"], None
         S["begun"] = True
+
+    def visit():
+        """The app opened the game only for its files, and leaves it again. Ren'Py
+        would then save the intro over the place where the player had stopped.
+        Not earlier than this: Ren'Py needs the setting to go back to that place."""
+        if not S["begun"] and S["mobile_save"] is None:
+            S["mobile_save"], config.save_on_mobile_background = config.save_on_mobile_background, False
 
     def forget():
         """Locks and undo steps belong to one save. A replay also runs this, but

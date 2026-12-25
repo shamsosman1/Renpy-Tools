@@ -91,15 +91,15 @@ public final class BubbleService extends Service {
         windows = getSystemService(WindowManager.class);
         place = getSharedPreferences("bubble", MODE_PRIVATE);
         getSystemService(NotificationManager.class).createNotificationChannel(
-                new NotificationChannel("bubble", "Editor button", NotificationManager.IMPORTANCE_LOW));
+                new NotificationChannel("bubble", Lang.t("Editor button"), NotificationManager.IMPORTANCE_LOW));
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         PendingIntent stop = PendingIntent.getService(this, 0, new Intent(this, BubbleService.class).setAction(STOP), PendingIntent.FLAG_IMMUTABLE);
         Notification notification = new Notification.Builder(this, "bubble")
                 .setSmallIcon(android.R.drawable.ic_menu_edit)
-                .setContentTitle("The editor button is on")
-                .setContentText("It shows over a game that has Renpy Tools added.")
+                .setContentTitle(Lang.t("The editor button is on"))
+                .setContentText(Lang.t("It shows over a game that has Renpy Tools added."))
                 .setContentIntent(open)
-                .addAction(new Notification.Action.Builder(null, "Turn off", stop).build())
+                .addAction(new Notification.Action.Builder(null, Lang.t("Turn off"), stop).build())
                 .build();
         if (Build.VERSION.SDK_INT >= 34) {
             startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
@@ -150,7 +150,8 @@ public final class BubbleService extends Service {
 
     private void addBubble() {
         bubble = Ui.bold(Ui.text(this, "EDIT", 14, Ui.TEXT));
-        bubble.setContentDescription("Open the editor");
+        bubble.setContentDescription(Lang.t("Open the editor"));
+        bubble.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         bubble.setGravity(Gravity.CENTER);
         bubble.setVisibility(View.GONE);
         GradientDrawable circle = new GradientDrawable();
@@ -162,7 +163,7 @@ public final class BubbleService extends Service {
         int size = Ui.dp(this, 52);
         at = new LayoutParams(size, size, LayoutParams.TYPE_APPLICATION_OVERLAY,
                 LayoutParams.FLAG_NOT_FOCUSABLE | LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT);
-        at.gravity = Gravity.TOP | Gravity.START;
+        at.gravity = Gravity.TOP | Gravity.LEFT;
         // Counted from the real edge of the screen, also next to a camera hole.
         if (Build.VERSION.SDK_INT >= 28) at.layoutInDisplayCutoutMode = Build.VERSION.SDK_INT >= 30
                 ? LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS : LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
@@ -253,7 +254,8 @@ public final class BubbleService extends Service {
     private void openPanel() {
         if (panel != null) return;
         panelOpen = true;
-        panel = new Panel(this, this::closePanel);
+        Lang.load();
+        panel = new Panel(Lang.wrap(this), this::closePanel);
         windows.addView(panel, panelPlace());
         bubble.setVisibility(View.GONE);
     }

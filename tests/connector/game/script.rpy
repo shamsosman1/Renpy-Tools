@@ -83,7 +83,14 @@ label start:
         $ renpy.load("test-1")
     call screen wait(0.3)
     python:
+        import os as _os, base64 as _b
+        _os.environ["ANDROID_PUBLIC"] = config.basedir
+        check("Ren'Py saves the player's place as always", config.save_on_mobile_background)
+        ask("file_list", "game")
+        ask("file_list", "game")
+        check("but not the intro, when the app only wants files", not config.save_on_mobile_background)
         renpytools_link.begin()
+        check("and it does again once the game runs", config.save_on_mobile_background)
         view = say_and_do()
         check("the game's own editor comes first", [i[1] for i in view["tabs"]] == ["Bag", "Search", "My values"])
         check("its value is shown", view["rows"][0]["value"] == "41")
@@ -94,8 +101,6 @@ label start:
         view = say_and_do("undo")
         check("undo", ann.bag["coins"] == 51)
 
-        import os as _os, base64 as _b
-        _os.environ["ANDROID_PUBLIC"] = config.basedir
         some = _b.b64encode(b"\x00\r\n\xff").decode("ascii")
         ask("file_write", "game/new/a.part", 0, some)
         ask("file_write", "game/new/a.part", 4, some)

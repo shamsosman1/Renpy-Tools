@@ -46,11 +46,13 @@ final class Panel extends LinearLayout {
         super(context);
         this.close = close;
         setOrientation(VERTICAL);
+        setLayoutDirection(Lang.direction());
         setBackground(Ui.box(context, 0xF2141820, 14));
         int pad = Ui.dp(context, 10);
         setPadding(pad, pad, pad, pad);
 
         LinearLayout top = new LinearLayout(context);
+        top.setBaselineAligned(false);
         HorizontalScrollView strip = new HorizontalScrollView(context);
         strip.setHorizontalScrollBarEnabled(false);
         tabs = new LinearLayout(context);
@@ -59,7 +61,7 @@ final class Panel extends LinearLayout {
         undo = Ui.button(context, "Undo", Ui.KEY, () -> press(new JSONArray().put("undo")));
         top.addView(undo, spaced());
         TextView shut = Ui.button(context, "✕", Ui.KEY, close);
-        shut.setContentDescription("Close the editor");
+        shut.setContentDescription(Lang.t("Close the editor"));
         top.addView(shut, spaced());
         addView(top);
 
@@ -88,7 +90,7 @@ final class Panel extends LinearLayout {
 
     private LayoutParams spaced() {
         LayoutParams params = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
-        params.leftMargin = Ui.dp(getContext(), 6);
+        params.setMarginStart(Ui.dp(getContext(), 6));
         return params;
     }
 
@@ -147,7 +149,7 @@ final class Panel extends LinearLayout {
                 } catch (JSONException e) {
                     note.setText(e.toString());
                 }
-                if (said != null) note.setText(said);
+                if (said != null) note.setText(Lang.t(said));
                 if (view != null && view.optBoolean("close")) {
                     close.run();
                     return;
@@ -165,7 +167,7 @@ final class Panel extends LinearLayout {
         if (text.equals(drawn)) return;
         drawn = text;
         Context context = getContext();
-        note.setText(view.getString("note"));
+        note.setText(Lang.t(view.getString("note")));
         Ui.enable(undo, view.getBoolean("undo"));
 
         String now = "";
@@ -179,7 +181,7 @@ final class Panel extends LinearLayout {
             TextView button = Ui.button(context, one.getString(1), on ? Ui.GREEN : Ui.KEY, () -> press(new JSONArray().put("tab").put(key)));
             button.setSelected(on);
             LayoutParams params = spaced();
-            if (i == 0) params.leftMargin = 0;
+            if (i == 0) params.setMarginStart(0);
             tabs.addView(button, params);
         }
 
@@ -219,13 +221,13 @@ final class Panel extends LinearLayout {
         words.addView(left, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
         if (!value.isEmpty()) {
             TextView shown = Ui.bold(Ui.text(context, value, 16, entry == null ? Ui.TEXT : Ui.LIGHT_GREEN));
-            shown.setGravity(Gravity.END);
+            shown.setTextAlignment(TEXT_ALIGNMENT_VIEW_END);
             shown.setMaxWidth(Ui.dp(context, 220));
             words.addView(shown, spaced());
         }
         if (entry != null) {
             Ui.press(words, Ui.KEY, () -> type(label, sub, entry));
-            words.setContentDescription(label + ", " + value + ", tap to change");
+            words.setContentDescription(Lang.t(label) + ", " + Lang.t(value) + ", " + Lang.t("tap to change"));
         }
         boolean named = !table && (!label.isEmpty() || !value.isEmpty());
         if (named) line.addView(words, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
@@ -235,7 +237,7 @@ final class Panel extends LinearLayout {
             for (int i = 0; i < buttons.length(); i++) flow.addView(button(label, buttons.getJSONObject(i)));
             // Many buttons get a line of their own.
             boolean below = !named || buttons.length() > 4 || buttons.length() > 2 && getResources().getConfiguration().screenWidthDp < 500;
-            flow.setPadding(below ? pad : Ui.dp(context, 6), below && named ? 0 : Ui.dp(context, named ? 4 : 8), Ui.dp(context, 6), Ui.dp(context, below ? 8 : 4));
+            flow.setPaddingRelative(below ? pad : Ui.dp(context, 6), below && named ? 0 : Ui.dp(context, named ? 4 : 8), Ui.dp(context, 6), Ui.dp(context, below ? 8 : 4));
             (below ? whole : line).addView(flow, new LayoutParams(below ? LayoutParams.MATCH_PARENT : LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
         }
         if (table) {
@@ -251,7 +253,7 @@ final class Panel extends LinearLayout {
                 one.setPadding(Ui.dp(context, 6), Ui.dp(context, 4), Ui.dp(context, 6), Ui.dp(context, 4));
                 if (!cell.getString(0).isEmpty()) one.setBackground(Ui.box(context, cell.getBoolean(1) ? Ui.GREEN : Ui.KEY, 6));
                 LayoutParams params = new LayoutParams(0, LayoutParams.MATCH_PARENT, 1);
-                params.leftMargin = Ui.dp(context, 4);
+                params.setMarginStart(Ui.dp(context, 4));
                 across.addView(one, params);
             }
             whole.addView(across);
@@ -269,7 +271,7 @@ final class Panel extends LinearLayout {
                     else confirm(question, label, action);
                 });
         view.setSelected(button.getBoolean("on"));
-        view.setContentDescription(row.isEmpty() ? label : row + ": " + label);
+        view.setContentDescription(row.isEmpty() ? Lang.t(label) : Lang.t(row) + ": " + Lang.t(label));
         Ui.enable(view, !button.getBoolean("off"));
         return view;
     }
@@ -281,7 +283,7 @@ final class Panel extends LinearLayout {
         EditText field = new EditText(context);
         boolean number = "number".equals(entry.optString(2));
         field.setText(entry.optString(1));
-        field.setHint(number ? "New value" : "Type here");
+        field.setHint(Lang.t(number ? "New value" : "Type here"));
         field.setTextColor(Ui.TEXT);
         field.setHintTextColor(Ui.DIM);
         field.setTextSize(18);
