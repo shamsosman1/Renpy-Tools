@@ -15,6 +15,7 @@ final class Editors {
 
     private static final String FOLDER = "game/renpytools/";
     private static final String LINK = "zz_renpytools_link.rpy";
+    private static final String TOOLS = "zz_renpytools_tools.rpy";
     private static final String EDITOR = "zz_renpytools_editor.rpy";
     /** The highest version of the file format that this app understands. */
     private static final int FORMAT = 1;
@@ -23,9 +24,9 @@ final class Editors {
 
     /** Adds the connector, and the official editor when there is one. Also updates both. */
     static void addTo(Game game) throws Exception {
-        byte[] link = App.asset(LINK);
-        put(game, LINK, link);
-        game.keep("link", App.sha256(link));
+        put(game, LINK, App.asset(LINK));
+        put(game, TOOLS, App.asset(TOOLS));
+        game.keep("link", brought());
         // From now on the game can do this itself.
         game.keep("files", "yes");
         JSONObject official = official(game);
@@ -35,10 +36,14 @@ final class Editors {
         LinkProvider.allow(App.context);
     }
 
+    private static String brought() throws Exception {
+        return App.sha256(App.asset(LINK)) + App.sha256(App.asset(TOOLS));
+    }
+
     /** True when this app brings a newer connector or official editor than the game has. */
     static boolean outdated(Game game) {
         try {
-            if (!App.sha256(App.asset(LINK)).equals(game.kept("link")) || Voices.outdated(game)) return true;
+            if (!brought().equals(game.kept("link")) || Voices.outdated(game)) return true;
             JSONObject official = official(game), now = game.keptObject("editor");
             return official != null && now.optBoolean("official") && now.optInt("version") < official.getInt("version");
         } catch (Exception e) {
@@ -47,7 +52,7 @@ final class Editors {
     }
 
     static void removeFrom(Game game) throws Exception {
-        for (String name : new String[]{LINK, EDITOR}) remove(game, name);
+        for (String name : new String[]{LINK, TOOLS, EDITOR}) remove(game, name);
         Voices.turnOff(game);
         LinkProvider.forbid(App.context, game);
         game.forget();
@@ -88,9 +93,17 @@ final class Editors {
         JSONArray all = index.getJSONArray("editors");
         for (int i = 0; i < all.length(); i++) {
             JSONObject editor = all.getJSONObject(i);
-            if (editor.getString("package").equals(game.id) && editor.optInt("format", 1) <= FORMAT) return editor;
+            if (editor.optInt("format", 1) > FORMAT) continue;
+            String id = editor.getString("package");
+            // "pc." means it was made with the Windows version, and the Android id is not known.
+            if (id.equals(game.id) || id.startsWith("pc.") && editor.toString().contains("\"" + plain(game.name) + "\"")) return editor;
         }
         return null;
+    }
+
+    /** The name a program for Windows would have: without spaces and signs. */
+    private static String plain(String name) {
+        return name.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]+", "");
     }
 
     static void useOfficial(Game game, JSONObject editor) throws Exception {

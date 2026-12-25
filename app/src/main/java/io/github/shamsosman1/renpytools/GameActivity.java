@@ -7,11 +7,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.text.InputFilter;
-import android.text.InputType;
-import android.view.Gravity;
-import android.widget.EditText;
-import android.widget.FrameLayout;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.widget.TextView;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -21,15 +20,14 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /** Everything about one game: adding it, its editors, and its saves. */
 public final class GameActivity extends Page {
 
-    private static final int DIALOG = android.R.style.Theme_DeviceDefault_Dialog_Alert;
     private Game game;
-    /** Kept when sending fails, so that it does not have to be typed again. */
-    private String notes = "";
 
     static Intent of(Context context, Game game) {
         return new Intent(context, GameActivity.class).putExtra("game", game.id);
@@ -74,6 +72,7 @@ public final class GameActivity extends Page {
         request();
         voices();
         saves();
+        mods();
 
         card("Remove");
         text("Takes our files out of the game. Backups of your saves stay in this app.");
@@ -103,7 +102,7 @@ public final class GameActivity extends Page {
                 return "Added. It starts the next time you open the game.";
             }));
         }
-        if (official == null && now.length() == 0) text("There is no editor made for this game yet. You can still search for any value, change it, lock it and undo it.");
+        if (official == null && now.length() == 0) text("This game uses the automatic basic editor. Nobody has made a special editor with buttons for it yet. You can still search for any value, change it, lock it and undo it, and use the tools.", Ui.TEXT);
         JSONArray more = game.keptArray("editors");
         for (int i = 0; i < more.length(); i++) {
             String name = more.optJSONObject(i).optString("name");
@@ -116,39 +115,22 @@ public final class GameActivity extends Page {
         button("Share my values and presets", false, this::share);
     }
 
-    /** For a game without an official editor: asks for one, once per phone and game. */
+    /** Asks for an editor for a game that has none, once, or for something new in the editor it has. */
     private void request() {
-        if (Editors.official(game) != null) return;
+        if (Editors.official(game) != null) {
+            card("Request a feature");
+            text("Is something missing in the editor of this game? Describe it, and it is sent to the app's page on GitHub.");
+            request("feature", game, "Request a feature", "What should the editor be able to do?");
+            return;
+        }
         card("Request an editor");
         String day = Requests.sent(game);
         if (day != null) {
-            text("You asked for an editor for this game on " + day + ". When there is one, \"Look for updates\" on the first screen finds it.", Ui.LIGHT_GREEN);
+            text("You asked for an editor for this game on " + day + ". When there is one, \"Look for updates\" in the settings finds it.", Ui.LIGHT_GREEN);
             return;
         }
         text("Would you like an editor with buttons made for this game? You can ask for one, once for each game.");
-        button("Request an editor", false, () -> {
-            EditText field = new EditText(this);
-            field.setText(notes);
-            field.setHint(Lang.t("Your notes, if you like. For example: more money, skip a day, open all places"));
-            field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-            field.setMinLines(3);
-            field.setMaxLines(8);
-            field.setGravity(Gravity.TOP | Gravity.START);
-            field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Requests.NOTES)});
-            FrameLayout around = new FrameLayout(this);
-            int gap = Ui.dp(this, 20);
-            around.setPadding(gap, 0, gap, 0);
-            around.addView(field);
-            new AlertDialog.Builder(this, DIALOG).setTitle(Lang.t("Request an editor"))
-                    .setMessage(Lang.t("The name and version of the game and your notes are sent through ntfy.sh to this app's page on GitHub. Everyone can read them there, so write nothing personal."))
-                    .setView(around).setNegativeButton(Lang.t("Cancel"), null).setPositiveButton(Lang.t("Send"), (d, w) -> {
-                        notes = field.getText().toString().trim();
-                        job("Sending…", () -> {
-                            Requests.send(game, notes);
-                            return "Sent. It shows up on the app's page within a few hours.";
-                        });
-                    }).show();
-        });
+        request("editor", game, "Request an editor", "Your notes, if you like. For example: more money, skip a day, open all places");
     }
 
     private void importEditor(Uri file) {
@@ -220,6 +202,39 @@ public final class GameActivity extends Page {
         }
     }
 
+    // Mods -----------------------------------------------------------------------------
+
+    /** What the last look into a game's folder found. */
+    private static final Map<String, List<Mods.Mod>> MODS = new HashMap<>();
+
+    private void mods() {
+        card("Mods");
+        text("What was added to the game's folder later. If a game stops working, turn mods off one by one until it works again. Nothing is deleted.");
+        if (GameFiles.state(this) != GameFiles.State.READY) text("If the game does not even start, set up the folders of games on the first screen first. Then this also works while the game is closed.");
+        List<Mods.Mod> found = MODS.get(game.id);
+        if (found != null) {
+            if (found.isEmpty()) text("This game has no mods.", Ui.TEXT);
+            for (Mods.Mod mod : found) {
+                if (mod.blamed) text("The last error of this game was in " + mod.name + ".", Ui.WARN);
+                button((mod.on ? "Turn off " : "Turn on ") + mod.name, false, () -> job(mod.on ? "Turning off…" : "Turning on…", () -> {
+                    Mods.turn(game, mod);
+                    look();
+                    return (mod.on ? "Turned off." : "Turned on.") + " The game notices the next time it starts.";
+                }));
+            }
+        }
+        button("Look for mods", false, () -> job("Looking for mods…", () -> {
+            look();
+            return "";
+        }));
+    }
+
+    private void look() throws Exception {
+        List<Mods.Mod> found = Mods.all(game);
+        handler.post(() -> MODS.put(game.id, found));
+        comeBack();
+    }
+
     // Saves ----------------------------------------------------------------------------
 
     private void saves() {
@@ -238,12 +253,59 @@ public final class GameActivity extends Page {
             String[] names = backups.stream().skip(10).map(GameActivity::name).map(Lang::t).toArray(String[]::new);
             new AlertDialog.Builder(this, DIALOG).setTitle(Lang.t("Older backups")).setItems(names, (d, i) -> choose(backups.get(10 + i))).show();
         });
+        moveSaves();
         button("Add a backup from a file", false, () -> pick("application/zip", file -> job("Reading the file…", () -> {
             try (InputStream in = getContentResolver().openInputStream(file)) {
                 Saves.add(game, in);
             }
             return "The backup is in the list now.";
         })));
+    }
+
+    /** The one that listens for the PC, if any, and its game. It goes on when another page is opened. */
+    private static Share share;
+    private static Game shared;
+
+    private void moveSaves() {
+        if (share != null && share.open() && shared == game) {
+            text("On your PC, open the page of this game in Renpy Tools, tap \"Move saves to or from the phone\", and type this code. It works for ten minutes, while this app stays open. Both have to use the same Wi-Fi.", Ui.TEXT);
+            TextView code = Ui.bold(text(share.code, Ui.LIGHT_GREEN));
+            code.setTextSize(26);
+            code.setTextDirection(View.TEXT_DIRECTION_LTR);
+            code.setKeepScreenOn(true);
+            button("Stop", false, () -> {
+                share.close();
+                refresh();
+            });
+            return;
+        }
+        button("Move saves to or from the PC", false, () -> job("Backing up. The game may open for this…", () -> {
+            if (share != null) share.close();
+            File made = null;
+            try {
+                made = Saves.backUp(this, game, " (for the PC)");
+                comeBack();
+            } catch (Saves.None e) {
+                // The PC can still send some.
+            }
+            File mine = made;
+            Game to = game;
+            shared = game;
+            share = new Share(game.name, new Share.Shelf() {
+                public File give() {
+                    return mine;
+                }
+
+                public int take(File file) throws Exception {
+                    return Saves.add(to, file, " (from the PC)");
+                }
+
+                public void news(String line) {
+                    new Handler(Looper.getMainLooper()).post(() -> tell(line));
+                }
+            }, getCacheDir());
+            return "Type the code on your PC now.";
+        }));
     }
 
     private static String name(File backup) {

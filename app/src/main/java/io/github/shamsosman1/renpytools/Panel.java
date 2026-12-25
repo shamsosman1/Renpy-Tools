@@ -1,15 +1,18 @@
 package io.github.shamsosman1.renpytools;
 
 import android.content.Context;
+import android.graphics.BitmapFactory;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
+import android.util.Base64;
 import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.LinearLayout.LayoutParams;
 import android.widget.ScrollView;
@@ -212,6 +215,16 @@ final class Panel extends LinearLayout {
         words.setGravity(Gravity.CENTER_VERTICAL);
         words.setPadding(pad, Ui.dp(context, 6), pad, Ui.dp(context, 6));
         if (kind.isEmpty()) words.setMinimumHeight(Ui.dp(context, 48));
+        String picture = row.optString("picture");
+        if (!picture.isEmpty() && !row.isNull("picture")) {
+            byte[] data = Base64.decode(picture, Base64.DEFAULT);
+            ImageView image = new ImageView(context);
+            image.setImageBitmap(BitmapFactory.decodeByteArray(data, 0, data.length));
+            image.setAdjustViewBounds(true);
+            LayoutParams params = new LayoutParams(Ui.dp(context, 120), LayoutParams.WRAP_CONTENT);
+            params.setMarginEnd(pad);
+            words.addView(image, params);
+        }
         LinearLayout left = column();
         TextView title = Ui.text(context, label, kind.equals("dim") ? 14 : 16, kind.equals("dim") ? Ui.DIM : Ui.TEXT);
         if (kind.equals("head")) Ui.bold(title);

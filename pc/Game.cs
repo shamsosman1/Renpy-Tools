@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Text;
@@ -28,6 +29,7 @@ namespace RenpyTools
         readonly Dictionary<string, Dictionary<string, object>> results = new Dictionary<string, Dictionary<string, object>>();
         Dictionary<string, object> last = new Dictionary<string, object>();
         string session = "";
+        int process;
         DateTime seen, asked;
         int nextId;
 
@@ -58,9 +60,18 @@ namespace RenpyTools
         /// <summary>Ren'Py puts a script with the same name next to each game's program.</summary>
         static string ExeOf(string folder)
         {
-            string[] all = Directory.GetFiles(folder, "*.exe");
-            return all.OrderBy(i => i.EndsWith("-32.exe", StringComparison.OrdinalIgnoreCase)).FirstOrDefault(i =>
-                File.Exists(Regex.Replace(i, @"(-32)?\.exe$", ".py", RegexOptions.IgnoreCase)));
+            return ExesOf(folder).OrderBy(i => Narrow(i) == Environment.Is64BitOperatingSystem).FirstOrDefault();
+        }
+
+        static IEnumerable<string> ExesOf(string folder)
+        {
+            return Directory.GetFiles(folder, "*.exe").Where(i => File.Exists(Regex.Replace(i, @"(-32)?\.exe$", ".py", RegexOptions.IgnoreCase)));
+        }
+
+        /// <summary>Some games bring a second program, for Windows with 32 bits.</summary>
+        static bool Narrow(string exe)
+        {
+            return exe.EndsWith("-32.exe", StringComparison.OrdinalIgnoreCase);
         }
 
         public static Game At(string folder)
@@ -107,6 +118,12 @@ namespace RenpyTools
         public string Exe
         {
             get { return Directory.Exists(Folder) ? ExeOf(Folder) : null; }
+        }
+
+        /// <summary>The 32-bit program of a game that has both, or null.</summary>
+        public string Exe32
+        {
+            get { return Exe == null || Narrow(Exe) ? null : ExesOf(Folder).FirstOrDefault(Narrow); }
         }
 
         /// <summary>What the game calls itself once it was open, and before that the name of its folder.</summary>
@@ -218,7 +235,7 @@ namespace RenpyTools
 
         public int Process
         {
-            get { lock (this) return last.Number("pid"); }
+            get { lock (this) return process; }
         }
 
         Dictionary<string, object> Command(string op, params object[] args)
@@ -231,25 +248,38 @@ namespace RenpyTools
             return Command("setup", kept.List("editors"), kept.Object("mine"));
         }
 
+        Dictionary<string, object> About()
+        {
+            return Command("about", new Dictionary<string, object> { { "pictures", Pictures } });
+        }
+
+        /// <summary>Where the pictures go that a game takes of itself.</summary>
+        public static readonly string Pictures = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Renpy Tools");
+
         /// <summary>Takes in a report from the game and returns what the game has to do.</summary>
         public string Exchange(Dictionary<string, object> report)
         {
             lock (this)
             {
+                bool changed = false;
+                // The game is open twice. Only one of them can have the editor: the one the user looked at last.
+                if (session != report.Text("session") && Connected && report.Number("pid") != process && report.Number("pid") != Overlay.Front())
+                    return Json.Write(new Dictionary<string, object> { { "commands", new object[0] }, { "pause", 1 } });
                 last = report;
                 seen = DateTime.UtcNow;
-                bool changed = false;
                 if (session != report.Text("session"))
                 {
                     // The game was started again. What was meant for the last run is void.
                     session = report.Text("session");
+                    process = report.Number("pid");
+                    changed = true;
                     commands.Clear();
                     commands.Add(SetUp());
+                    commands.Add(About());
                     foreach (string key in new[] { "name", "saves", "renpy", "game" })
                     {
                         if (report.Text(key) == "" || report.Text(key) == kept.Text(key)) continue;
                         kept[key] = report.Text(key);
-                        changed = true;
                     }
                     App.Log(Name + " connected: Ren'Py " + report.Text("renpy") + ", game " + report.Text("game"));
                 }
@@ -298,13 +328,42 @@ namespace RenpyTools
             }
         }
 
-        public void Play()
+        [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(int rights, bool inherit, int id);
+        [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr process, int kind, StringBuilder name, ref int size);
+
+        /// <summary>The program of this game that is open now, no matter who started it, or 0.</summary>
+        int Open()
         {
-            string exe = Exe;
-            if (exe == null) throw new Exception("The folder of this game is gone: " + Folder);
-            System.Diagnostics.Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = Folder });
-            Overlay.Expected = DateTime.UtcNow.AddMinutes(2);
+            string start = Folder + "\\";
+            foreach (string exe in ExesOf(Folder))
+                foreach (Process one in System.Diagnostics.Process.GetProcessesByName(Path.GetFileNameWithoutExtension(exe)))
+                    using (one)
+                    {
+                        // Not one.MainModule, which cannot look from a 32-bit program into a 64-bit one.
+                        IntPtr handle = OpenProcess(0x1000, false, one.Id);
+                        if (handle == IntPtr.Zero) continue;
+                        var path = new StringBuilder(1024);
+                        int size = path.Capacity;
+                        bool good = QueryFullProcessImageName(handle, 0, path, ref size);
+                        CloseHandle(handle);
+                        if (good && path.ToString().StartsWith(start, StringComparison.OrdinalIgnoreCase)) return one.Id;
+                    }
+            return 0;
         }
+
+        /// <summary>Starts the game, but never a second time while it is open. Returns what to tell the user.</summary>
+        public string Play(bool narrow = false)
+        {
+            string exe = narrow ? Exe32 : Exe;
+            if (exe == null) throw new Exception("The folder of this game is gone: " + Folder);
+            int open = Open();
+            if (open == 0) System.Diagnostics.Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = Folder }).Dispose();
+            if (!Connected) Overlay.Expected = DateTime.UtcNow.AddMinutes(2);
+            return open == 0 ? Starting : Overlay.ToFront(open) ? "The game is open already." : Starting;
+        }
+
+        public const string Starting = "The game is starting. A big game can take a minute.";
     }
 
     /// <summary>

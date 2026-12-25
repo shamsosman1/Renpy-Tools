@@ -17,7 +17,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
-import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 import org.json.JSONArray;
@@ -47,6 +46,13 @@ final class Saves {
         return false;
     }
 
+    /** There is nothing to back up. */
+    static final class None extends Exception {
+        None(Game game) {
+            super(game.name + " has no saves yet.");
+        }
+    }
+
     /** Returns the new backup. `why` becomes part of its name. */
     static File backUp(Context context, Game game, String why) throws Exception {
         String from = "saves";
@@ -57,7 +63,7 @@ final class Saves {
             from = SHARED + "out";
         }
         Map<String, long[]> files = GameFiles.list(game, from);
-        if (files == null || files.isEmpty()) throw new Exception(game.name + " has no saves yet.");
+        if (files == null || files.isEmpty()) throw new None(game);
         File folder = folder(game);
         if (!folder.isDirectory() && !folder.mkdirs()) throw new IOException("Cannot create " + folder);
         String name = new SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(new Date()) + why + ".zip";
@@ -101,6 +107,7 @@ final class Saves {
         if (slot.matches("\\d+-\\d+")) return "Page " + slot.replace("-", ", slot ");
         if (slot.startsWith("auto-")) return "Autosave " + slot.substring(5);
         if (slot.startsWith("quick-")) return "Quick save " + slot.substring(6);
+        if (slot.startsWith("renpytools-")) return "Time machine " + slot.substring(11);
         if (slot.startsWith("_reload-")) return "Where the game was closed (" + slot.substring(8) + ")";
         return slot;
     }
@@ -127,17 +134,28 @@ final class Saves {
 
     /** Takes in a backup file from somewhere else on the phone, after a look inside. */
     static void add(Game game, java.io.InputStream in) throws Exception {
-        byte[] data = App.all(in, 200 << 20);
+        File part = File.createTempFile("backup", ".part", App.context.getCacheDir());
+        try {
+            java.nio.file.Files.copy(in, part.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            add(game, part, " (added from a file)");
+        } finally {
+            part.delete();
+        }
+    }
+
+    /** Copies a file with saves into the list. `why` becomes part of its name. Returns how many saves are in it. */
+    static int add(Game game, File from, String why) throws Exception {
         int saves = 0;
-        try (ZipInputStream zip = new ZipInputStream(new java.io.ByteArrayInputStream(data))) {
-            for (ZipEntry entry; (entry = zip.getNextEntry()) != null; ) if (entry.getName().endsWith(".save")) saves++;
+        try {
+            saves = saves(from).size();
+        } catch (java.util.zip.ZipException e) {
+            // Not a zip file at all.
         }
         if (saves == 0) throw new Exception("There are no saves in this file.");
         File folder = folder(game);
         if (!folder.isDirectory() && !folder.mkdirs()) throw new IOException("Cannot create " + folder);
-        String name = new SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(new Date()) + " (added from a file).zip";
-        try (FileOutputStream out = new FileOutputStream(new File(folder, name))) {
-            out.write(data);
-        }
+        String name = new SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(new Date()) + why + ".zip";
+        java.nio.file.Files.copy(from.toPath(), new File(folder, name).toPath());
+        return saves;
     }
 }

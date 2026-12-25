@@ -86,6 +86,7 @@ namespace RenpyTools
             if (Regex.IsMatch(slot, @"^\d+-\d+$")) return "Page " + slot.Replace("-", ", slot ");
             if (slot.StartsWith("auto-")) return "Autosave " + slot.Substring(5);
             if (slot.StartsWith("quick-")) return "Quick save " + slot.Substring(6);
+            if (slot.StartsWith("renpytools-")) return "Time machine " + slot.Substring(11);
             if (slot.StartsWith("_reload-")) return "Where the game was closed (" + slot.Substring(8) + ")";
             return slot;
         }
@@ -118,7 +119,7 @@ namespace RenpyTools
         }
 
         /// <summary>Takes in a backup file from somewhere else, for example from the phone, after a look inside.</summary>
-        public static void Add(Game game, string file)
+        public static void Add(Game game, string file, string why = " (added from a file)")
         {
             bool good;
             try
@@ -130,7 +131,7 @@ namespace RenpyTools
                 good = false;
             }
             if (!good) throw new Exception("There are no saves in this file.");
-            File.Copy(file, NewName(game, " (added from a file)"));
+            File.Copy(file, NewName(game, why));
         }
     }
 }

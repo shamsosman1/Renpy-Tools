@@ -39,7 +39,7 @@ for english, others in texts.items():
 
 if "--todo" in sys.argv:
     known = [re.compile(re.escape(i).replace("%s", ".*?") + "$", re.S) for i in texts if i != "%s: %s"]
-    for path in sorted(glob.glob(os.path.join(JAVA, "*.java")) + glob.glob(os.path.join(HOME, "pc/*.cs")) + glob.glob(os.path.join(HOME, "editors/*/*.rpy")) + [os.path.join(HOME, "app/src/main/assets/zz_renpytools_link.rpy")]):
+    for path in sorted(glob.glob(os.path.join(JAVA, "*.java")) + glob.glob(os.path.join(HOME, "pc/*.cs")) + glob.glob(os.path.join(HOME, "editors/*/*.rpy")) + [os.path.join(HOME, "app/src/main/assets/zz_renpytools_%s.rpy" % i) for i in ("link", "tools")]):
         code = re.sub(r"(?s)/\*.*?\*/|\"\"\".*?\"\"\"", "", read(path))
         code = re.sub(r'(?i:App\.log)\([^;]*;|"\s*\n?\s*\+ "', "", re.sub(r"(?m)^\s*(//|#).*$", "", code))
         for said in dict.fromkeys(re.findall(r'"((?:[^"\\\n]|\\.)*)"', code)):

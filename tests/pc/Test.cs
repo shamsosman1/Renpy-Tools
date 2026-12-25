@@ -51,12 +51,65 @@ namespace RenpyTools
             return Json.Parse(Encoding.UTF8.GetString(answer));
         }
 
-        static int Main()
+        /// <summary>The PC's side of moving saves. tests/share/run.sh runs the phone's side next to it.</summary>
+        static int Moving(string code, string folder)
         {
+            string phone = Path.Combine(folder, "phone.zip"), came = Path.Combine(folder, "came.zip"), got = Path.Combine(folder, "got.zip"), small = Path.Combine(folder, "small.zip");
+            Tuple<string, long> there = Share.Look(code);
+            Check("the phone says what it has", there.Item1 == "Test game" && there.Item2 == 3500000);
+            Share.Get(code, got);
+            Check("its file arrives", App.Sha256(File.ReadAllBytes(got)) == App.Sha256(File.ReadAllBytes(phone)));
+            var data = new byte[(5 << 20) + 1];
+            new Random(2).NextBytes(data);
+            File.WriteAllBytes(got, data);
+            Check("a file goes to the phone", Share.Put(code.ToLowerInvariant().Replace(" ", "-"), got) == 7 && App.Sha256(File.ReadAllBytes(came)) == App.Sha256(data));
+            File.WriteAllText(small, "x");
+            Check("the phone says why not", Fails(() => Share.Put(code, small)).EndsWith("There are no saves in this file."));
+            Check("half a code", Fails(() => Share.Look("ABCD")).StartsWith("This code is not complete"));
+            string wrong = code.Substring(0, code.Length - 1) + (code.EndsWith("0") ? "1" : "0");
+            for (int i = 0; i < 5; i++) Check("a wrong code " + (i + 1), Fails(() => Share.Look(wrong)) != "");
+            Thread.Sleep(300);
+            Check("then the phone closes", Fails(() => Share.Look(code)).StartsWith("The phone does not answer"));
+            Console.WriteLine(bad == 0 ? "All good." : bad + " failed.");
+            return bad;
+        }
+
+        static int Main(string[] args)
+        {
+            if (args.Length == 3 && args[0] == "share") return Moving(args[1], args[2]);
+            // With a real phone: fetches its saves into a file and sends them back.
+            if (args.Length == 3 && args[0] == "phone")
+            {
+                Tuple<string, long> there = Share.Look(args[1]);
+                Console.WriteLine(there.Item1 + ": " + there.Item2 + " bytes");
+                Share.Get(args[1], args[2]);
+                Console.WriteLine("got " + new FileInfo(args[2]).Length + " bytes, sent " + Share.Put(args[1], args[2]) + " saves");
+                return 0;
+            }
             string home = Environment.GetEnvironmentVariable("APPDATA"), folder = Path.Combine(home, "My Game");
             Directory.CreateDirectory(App.Home);
             foreach (string name in new[] { "game\\saves", "renpy", "own" }) Directory.CreateDirectory(Path.Combine(folder, name));
             foreach (string name in new[] { "My_Game.exe", "My_Game.py", "My_Game-32.exe", "other.exe" }) File.WriteAllText(Path.Combine(folder, name), "");
+
+            // Mods
+            Game modded = Game.At(folder);
+            Func<string> mods = () => string.Join(" ", Mods.All(modded).Select(i => i.Name + (i.On ? "+" : "-") + (i.Blamed ? "!" : "")));
+            File.SetCreationTimeUtc(modded.Exe, DateTime.UtcNow.AddHours(-3));
+            Directory.CreateDirectory(modded.InGame("mods\\big"));
+            foreach (string name in new[] { "script.rpa", "cheat.rpy", "cheat.rpyc", "zz_voices.rpy", "notes.txt" }) File.WriteAllText(modded.InGame(name), name);
+            File.SetCreationTimeUtc(modded.InGame("script.rpa"), DateTime.UtcNow.AddHours(-3));
+            Check("mods are what came later", mods() == @"cheat+ mods\big+");
+            File.WriteAllText(Path.Combine(folder, "traceback.txt"), "  File \"game/cheat.rpy\", line 3, in script\nKeyError: 'x'");
+            Check("a mod named in the last error", mods() == @"cheat+! mods\big+");
+            foreach (Mods.Mod one in Mods.All(modded)) Mods.Turn(modded, one);
+            Check("mods turned off", mods() == @"cheat- mods\big-" && !File.Exists(modded.InGame("cheat.rpyc")) && !Directory.Exists(modded.InGame("mods\\big")));
+            foreach (Mods.Mod one in Mods.All(modded)) Mods.Turn(modded, one);
+            Check("and on again", mods() == @"cheat+! mods\big+" && File.ReadAllText(modded.InGame("cheat.rpyc")) == "cheat.rpyc");
+            Mods.Choose(modded, modded.InGame("script.rpa"));
+            Check("one that was chosen", mods() == @"cheat+! mods\big+ script+");
+            Check("only from the game's folder", Fails(() => Mods.Choose(modded, modded.Exe)) != "");
+            foreach (string name in new[] { "script.rpa", "cheat.rpy", "cheat.rpyc", "zz_voices.rpy", "notes.txt" }) File.Delete(modded.InGame(name));
+            modded.Forget();
 
             // Languages
             Lang.Choose("de");
@@ -101,7 +154,7 @@ namespace RenpyTools
             {
                 pipe.Connect(3000);
                 object[] commands = Poll(pipe, folder, "").List("commands");
-                Check("the first answer sets the game up", commands.Length == 1 && (commands[0] as Dictionary<string, object>).Text("op") == "setup");
+                Check("the first answer sets the game up", string.Join(" ", commands.Select(i => (i as Dictionary<string, object>).Text("op"))) == "setup about");
                 Check("the game is known by its own name", game.Connected && game.Name == "Ünï" && Game.Active() == game);
                 object said = null;
                 var asking = new Thread(() => said = game.Ask("panel", 1, "x"));

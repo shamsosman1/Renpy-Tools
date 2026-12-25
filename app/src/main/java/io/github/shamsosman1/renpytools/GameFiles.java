@@ -224,6 +224,11 @@ final class GameFiles {
         files(game).setTime(game.id, path, time);
     }
 
+    /** Takes the place of a file that is already there. */
+    static void move(Game game, String from, String to) throws Exception {
+        files(game).move(game.id, from, to);
+    }
+
     static void delete(Game game, String path) throws Exception {
         files(game).delete(game.id, path);
     }

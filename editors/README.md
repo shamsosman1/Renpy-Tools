@@ -78,6 +78,6 @@ The connector, `app/src/main/assets/zz_renpytools_link.rpy`, explains each of th
 
 ## Official editors
 
-`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. After a change, raise `version` in it and run `python tools/update-index.py`.
+`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. After a change, raise `version` in it and run `python tools/update-index.py`.
 
 Not accepted here: game files, art or scripts, and anything that makes characters minors or relatives in sexual content.

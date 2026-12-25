@@ -1,5 +1,5 @@
 # Editor for Witch Trainer Silver, for the Renpy Tools app (made for 1.50.0).
-# Changes money, items, time, characters and rules while the game runs.
+# Changes money, items, time, characters, clothes and rules while the game runs.
 
 init 1000 python in renpytools_editor:
 
@@ -8,7 +8,7 @@ init 1000 python in renpytools_editor:
     import store
     from store import persistent, renpy, renpytools_link as link
 
-    TABS = (("money", "Money"), ("items", "Items"), ("time", "Time"), ("people", "People"), ("rules", "Rules"))
+    TABS = (("money", "Money"), ("items", "Items"), ("time", "Time"), ("people", "People"), ("clothes", "Outfits"), ("rules", "Rules"))
     ENV = ("store.states", "env")
 
     MONEY = (
@@ -27,6 +27,7 @@ init 1000 python in renpytools_editor:
         ("her", "Hermione"), ("cho", "Cho"), ("lun", "Luna"), ("sus", "Susan"),
         ("ast", "Astoria"), ("ton", "Tonks"), ("sna", "Snape"),
     )
+    DRESSED = (("hermione", "Hermione"), ("cho", "Cho"), ("luna", "Luna"), ("susan", "Susan"), ("astoria", "Astoria"), ("tonks", "Tonks"))
     JOURNAL = {"lun": "luna", "ton": "tonks", "sna": "snape"}
 
     # attribute, label, step
@@ -46,7 +47,7 @@ init 1000 python in renpytools_editor:
     )
 
     # Plain Python containers, so that none of this ends up in a save.
-    S = builtins.dict(kind="gifts", who="her", stock=builtins.dict(), weather=None, names=None)
+    S = builtins.dict(kind="gifts", who="her", doll="hermione", stock=builtins.dict(), weather=None, names=None)
 
     # The rules of the older mod carry on. They are the same.
     if persistent.renpytools_rules is None:
@@ -266,6 +267,110 @@ init 1000 python in renpytools_editor:
         link.remember(back, "%s: undone" % dict(PEOPLE)[key])
         note("%s is free again today" % dict(PEOPLE)[key])
 
+    # Outfits ----------------------------------------------------------------
+
+    # The game's wardrobe asks these two whether someone's level is high enough.
+    # Nobody's level changes, so nothing else in the game opens.
+    level_enough, outfit_enough = store.wardrobe.wardrobe_check_equip, store.wardrobe.wardrobe_check_equip_outfit
+
+    def covered(outfit):
+        """For the others, the game's own check stays."""
+        worn = builtins.set(i.type for i in outfit.group)
+        gone = builtins.set(t for i in outfit.group for t in i.blacklist)
+        return bool(worn & {"top", "robe", "bra"}) and bool(worn & {"bottom", "robe", "panties"} or "top" in worn and "bottom" in gone)
+
+    store.wardrobe.wardrobe_check_equip = lambda item: rule("clothes") or level_enough(item)
+    store.wardrobe.wardrobe_check_equip_outfit = lambda outfit: rule("clothes") and covered(outfit) or outfit_enough(outfit)
+
+    def doll():
+        return getattr(store, S["doll"])
+
+    def level_of(outfit):
+        return max(builtins.list(i.level for i in outfit.group) + [0])
+
+    def outfits():
+        return [i for i in doll().outfits if i.name and not i.hidden]
+
+    def view_clothes():
+        name, who = dict(DRESSED)[S["doll"]], person(S["doll"][:3])
+        rows = [
+            link.row(buttons=[link.button(label, ("e:doll", i), on=i == S["doll"]) for i, label in DRESSED]),
+            link.row("Any clothes at any level", "The game's own wardrobe then lets everyone put on everything they own. Nobody's level changes",
+                buttons=(link.button("On" if rule("clothes") else "Off", ("e:rule", "clothes"), on=rule("clothes")),)),
+        ]
+        if not who.unlocked:
+            return rows + [link.row("%s cannot be summoned yet" % name, "Her clothes are here as soon as you have met her in the story", kind="dim")]
+        if not who.wardrobe_unlocked:
+            rows.append(link.row("Her wardrobe is still closed", "The game opens it a little later in the story", buttons=(link.button("Open it", ("e:flip", S["doll"][:3], "wardrobe_unlocked")),)))
+        rows.append(link.row("All her outfits", "They are in her wardrobe then. Some belong to a later part of the story", buttons=(
+            link.button("Get", ("e:own", None), off=all(i.unlocked for i in outfits())),)))
+        for outfit in sorted(outfits(), key=lambda i: str(i.name)):
+            needs = level_of(outfit)
+            rows.append(link.row(str(outfit.name), "Needs level %d in the game" % needs if needs else "", buttons=(
+                link.button("Wear", ("e:wear", outfit._hash), off=not covered(outfit)),
+                link.button("Have it" if outfit.unlocked else "Get", ("e:own", outfit._hash), on=outfit.unlocked, off=outfit.unlocked))))
+        return rows
+
+    def set_doll(name):
+        S["doll"] = name
+
+    def own(which):
+        """Puts outfits in the wardrobe, without buying them."""
+        name = S["doll"]
+        new = [i for i in outfits() if not i.unlocked and which in (None, i._hash)]
+        # By name, because loading a save replaces the objects.
+        looks = builtins.set(i._hash for i in new)
+        parts = builtins.set(i.id for o in new for i in builtins.list(o.group) + builtins.list(o.addons) if not i.unlocked)
+        for i in new:
+            i.unlock()
+        link.keep()
+
+        def back():
+            for i in getattr(store, name).outfits:
+                if i._hash in looks:
+                    i.unlocked = False
+            for i in getattr(store, name).wardrobe_list:
+                if i.id in parts:
+                    i.unlocked = False
+            link.keep()
+
+        if new:
+            link.remember(back, "%s: undone" % dict(DRESSED)[name])
+        note("%d outfits added" % len(new))
+
+    def wearing(who):
+        return builtins.list((i.id, builtins.list(tuple(c) for c in i.color) if i.color else None) for i in (v[0] for v in who.states.values()) if i is not None)
+
+    def finish(name):
+        """The game puts this one on when she comes in the next time."""
+        getattr(store, name[:3] + "_outfit_last").save()
+        link.keep()
+        renpy.restart_interaction()
+
+    def wear(which):
+        name, who = S["doll"], doll()
+        outfit = [i for i in outfits() if i._hash == which][0]
+        old = wearing(who)
+        for i in outfit.group:
+            i.unlock()
+        who.equip(outfit)
+        finish(name)
+
+        def back():
+            who = getattr(store, name)
+            who.unequip("clothes", "makeup")
+            for id, color in old:
+                for item in who.wardrobe_list:
+                    if item.id == id:
+                        if color:
+                            item.set_color(color)
+                        who.equip(item)
+                        break
+            finish(name)
+
+        link.remember(back, "%s: undone" % dict(DRESSED)[name])
+        note("%s wears: %s" % (dict(DRESSED)[name], outfit.name))
+
     # Rules ------------------------------------------------------------------
 
     def view_rules():
@@ -330,10 +435,10 @@ init 1000 python in renpytools_editor:
         S["stock"].clear()
         S["weather"] = None
 
-    VIEWS = builtins.dict(money=view_money, items=view_items, time=view_time, people=view_people, rules=view_rules)
+    VIEWS = builtins.dict(money=view_money, items=view_items, time=view_time, people=view_people, clothes=view_clothes, rules=view_rules)
 
     link.register(
-        "Witch Trainer Silver", 2, TABS, lambda tab: VIEWS[tab](),
-        builtins.dict(kind=set_kind, give=give, fill=fill, go=go, weather=set_weather, who=set_who, step=step, flip=flip, free=new_day_for, rule=toggle_rule),
+        "Witch Trainer Silver", 3, TABS, lambda tab: VIEWS[tab](),
+        builtins.dict(kind=set_kind, give=give, fill=fill, go=go, weather=set_weather, who=set_who, step=step, flip=flip, free=new_day_for, rule=toggle_rule, doll=set_doll, own=own, wear=wear),
         hold=hold, forget=forget,
     )

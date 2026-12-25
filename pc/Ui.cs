@@ -75,13 +75,31 @@ namespace RenpyTools
             words.TextAlignment = TextAlignment.Center;
             var view = new Button { Content = words, Background = color, Padding = new Thickness(12, 6, 12, 6), MinHeight = 38, MinWidth = 44, Focusable = true };
             AutomationProperties.SetName(view, Lang.T(name ?? label));
-            view.Click += (s, e) => action();
+            view.Click += (s, e) =>
+            {
+                e.Handled = true;  // or the button around this one, if there is one, is pressed as well
+                action();
+            };
             return view;
         }
 
         public static Border Box(UIElement inside, Brush color, double radius, Thickness pad)
         {
             return new Border { Child = inside, Background = color, CornerRadius = new CornerRadius(radius), Padding = pad };
+        }
+
+        /// <summary>A part that scrolls. By itself, Windows moves it one big step for each message of the
+        /// mouse, and fine wheels and touchpads send many small ones: so it flew.</summary>
+        public static ScrollViewer Scroll(UIElement inside)
+        {
+            var view = new ScrollViewer { Content = inside, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+            view.PreviewMouseWheel += (s, e) =>
+            {
+                e.Handled = true;
+                view.ScrollToVerticalOffset(view.VerticalOffset - e.Delta / 120.0 * 48);
+                view.UpdateLayout();  // or the next message starts from the old place
+            };
+            return view;
         }
 
         public static TextBox Field(string text, int most)
@@ -129,7 +147,9 @@ namespace RenpyTools
             cancel.IsCancel = true;
             cancel.Margin = new Thickness(list ? 0 : 8, 0, 0, 0);
             line.Children.Add(cancel);
-            all.Children.Add(new ScrollViewer { Content = line, MaxHeight = 420, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+            ScrollViewer lines = Scroll(line);
+            lines.MaxHeight = 420;
+            all.Children.Add(lines);
             Border box = Box(all, Card, 12, new Thickness(20));
             box.BorderBrush = Key;
             box.BorderThickness = new Thickness(1);

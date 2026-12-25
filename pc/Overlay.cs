@@ -35,8 +35,9 @@ namespace RenpyTools
         [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr window, out Rect at);
         [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
         [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
-        const uint NoSize = 1, NoActivate = 0x10;
-        static readonly IntPtr Topmost = new IntPtr(-1);
+        [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window, int how);
+        const uint NoSize = 1, NoMove = 2, NoActivate = 0x10;
+        static readonly IntPtr Topmost = new IntPtr(-1), Top = IntPtr.Zero;
 
         readonly Window main;
         readonly Window bubble;
@@ -102,15 +103,18 @@ namespace RenpyTools
                 return;
             }
             Game playing = Game.Active();
-            game = playing == null ? IntPtr.Zero : WindowOf(playing.Process);
+            // The window in front is the surest one: a game can have a second window, or change its own.
+            game = playing == null ? IntPtr.Zero : Front() == playing.Process ? InFront() : WindowOf(playing.Process);
             if (playing != null) Expected = DateTime.MinValue;
             if (panel != null)
             {
                 if (playing == null) panel.Close();
+                // A click on a game in full screen puts it above the panel, which would be lost there.
+                else if (Front() == playing.Process) Raise(panel);
                 return;
             }
             Rect at;
-            bool show = game != IntPtr.Zero && GetForegroundWindow() == game && !IsIconic(game) && GetWindowRect(game, out at);
+            bool show = game != IntPtr.Zero && InFront() == game && !IsIconic(game) && GetWindowRect(game, out at);
             if (!show)
             {
                 bubble.Hide();
@@ -118,6 +122,37 @@ namespace RenpyTools
             }
             bubble.Show();
             Put();
+            if (Test) Open();
+        }
+
+        /// <summary>
+        /// For tests, on a desktop that nobody sees. There is no mouse, and no window is ever in front. So the
+        /// game counts as the one in front, and the panel opens by itself.
+        /// </summary>
+        static readonly bool Test = Environment.GetEnvironmentVariable("RENPYTOOLS_TEST") != null;
+
+        static IntPtr InFront()
+        {
+            IntPtr window = GetForegroundWindow();
+            Game playing = Game.Active();
+            return Test && window == IntPtr.Zero && playing != null ? WindowOf(playing.Process) : window;
+        }
+
+        /// <summary>The program whose window the user is in.</summary>
+        public static int Front()
+        {
+            int id;
+            GetWindowThreadProcessId(InFront(), out id);
+            return id;
+        }
+
+        /// <summary>False when the program has no window yet.</summary>
+        public static bool ToFront(int id)
+        {
+            IntPtr window = WindowOf(id);
+            if (window == IntPtr.Zero) return false;
+            if (IsIconic(window)) ShowWindow(window, 9);
+            return SetForegroundWindow(window);
         }
 
         static IntPtr WindowOf(int id)
@@ -143,6 +178,13 @@ namespace RenpyTools
             Rect at, own;
             if (!GetWindowRect(game, out at) || !GetWindowRect(Handle(bubble), out own)) return;
             SetWindowPos(Handle(bubble), Topmost, at.Left + (int)(x * (at.Width - own.Width)), at.Top + (int)(y * (at.Height - own.Height)), 0, 0, NoSize | NoActivate);
+            Raise(bubble);
+        }
+
+        /// <summary>A game in full screen is a topmost window too, and lies above ours each time it comes to the front.</summary>
+        static void Raise(Window window)
+        {
+            SetWindowPos(Handle(window), Top, 0, 0, 0, 0, NoSize | NoMove | NoActivate);
         }
 
         void Press(object sender, MouseButtonEventArgs e)
@@ -150,8 +192,14 @@ namespace RenpyTools
             Rect before, after, at;
             GetWindowRect(Handle(bubble), out before);
             held = true;
-            bubble.DragMove();  // comes back when the mouse button is let go
-            held = false;
+            try
+            {
+                bubble.DragMove();  // comes back when the mouse button is let go
+            }
+            finally
+            {
+                held = false;
+            }
             GetWindowRect(Handle(bubble), out after);
             if (Math.Abs(after.Left - before.Left) + Math.Abs(after.Top - before.Top) < 6) Open();
             else if (GetWindowRect(game, out at))
@@ -208,7 +256,7 @@ namespace RenpyTools
         readonly WrapPanel tabs = new WrapPanel();
         readonly StackPanel rows = new StackPanel();
         readonly StackPanel form = new StackPanel { Visibility = Visibility.Collapsed };
-        readonly ScrollViewer scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(0, 8, 0, 8) };
+        readonly ScrollViewer scroll;
         readonly Border note = new Border { MinHeight = 20 };
         readonly Button undo;
         string drawn = "", tab = "";
@@ -245,7 +293,8 @@ namespace RenpyTools
             DockPanel.SetDock(note, Dock.Bottom);
             AutomationProperties.SetLiveSetting(note, AutomationLiveSetting.Polite);
             all.Children.Add(note);
-            scroll.Content = rows;
+            scroll = Ui.Scroll(rows);
+            scroll.Margin = new Thickness(0, 8, 0, 8);
             var middle = new Grid();
             middle.Children.Add(scroll);
             middle.Children.Add(form);
@@ -389,6 +438,11 @@ namespace RenpyTools
             if (named)
             {
                 var words = new DockPanel();
+                if (row.Text("picture") != "")
+                {
+                    var picture = new Image { Source = Picture(row.Text("picture")), Width = 120, Margin = new Thickness(0, 0, 12, 0) };
+                    words.Children.Add(picture);
+                }
                 if (value != "")
                 {
                     TextBlock shown = Ui.Words(value, 15, entry == null ? Ui.Text : Ui.LightGreen, true);
@@ -434,6 +488,11 @@ namespace RenpyTools
                 whole.Children.Add(across);
             }
             return kind == "" ? Ui.Box(whole, Ui.Card, 8, new Thickness(0)) : (FrameworkElement)whole;
+        }
+
+        static ImageSource Picture(string base64)
+        {
+            return System.Windows.Media.Imaging.BitmapFrame.Create(new System.IO.MemoryStream(Convert.FromBase64String(base64)));
         }
 
         Button Button(string row, Dictionary<string, object> from)

@@ -125,30 +125,46 @@ namespace RenpyTools
         }
     }
 
-    /// <summary>Asks for an editor for a game that has none, the same way as Requests.java.</summary>
+    /// <summary>Asks for an editor, for something new in one, or for a tool, the same way as Requests.java.</summary>
     static class Requests
     {
         const string Topic = "https://ntfy.sh/renpy-tools-editor-requests";
         public const int Notes = 500;
 
-        /// <summary>The day this computer asked for an editor for this game, or null.</summary>
-        public static string Sent(Game game)
+        /// <summary>How many of the others may be sent a day, so that nobody floods the page by mistake.</summary>
+        const int Most = 3;
+
+        static string Key(string kind, Game game)
         {
-            return Settings.Copy("requests").Get(game.Id) as string;
+            return kind == "editor" ? game.Id : kind;
         }
 
-        public static void Send(Game game, string notes)
+        /// <summary>The day this computer asked for this, or null. After the day stands how often.</summary>
+        public static string Sent(string kind, Game game)
         {
+            return Settings.Copy("requests").Get(Key(kind, game)) as string;
+        }
+
+        public static void Send(string kind, Game game, string notes)
+        {
+            string key = Key(kind, game), today = DateTime.Now.ToString("yyyy-MM-dd"), sent = Sent(kind, game) ?? "";
+            int count = sent.StartsWith(today + " ") ? int.Parse(sent.Substring(11)) : 0;
+            if (kind != "editor")
+            {
+                if (notes.Length < 5) throw new Exception("Describe first what you would like.");
+                if (count >= Most) throw new Exception("You can send three of these a day. Try again tomorrow.");
+            }
+            string about = game == null ? "renpytools.tool" : "pc." + game.Id;
             // The same for this computer and this game, also after installing the app again. It says
             // nothing about the computer, and is another one for each game.
             object computer = Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography", "MachineGuid", null);
-            string id = App.Sha256(Encoding.UTF8.GetBytes((computer ?? Environment.MachineName) + "/" + game.Id)).Substring(0, 16);
+            string id = App.Sha256(Encoding.UTF8.GetBytes((computer ?? Environment.MachineName) + "/" + (kind == "editor" ? game.Id : about + "/" + notes))).Substring(0, 16);
             Web.Post(Topic, Encoding.UTF8.GetBytes(Json.Write(new Dictionary<string, object> {
-                { "id", id }, { "package", "pc." + game.Id }, { "game", game.Name }, { "version", game.KeptText("game") },
-                { "renpy", game.KeptText("renpy") }, { "app", App.Version + " (Windows)" }, { "notes", notes },
+                { "id", id }, { "kind", kind }, { "package", about }, { "game", game == null ? "" : game.Name }, { "version", game == null ? "" : game.KeptText("game") },
+                { "renpy", game == null ? "" : game.KeptText("renpy") }, { "app", App.Version + " (Windows)" }, { "notes", notes },
             })));
             Dictionary<string, object> all = Settings.Copy("requests");
-            all[game.Id] = DateTime.Now.ToString("yyyy-MM-dd");
+            all[key] = kind == "editor" ? today : today + " " + (count + 1);
             Settings.Set("requests", all);
         }
     }

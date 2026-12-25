@@ -103,16 +103,6 @@ pt Quer um editor com botões feitos para este jogo? Você pode pedir um, uma ve
 ru Хотите редактор с кнопками специально для этой игры? Его можно попросить, один раз для каждой игры.
 zh 想要一个专为这款游戏制作的编辑器吗？每款游戏可以请求一次。
 
-= You asked for an editor for this game on %s. When there is one, "Look for updates" on the first screen finds it.
-ar لقد طلبت محررًا لهذه اللعبة بتاريخ %s. عندما يصبح جاهزًا ستجده عبر زر "البحث عن تحديثات" في الشاشة الأولى.
-de Du hast dir am %s einen Editor für dieses Spiel gewünscht. Wenn es ihn gibt, findet ihn "Nach Updates suchen" auf der ersten Seite.
-es Pediste un editor para este juego el %s. Cuando exista, "Buscar actualizaciones" en la primera pantalla lo encontrará.
-fr Vous avez demandé un éditeur pour ce jeu le %s. Quand il existera, « Chercher des mises à jour » sur le premier écran le trouvera.
-id Kamu meminta editor untuk game ini pada %s. Kalau sudah ada, "Cari pembaruan" di layar pertama akan menemukannya.
-pt Você pediu um editor para este jogo em %s. Quando ele existir, "Procurar atualizações" na primeira tela vai encontrá-lo.
-ru Вы попросили редактор для этой игры %s. Когда он появится, его найдёт кнопка «Искать обновления» на первом экране.
-zh 你已于 %s 为这款游戏请求了编辑器。制作完成后，点第一个页面的“查找更新”就能找到。
-
 = Your notes, if you like. For example: more money, skip a day, open all places
 ar ملاحظاتك إن أردت. مثلًا: مال أكثر، تخطي يوم، فتح كل الأماكن
 de Deine Wünsche, wenn du magst. Zum Beispiel: mehr Geld, einen Tag überspringen, alle Orte öffnen
@@ -492,16 +482,6 @@ id Ditambahkan. Mulai bekerja saat game dibuka lagi.
 pt Adicionado. Começa na próxima vez que você abrir o jogo.
 ru Добавлено. Заработает при следующем запуске игры.
 zh 已添加。下次打开游戏时生效。
-
-= There is no editor made for this game yet. You can still search for any value, change it, lock it and undo it.
-ar لا يوجد محرر مصنوع لهذه اللعبة بعد. ما زال بإمكانك البحث عن أي قيمة وتغييرها وتثبيتها والتراجع عنها.
-de Für dieses Spiel gibt es noch keinen eigenen Editor. Du kannst trotzdem jeden Wert suchen, ändern, festhalten und zurücknehmen.
-es Todavía no hay un editor hecho para este juego. Aun así puedes buscar cualquier valor, cambiarlo, fijarlo y deshacerlo.
-fr Il n'y a pas encore d'éditeur fait pour ce jeu. Vous pouvez quand même chercher une valeur, la changer, la verrouiller et annuler.
-id Belum ada editor khusus untuk game ini. Kamu tetap bisa mencari nilai apa pun, mengubah, mengunci, dan membatalkannya.
-pt Ainda não há um editor feito para este jogo. Mesmo assim você pode buscar qualquer valor, mudá-lo, travá-lo e desfazer.
-ru Для этой игры пока нет своего редактора. Но можно найти любое значение, изменить его, закрепить и отменить.
-zh 这款游戏还没有专门的编辑器。你仍然可以搜索任何数值，修改、锁定或撤销。
 
 = Remove %s
 ar أزل %s
@@ -4194,7 +4174,7 @@ ru Просто для удовольствия: деньги, предметы 
 zh 只为娱乐：金钱、物品和进度保持不变。要离开，请再次打开编辑器并点“停止”。
 
 = Stop
-ar إيقاف اللعبة
+ar إيقاف
 de Stopp
 es Parar
 fr Arrêter
@@ -4453,15 +4433,15 @@ pt Lê a história em voz alta, com uma voz para cada personagem. A fala é gera
 ru Читает историю вслух, у каждого персонажа свой голос. Речь создаётся на этом компьютере: никуда ничего не отправляется.
 zh 朗读故事，每个角色都有自己的声音。语音在这台电脑上生成，不会发送到任何地方。
 
-= The voices take 200 MB of storage. You can delete them and download them again later.
-ar تشغل الأصوات 200 ميغابايت من التخزين. يمكنك حذفها وتنزيلها مرة أخرى لاحقًا.
-de Die Stimmen belegen 200 MB Speicherplatz. Du kannst sie löschen und später wieder herunterladen.
-es Las voces ocupan 200 MB. Puedes borrarlas y volver a descargarlas más tarde.
-fr Les voix occupent 200 Mo. Vous pouvez les supprimer et les télécharger à nouveau plus tard.
-id Suara memakai 200 MB penyimpanan. Kamu bisa menghapusnya dan mengunduhnya lagi nanti.
-pt As vozes ocupam 200 MB. Você pode apagá-las e baixá-las de novo mais tarde.
-ru Голоса занимают 200 МБ. Их можно удалить и позже скачать снова.
-zh 语音占用 200 MB 存储空间。你可以删除，以后再重新下载。
+= The voices take 600 MB of storage, so that they need less memory. You can delete them and download them again later.
+ar تشغل الأصوات 600 ميغابايت من مساحة التخزين كي تستهلك ذاكرة أقل. يمكنك حذفها وتنزيلها مرة أخرى لاحقًا.
+de Die Stimmen belegen 600 MB Speicherplatz, damit sie weniger Arbeitsspeicher brauchen. Du kannst sie löschen und später wieder herunterladen.
+es Las voces ocupan 600 MB de almacenamiento, para gastar menos memoria. Puedes borrarlas y volver a descargarlas más tarde.
+fr Les voix prennent 600 Mo de stockage, pour utiliser moins de mémoire vive. Vous pouvez les supprimer et les télécharger de nouveau plus tard.
+id Suara memakai 600 MB penyimpanan supaya butuh lebih sedikit memori. Kamu bisa menghapusnya dan mengunduhnya lagi nanti.
+pt As vozes ocupam 600 MB de armazenamento, para gastar menos memória. Você pode apagá-las e baixá-las de novo depois.
+ru Голоса занимают 600 МБ хранилища, зато нужно меньше оперативной памяти. Их можно удалить и потом скачать снова.
+zh 语音占用 600 MB 存储空间，这样运行时更省内存。你可以删除，以后再重新下载。
 
 = This game has an older voices file of its own. It is put aside when you turn these on.
 ar لهذه اللعبة ملف أصوات أقدم خاص بها. سيوضع جانبًا عند تشغيل هذه الأصوات.
@@ -4762,3 +4742,2613 @@ id Saat sebuah kejadian siap, hati muncul di toko. Ketuk di sana untuk memainkan
 pt Quando um evento está pronto, um coração aparece na loja. Toque nele para jogar o evento.
 ru Когда событие готово, в магазине появляется сердце. Нажмите на него, чтобы начать событие.
 zh 事件就绪后，商店里会出现一颗爱心。点击它即可开始该事件。
+
+= Turn on %s
+ar تشغيل %s
+de %s einschalten
+es Activar %s
+fr Activer %s
+id Aktifkan %s
+pt Ativar %s
+ru Включить %s
+zh 开启%s
+
+= Turned on. The game notices the next time it starts.
+ar تم التشغيل. ستلاحظ اللعبة ذلك عند تشغيلها في المرة القادمة.
+de Eingeschaltet. Das Spiel merkt es beim nächsten Start.
+es Activado. El juego lo nota la próxima vez que se inicie.
+fr Activé. Le jeu le remarquera à son prochain démarrage.
+id Diaktifkan. Game akan mengetahuinya saat dibuka lagi.
+pt Ativado. O jogo percebe na próxima vez que iniciar.
+ru Включено. Игра заметит это при следующем запуске.
+zh 已开启。游戏下次启动时生效。
+
+= Turning on…
+ar جارٍ التشغيل…
+de Wird eingeschaltet…
+es Activando…
+fr Activation…
+id Mengaktifkan…
+pt Ativando…
+ru Включение…
+zh 正在开启…
+
+= You asked for an editor for this game on %s. When there is one, "Look for updates" in the settings finds it.
+ar لقد طلبت محررًا لهذه اللعبة في %s. عندما يتوفر، سيجده زر "البحث عن تحديثات" في الإعدادات.
+de Du hast am %s um einen Editor für dieses Spiel gebeten. Sobald es einen gibt, findet ihn „Nach Updates suchen“ in den Einstellungen.
+es Pediste un editor para este juego el %s. Cuando lo haya, «Buscar actualizaciones» en los ajustes lo encontrará.
+fr Vous avez demandé un éditeur pour ce jeu le %s. Dès qu'il y en aura un, « Rechercher des mises à jour » dans les paramètres le trouvera.
+id Kamu sudah meminta editor untuk game ini pada %s. Jika sudah ada, "Cari pembaruan" di pengaturan akan menemukannya.
+pt Você pediu um editor para este jogo em %s. Quando existir, "Procurar atualizações" nas configurações vai encontrá-lo.
+ru Вы попросили редактор для этой игры %s. Когда он появится, его найдёт кнопка «Проверить обновления» в настройках.
+zh 你已于 %s 为这个游戏申请了编辑器。编辑器做好后，设置里的“检查更新”会找到它。
+
+= This game uses the automatic basic editor. Nobody has made a special editor with buttons for it yet. You can still search for any value, change it, lock it and undo it, and use the tools.
+ar تستخدم هذه اللعبة المحرر الأساسي التلقائي. لم يصنع أحد لها محررًا خاصًا بأزرار بعد. لا يزال بإمكانك البحث عن أي قيمة وتغييرها وتثبيتها والتراجع عنها، واستخدام الأدوات.
+de Dieses Spiel nutzt den automatischen Basis-Editor. Einen eigenen Editor mit Knöpfen hat dafür noch niemand gemacht. Du kannst trotzdem jeden Wert suchen, ändern, festhalten und zurücknehmen und die Werkzeuge benutzen.
+es Este juego usa el editor básico automático. Nadie ha hecho todavía un editor especial con botones. Aun así puedes buscar cualquier valor, cambiarlo, fijarlo y deshacerlo, y usar las herramientas.
+fr Ce jeu utilise l'éditeur de base automatique. Personne n'a encore fait d'éditeur spécial avec des boutons. Vous pouvez quand même chercher n'importe quelle valeur, la changer, la verrouiller, annuler, et utiliser les outils.
+id Game ini memakai editor dasar otomatis. Belum ada yang membuat editor khusus dengan tombol untuknya. Kamu tetap bisa mencari nilai apa pun, mengubah, mengunci, dan membatalkannya, serta memakai alat-alatnya.
+pt Este jogo usa o editor básico automático. Ninguém fez ainda um editor especial com botões para ele. Mesmo assim, você pode procurar qualquer valor, mudar, travar e desfazer, e usar as ferramentas.
+ru Эта игра использует автоматический базовый редактор. Особого редактора с кнопками для неё пока никто не сделал. Вы всё равно можете искать любые значения, менять, закреплять и отменять их, а также пользоваться инструментами.
+zh 这个游戏使用自动的基础编辑器。还没有人为它制作带按钮的专用编辑器。你仍然可以搜索任何数值，修改、锁定、撤销，并使用各种工具。
+
+= This is the automatic basic editor
+ar هذا هو المحرر الأساسي التلقائي
+de Das ist der automatische Basis-Editor
+es Este es el editor básico automático
+fr Voici l'éditeur de base automatique
+id Ini editor dasar otomatis
+pt Este é o editor básico automático
+ru Это автоматический базовый редактор
+zh 这是自动的基础编辑器
+
+= Nobody has made a special editor with buttons for this game yet. You can ask for one in Renpy Tools, on this game's page.
+ar لم يصنع أحد محررًا خاصًا بأزرار لهذه اللعبة بعد. يمكنك طلب واحد في Renpy Tools من صفحة هذه اللعبة.
+de Für dieses Spiel hat noch niemand einen eigenen Editor mit Knöpfen gemacht. In Renpy Tools kannst du auf der Seite dieses Spiels um einen bitten.
+es Nadie ha hecho todavía un editor especial con botones para este juego. Puedes pedir uno en Renpy Tools, en la página de este juego.
+fr Personne n'a encore fait d'éditeur spécial avec des boutons pour ce jeu. Vous pouvez en demander un dans Renpy Tools, sur la page de ce jeu.
+id Belum ada yang membuat editor khusus dengan tombol untuk game ini. Kamu bisa memintanya di Renpy Tools, di halaman game ini.
+pt Ninguém fez ainda um editor especial com botões para este jogo. Você pode pedir um no Renpy Tools, na página deste jogo.
+ru Особого редактора с кнопками для этой игры пока никто не сделал. Попросить о нём можно в Renpy Tools, на странице этой игры.
+zh 还没有人为这个游戏制作带按钮的专用编辑器。你可以在 Renpy Tools 中这个游戏的页面上申请。
+
+= Ready, with the basic editor
+ar جاهزة، مع المحرر الأساسي
+de Bereit, mit dem Basis-Editor
+es Listo, con el editor básico
+fr Prêt, avec l'éditeur de base
+id Siap, dengan editor dasar
+pt Pronto, com o editor básico
+ru Готово, с базовым редактором
+zh 已就绪，使用基础编辑器
+
+= Play the 32-bit version
+ar تشغيل نسخة 32 بت
+de Die 32-Bit-Version spielen
+es Jugar la versión de 32 bits
+fr Jouer à la version 32 bits
+id Mainkan versi 32-bit
+pt Jogar a versão de 32 bits
+ru Играть в 32-битную версию
+zh 运行 32 位版本
+
+= Request a feature
+ar طلب ميزة
+de Eine Funktion wünschen
+es Pedir una función
+fr Demander une fonction
+id Minta fitur
+pt Pedir uma função
+ru Попросить функцию
+zh 申请新功能
+
+= Is something missing in the editor of this game? Describe it, and it is sent to the app's page on GitHub.
+ar هل ينقص شيء في محرر هذه اللعبة؟ صفه وسيُرسل إلى صفحة التطبيق على GitHub.
+de Fehlt etwas im Editor dieses Spiels? Beschreibe es, und es wird an die Seite der App auf GitHub geschickt.
+es ¿Falta algo en el editor de este juego? Descríbelo y se enviará a la página de la aplicación en GitHub.
+fr Il manque quelque chose dans l'éditeur de ce jeu ? Décrivez-le, et ce sera envoyé à la page de l'appli sur GitHub.
+id Ada yang kurang di editor game ini? Jelaskan, dan itu akan dikirim ke halaman aplikasi di GitHub.
+pt Falta algo no editor deste jogo? Descreva, e isso será enviado para a página do app no GitHub.
+ru В редакторе этой игры чего-то не хватает? Опишите это, и текст отправится на страницу приложения на GitHub.
+zh 这个游戏的编辑器缺少什么吗？描述一下，它会被发送到本应用的 GitHub 页面。
+
+= What should the editor be able to do?
+ar ماذا يجب أن يستطيع المحرر فعله؟
+de Was soll der Editor können?
+es ¿Qué debería poder hacer el editor?
+fr Que devrait pouvoir faire l'éditeur ?
+id Apa yang harus bisa dilakukan editor?
+pt O que o editor deveria poder fazer?
+ru Что должен уметь редактор?
+zh 编辑器应该能做什么？
+
+= Request a tool
+ar طلب أداة
+de Ein Werkzeug wünschen
+es Pedir una herramienta
+fr Demander un outil
+id Minta alat
+pt Pedir uma ferramenta
+ru Попросить инструмент
+zh 申请新工具
+
+= Is there something you would like this app to do for all games? Describe it, and it is sent to the app's page on GitHub.
+ar هل هناك شيء تود أن يفعله هذا التطبيق لكل الألعاب؟ صفه وسيُرسل إلى صفحة التطبيق على GitHub.
+de Soll diese App etwas für alle Spiele können? Beschreibe es, und es wird an die Seite der App auf GitHub geschickt.
+es ¿Hay algo que quieras que esta aplicación haga en todos los juegos? Descríbelo y se enviará a la página de la aplicación en GitHub.
+fr Y a-t-il quelque chose que cette appli devrait faire pour tous les jeux ? Décrivez-le, et ce sera envoyé à la page de l'appli sur GitHub.
+id Adakah sesuatu yang ingin kamu lihat di aplikasi ini untuk semua game? Jelaskan, dan itu akan dikirim ke halaman aplikasi di GitHub.
+pt Há algo que você gostaria que este app fizesse em todos os jogos? Descreva, e isso será enviado para a página do app no GitHub.
+ru Хотите, чтобы приложение умело что-то для всех игр? Опишите это, и текст отправится на страницу приложения на GitHub.
+zh 你希望本应用为所有游戏做些什么吗？描述一下，它会被发送到本应用的 GitHub 页面。
+
+= What should the tool do?
+ar ماذا يجب أن تفعل الأداة؟
+de Was soll das Werkzeug tun?
+es ¿Qué debería hacer la herramienta?
+fr Que devrait faire l'outil ?
+id Apa yang harus dilakukan alat itu?
+pt O que a ferramenta deveria fazer?
+ru Что должен делать инструмент?
+zh 这个工具应该做什么？
+
+= Your text is sent through ntfy.sh to this app's page on GitHub. Everyone can read it there, so write nothing personal.
+ar يُرسل نصك عبر ntfy.sh إلى صفحة هذا التطبيق على GitHub. يمكن للجميع قراءته هناك، فلا تكتب شيئًا شخصيًا.
+de Dein Text wird über ntfy.sh an die Seite dieser App auf GitHub geschickt. Dort kann ihn jeder lesen, schreibe also nichts Persönliches.
+es Tu texto se envía a través de ntfy.sh a la página de esta aplicación en GitHub. Allí lo puede leer todo el mundo, así que no escribas nada personal.
+fr Votre texte est envoyé via ntfy.sh à la page de cette appli sur GitHub. Tout le monde peut l'y lire, n'écrivez donc rien de personnel.
+id Teksmu dikirim lewat ntfy.sh ke halaman aplikasi ini di GitHub. Semua orang bisa membacanya, jadi jangan tulis hal pribadi.
+pt Seu texto é enviado pelo ntfy.sh para a página deste app no GitHub. Todos podem ler lá, então não escreva nada pessoal.
+ru Ваш текст отправляется через ntfy.sh на страницу этого приложения на GitHub. Там его могут прочитать все, поэтому не пишите ничего личного.
+zh 你的文字会通过 ntfy.sh 发送到本应用的 GitHub 页面。所有人都能看到，所以不要写任何个人信息。
+
+= Describe first what you would like.
+ar صف أولًا ما تريده.
+de Beschreibe zuerst, was du möchtest.
+es Describe primero lo que quieres.
+fr Décrivez d'abord ce que vous voulez.
+id Jelaskan dulu apa yang kamu inginkan.
+pt Descreva primeiro o que você quer.
+ru Сначала опишите, чего вы хотите.
+zh 请先描述你想要什么。
+
+= You can send three of these a day. Try again tomorrow.
+ar يمكنك إرسال ثلاثة طلبات من هذا النوع في اليوم. حاول مجددًا غدًا.
+de Davon kannst du drei am Tag senden. Versuche es morgen wieder.
+es Puedes enviar tres al día. Inténtalo de nuevo mañana.
+fr Vous pouvez en envoyer trois par jour. Réessayez demain.
+id Kamu bisa mengirim tiga per hari. Coba lagi besok.
+pt Você pode enviar três por dia. Tente de novo amanhã.
+ru Таких запросов можно отправить три в день. Попробуйте завтра.
+zh 这类申请每天最多三个。请明天再试。
+
+= The game is open already.
+ar اللعبة مفتوحة بالفعل.
+de Das Spiel ist schon offen.
+es El juego ya está abierto.
+fr Le jeu est déjà ouvert.
+id Game sudah terbuka.
+pt O jogo já está aberto.
+ru Игра уже открыта.
+zh 游戏已经打开了。
+
+= The game is starting. A big game can take a minute.
+ar اللعبة قيد التشغيل. قد تستغرق اللعبة الكبيرة دقيقة.
+de Das Spiel startet. Ein großes Spiel kann eine Minute brauchen.
+es El juego se está iniciando. Un juego grande puede tardar un minuto.
+fr Le jeu démarre. Un gros jeu peut prendre une minute.
+id Game sedang dimulai. Game besar bisa butuh satu menit.
+pt O jogo está iniciando. Um jogo grande pode levar um minuto.
+ru Игра запускается. Большой игре может понадобиться минута.
+zh 游戏正在启动。大型游戏可能需要一分钟。
+
+= Mods
+ar التعديلات
+de Mods
+es Mods
+fr Mods
+id Mod
+pt Mods
+ru Моды
+zh 模组
+
+= What was added to the game's folder later. If a game stops working, turn mods off one by one until it works again. Nothing is deleted.
+ar ما أُضيف إلى مجلد اللعبة لاحقًا. إذا توقفت اللعبة عن العمل، أوقف التعديلات واحدًا تلو الآخر حتى تعمل من جديد. لا يُحذف أي شيء.
+de Was später in den Ordner des Spiels gekommen ist. Wenn ein Spiel nicht mehr läuft, schalte die Mods nacheinander aus, bis es wieder geht. Es wird nichts gelöscht.
+es Lo que se añadió después a la carpeta del juego. Si un juego deja de funcionar, desactiva los mods uno a uno hasta que vuelva a funcionar. No se borra nada.
+fr Ce qui a été ajouté plus tard au dossier du jeu. Si un jeu ne marche plus, désactivez les mods un par un jusqu'à ce qu'il remarche. Rien n'est supprimé.
+id Yang ditambahkan ke folder game belakangan. Jika game berhenti bekerja, matikan mod satu per satu sampai bekerja lagi. Tidak ada yang dihapus.
+pt O que foi adicionado depois à pasta do jogo. Se um jogo parar de funcionar, desative os mods um por um até voltar a funcionar. Nada é apagado.
+ru Что добавили в папку игры позже. Если игра перестала работать, выключайте моды по одному, пока она снова не заработает. Ничего не удаляется.
+zh 后来添加到游戏文件夹里的内容。如果游戏无法运行，请逐个关闭模组，直到恢复正常。不会删除任何东西。
+
+= This game has no mods.
+ar لا توجد تعديلات في هذه اللعبة.
+de Dieses Spiel hat keine Mods.
+es Este juego no tiene mods.
+fr Ce jeu n'a pas de mods.
+id Game ini tidak punya mod.
+pt Este jogo não tem mods.
+ru В этой игре нет модов.
+zh 这个游戏没有模组。
+
+= The last error of this game was in %s.
+ar آخر خطأ في هذه اللعبة كان في %s.
+de Der letzte Fehler dieses Spiels war in %s.
+es El último error de este juego fue en %s.
+fr La dernière erreur de ce jeu était dans %s.
+id Kesalahan terakhir game ini ada di %s.
+pt O último erro deste jogo foi em %s.
+ru Последняя ошибка этой игры была в %s.
+zh 这个游戏上次的错误出在 %s。
+
+= Look for mods
+ar البحث عن التعديلات
+de Nach Mods suchen
+es Buscar mods
+fr Chercher des mods
+id Cari mod
+pt Procurar mods
+ru Найти моды
+zh 查找模组
+
+= Looking for mods…
+ar جارٍ البحث عن التعديلات…
+de Mods werden gesucht…
+es Buscando mods…
+fr Recherche de mods…
+id Mencari mod…
+pt Procurando mods…
+ru Поиск модов…
+zh 正在查找模组…
+
+= Choose a mod that is not listed
+ar اختيار تعديل غير موجود في القائمة
+de Einen Mod wählen, der nicht in der Liste steht
+es Elegir un mod que no está en la lista
+fr Choisir un mod qui n'est pas dans la liste
+id Pilih mod yang tidak ada di daftar
+pt Escolher um mod que não está na lista
+ru Выбрать мод, которого нет в списке
+zh 选择未列出的模组
+
+= There is already something with this name: %s
+ar يوجد بالفعل شيء بهذا الاسم: %s
+de Es gibt schon etwas mit diesem Namen: %s
+es Ya hay algo con este nombre: %s
+fr Il y a déjà quelque chose avec ce nom : %s
+id Sudah ada sesuatu dengan nama ini: %s
+pt Já existe algo com este nome: %s
+ru Что-то с таким именем уже есть: %s
+zh 已经有同名的内容：%s
+
+= Choose a file that lies in the "game" folder of this game.
+ar اختر ملفًا موجودًا في مجلد "game" الخاص بهذه اللعبة.
+de Wähle eine Datei, die im Ordner „game“ dieses Spiels liegt.
+es Elige un archivo que esté en la carpeta «game» de este juego.
+fr Choisissez un fichier qui se trouve dans le dossier « game » de ce jeu.
+id Pilih file yang ada di folder "game" milik game ini.
+pt Escolha um arquivo que esteja na pasta "game" deste jogo.
+ru Выберите файл из папки «game» этой игры.
+zh 请选择位于该游戏“game”文件夹中的文件。
+
+= Move saves to or from the PC
+ar نقل الحفظ من الكمبيوتر أو إليه
+de Spielstände vom oder zum PC übertragen
+es Pasar partidas al PC o desde el PC
+fr Transférer des sauvegardes vers ou depuis le PC
+id Pindahkan simpanan ke atau dari PC
+pt Passar jogos salvos para o PC ou do PC
+ru Перенести сохранения на ПК или с ПК
+zh 与电脑互传存档
+
+= Move saves to or from the phone
+ar نقل الحفظ من الهاتف أو إليه
+de Spielstände vom oder zum Handy übertragen
+es Pasar partidas al teléfono o desde el teléfono
+fr Transférer des sauvegardes vers ou depuis le téléphone
+id Pindahkan simpanan ke atau dari ponsel
+pt Passar jogos salvos para o celular ou do celular
+ru Перенести сохранения на телефон или с телефона
+zh 与手机互传存档
+
+= On your PC, open the page of this game in Renpy Tools, tap "Move saves to or from the phone", and type this code. It works for ten minutes, while this app stays open. Both have to use the same Wi-Fi.
+ar على الكمبيوتر، افتح صفحة هذه اللعبة في Renpy Tools، واضغط "نقل الحفظ من الهاتف أو إليه"، ثم اكتب هذا الرمز. يعمل لمدة عشر دقائق ما دام هذا التطبيق مفتوحًا. يجب أن يستخدم الجهازان نفس شبكة Wi-Fi.
+de Öffne auf deinem PC die Seite dieses Spiels in Renpy Tools, tippe auf „Spielstände vom oder zum Handy übertragen“ und gib diesen Code ein. Er gilt zehn Minuten, solange diese App offen bleibt. Beide müssen im selben WLAN sein.
+es En tu PC, abre la página de este juego en Renpy Tools, toca «Pasar partidas al teléfono o desde el teléfono» y escribe este código. Funciona diez minutos, mientras esta aplicación siga abierta. Ambos deben usar la misma red Wi-Fi.
+fr Sur votre PC, ouvrez la page de ce jeu dans Renpy Tools, touchez « Transférer des sauvegardes vers ou depuis le téléphone » et tapez ce code. Il fonctionne dix minutes, tant que cette appli reste ouverte. Les deux doivent utiliser le même Wi-Fi.
+id Di PC, buka halaman game ini di Renpy Tools, ketuk "Pindahkan simpanan ke atau dari ponsel", lalu ketik kode ini. Berlaku sepuluh menit selama aplikasi ini tetap terbuka. Keduanya harus memakai Wi-Fi yang sama.
+pt No seu PC, abra a página deste jogo no Renpy Tools, toque em "Passar jogos salvos para o celular ou do celular" e digite este código. Ele funciona por dez minutos, enquanto este app ficar aberto. Os dois precisam usar o mesmo Wi-Fi.
+ru На ПК откройте страницу этой игры в Renpy Tools, нажмите «Перенести сохранения на телефон или с телефона» и введите этот код. Он действует десять минут, пока это приложение открыто. Оба устройства должны быть в одной сети Wi-Fi.
+zh 在电脑上打开 Renpy Tools 中这个游戏的页面，点按“与手机互传存档”，然后输入此代码。它在十分钟内有效，期间请保持本应用打开。两台设备必须使用同一个 Wi-Fi。
+
+= On your phone, open the page of this game in Renpy Tools and tap "Move saves to or from the PC". Then type the code from there. Both have to use the same Wi-Fi.
+ar على الهاتف، افتح صفحة هذه اللعبة في Renpy Tools واضغط "نقل الحفظ من الكمبيوتر أو إليه". ثم اكتب الرمز الظاهر هناك. يجب أن يستخدم الجهازان نفس شبكة Wi-Fi.
+de Öffne auf deinem Handy die Seite dieses Spiels in Renpy Tools und tippe auf „Spielstände vom oder zum PC übertragen“. Gib dann den Code von dort ein. Beide müssen im selben WLAN sein.
+es En tu teléfono, abre la página de este juego en Renpy Tools y toca «Pasar partidas al PC o desde el PC». Después escribe el código que aparece allí. Ambos deben usar la misma red Wi-Fi.
+fr Sur votre téléphone, ouvrez la page de ce jeu dans Renpy Tools et touchez « Transférer des sauvegardes vers ou depuis le PC ». Tapez ensuite le code affiché. Les deux doivent utiliser le même Wi-Fi.
+id Di ponsel, buka halaman game ini di Renpy Tools dan ketuk "Pindahkan simpanan ke atau dari PC". Lalu ketik kode dari sana. Keduanya harus memakai Wi-Fi yang sama.
+pt No celular, abra a página deste jogo no Renpy Tools e toque em "Passar jogos salvos para o PC ou do PC". Depois digite o código de lá. Os dois precisam usar o mesmo Wi-Fi.
+ru На телефоне откройте страницу этой игры в Renpy Tools и нажмите «Перенести сохранения на ПК или с ПК». Затем введите код оттуда. Оба устройства должны быть в одной сети Wi-Fi.
+zh 在手机上打开 Renpy Tools 中这个游戏的页面，点按“与电脑互传存档”。然后输入那里显示的代码。两台设备必须使用同一个 Wi-Fi。
+
+= Type the code on your PC now.
+ar اكتب الرمز على الكمبيوتر الآن.
+de Gib den Code jetzt an deinem PC ein.
+es Escribe ahora el código en tu PC.
+fr Tapez maintenant le code sur votre PC.
+id Ketik kodenya di PC sekarang.
+pt Digite agora o código no seu PC.
+ru Теперь введите код на ПК.
+zh 现在请在电脑上输入代码。
+
+= Next
+ar التالي
+de Weiter
+es Siguiente
+fr Suivant
+id Berikutnya
+pt Próximo
+ru Далее
+zh 下一步
+
+= Looking for the phone…
+ar جارٍ البحث عن الهاتف…
+de Das Handy wird gesucht…
+es Buscando el teléfono…
+fr Recherche du téléphone…
+id Mencari ponsel…
+pt Procurando o celular…
+ru Поиск телефона…
+zh 正在查找手机…
+
+= The phone answers
+ar الهاتف يستجيب
+de Das Handy antwortet
+es El teléfono responde
+fr Le téléphone répond
+id Ponsel menjawab
+pt O celular respondeu
+ru Телефон отвечает
+zh 手机已响应
+
+= On the phone, the page of this game is open: %s
+ar على الهاتف، صفحة هذه اللعبة مفتوحة: %s
+de Auf dem Handy ist die Seite dieses Spiels offen: %s
+es En el teléfono está abierta la página de este juego: %s
+fr Sur le téléphone, la page de ce jeu est ouverte : %s
+id Di ponsel, halaman game ini terbuka: %s
+pt No celular, a página deste jogo está aberta: %s
+ru На телефоне открыта страница этой игры: %s
+zh 手机上打开的是这个游戏的页面：%s
+
+= What arrives is only added to the list of backups. Nothing is replaced until you restore it.
+ar ما يصل يُضاف فقط إلى قائمة النسخ الاحتياطية. لا يُستبدل شيء حتى تستعيده.
+de Was ankommt, kommt nur in die Liste der Sicherungen. Es wird nichts ersetzt, bis du es wiederherstellst.
+es Lo que llega solo se añade a la lista de copias. No se reemplaza nada hasta que lo restaures.
+fr Ce qui arrive est seulement ajouté à la liste des copies. Rien n'est remplacé tant que vous ne restaurez pas.
+id Yang masuk hanya ditambahkan ke daftar cadangan. Tidak ada yang diganti sampai kamu memulihkannya.
+pt O que chega só é adicionado à lista de backups. Nada é substituído até você restaurar.
+ru Полученное только добавляется в список копий. Ничего не заменяется, пока вы не восстановите копию.
+zh 收到的内容只会加入备份列表。在你恢复之前，不会替换任何东西。
+
+= Send the saves of this PC to the phone
+ar إرسال حفظ هذا الكمبيوتر إلى الهاتف
+de Die Spielstände dieses PCs ans Handy senden
+es Enviar las partidas de este PC al teléfono
+fr Envoyer les sauvegardes de ce PC au téléphone
+id Kirim simpanan PC ini ke ponsel
+pt Enviar os jogos salvos deste PC para o celular
+ru Отправить сохранения с этого ПК на телефон
+zh 把这台电脑的存档发送到手机
+
+= Get the saves of the phone
+ar جلب حفظ الهاتف
+de Die Spielstände des Handys holen
+es Traer las partidas del teléfono
+fr Récupérer les sauvegardes du téléphone
+id Ambil simpanan dari ponsel
+pt Trazer os jogos salvos do celular
+ru Получить сохранения с телефона
+zh 获取手机的存档
+
+= Getting the saves…
+ar جارٍ جلب الحفظ…
+de Spielstände werden geholt…
+es Trayendo las partidas…
+fr Récupération des sauvegardes…
+id Mengambil simpanan…
+pt Trazendo os jogos salvos…
+ru Получение сохранений…
+zh 正在获取存档…
+
+= Sending the saves…
+ar جارٍ إرسال الحفظ…
+de Spielstände werden gesendet…
+es Enviando las partidas…
+fr Envoi des sauvegardes…
+id Mengirim simpanan…
+pt Enviando os jogos salvos…
+ru Отправка сохранений…
+zh 正在发送存档…
+
+= %s saves are on the phone now. Restore them there.
+ar %s من ملفات الحفظ موجودة على الهاتف الآن. استعدها من هناك.
+de %s Spielstände sind jetzt auf dem Handy. Stelle sie dort wieder her.
+es %s partidas están ahora en el teléfono. Restáuralas allí.
+fr %s sauvegardes sont maintenant sur le téléphone. Restaurez-les là-bas.
+id %s simpanan sekarang ada di ponsel. Pulihkan di sana.
+pt %s jogos salvos estão no celular agora. Restaure-os lá.
+ru Сохранений на телефоне: %s. Восстановите их там.
+zh %s 个存档已在手机上。请在手机上恢复。
+
+= The saves from the phone are in the list now. Tap them to restore them.
+ar حفظ الهاتف موجود في القائمة الآن. اضغط عليه لاستعادته.
+de Die Spielstände vom Handy sind jetzt in der Liste. Tippe darauf, um sie wiederherzustellen.
+es Las partidas del teléfono ya están en la lista. Tócalas para restaurarlas.
+fr Les sauvegardes du téléphone sont maintenant dans la liste. Touchez-les pour les restaurer.
+id Simpanan dari ponsel sekarang ada di daftar. Ketuk untuk memulihkannya.
+pt Os jogos salvos do celular estão na lista agora. Toque neles para restaurar.
+ru Сохранения с телефона теперь в списке. Нажмите на них, чтобы восстановить.
+zh 手机的存档已在列表中。点按即可恢复。
+
+= The saves from your PC are in the list now. Tap them to restore them.
+ar حفظ الكمبيوتر موجود في القائمة الآن. اضغط عليه لاستعادته.
+de Die Spielstände von deinem PC sind jetzt in der Liste. Tippe darauf, um sie wiederherzustellen.
+es Las partidas de tu PC ya están en la lista. Tócalas para restaurarlas.
+fr Les sauvegardes de votre PC sont maintenant dans la liste. Touchez-les pour les restaurer.
+id Simpanan dari PC sekarang ada di daftar. Ketuk untuk memulihkannya.
+pt Os jogos salvos do seu PC estão na lista agora. Toque neles para restaurar.
+ru Сохранения с ПК теперь в списке. Нажмите на них, чтобы восстановить.
+zh 电脑的存档已在列表中。点按即可恢复。
+
+= Your PC has the saves now.
+ar أصبح الحفظ على الكمبيوتر الآن.
+de Dein PC hat die Spielstände jetzt.
+es Tu PC ya tiene las partidas.
+fr Votre PC a maintenant les sauvegardes.
+id PC-mu sekarang punya simpanannya.
+pt Seu PC já tem os jogos salvos.
+ru Сохранения теперь на вашем ПК.
+zh 你的电脑已收到存档。
+
+= Connect this phone to the Wi-Fi first, the same one that your PC uses.
+ar وصّل هذا الهاتف أولًا بشبكة Wi-Fi نفسها التي يستخدمها الكمبيوتر.
+de Verbinde dieses Handy zuerst mit dem WLAN, das auch dein PC benutzt.
+es Conecta primero este teléfono al Wi-Fi, el mismo que usa tu PC.
+fr Connectez d'abord ce téléphone au Wi-Fi, le même que celui de votre PC.
+id Hubungkan dulu ponsel ini ke Wi-Fi yang sama dengan PC-mu.
+pt Conecte primeiro este celular ao Wi-Fi, o mesmo que o seu PC usa.
+ru Сначала подключите этот телефон к той же сети Wi-Fi, что и ПК.
+zh 请先把手机连接到和电脑相同的 Wi-Fi。
+
+= Someone tried a wrong code five times, so this is closed. Try again.
+ar جرّب أحدهم رمزًا خاطئًا خمس مرات، لذلك أُغلق هذا. حاول مجددًا.
+de Jemand hat fünfmal einen falschen Code versucht, deshalb ist das jetzt zu. Versuche es noch einmal.
+es Alguien probó un código incorrecto cinco veces, así que se ha cerrado. Inténtalo de nuevo.
+fr Quelqu'un a essayé un mauvais code cinq fois, c'est donc fermé. Réessayez.
+id Seseorang mencoba kode yang salah lima kali, jadi ini ditutup. Coba lagi.
+pt Alguém tentou um código errado cinco vezes, então isto foi fechado. Tente de novo.
+ru Кто-то пять раз ввёл неверный код, поэтому приём закрыт. Попробуйте ещё раз.
+zh 有人输错了五次代码，因此已关闭。请重试。
+
+= Ten minutes are over, so the code does not work any more.
+ar انتهت عشر دقائق، لذلك لم يعد الرمز يعمل.
+de Zehn Minuten sind um, der Code gilt nicht mehr.
+es Han pasado diez minutos, así que el código ya no funciona.
+fr Dix minutes sont passées, le code ne fonctionne plus.
+id Sepuluh menit sudah lewat, jadi kodenya tidak berlaku lagi.
+pt Os dez minutos acabaram, então o código não funciona mais.
+ru Десять минут прошли, код больше не действует.
+zh 十分钟已过，代码已失效。
+
+= The PC did not finish: %s
+ar لم يُكمل الكمبيوتر العملية: %s
+de Der PC ist nicht fertig geworden: %s
+es El PC no terminó: %s
+fr Le PC n'a pas terminé : %s
+id PC tidak menyelesaikannya: %s
+pt O PC não terminou: %s
+ru ПК не завершил передачу: %s
+zh 电脑未能完成：%s
+
+= This code is not complete. It has 16 letters and numbers.
+ar هذا الرمز غير مكتمل. يتكون من 16 حرفًا ورقمًا.
+de Dieser Code ist nicht vollständig. Er hat 16 Buchstaben und Zahlen.
+es Este código no está completo. Tiene 16 letras y números.
+fr Ce code n'est pas complet. Il a 16 lettres et chiffres.
+id Kode ini tidak lengkap. Kodenya punya 16 huruf dan angka.
+pt Este código não está completo. Ele tem 16 letras e números.
+ru Код неполный. В нём 16 букв и цифр.
+zh 代码不完整。它应有 16 个字母和数字。
+
+= The phone does not answer. Both have to use the same Wi-Fi, and the page with the code has to stay open on the phone.
+ar الهاتف لا يستجيب. يجب أن يستخدم الجهازان نفس شبكة Wi-Fi، وأن تبقى صفحة الرمز مفتوحة على الهاتف.
+de Das Handy antwortet nicht. Beide müssen im selben WLAN sein, und die Seite mit dem Code muss auf dem Handy offen bleiben.
+es El teléfono no responde. Ambos deben usar la misma red Wi-Fi, y la página con el código debe seguir abierta en el teléfono.
+fr Le téléphone ne répond pas. Les deux doivent utiliser le même Wi-Fi, et la page avec le code doit rester ouverte sur le téléphone.
+id Ponsel tidak menjawab. Keduanya harus memakai Wi-Fi yang sama, dan halaman dengan kode harus tetap terbuka di ponsel.
+pt O celular não responde. Os dois precisam usar o mesmo Wi-Fi, e a página com o código precisa ficar aberta no celular.
+ru Телефон не отвечает. Оба устройства должны быть в одной сети Wi-Fi, а страница с кодом — оставаться открытой на телефоне.
+zh 手机没有响应。两台设备必须使用同一个 Wi-Fi，并且手机上显示代码的页面要保持打开。
+
+= The phone closed the connection. Look at the code again.
+ar أغلق الهاتف الاتصال. تحقق من الرمز مرة أخرى.
+de Das Handy hat die Verbindung beendet. Prüfe den Code noch einmal.
+es El teléfono cerró la conexión. Revisa el código.
+fr Le téléphone a fermé la connexion. Vérifiez le code.
+id Ponsel menutup koneksi. Periksa lagi kodenya.
+pt O celular fechou a conexão. Confira o código.
+ru Телефон закрыл соединение. Проверьте код ещё раз.
+zh 手机关闭了连接。请再检查一下代码。
+
+= This is not what was expected.
+ar هذا ليس ما كان متوقعًا.
+de Das ist nicht das, was erwartet wurde.
+es Esto no es lo que se esperaba.
+fr Ce n'est pas ce qui était attendu.
+id Ini bukan yang diharapkan.
+pt Isto não é o que se esperava.
+ru Получено не то, что ожидалось.
+zh 收到的内容与预期不符。
+
+= The phone could not use the file: %s
+ar لم يستطع الهاتف استخدام الملف: %s
+de Das Handy konnte die Datei nicht benutzen: %s
+es El teléfono no pudo usar el archivo: %s
+fr Le téléphone n'a pas pu utiliser le fichier : %s
+id Ponsel tidak bisa memakai file itu: %s
+pt O celular não conseguiu usar o arquivo: %s
+ru Телефон не смог использовать файл: %s
+zh 手机无法使用该文件：%s
+
+= %s (for the PC)
+ar %s (للكمبيوتر)
+de %s (für den PC)
+es %s (para el PC)
+fr %s (pour le PC)
+id %s (untuk PC)
+pt %s (para o PC)
+ru %s (для ПК)
+zh %s（发给电脑）
+
+= %s (from the PC)
+ar %s (من الكمبيوتر)
+de %s (vom PC)
+es %s (del PC)
+fr %s (du PC)
+id %s (dari PC)
+pt %s (do PC)
+ru %s (с ПК)
+zh %s（来自电脑）
+
+= %s (for the phone)
+ar %s (للهاتف)
+de %s (fürs Handy)
+es %s (para el teléfono)
+fr %s (pour le téléphone)
+id %s (untuk ponsel)
+pt %s (para o celular)
+ru %s (для телефона)
+zh %s（发给手机）
+
+= %s (from the phone)
+ar %s (من الهاتف)
+de %s (vom Handy)
+es %s (del teléfono)
+fr %s (du téléphone)
+id %s (dari ponsel)
+pt %s (do celular)
+ru %s (с телефона)
+zh %s（来自手机）
+
+= Time machine
+ar آلة الزمن
+de Zeitmaschine
+es Máquina del tiempo
+fr Machine à remonter le temps
+id Mesin waktu
+pt Máquina do tempo
+ru Машина времени
+zh 时光机
+
+= Time machine %s
+ar آلة الزمن %s
+de Zeitmaschine %s
+es Máquina del tiempo %s
+fr Machine à remonter le temps %s
+id Mesin waktu %s
+pt Máquina do tempo %s
+ru Машина времени %s
+zh 时光机 %s
+
+= Choices
+ar الخيارات
+de Entscheidungen
+es Decisiones
+fr Choix
+id Pilihan
+pt Escolhas
+ru Выборы
+zh 选项
+
+= Scenes
+ar المشاهد
+de Szenen
+es Escenas
+fr Scènes
+id Adegan
+pt Cenas
+ru Сцены
+zh 场景
+
+= Gallery
+ar المعرض
+de Galerie
+es Galería
+fr Galerie
+id Galeri
+pt Galeria
+ru Галерея
+zh 画廊
+
+= Reading
+ar القراءة
+de Lesen
+es Lectura
+fr Lecture
+id Membaca
+pt Leitura
+ru Чтение
+zh 阅读
+
+= Speed
+ar السرعة
+de Tempo
+es Velocidad
+fr Vitesse
+id Kecepatan
+pt Velocidade
+ru Скорость
+zh 速度
+
+= Picture
+ar صورة
+de Bild
+es Imagen
+fr Image
+id Gambar
+pt Imagem
+ru Снимок
+zh 截图
+
+= Show it in the game
+ar إظهاره في اللعبة
+de Im Spiel anzeigen
+es Mostrarlo en el juego
+fr L'afficher dans le jeu
+id Tampilkan di dalam game
+pt Mostrar no jogo
+ru Показывать в игре
+zh 在游戏中显示
+
+= Writes what each answer changes next to the answer
+ar يكتب بجانب كل إجابة ما الذي تغيّره
+de Schreibt neben jede Antwort, was sie ändert
+es Escribe junto a cada respuesta lo que cambia
+fr Écrit à côté de chaque réponse ce qu'elle change
+id Menulis di samping tiap jawaban apa yang diubahnya
+pt Escreve ao lado de cada resposta o que ela muda
+ru Пишет рядом с каждым ответом, что он изменит
+zh 在每个选项旁写出它会改变什么
+
+= No choice on the screen
+ar لا يوجد خيار على الشاشة
+de Gerade keine Entscheidung
+es No hay ninguna decisión en pantalla
+fr Aucun choix à l'écran
+id Tidak ada pilihan di layar
+pt Nenhuma escolha na tela
+ru Сейчас нет выбора на экране
+zh 屏幕上没有选项
+
+= When the game asks you something, you see here what each answer does.
+ar عندما تسألك اللعبة عن شيء، ترى هنا ما تفعله كل إجابة.
+de Wenn das Spiel dich etwas fragt, siehst du hier, was jede Antwort bewirkt.
+es Cuando el juego te pregunte algo, aquí verás lo que hace cada respuesta.
+fr Quand le jeu vous demande quelque chose, vous voyez ici ce que fait chaque réponse.
+id Saat game menanyakan sesuatu, di sini terlihat akibat tiap jawaban.
+pt Quando o jogo perguntar algo, você verá aqui o que cada resposta faz.
+ru Когда игра о чём-то спросит, здесь будет видно, что делает каждый ответ.
+zh 当游戏让你选择时，这里会显示每个选项的效果。
+
+= Changes no value that can be seen from here
+ar لا يغيّر أي قيمة يمكن رؤيتها من هنا
+de Ändert keinen Wert, der von hier zu sehen ist
+es No cambia ningún valor que se pueda ver desde aquí
+fr Ne change aucune valeur visible d'ici
+id Tidak mengubah nilai yang bisa dilihat dari sini
+pt Não muda nenhum valor que dê para ver daqui
+ru Не меняет значений, которые видны отсюда
+zh 不会改变从这里能看到的数值
+
+= It sees what happens right after the answer. What a story does much later is not shown.
+ar يرى ما يحدث مباشرة بعد الإجابة. ما تفعله القصة بعد ذلك بكثير لا يظهر.
+de Es sieht, was direkt nach der Antwort passiert. Was die Geschichte viel später macht, steht hier nicht.
+es Ve lo que pasa justo después de la respuesta. Lo que la historia hace mucho después no se muestra.
+fr Il voit ce qui se passe juste après la réponse. Ce que l'histoire fait bien plus tard n'est pas montré.
+id Ini melihat yang terjadi tepat setelah jawaban. Yang dilakukan cerita jauh sesudahnya tidak ditampilkan.
+pt Ele vê o que acontece logo após a resposta. O que a história faz muito depois não aparece.
+ru Видно то, что происходит сразу после ответа. То, что история делает намного позже, не показано.
+zh 它只能看到选择之后马上发生的事。很久以后的剧情影响不会显示。
+
+= Started from a place, a button or the calendar
+ar يبدأ من مكان أو زر أو من التقويم
+de Beginnt an einem Ort, mit einem Knopf oder an einem bestimmten Tag
+es Empieza desde un lugar, un botón o el calendario
+fr Commence depuis un lieu, un bouton ou le calendrier
+id Dimulai dari suatu tempat, tombol, atau kalender
+pt Começa em um lugar, com um botão ou pelo calendário
+ru Начинается в каком-то месте, по кнопке или по календарю
+zh 由某个地点、按钮或日历触发
+
+= You are watching a scene
+ar أنت تشاهد مشهدًا
+de Du siehst dir eine Szene an
+es Estás viendo una escena
+fr Vous regardez une scène
+id Kamu sedang menonton adegan
+pt Você está assistindo a uma cena
+ru Вы смотрите сцену
+zh 你正在观看一个场景
+
+= Nothing in it counts for your game.
+ar لا شيء فيه يؤثر على لعبتك.
+de Nichts darin zählt für dein Spiel.
+es Nada de lo que pasa cuenta para tu partida.
+fr Rien de ce qui s'y passe ne compte pour votre partie.
+id Tidak ada di dalamnya yang memengaruhi permainanmu.
+pt Nada nela conta para o seu jogo.
+ru Ничто в ней не влияет на вашу игру.
+zh 其中的一切都不会影响你的游戏进度。
+
+= Reading the story: %s%
+ar جارٍ قراءة القصة: %s%
+de Die Geschichte wird gelesen: %s %
+es Leyendo la historia: %s %
+fr Lecture de l'histoire : %s %
+id Membaca cerita: %s%
+pt Lendo a história: %s%
+ru Чтение истории: %s%
+zh 正在读取剧情：%s%
+
+= %s scenes you have not seen
+ar مشاهد لم ترها: %s
+de %s Szenen, die du noch nicht gesehen hast
+es %s escenas que no has visto
+fr %s scènes que vous n'avez pas vues
+id %s adegan yang belum kamu lihat
+pt %s cenas que você não viu
+ru Сцен, которых вы не видели: %s
+zh %s 个你没看过的场景
+
+= Watch
+ar مشاهدة
+de Ansehen
+es Ver
+fr Regarder
+id Tonton
+pt Assistir
+ru Смотреть
+zh 观看
+
+= Watch this scene now? It may tell you things you have not reached yet, and it can look wrong without what comes before it. Your game stays as it is.
+ar مشاهدة هذا المشهد الآن؟ قد يكشف لك أشياء لم تصل إليها بعد، وقد يبدو غريبًا دون ما يسبقه. ستبقى لعبتك كما هي.
+de Diese Szene jetzt ansehen? Sie kann Dinge verraten, die du noch nicht erreicht hast, und ohne das, was vorher kommt, falsch aussehen. Dein Spiel bleibt, wie es ist.
+es ¿Ver esta escena ahora? Puede contarte cosas a las que aún no has llegado y verse rara sin lo que va antes. Tu partida queda como está.
+fr Regarder cette scène maintenant ? Elle peut révéler des choses que vous n'avez pas encore atteintes, et paraître bizarre sans ce qui la précède. Votre partie reste telle quelle.
+id Tonton adegan ini sekarang? Isinya bisa membocorkan hal yang belum kamu capai, dan bisa terlihat aneh tanpa bagian sebelumnya. Permainanmu tetap seperti adanya.
+pt Assistir a esta cena agora? Ela pode contar coisas a que você ainda não chegou e parecer estranha sem o que vem antes. Seu jogo fica como está.
+ru Посмотреть эту сцену сейчас? Она может раскрыть то, до чего вы ещё не дошли, и выглядеть странно без предыдущих событий. Ваша игра останется как есть.
+zh 现在观看这个场景吗？它可能剧透你还没到的内容，而且缺少前文可能显得奇怪。你的游戏进度不会改变。
+
+= Previous
+ar السابق
+de Zurück
+es Anterior
+fr Précédent
+id Sebelumnya
+pt Anterior
+ru Назад
+zh 上一页
+
+= %s of %s seen
+ar شوهد %s من %s
+de %s von %s gesehen
+es %s de %s vistas
+fr %s sur %s vues
+id %s dari %s sudah dilihat
+pt %s de %s vistas
+ru Просмотрено %s из %s
+zh 已看 %s / %s
+
+= You have seen %s of %s scenes
+ar لقد شاهدت %s من %s مشهدًا
+de Du hast %s von %s Szenen gesehen
+es Has visto %s de %s escenas
+fr Vous avez vu %s scènes sur %s
+id Kamu sudah melihat %s dari %s adegan
+pt Você viu %s de %s cenas
+ru Вы видели %s сцен из %s
+zh 你已看过 %s / %s 个场景
+
+= The names come from the people who made the game. Some are parts of a scene, or not finished yet.
+ar الأسماء من وضع صانعي اللعبة. بعضها أجزاء من مشهد أو لم يكتمل بعد.
+de Die Namen stammen von den Machern des Spiels. Manche sind nur Teile einer Szene oder noch nicht fertig.
+es Los nombres son de quienes hicieron el juego. Algunos son partes de una escena o no están terminados.
+fr Les noms viennent des auteurs du jeu. Certains sont des morceaux de scène, ou pas encore finis.
+id Nama-namanya dari pembuat game. Sebagian adalah potongan adegan, atau belum selesai.
+pt Os nomes são de quem fez o jogo. Alguns são partes de uma cena ou ainda não estão prontos.
+ru Названия дали создатели игры. Некоторые — лишь части сцены или ещё не закончены.
+zh 名称来自游戏作者。有些只是场景的一部分，或尚未完成。
+
+= Open
+ar فتح
+de Öffnen
+es Abrir
+fr Ouvrir
+id Buka
+pt Abrir
+ru Открыть
+zh 打开
+
+= Open everything in the gallery
+ar فتح كل شيء في المعرض
+de Alles in der Galerie öffnen
+es Abrir todo en la galería
+fr Tout ouvrir dans la galerie
+id Buka semua di galeri
+pt Abrir tudo na galeria
+ru Открыть всё в галерее
+zh 解锁画廊中的全部内容
+
+= For galleries that work the usual way of Ren'Py. Turn it off before you play on: some stories ask the same question.
+ar للمعارض التي تعمل بالطريقة المعتادة في Ren'Py. أوقفه قبل أن تتابع اللعب: بعض القصص تسأل السؤال نفسه.
+de Für Galerien, die auf die übliche Art von Ren'Py funktionieren. Schalte es aus, bevor du weiterspielst: Manche Geschichten fragen dasselbe ab.
+es Para galerías que funcionan al modo habitual de Ren'Py. Desactívalo antes de seguir jugando: algunas historias hacen la misma pregunta.
+fr Pour les galeries qui fonctionnent à la manière habituelle de Ren'Py. Désactivez-le avant de continuer à jouer : certaines histoires posent la même question.
+id Untuk galeri yang bekerja dengan cara biasa Ren'Py. Matikan sebelum lanjut bermain: beberapa cerita menanyakan hal yang sama.
+pt Para galerias que funcionam do jeito comum do Ren'Py. Desative antes de continuar jogando: algumas histórias fazem a mesma pergunta.
+ru Для галерей, устроенных обычным для Ren'Py способом. Выключите перед тем, как играть дальше: некоторые истории проверяют то же самое.
+zh 适用于按 Ren'Py 常规方式制作的画廊。继续游戏前请关闭：有些剧情会检查同样的条件。
+
+= The game's own switches
+ar مفاتيح اللعبة نفسها
+de Die eigenen Schalter des Spiels
+es Los interruptores del propio juego
+fr Les interrupteurs du jeu
+id Sakelar milik game sendiri
+pt As chaves do próprio jogo
+ru Собственные переключатели игры
+zh 游戏自带的开关
+
+= %s of them look like pictures, scenes or endings that are still closed
+ar %s منها تبدو كصور أو مشاهد أو نهايات لا تزال مغلقة
+de %s davon sehen aus wie Bilder, Szenen oder Enden, die noch zu sind
+es %s parecen imágenes, escenas o finales que siguen cerrados
+fr %s ressemblent à des images, scènes ou fins encore fermées
+id %s di antaranya tampak seperti gambar, adegan, atau akhir cerita yang masih tertutup
+pt %s parecem imagens, cenas ou finais que ainda estão fechados
+ru %s из них похожи на ещё закрытые картинки, сцены или концовки
+zh 其中 %s 个看起来是尚未解锁的图片、场景或结局
+
+= Open all
+ar فتح الكل
+de Alle öffnen
+es Abrir todo
+fr Tout ouvrir
+id Buka semua
+pt Abrir tudo
+ru Открыть все
+zh 全部打开
+
+= Turn all %s on? Undo turns them off again, until you close the game.
+ar تشغيل %s كلها؟ زر التراجع يوقفها مجددًا حتى تغلق اللعبة.
+de Alle %s einschalten? „Rückgängig“ schaltet sie wieder aus, bis du das Spiel schließt.
+es ¿Activar los %s? Deshacer los vuelve a desactivar, hasta que cierres el juego.
+fr Activer les %s ? Annuler les désactive à nouveau, tant que le jeu est ouvert.
+id Aktifkan semua %s? Batalkan akan mematikannya lagi, sampai kamu menutup game.
+pt Ativar todos os %s? Desfazer desativa de novo, até você fechar o jogo.
+ru Включить все (%s)? «Отменить» выключит их снова, пока вы не закрыли игру.
+zh 打开全部 %s 个？在关闭游戏之前，可用“撤销”再次关闭它们。
+
+= No closed switches found. If the gallery is still closed, the game keeps it in its own way.
+ar لم يُعثر على مفاتيح مغلقة. إذا كان المعرض لا يزال مغلقًا فاللعبة تحفظه بطريقتها الخاصة.
+de Keine geschlossenen Schalter gefunden. Ist die Galerie trotzdem zu, regelt das Spiel sie auf seine eigene Art.
+es No se encontraron interruptores cerrados. Si la galería sigue cerrada, el juego la guarda a su manera.
+fr Aucun interrupteur fermé trouvé. Si la galerie est encore fermée, le jeu la gère à sa façon.
+id Tidak ada sakelar tertutup. Jika galeri masih tertutup, game menyimpannya dengan caranya sendiri.
+pt Nenhuma chave fechada encontrada. Se a galeria ainda estiver fechada, o jogo a guarda do jeito dele.
+ru Закрытых переключателей не найдено. Если галерея всё ещё закрыта, игра хранит её по-своему.
+zh 没有找到关闭的开关。如果画廊仍未解锁，说明游戏用自己的方式管理它。
+
+= The switches are off again
+ar أُوقفت المفاتيح مجددًا
+de Die Schalter sind wieder aus
+es Los interruptores están desactivados otra vez
+fr Les interrupteurs sont de nouveau désactivés
+id Sakelarnya mati lagi
+pt As chaves estão desativadas de novo
+ru Переключатели снова выключены
+zh 开关已重新关闭
+
+= %s switches are on
+ar المفاتيح المشغلة: %s
+de %s Schalter sind an
+es %s interruptores activados
+fr %s interrupteurs activés
+id %s sakelar aktif
+pt %s chaves ativadas
+ru Включено переключателей: %s
+zh 已打开 %s 个开关
+
+= Just now
+ar الآن
+de Gerade eben
+es Ahora mismo
+fr À l'instant
+id Baru saja
+pt Agora mesmo
+ru Только что
+zh 刚刚
+
+= %s min ago
+ar قبل %s دقيقة
+de vor %s Min.
+es hace %s min
+fr il y a %s min
+id %s menit lalu
+pt há %s min
+ru %s мин назад
+zh %s 分钟前
+
+= %s h ago
+ar قبل %s ساعة
+de vor %s Std.
+es hace %s h
+fr il y a %s h
+id %s jam lalu
+pt há %s h
+ru %s ч назад
+zh %s 小时前
+
+= %s days ago
+ar قبل %s يوم
+de vor %s Tagen
+es hace %s días
+fr il y a %s jours
+id %s hari lalu
+pt há %s dias
+ru %s дн. назад
+zh %s 天前
+
+= Save by itself
+ar الحفظ التلقائي
+de Von selbst speichern
+es Guardar automáticamente
+fr Sauvegarder tout seul
+id Simpan otomatis
+pt Salvar sozinho
+ru Сохранять автоматически
+zh 自动保存
+
+= Keeps the last %s moments, apart from your own saves
+ar يحتفظ بآخر %s لحظة، منفصلة عن ملفات حفظك
+de Behält die letzten %s Momente, getrennt von deinen eigenen Spielständen
+es Conserva los últimos %s momentos, aparte de tus partidas
+fr Garde les %s derniers moments, à part de vos sauvegardes
+id Menyimpan %s momen terakhir, terpisah dari simpananmu
+pt Guarda os últimos %s momentos, separados dos seus jogos salvos
+ru Хранит последние %s моментов отдельно от ваших сохранений
+zh 保留最近 %s 个时刻，与你自己的存档分开
+
+= %s min
+ar %s دقيقة
+de %s Min.
+es %s min
+fr %s min
+id %s menit
+pt %s min
+ru %s мин
+zh %s 分钟
+
+= Save this moment
+ar حفظ هذه اللحظة
+de Diesen Moment speichern
+es Guardar este momento
+fr Sauvegarder ce moment
+id Simpan momen ini
+pt Salvar este momento
+ru Сохранить этот момент
+zh 保存此刻
+
+= Go back
+ar العودة
+de Zurückgehen
+es Volver
+fr Revenir
+id Kembali
+pt Voltar
+ru Вернуться
+zh 返回
+
+= Go back to this moment? Where you are now is saved first.
+ar العودة إلى هذه اللحظة؟ يُحفظ مكانك الحالي أولًا.
+de Zu diesem Moment zurückgehen? Wo du jetzt bist, wird vorher gespeichert.
+es ¿Volver a este momento? Antes se guarda dónde estás ahora.
+fr Revenir à ce moment ? Là où vous êtes est d'abord sauvegardé.
+id Kembali ke momen ini? Posisimu sekarang disimpan dulu.
+pt Voltar a este momento? Onde você está agora é salvo antes.
+ru Вернуться к этому моменту? Сначала сохранится то место, где вы сейчас.
+zh 回到这个时刻吗？会先保存你现在的位置。
+
+= Saves every %s minutes
+ar يحفظ كل %s دقيقة
+de Speichert alle %s Minuten
+es Guarda cada %s minutos
+fr Sauvegarde toutes les %s minutes
+id Menyimpan tiap %s menit
+pt Salva a cada %s minutos
+ru Сохраняет каждые %s мин
+zh 每 %s 分钟保存一次
+
+= It is saved as soon as the game lets it, mostly right away
+ar يُحفظ حالما تسمح اللعبة، وغالبًا على الفور
+de Es wird gespeichert, sobald das Spiel es zulässt, meist sofort
+es Se guarda en cuanto el juego lo permite, casi siempre enseguida
+fr C'est sauvegardé dès que le jeu le permet, le plus souvent tout de suite
+id Disimpan begitu game mengizinkan, biasanya langsung
+pt É salvo assim que o jogo permitir, quase sempre na hora
+ru Сохранится, как только игра позволит, обычно сразу
+zh 游戏允许时就会保存，通常是立刻
+
+= Text size
+ar حجم النص
+de Textgröße
+es Tamaño del texto
+fr Taille du texte
+id Ukuran teks
+pt Tamanho do texto
+ru Размер текста
+zh 文字大小
+
+= Font
+ar الخط
+de Schrift
+es Fuente
+fr Police
+id Fon
+pt Fonte
+ru Шрифт
+zh 字体
+
+= For games with a font that is hard to read
+ar للألعاب ذات الخط صعب القراءة
+de Für Spiele mit schwer lesbarer Schrift
+es Para juegos con una fuente difícil de leer
+fr Pour les jeux dont la police est difficile à lire
+id Untuk game dengan fon yang sulit dibaca
+pt Para jogos com uma fonte difícil de ler
+ru Для игр с неразборчивым шрифтом
+zh 适用于字体难以辨认的游戏
+
+= The game's
+ar خط اللعبة
+de Vom Spiel
+es La del juego
+fr Celle du jeu
+id Milik game
+pt A do jogo
+ru Как в игре
+zh 游戏自带
+
+= Clear
+ar واضح
+de Klar
+es Clara
+fr Claire
+id Jelas
+pt Clara
+ru Чёткий
+zh 清晰
+
+= Space between lines
+ar المسافة بين الأسطر
+de Zeilenabstand
+es Espacio entre líneas
+fr Espace entre les lignes
+id Jarak antarbaris
+pt Espaço entre linhas
+ru Расстояние между строками
+zh 行距
+
+= White text with a dark edge
+ar نص أبيض بحافة داكنة
+de Weißer Text mit dunklem Rand
+es Texto blanco con borde oscuro
+fr Texte blanc avec un bord sombre
+id Teks putih dengan tepi gelap
+pt Texto branco com borda escura
+ru Белый текст с тёмной обводкой
+zh 白字深色描边
+
+= Darker text box
+ar مربع نص أغمق
+de Dunklere Textbox
+es Cuadro de texto más oscuro
+fr Zone de texte plus sombre
+id Kotak teks lebih gelap
+pt Caixa de texto mais escura
+ru Более тёмное окно текста
+zh 更暗的文本框
+
+= Makes the box behind the text almost black
+ar يجعل المربع خلف النص أسود تقريبًا
+de Macht den Kasten hinter dem Text fast schwarz
+es Vuelve casi negro el cuadro detrás del texto
+fr Rend la zone derrière le texte presque noire
+id Membuat kotak di belakang teks hampir hitam
+pt Deixa a caixa atrás do texto quase preta
+ru Делает фон под текстом почти чёрным
+zh 让文字后面的方框接近黑色
+
+= Skip faster
+ar تخطٍّ أسرع
+de Schneller überspringen
+es Saltar más rápido
+fr Passer plus vite
+id Lewati lebih cepat
+pt Pular mais rápido
+ru Быстрее пропускать
+zh 更快跳过
+
+= When you skip lines, they go by much quicker
+ar عند تخطي الأسطر تمر أسرع بكثير
+de Beim Überspringen laufen die Zeilen viel schneller durch
+es Al saltar líneas, pasan mucho más deprisa
+fr Quand vous passez des lignes, elles défilent bien plus vite
+id Saat melewati baris, jalannya jauh lebih cepat
+pt Ao pular linhas, elas passam bem mais depressa
+ru При пропуске строки проходят намного быстрее
+zh 跳过台词时速度会快很多
+
+= Skip lines you have not read too
+ar تخطي الأسطر التي لم تقرأها أيضًا
+de Auch ungelesene Zeilen überspringen
+es Saltar también líneas que no has leído
+fr Passer aussi les lignes non lues
+id Lewati juga baris yang belum dibaca
+pt Pular também linhas que você não leu
+ru Пропускать и непрочитанное
+zh 也跳过未读的台词
+
+= Keep skipping after a choice
+ar متابعة التخطي بعد الخيار
+de Nach einer Entscheidung weiter überspringen
+es Seguir saltando después de una decisión
+fr Continuer à passer après un choix
+id Tetap melewati setelah pilihan
+pt Continuar pulando depois de uma escolha
+ru Продолжать пропуск после выбора
+zh 选择后继续跳过
+
+= Smooth mode
+ar الوضع السلس
+de Flüssiger Modus
+es Modo fluido
+fr Mode fluide
+id Mode lancar
+pt Modo fluido
+ru Плавный режим
+zh 流畅模式
+
+= For games that are slow or get warm: no fades, simpler movements, 30 pictures a second, and less memory for pictures
+ar للألعاب البطيئة أو التي ترفع الحرارة: بلا تلاشٍ، وحركات أبسط، و30 صورة في الثانية، وذاكرة أقل للصور
+de Für Spiele, die langsam sind oder warm machen: keine Überblendungen, einfachere Bewegungen, 30 Bilder pro Sekunde und weniger Speicher für Bilder
+es Para juegos lentos o que calientan: sin fundidos, movimientos más simples, 30 imágenes por segundo y menos memoria para imágenes
+fr Pour les jeux lents ou qui chauffent : pas de fondus, mouvements plus simples, 30 images par seconde et moins de mémoire pour les images
+id Untuk game yang lambat atau membuat panas: tanpa efek pudar, gerakan lebih sederhana, 30 gambar per detik, dan memori gambar lebih sedikit
+pt Para jogos lentos ou que esquentam: sem esmaecer, movimentos mais simples, 30 imagens por segundo e menos memória para imagens
+ru Для игр, которые тормозят или греют устройство: без плавных переходов, движения проще, 30 кадров в секунду и меньше памяти под картинки
+zh 适合卡顿或发热的游戏：无淡入淡出、动作更简单、每秒 30 帧，并减少图片占用的内存
+
+= Pictures in memory
+ar الصور في الذاكرة
+de Bilder im Speicher
+es Imágenes en memoria
+fr Images en mémoire
+id Gambar di memori
+pt Imagens na memória
+ru Картинки в памяти
+zh 内存中的图片
+
+= They come back by themselves when the game needs them
+ar تعود من تلقاء نفسها عندما تحتاجها اللعبة
+de Sie kommen von selbst zurück, wenn das Spiel sie braucht
+es Vuelven solas cuando el juego las necesita
+fr Elles reviennent toutes seules quand le jeu en a besoin
+id Akan kembali sendiri saat game membutuhkannya
+pt Elas voltam sozinhas quando o jogo precisa
+ru Они вернутся сами, когда понадобятся игре
+zh 游戏需要时会自动重新载入
+
+= Cleared
+ar تم المسح
+de Geleert
+es Vaciado
+fr Vidé
+id Dibersihkan
+pt Limpo
+ru Очищено
+zh 已清除
+
+= Save the picture
+ar حفظ الصورة
+de Das Bild speichern
+es Guardar la imagen
+fr Enregistrer l'image
+id Simpan gambar
+pt Salvar a imagem
+ru Сохранить картинку
+zh 保存画面
+
+= Only the scene, without the text box and buttons
+ar المشهد فقط، دون مربع النص والأزرار
+de Nur die Szene, ohne Textbox und Knöpfe
+es Solo la escena, sin el cuadro de texto ni los botones
+fr Seulement la scène, sans la zone de texte ni les boutons
+id Hanya adegannya, tanpa kotak teks dan tombol
+pt Só a cena, sem a caixa de texto e os botões
+ru Только сцена, без окна текста и кнопок
+zh 只有场景，不含文本框和按钮
+
+= Save the whole screen
+ar حفظ الشاشة كاملة
+de Den ganzen Bildschirm speichern
+es Guardar toda la pantalla
+fr Enregistrer tout l'écran
+id Simpan seluruh layar
+pt Salvar a tela inteira
+ru Сохранить весь экран
+zh 保存整个屏幕
+
+= The way you see it now
+ar كما تراها الآن
+de So, wie du ihn jetzt siehst
+es Tal como la ves ahora
+fr Tel que vous le voyez maintenant
+id Seperti yang kamu lihat sekarang
+pt Do jeito que você vê agora
+ru Так, как вы видите его сейчас
+zh 与你现在看到的一样
+
+= You find them in the folder Pictures, under Renpy Tools.
+ar تجدها في مجلد Pictures داخل Renpy Tools.
+de Du findest sie im Ordner „Bilder“ unter „Renpy Tools“.
+es Las encuentras en la carpeta Imágenes, dentro de Renpy Tools.
+fr Vous les trouvez dans le dossier Images, sous Renpy Tools.
+id Ada di folder Pictures, di dalam Renpy Tools.
+pt Você as encontra na pasta Imagens, em Renpy Tools.
+ru Они лежат в папке «Изображения», в папке Renpy Tools.
+zh 它们位于“图片”文件夹下的 Renpy Tools 中。
+
+= Saved: %s
+ar تم الحفظ: %s
+de Gespeichert: %s
+es Guardado: %s
+fr Enregistré : %s
+id Tersimpan: %s
+pt Salvo: %s
+ru Сохранено: %s
+zh 已保存：%s
+
+= This tool does not work in this game
+ar هذه الأداة لا تعمل في هذه اللعبة
+de Dieses Werkzeug funktioniert in diesem Spiel nicht
+es Esta herramienta no funciona en este juego
+fr Cet outil ne marche pas dans ce jeu
+id Alat ini tidak bekerja di game ini
+pt Esta ferramenta não funciona neste jogo
+ru Этот инструмент не работает в этой игре
+zh 此工具在这个游戏中不可用
+
+= Outfits
+ar الأزياء
+de Outfits
+es Conjuntos
+fr Tenues
+id Busana
+pt Roupas
+ru Наряды
+zh 服装
+
+= Girls
+ar الفتيات
+de Frauen
+es Chicas
+fr Filles
+id Para gadis
+pt Garotas
+ru Девушки
+zh 女孩们
+
+= Hotel
+ar الفندق
+de Hotel
+es Hotel
+fr Hôtel
+id Hotel
+pt Hotel
+ru Отель
+zh 酒店
+
+= Bar
+ar الحانة
+de Bar
+es Bar
+fr Bar
+id Bar
+pt Bar
+ru Бар
+zh 酒吧
+
+= Garden
+ar الحديقة
+de Garten
+es Jardín
+fr Jardin
+id Kebun
+pt Jardim
+ru Сад
+zh 花园
+
+= Obedience
+ar الطاعة
+de Gehorsam
+es Obediencia
+fr Obéissance
+id Kepatuhan
+pt Obediência
+ru Послушание
+zh 服从
+
+= Affection
+ar المودة
+de Zuneigung
+es Afecto
+fr Affection
+id Kasih sayang
+pt Afeto
+ru Привязанность
+zh 好感
+
+= Lust
+ar الرغبة
+de Lust
+es Deseo
+fr Désir
+id Hasrat
+pt Desejo
+ru Страсть
+zh 欲望
+
+= Sluttiness
+ar الجرأة
+de Freizügigkeit
+es Descaro
+fr Audace
+id Keberanian
+pt Ousadia
+ru Раскованность
+zh 开放度
+
+= Exhibitionism
+ar حب الاستعراض
+de Exhibitionismus
+es Exhibicionismo
+fr Exhibitionnisme
+id Eksibisionisme
+pt Exibicionismo
+ru Эксгибиционизм
+zh 暴露倾向
+
+= Submission
+ar الخضوع
+de Unterwürfigkeit
+es Sumisión
+fr Soumission
+id Ketundukan
+pt Submissão
+ru Покорность
+zh 顺从
+
+= No waiting between events
+ar بلا انتظار بين الأحداث
+de Keine Wartezeit zwischen Ereignissen
+es Sin esperas entre eventos
+fr Pas d'attente entre les événements
+id Tanpa menunggu antarperistiwa
+pt Sem espera entre eventos
+ru Без ожидания между событиями
+zh 事件之间无需等待
+
+= The next event of every girl can start the same day
+ar يمكن أن يبدأ الحدث التالي لكل فتاة في اليوم نفسه
+de Das nächste Ereignis jeder Frau kann noch am selben Tag beginnen
+es El siguiente evento de cada chica puede empezar el mismo día
+fr Le prochain événement de chaque fille peut commencer le jour même
+id Peristiwa berikutnya tiap gadis bisa dimulai pada hari yang sama
+pt O próximo evento de cada garota pode começar no mesmo dia
+ru Следующее событие каждой девушки может начаться в тот же день
+zh 每个女孩的下一个事件都可以在当天开始
+
+= Her values never drop
+ar قيمها لا تنخفض أبدًا
+de Ihre Werte sinken nie
+es Sus valores nunca bajan
+fr Ses valeurs ne baissent jamais
+id Nilainya tidak pernah turun
+pt Os valores dela nunca caem
+ru Её показатели никогда не падают
+zh 她的数值不会下降
+
+= Obedience, affection and the others only go up
+ar الطاعة والمودة وغيرها ترتفع فقط
+de Gehorsam, Zuneigung und die anderen steigen nur noch
+es La obediencia, el afecto y los demás solo suben
+fr Obéissance, affection et le reste ne font que monter
+id Kepatuhan, kasih sayang, dan lainnya hanya naik
+pt Obediência, afeto e os outros só sobem
+ru Послушание, привязанность и остальное только растут
+zh 服从、好感等数值只升不降
+
+= Noon
+ar الظهر
+de Mittag
+es Mediodía
+fr Midi
+id Siang
+pt Meio-dia
+ru Полдень
+zh 中午
+
+= Day %s
+ar اليوم %s
+de Tag %s
+es Día %s
+fr Jour %s
+id Hari %s
+pt Dia %s
+ru День %s
+zh 第 %s 天
+
+= Go to another room and back, and the hotel shows the new time
+ar اذهب إلى غرفة أخرى ثم عد، وسيُظهر الفندق الوقت الجديد
+de Geh in ein anderes Zimmer und zurück, dann zeigt das Hotel die neue Zeit
+es Ve a otra habitación y vuelve, y el hotel mostrará la nueva hora
+fr Allez dans une autre pièce et revenez, et l'hôtel affichera la nouvelle heure
+id Pergi ke ruangan lain lalu kembali, dan hotel menampilkan waktu baru
+pt Vá a outro quarto e volte, e o hotel mostrará a nova hora
+ru Зайдите в другую комнату и вернитесь, и отель покажет новое время
+zh 去别的房间再回来，酒店就会显示新的时间
+
+= Waiting for events
+ar انتظار الأحداث
+de Warten auf Ereignisse
+es Espera de eventos
+fr Attente des événements
+id Menunggu peristiwa
+pt Espera por eventos
+ru Ожидание событий
+zh 等待事件
+
+= %s characters have a pause of some days before their next event
+ar لدى %s شخصيات استراحة لبضعة أيام قبل حدثها التالي
+de %s Figuren machen einige Tage Pause bis zu ihrem nächsten Ereignis
+es %s personajes tienen una pausa de unos días antes de su próximo evento
+fr %s personnages font une pause de quelques jours avant leur prochain événement
+id %s karakter jeda beberapa hari sebelum peristiwa berikutnya
+pt %s personagens têm uma pausa de alguns dias antes do próximo evento
+ru У %s персонажей пауза в несколько дней до следующего события
+zh %s 个角色在下一个事件前需要等待几天
+
+= Nobody makes you wait
+ar لا أحد يجعلك تنتظر
+de Niemand lässt dich warten
+es Nadie te hace esperar
+fr Personne ne vous fait attendre
+id Tidak ada yang membuatmu menunggu
+pt Ninguém faz você esperar
+ru Никто не заставляет вас ждать
+zh 没有人让你等待
+
+= End the wait
+ar إنهاء الانتظار
+de Warten beenden
+es Terminar la espera
+fr Finir l'attente
+id Akhiri penantian
+pt Encerrar a espera
+ru Закончить ожидание
+zh 结束等待
+
+= %s plants
+ar %s نباتات
+de %s Pflanzen
+es %s plantas
+fr %s plantes
+id %s tanaman
+pt %s plantas
+ru Растений: %s
+zh %s 株植物
+
+= Full-grown now
+ar إنضاجها الآن
+de Jetzt ausgewachsen
+es Que crezcan ya
+fr Adultes maintenant
+id Tumbuh penuh sekarang
+pt Crescer tudo agora
+ru Вырастить сейчас
+zh 立即长成
+
+= The next events can start now
+ar يمكن أن تبدأ الأحداث التالية الآن
+de Die nächsten Ereignisse können jetzt beginnen
+es Los próximos eventos ya pueden empezar
+fr Les prochains événements peuvent commencer
+id Peristiwa berikutnya bisa dimulai sekarang
+pt Os próximos eventos já podem começar
+ru Следующие события могут начаться
+zh 下一批事件现在可以开始了
+
+= Everything is full-grown
+ar نضج كل شيء
+de Alles ist ausgewachsen
+es Todo ha crecido
+fr Tout a fini de pousser
+id Semua sudah tumbuh penuh
+pt Tudo já cresceu
+ru Всё выросло
+zh 全部已长成
+
+= Level %s
+ar المستوى %s
+de Stufe %s
+es Nivel %s
+fr Niveau %s
+id Level %s
+pt Nível %s
+ru Уровень %s
+zh 等级 %s
+
+= The level is the story itself, so it only goes up through her events
+ar المستوى هو القصة نفسها، لذلك يرتفع فقط من خلال أحداثها
+de Die Stufe ist die Geschichte selbst, darum steigt sie nur durch ihre Ereignisse
+es El nivel es la historia misma, así que solo sube con sus eventos
+fr Le niveau, c'est l'histoire elle-même : il ne monte que par ses événements
+id Level adalah ceritanya sendiri, jadi hanya naik lewat peristiwanya
+pt O nível é a própria história, então só sobe pelos eventos dela
+ru Уровень — это сама история, поэтому он растёт только через её события
+zh 等级就是剧情本身，只会通过她的事件提升
+
+= Most scenes ask for 10 or less.
+ar معظم المشاهد تطلب 10 أو أقل.
+de Die meisten Szenen verlangen 10 oder weniger.
+es La mayoría de las escenas piden 10 o menos.
+fr La plupart des scènes demandent 10 ou moins.
+id Kebanyakan adegan meminta 10 atau kurang.
+pt A maioria das cenas pede 10 ou menos.
+ru Большинству сцен нужно 10 или меньше.
+zh 大多数场景只要求 10 或更低。
+
+= She takes them without the usual question whether she is ready for it. Her values stay as they are.
+ar تأخذها دون السؤال المعتاد عما إذا كانت مستعدة. تبقى قيمها كما هي.
+de Sie nimmt sie an, ohne die übliche Prüfung, ob sie so weit ist. Ihre Werte bleiben, wie sie sind.
+es Los acepta sin la pregunta habitual de si está preparada. Sus valores quedan como están.
+fr Elle les accepte sans la question habituelle de savoir si elle est prête. Ses valeurs restent telles quelles.
+id Dia menerimanya tanpa pertanyaan biasa apakah dia siap. Nilainya tetap seperti adanya.
+pt Ela aceita sem a pergunta de sempre sobre estar pronta. Os valores dela ficam como estão.
+ru Она принимает их без обычной проверки, готова ли она. Её показатели остаются прежними.
+zh 她会直接收下，不再检查她是否准备好。她的数值保持不变。
+
+= She has it
+ar لديها هذا
+de Sie hat es
+es Ya lo tiene
+fr Elle l'a
+id Dia sudah punya
+pt Ela já tem
+ru У неё есть
+zh 她已拥有
+
+= Bought, not given yet
+ar تم شراؤه ولم يُعطَ بعد
+de Gekauft, noch nicht geschenkt
+es Comprado, aún sin dar
+fr Acheté, pas encore offert
+id Sudah dibeli, belum diberikan
+pt Comprado, ainda não entregue
+ru Куплено, но ещё не подарено
+zh 已购买，尚未送出
+
+= Give it to her
+ar إعطاؤها إياه
+de Ihr geben
+es Dárselo
+fr Lui donner
+id Berikan padanya
+pt Dar a ela
+ru Подарить ей
+zh 送给她
+
+= The shop has no outfits for her that can be given.
+ar لا يوجد في المتجر أزياء يمكن إعطاؤها لها.
+de Der Laden hat für sie keine Outfits, die man schenken kann.
+es La tienda no tiene conjuntos que se le puedan dar.
+fr La boutique n'a pas de tenue à lui offrir.
+id Toko tidak punya busana yang bisa diberikan padanya.
+pt A loja não tem roupas para dar a ela.
+ru В магазине нет нарядов, которые можно ей подарить.
+zh 商店里没有可以送给她的服装。
+
+= You find them in the menus where you choose what she wears. The scene where she tries it on is skipped.
+ar تجدها في القوائم التي تختار منها ما ترتديه. يتم تخطي المشهد الذي تجربها فيه.
+de Du findest sie in den Menüs, in denen du wählst, was sie trägt. Die Szene, in der sie es anprobiert, entfällt.
+es Los encuentras en los menús donde eliges lo que lleva. La escena en la que se lo prueba se salta.
+fr Vous les trouvez dans les menus où vous choisissez ce qu'elle porte. La scène d'essayage est sautée.
+id Ada di menu tempat kamu memilih pakaiannya. Adegan saat dia mencobanya dilewati.
+pt Você as encontra nos menus onde escolhe o que ela veste. A cena em que ela experimenta é pulada.
+ru Они в меню, где вы выбираете, что ей носить. Сцена примерки пропускается.
+zh 你可以在选择她穿着的菜单中找到它们。试穿的场景会被跳过。
+
+= %s: she has it now
+ar %s: أصبح لديها الآن
+de %s: Sie hat es jetzt
+es %s: ya lo tiene
+fr %s : elle l'a maintenant
+id %s: sekarang dia punya
+pt %s: agora ela tem
+ru %s: теперь у неё есть
+zh %s：她现在有了
+
+= You do not have the bar yet
+ar ليس لديك الحانة بعد
+de Du hast die Bar noch nicht
+es Aún no tienes el bar
+fr Vous n'avez pas encore le bar
+id Kamu belum punya bar
+pt Você ainda não tem o bar
+ru У вас ещё нет бара
+zh 你还没有酒吧
+
+= It opens in the story
+ar تُفتح ضمن القصة
+de Sie öffnet im Lauf der Geschichte
+es Se abre en la historia
+fr Il s'ouvre dans l'histoire
+id Terbuka lewat cerita
+pt Ele abre na história
+ru Он откроется по сюжету
+zh 会随剧情开放
+
+= Money from each guest
+ar المال من كل ضيف
+de Geld von jedem Gast
+es Dinero de cada huésped
+fr Argent de chaque client
+id Uang dari tiap tamu
+pt Dinheiro de cada hóspede
+ru Деньги с каждого гостя
+zh 每位客人带来的收入
+
+= Televisions
+ar أجهزة التلفاز
+de Fernseher
+es Televisores
+fr Télévisions
+id Televisi
+pt Televisores
+ru Телевизоры
+zh 电视
+
+= All drinks
+ar كل المشروبات
+de Alle Getränke
+es Todas las bebidas
+fr Toutes les boissons
+id Semua minuman
+pt Todas as bebidas
+ru Все напитки
+zh 全部饮品
+
+= All seats
+ar كل المقاعد
+de Alle Sitzplätze
+es Todos los asientos
+fr Toutes les places
+id Semua kursi
+pt Todos os assentos
+ru Все места
+zh 全部座位
+
+= Surround sound
+ar صوت محيطي
+de Raumklang
+es Sonido envolvente
+fr Son surround
+id Suara keliling
+pt Som surround
+ru Объёмный звук
+zh 环绕音响
+
+= Food
+ar الطعام
+de Essen
+es Comida
+fr Nourriture
+id Makanan
+pt Comida
+ru Еда
+zh 食物
+
+= Live music
+ar موسيقى حية
+de Live-Musik
+es Música en vivo
+fr Musique live
+id Musik langsung
+pt Música ao vivo
+ru Живая музыка
+zh 现场音乐
+
+= Electronic games
+ar ألعاب إلكترونية
+de Spielautomaten
+es Juegos electrónicos
+fr Jeux électroniques
+id Permainan elektronik
+pt Jogos eletrônicos
+ru Игровые автоматы
+zh 电子游戏机
+
+= Special advertisement
+ar إعلان خاص
+de Besondere Werbung
+es Publicidad especial
+fr Publicité spéciale
+id Iklan khusus
+pt Propaganda especial
+ru Особая реклама
+zh 特别广告
+
+= Bartender training
+ar تدريب الساقي
+de Barkeeper-Ausbildung
+es Formación de barman
+fr Formation de barman
+id Pelatihan bartender
+pt Treinamento de barman
+ru Обучение бармена
+zh 调酒师培训
+
+= Mixology training
+ar تدريب على خلط المشروبات
+de Cocktail-Ausbildung
+es Formación en coctelería
+fr Formation aux cocktails
+id Pelatihan meracik minuman
+pt Treinamento de coquetéis
+ru Обучение коктейлям
+zh 鸡尾酒培训
+
+= Music: %s
+ar موسيقى: %s
+de Musik: %s
+es Música: %s
+fr Musique : %s
+id Musik: %s
+pt Música: %s
+ru Музыка: %s
+zh 音乐：%s
+
+= Your choices
+ar اختياراتك
+de Deine Entscheidungen
+es Tus decisiones
+fr Vos choix
+id Pilihanmu
+pt Suas escolhas
+ru Ваши решения
+zh 你的选择
+
+= The minigame is won with one click
+ar تُكسب اللعبة المصغرة بنقرة واحدة
+de Das Minispiel ist mit einem Klick gewonnen
+es El minijuego se gana con un clic
+fr Le mini-jeu est gagné en un clic
+id Minigame dimenangkan dengan satu klik
+pt O minijogo é vencido com um clique
+ru Мини-игра выигрывается одним нажатием
+zh 点一下就赢得小游戏
+
+= However slow you are
+ar مهما كنت بطيئًا
+de Egal, wie langsam du bist
+es Por muy lento que seas
+fr Même si vous êtes très lent
+id Selambat apa pun kamu
+pt Por mais devagar que você seja
+ru Как бы медленно вы ни играли
+zh 无论你有多慢
+
+= You go there right away. Save first if you want to come back.
+ar ستنتقل إلى هناك فورًا. احفظ أولًا إن أردت العودة.
+de Du kommst sofort dorthin. Speichere vorher, wenn du zurückwillst.
+es Irás allí enseguida. Guarda antes si quieres volver.
+fr Vous y allez tout de suite. Sauvegardez d'abord si vous voulez revenir.
+id Kamu langsung ke sana. Simpan dulu jika ingin kembali.
+pt Você vai para lá na hora. Salve antes se quiser voltar.
+ru Вы попадёте туда сразу. Сначала сохранитесь, если хотите вернуться.
+zh 会立刻跳转过去。如果想回来，请先存档。
+
+= The game asks for its key first.
+ar تطلب اللعبة مفتاحها أولًا.
+de Das Spiel fragt zuerst nach seinem Schlüssel.
+es El juego pide primero su clave.
+fr Le jeu demande d'abord sa clé.
+id Game meminta kuncinya dulu.
+pt O jogo pede a chave dele primeiro.
+ru Сначала игра просит свой ключ.
+zh 游戏会先要求输入密钥。
+
+= What the game remembers of your choices
+ar ما تتذكره اللعبة من اختياراتك
+de Was sich das Spiel von deinen Entscheidungen merkt
+es Lo que el juego recuerda de tus decisiones
+fr Ce que le jeu retient de vos choix
+id Yang diingat game dari pilihanmu
+pt O que o jogo lembra das suas escolhas
+ru Что игра помнит о ваших решениях
+zh 游戏记住的你的选择
+
+= Later scenes ask for these
+ar تعتمد عليها مشاهد لاحقة
+de Spätere Szenen fragen danach
+es Escenas posteriores dependen de esto
+fr Des scènes plus tard en dépendent
+id Adegan nanti menanyakannya
+pt Cenas mais adiante dependem disto
+ru От этого зависят более поздние сцены
+zh 之后的场景会用到这些
+
+= Hunter
+ar الصياد
+de Jäger
+es Cazador
+fr Chasseur
+id Pemburu
+pt Caçador
+ru Охотник
+zh 猎人
+
+= Player
+ar اللاعب
+de Spieler
+es Jugador
+fr Joueur
+id Pemain
+pt Jogador
+ru Игрок
+zh 玩家
+
+= Hair
+ar الشعر
+de Haare
+es Pelo
+fr Cheveux
+id Rambut
+pt Cabelo
+ru Волосы
+zh 头发
+
+= Coins
+ar العملات
+de Münzen
+es Monedas
+fr Pièces
+id Koin
+pt Moedas
+ru Монеты
+zh 金币
+
+= Points
+ar النقاط
+de Punkte
+es Puntos
+fr Points
+id Poin
+pt Pontos
+ru Очки
+zh 点数
+
+= Health
+ar الصحة
+de Gesundheit
+es Salud
+fr Santé
+id Kesehatan
+pt Vida
+ru Здоровье
+zh 生命值
+
+= Full
+ar كاملة
+de Voll
+es Llena
+fr Pleine
+id Penuh
+pt Cheia
+ru Полностью
+zh 全满
+
+= Full health
+ar صحة كاملة
+de Volle Gesundheit
+es Salud completa
+fr Santé au maximum
+id Kesehatan penuh
+pt Vida cheia
+ru Полное здоровье
+zh 生命值已满
+
+= Most health
+ar أقصى صحة
+de Höchste Gesundheit
+es Salud máxima
+fr Santé maximale
+id Kesehatan maksimum
+pt Vida máxima
+ru Максимум здоровья
+zh 生命值上限
+
+= Most stamina in a fight
+ar أقصى طاقة في القتال
+de Höchste Ausdauer im Kampf
+es Aguante máximo en combate
+fr Endurance maximale au combat
+id Stamina maksimum saat bertarung
+pt Vigor máximo na luta
+ru Максимум выносливости в бою
+zh 战斗中的体力上限
+
+= Stamina back each turn
+ar الطاقة المستعادة كل دور
+de Ausdauer zurück pro Runde
+es Aguante recuperado por turno
+fr Endurance rendue à chaque tour
+id Stamina pulih tiap giliran
+pt Vigor recuperado por turno
+ru Выносливость за каждый ход
+zh 每回合恢复体力
+
+= Defense
+ar الدفاع
+de Verteidigung
+es Defensa
+fr Défense
+id Pertahanan
+pt Defesa
+ru Защита
+zh 防御
+
+= Seduction
+ar الإغراء
+de Verführung
+es Seducción
+fr Séduction
+id Rayuan
+pt Sedução
+ru Соблазнение
+zh 魅惑
+
+= Chance to get away
+ar فرصة الهروب
+de Chance zu entkommen
+es Probabilidad de escapar
+fr Chance de s'échapper
+id Peluang kabur
+pt Chance de fugir
+ru Шанс сбежать
+zh 逃脱几率
+
+= Chance to catch
+ar فرصة الإمساك
+de Fangchance
+es Probabilidad de atrapar
+fr Chance d'attraper
+id Peluang menangkap
+pt Chance de capturar
+ru Шанс поймать
+zh 捕获几率
+
+= Coins never run out
+ar العملات لا تنفد أبدًا
+de Münzen gehen nie aus
+es Las monedas nunca se acaban
+fr Les pièces ne s'épuisent jamais
+id Koin tidak pernah habis
+pt As moedas nunca acabam
+ru Монеты не кончаются
+zh 金币永远用不完
+
+= Nothing hurts you
+ar لا شيء يؤذيك
+de Nichts verletzt dich
+es Nada te hace daño
+fr Rien ne vous blesse
+id Tidak ada yang melukaimu
+pt Nada machuca você
+ru Ничто не наносит вам урон
+zh 任何东西都伤不到你
+
+= Attacks and cards take no health
+ar الهجمات والبطاقات لا تنقص الصحة
+de Angriffe und Karten kosten keine Gesundheit
+es Los ataques y las cartas no quitan salud
+fr Les attaques et les cartes n'enlèvent pas de santé
+id Serangan dan kartu tidak mengurangi kesehatan
+pt Ataques e cartas não tiram vida
+ru Атаки и карты не отнимают здоровье
+zh 攻击和卡牌不会扣除生命值
+
+= Cards cost no stamina
+ar البطاقات لا تستهلك طاقة
+de Karten kosten keine Ausdauer
+es Las cartas no gastan aguante
+fr Les cartes ne coûtent pas d'endurance
+id Kartu tidak memakai stamina
+pt As cartas não gastam vigor
+ru Карты не тратят выносливость
+zh 卡牌不消耗体力
+
+= Play as many cards in a turn as you like
+ar العب ما تشاء من البطاقات في الدور
+de Spiele so viele Karten pro Runde, wie du willst
+es Juega tantas cartas por turno como quieras
+fr Jouez autant de cartes par tour que vous voulez
+id Mainkan kartu sebanyak yang kamu mau dalam satu giliran
+pt Jogue quantas cartas quiser por turno
+ru Играйте сколько угодно карт за ход
+zh 每回合想出多少张牌都可以
+
+= Plants
+ar النباتات
+de Pflanzen
+es Plantas
+fr Plantes
+id Tanaman
+pt Plantas
+ru Растения
+zh 植物
+
+= Make your hunter first
+ar أنشئ صيادك أولًا
+de Erstelle zuerst deinen Jäger
+es Crea primero tu cazador
+fr Créez d'abord votre chasseur
+id Buat pemburumu dulu
+pt Crie primeiro o seu caçador
+ru Сначала создайте охотника
+zh 请先创建你的猎人
+
+= Then the editor has something to change
+ar عندها يكون لدى المحرر ما يغيّره
+de Dann hat der Editor etwas zu ändern
+es Entonces el editor tendrá algo que cambiar
+fr L'éditeur aura alors quelque chose à changer
+id Lalu editor punya sesuatu untuk diubah
+pt Aí o editor terá algo para mudar
+ru Тогда редактору будет что менять
+zh 之后编辑器才有内容可改
+
+= Nothing here needs coins, points or a level. Clothes keep the bonus they have in the game.
+ar لا شيء هنا يحتاج إلى عملات أو نقاط أو مستوى. تحتفظ الملابس بميزاتها في اللعبة.
+de Nichts hier braucht Münzen, Punkte oder eine Stufe. Kleidung behält ihren Bonus aus dem Spiel.
+es Nada aquí necesita monedas, puntos ni nivel. La ropa conserva la ventaja que tiene en el juego.
+fr Rien ici ne demande de pièces, de points ou de niveau. Les vêtements gardent leur bonus du jeu.
+id Tidak ada yang butuh koin, poin, atau level di sini. Pakaian tetap punya bonusnya di game.
+pt Nada aqui precisa de moedas, pontos ou nível. As roupas mantêm o bônus que têm no jogo.
+ru Здесь не нужны ни монеты, ни очки, ни уровень. Одежда сохраняет свой игровой бонус.
+zh 这里的一切都不需要金币、点数或等级。衣服会保留游戏中的加成。
+
+= %s pieces
+ar %s قطع
+de %s Teile
+es %s piezas
+fr %s pièces
+id %s potong
+pt %s peças
+ru Предметов: %s
+zh %s 件
+
+= %s pieces, %s yours
+ar %s قطع، لديك منها %s
+de %s Teile, %s davon deine
+es %s piezas, %s tuyas
+fr %s pièces, dont %s à vous
+id %s potong, %s milikmu
+pt %s peças, %s suas
+ru Предметов: %s, ваших: %s
+zh %s 件，其中 %s 件是你的
+
+= Pieces
+ar القطع
+de Teile
+es Piezas
+fr Pièces
+id Potongan
+pt Peças
+ru Предметы
+zh 单件
+
+= Clothes
+ar الملابس
+de Kleidung
+es Ropa
+fr Vêtements
+id Pakaian
+pt Roupas
+ru Одежда
+zh 衣服
+
+= Wear
+ar ارتداء
+de Anziehen
+es Poner
+fr Porter
+id Pakai
+pt Vestir
+ru Надеть
+zh 穿上
+
+= Wear all
+ar ارتداء الكل
+de Alles anziehen
+es Poner todo
+fr Tout porter
+id Pakai semua
+pt Vestir tudo
+ru Надеть всё
+zh 全部穿上
+
+= Take off
+ar خلع
+de Ausziehen
+es Quitar
+fr Enlever
+id Lepas
+pt Tirar
+ru Снять
+zh 脱下
+
+= Take everything off
+ar خلع كل شيء
+de Alles ausziehen
+es Quitar todo
+fr Tout enlever
+id Lepas semua
+pt Tirar tudo
+ru Снять всё
+zh 全部脱下
+
+= Not yours yet
+ar ليس لك بعد
+de Noch nicht deins
+es Aún no es tuyo
+fr Pas encore à vous
+id Belum milikmu
+pt Ainda não é seu
+ru Ещё не ваше
+zh 尚未拥有
+
+= Beard
+ar اللحية
+de Bart
+es Barba
+fr Barbe
+id Janggut
+pt Barba
+ru Борода
+zh 胡须
+
+= Body hair
+ar شعر الجسم
+de Körperhaare
+es Vello corporal
+fr Poils du corps
+id Rambut badan
+pt Pelos do corpo
+ru Волосы на теле
+zh 体毛
+
+= Color
+ar اللون
+de Farbe
+es Color
+fr Couleur
+id Warna
+pt Cor
+ru Цвет
+zh 颜色
+
+= Style
+ar التسريحة
+de Frisur
+es Peinado
+fr Coiffure
+id Gaya
+pt Penteado
+ru Причёска
+zh 发型
+
+= %s more. Type a part of the name to find them.
+ar %s أخرى. اكتب جزءًا من الاسم للعثور عليها.
+de %s weitere. Tippe einen Teil des Namens ein, um sie zu finden.
+es %s más. Escribe parte del nombre para encontrarlos.
+fr %s de plus. Tapez une partie du nom pour les trouver.
+id %s lagi. Ketik sebagian nama untuk menemukannya.
+pt Mais %s. Digite parte do nome para encontrar.
+ru Ещё %s. Введите часть названия, чтобы найти их.
+zh 还有 %s 个。输入名称的一部分即可查找。
+
+= %s, the other way
+ar %s، بالطريقة الأخرى
+de %s, der andere Weg
+es %s, el otro camino
+fr %s, l'autre voie
+id %s, jalan lainnya
+pt %s, o outro caminho
+ru %s, другой путь
+zh %s，另一条路线
+
+= Whose story
+ar قصة مَن
+de Wessen Geschichte
+es La historia de quién
+fr L'histoire de qui
+id Cerita siapa
+pt A história de quem
+ru Чья история
+zh 谁的故事
+
+= All means that Natasha's chapters come too
+ar "الكل" يعني أن فصول Natasha تظهر أيضًا
+de „Alle“ heißt, dass auch Natashas Kapitel kommen
+es «Todos» significa que también salen los capítulos de Natasha
+fr « Tous » veut dire que les chapitres de Natasha viennent aussi
+id "Semua" berarti bab Natasha juga muncul
+pt "Todos" quer dizer que os capítulos da Natasha também aparecem
+ru «Все» значит, что будут и главы Наташи
+zh “全部”表示也会出现 Natasha 的章节
+
+= Chapters
+ar الفصول
+de Kapitel
+es Capítulos
+fr Chapitres
+id Bab
+pt Capítulos
+ru Главы
+zh 章节
+
+= Chapter %s
+ar الفصل %s
+de Kapitel %s
+es Capítulo %s
+fr Chapitre %s
+id Bab %s
+pt Capítulo %s
+ru Глава %s
+zh 第 %s 章
+
+= It counts from the next chapter on
+ar يسري ابتداءً من الفصل التالي
+de Es gilt ab dem nächsten Kapitel
+es Cuenta a partir del próximo capítulo
+fr Cela compte à partir du prochain chapitre
+id Berlaku mulai bab berikutnya
+pt Vale a partir do próximo capítulo
+ru Действует со следующей главы
+zh 从下一章开始生效
+
+= Pictures
+ar الصور
+de Bilder
+es Imágenes
+fr Images
+id Gambar
+pt Imagens
+ru Картинки
+zh 图片
+
+= Picture %s
+ar الصورة %s
+de Bild %s
+es Imagen %s
+fr Image %s
+id Gambar %s
+pt Imagem %s
+ru Картинка %s
+zh 图片 %s
+
+= %s of %s are open
+ar %s من %s مفتوحة
+de %s von %s sind offen
+es %s de %s abiertas
+fr %s sur %s ouvertes
+id %s dari %s sudah terbuka
+pt %s de %s abertas
+ru Открыто %s из %s
+zh 已解锁 %s / %s
+
+= Closed
+ar مغلق
+de Zu
+es Cerrado
+fr Fermé
+id Tertutup
+pt Fechado
+ru Закрыто
+zh 未解锁
+
+= Practice
+ar التدريب
+de Übung
+es Práctica
+fr Entraînement
+id Latihan
+pt Treino
+ru Тренировка
+zh 练习
+
+= This works only in the practice against the computer
+ar يعمل هذا فقط في التدريب ضد الكمبيوتر
+de Das geht nur in der Übung gegen den Computer
+es Esto solo funciona en la práctica contra el ordenador
+fr Cela ne marche que dans l'entraînement contre l'ordinateur
+id Ini hanya bekerja dalam latihan melawan komputer
+pt Isto só funciona no treino contra o computador
+ru Это работает только в тренировке с компьютером
+zh 仅在与电脑练习时可用
+
+= This works only in the practice against the computer.
+ar يعمل هذا فقط في التدريب ضد الكمبيوتر.
+de Das geht nur in der Übung gegen den Computer.
+es Esto solo funciona en la práctica contra el ordenador.
+fr Cela ne marche que dans l'entraînement contre l'ordinateur.
+id Ini hanya bekerja dalam latihan melawan komputer.
+pt Isto só funciona no treino contra o computador.
+ru Это работает только в тренировке с компьютером.
+zh 仅在与电脑练习时可用。
+
+= With a real person on the other side, the editor changes nothing.
+ar عندما يكون في الطرف الآخر شخص حقيقي، لا يغيّر المحرر شيئًا.
+de Mit einem echten Menschen auf der anderen Seite ändert der Editor nichts.
+es Con una persona real al otro lado, el editor no cambia nada.
+fr Avec une vraie personne en face, l'éditeur ne change rien.
+id Dengan orang sungguhan di sisi lain, editor tidak mengubah apa pun.
+pt Com uma pessoa de verdade do outro lado, o editor não muda nada.
+ru Если на другой стороне живой человек, редактор ничего не меняет.
+zh 如果对方是真人，编辑器不会改变任何东西。
+
+= The computer plays along
+ar الكمبيوتر يجاريك
+de Der Computer spielt mit
+es El ordenador te sigue
+fr L'ordinateur vous suit
+id Komputer ikut bermain
+pt O computador acompanha
+ru Компьютер подыгрывает
+zh 电脑会配合你
+
+= Your side
+ar جانبك
+de Deine Seite
+es Tu lado
+fr Votre côté
+id Sisimu
+pt Seu lado
+ru Ваша сторона
+zh 你的一方
+
+= Lead
+ar القيادة
+de Führung
+es Quién dirige
+fr Qui mène
+id Pemimpin
+pt Quem conduz
+ru Кто ведёт
+zh 主导
+
+= Turns until the computer decides
+ar الأدوار حتى يقرر الكمبيوتر
+de Runden, bis der Computer entscheidet
+es Turnos hasta que decide el ordenador
+fr Tours avant que l'ordinateur décide
+id Giliran sampai komputer memutuskan
+pt Turnos até o computador decidir
+ru Ходов до решения компьютера
+zh 电脑做决定前的回合数
+
+= After you chose something, it waits this long
+ar بعد أن تختار شيئًا ينتظر هذه المدة
+de Nachdem du etwas gewählt hast, wartet er so lange
+es Después de que elijas algo, espera este tiempo
+fr Après votre choix, il attend ce temps-là
+id Setelah kamu memilih, komputer menunggu selama ini
+pt Depois que você escolhe algo, ele espera esse tempo
+ru После вашего выбора он ждёт столько ходов
+zh 你选择之后，它会等待这么久
+
+= Poses
+ar الوضعيات
+de Posen
+es Poses
+fr Poses
+id Pose
+pt Poses
+ru Позы
+zh 姿势
+
+= Show
+ar إظهار
+de Zeigen
+es Mostrar
+fr Montrer
+id Tampilkan
+pt Mostrar
+ru Показать
+zh 显示
+
+= Weather: %s
+ar الطقس: %s
+de Wetter: %s
+es Tiempo: %s
+fr Météo : %s
+id Cuaca: %s
+pt Clima: %s
+ru Погода: %s
+zh 天气：%s
+
+= Any clothes at any level
+ar أي ملابس في أي مستوى
+de Jede Kleidung auf jeder Stufe
+es Cualquier ropa en cualquier nivel
+fr N'importe quel vêtement à n'importe quel niveau
+id Pakaian apa pun di level mana pun
+pt Qualquer roupa em qualquer nível
+ru Любая одежда на любом уровне
+zh 任何等级都能穿任何衣服
+
+= The game's own wardrobe then lets everyone put on everything they own. Nobody's level changes
+ar عندها تتيح خزانة اللعبة نفسها للجميع ارتداء كل ما يملكونه. لا يتغير مستوى أحد
+de Der Kleiderschrank des Spiels lässt dann jede alles anziehen, was sie besitzt. Niemandes Stufe ändert sich
+es El armario del juego deja entonces que todas se pongan lo que tienen. El nivel de nadie cambia
+fr La garde-robe du jeu permet alors à chacune de porter tout ce qu'elle possède. Aucun niveau ne change
+id Lemari game lalu mengizinkan semua orang memakai semua miliknya. Level siapa pun tidak berubah
+pt O guarda-roupa do jogo então deixa todas vestirem tudo o que têm. O nível de ninguém muda
+ru Тогда гардероб игры позволит каждой надеть всё, что у неё есть. Ничей уровень не меняется
+zh 游戏自带的衣柜会允许每个人穿上自己拥有的一切。没有人的等级会改变
+
+= %s cannot be summoned yet
+ar لا يمكن استدعاء %s بعد
+de %s kann noch nicht gerufen werden
+es Aún no se puede llamar a %s
+fr %s ne peut pas encore être appelée
+id %s belum bisa dipanggil
+pt %s ainda não pode ser chamada
+ru %s пока нельзя позвать
+zh 还不能召唤 %s
+
+= Her clothes are here as soon as you have met her in the story
+ar ستظهر ملابسها هنا حالما تلتقي بها في القصة
+de Ihre Kleidung ist hier, sobald du sie in der Geschichte getroffen hast
+es Su ropa aparecerá aquí en cuanto la conozcas en la historia
+fr Ses vêtements seront ici dès que vous l'aurez rencontrée dans l'histoire
+id Pakaiannya muncul di sini setelah kamu bertemu dengannya di cerita
+pt As roupas dela aparecem aqui assim que você a conhecer na história
+ru Её одежда появится здесь, как только вы встретите её по сюжету
+zh 在剧情中遇到她之后，她的衣服就会出现在这里
+
+= Her wardrobe is still closed
+ar خزانتها لا تزال مغلقة
+de Ihr Kleiderschrank ist noch zu
+es Su armario sigue cerrado
+fr Sa garde-robe est encore fermée
+id Lemarinya masih tertutup
+pt O guarda-roupa dela ainda está fechado
+ru Её гардероб ещё закрыт
+zh 她的衣柜尚未开放
+
+= The game opens it a little later in the story
+ar تفتحها اللعبة لاحقًا قليلًا في القصة
+de Das Spiel öffnet ihn etwas später in der Geschichte
+es El juego lo abre un poco más adelante en la historia
+fr Le jeu l'ouvre un peu plus tard dans l'histoire
+id Game membukanya sedikit nanti di cerita
+pt O jogo abre um pouco mais adiante na história
+ru Игра откроет его чуть позже по сюжету
+zh 游戏会在稍后的剧情中开放它
+
+= All her outfits
+ar كل أزيائها
+de Alle ihre Outfits
+es Todos sus conjuntos
+fr Toutes ses tenues
+id Semua busananya
+pt Todas as roupas dela
+ru Все её наряды
+zh 她的全部服装
+
+= They are in her wardrobe then. Some belong to a later part of the story
+ar ستكون في خزانتها. بعضها ينتمي إلى جزء لاحق من القصة
+de Sie sind dann in ihrem Kleiderschrank. Manche gehören zu einem späteren Teil der Geschichte
+es Estarán en su armario. Algunos son de una parte posterior de la historia
+fr Elles seront dans sa garde-robe. Certaines viennent plus tard dans l'histoire
+id Semuanya akan ada di lemarinya. Sebagian dari bagian cerita yang lebih lanjut
+pt Elas ficam no guarda-roupa dela. Algumas são de uma parte posterior da história
+ru Они будут в её гардеробе. Некоторые относятся к более поздней части истории
+zh 它们会出现在她的衣柜里。有些属于后面的剧情
+
+= Needs level %s in the game
+ar يحتاج إلى المستوى %s في اللعبة
+de Braucht im Spiel Stufe %s
+es En el juego necesita nivel %s
+fr Demande le niveau %s dans le jeu
+id Di game butuh level %s
+pt No jogo precisa do nível %s
+ru В игре нужен уровень %s
+zh 游戏中需要等级 %s
+
+= %s outfits added
+ar أُضيف %s زيًّا
+de %s Outfits hinzugefügt
+es %s conjuntos añadidos
+fr %s tenues ajoutées
+id %s busana ditambahkan
+pt %s roupas adicionadas
+ru Добавлено нарядов: %s
+zh 已添加 %s 套服装
+
+= %s wears: %s
+ar %s ترتدي: %s
+de %s trägt: %s
+es %s lleva: %s
+fr %s porte : %s
+id %s memakai: %s
+pt %s veste: %s
+ru %s носит: %s
+zh %s 穿着：%s
+
+= If the game does not even start, set up the folders of games on the first screen first. Then this also works while the game is closed.
+ar إذا لم تبدأ اللعبة أصلًا، فقم أولًا بإعداد مجلدات الألعاب من الشاشة الأولى. عندها يعمل هذا أيضًا واللعبة مغلقة.
+de Wenn das Spiel gar nicht erst startet, richte zuerst auf der ersten Seite die Ordner der Spiele ein. Dann geht das auch bei geschlossenem Spiel.
+es Si el juego ni siquiera arranca, configura primero las carpetas de los juegos en la primera pantalla. Así esto funciona también con el juego cerrado.
+fr Si le jeu ne démarre même pas, configurez d'abord les dossiers des jeux sur le premier écran. Cela marche alors aussi quand le jeu est fermé.
+id Jika game bahkan tidak bisa dibuka, atur dulu folder game di layar pertama. Setelah itu ini juga bekerja saat game tertutup.
+pt Se o jogo nem iniciar, configure primeiro as pastas dos jogos na primeira tela. Assim isto também funciona com o jogo fechado.
+ru Если игра даже не запускается, сначала настройте папки игр на первом экране. Тогда это работает и при закрытой игре.
+zh 如果游戏根本无法启动，请先在首页设置游戏文件夹。之后即使游戏关闭也能使用此功能。

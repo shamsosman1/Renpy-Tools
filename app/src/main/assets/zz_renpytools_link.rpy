@@ -32,7 +32,7 @@ init 999 python in renpytools_link:
     import store
     from store import config, renpy
 
-    VERSION = 2
+    VERSION = 3
     APP = "content://io.github.shamsosman1.renpytools.link"
     PIPE = "\\\\.\\pipe\\renpytools"
 
@@ -56,6 +56,8 @@ init 999 python in renpytools_link:
         editors=(), mine=new(values=(), presets=()), dirty=False,
         # the editor made for this game, if there is one
         editor=None,
+        # the tools that work in any game (zz_renpytools_tools.rpy), and what the app says about itself
+        tools=None, about=new(),
     )
     LOCK = threading.Lock()
 
@@ -288,6 +290,8 @@ init 999 python in renpytools_link:
 
     def view_search():
         rows = many()
+        if not S["editor"] and not S["editors"]:
+            rows.append(row("This is the automatic basic editor", "Nobody has made a special editor with buttons for this game yet. You can ask for one in Renpy Tools, on this game's page.", kind="dim"))
         rows.append(row("Search", "A name such as money, or the number you see in the game", S["query"], entry=(("search",), S["query"], "text")))
         if S["found"]:
             rows.append(row("%d found" % (min(60, len(S["found"])) + S["more"]), "Too many? Change the value in the game, then search these for its new number.",
@@ -341,6 +345,8 @@ init 999 python in renpytools_link:
                 found.append(("i:%d:p" % n, "%s: presets" % editor["name"], lambda editor=editor: view_imported(editor, None)))
         found.append(("search", "Search", view_search))
         found.append(("mine", "My values", view_mine))
+        if S["tools"]:
+            found.append(("tools", "Tools", S["tools"]["view"]))
         return found
 
     # What buttons do --------------------------------------------------------------
@@ -425,7 +431,8 @@ init 999 python in renpytools_link:
         editor = S["editor"]
         if do:
             S["note"] = ""
-            action = editor["actions"][do[0][2:]] if do[0].startswith("e:") else ACTIONS[do[0]]
+            made = {"e:": editor, "t:": S["tools"]}.get(do[0][:2])
+            action = made["actions"][do[0][2:]] if made else ACTIONS[do[0]]
             try:
                 action(*do[1:])
             except Exception as e:
@@ -436,7 +443,9 @@ init 999 python in renpytools_link:
         found = tabs()
         if not running():
             idle = editor and editor.get("idle")
-            rows = idle and idle() or (row("Load a game first", "Start or load a game. The values appear here then.", kind="dim"),)
+            rows = one(idle and idle() or (row("Load a game first", "Start or load a game. The values appear here then.", kind="dim"),))
+            if S["tools"]:
+                rows += one(S["tools"]["view"]())
             return new(tabs=(), rows=rows, note=S["note"], undo=False, close=close)
         now = next((i for i in found if i[0] == S["tab"]), None)
         if now is None:
@@ -561,12 +570,17 @@ init 999 python in renpytools_link:
 
     # The main thread --------------------------------------------------------------
 
+    def about(what):
+        """What the app says about itself. A command of its own, because older
+        connectors do not know it."""
+        S["about"].update(what)
+
     def setup(editors, mine):
         """The app sends this each time the game starts."""
         S["editors"], S["mine"] = one(editors), new(values=one(mine.get("values", ())), presets=one(mine.get("presets", ())))
         return True
 
-    COMMANDS = new(panel=panel, closed=closed, setup=setup, copy_saves=copy_saves, put_saves=put_saves, clear_shared=clear_shared,
+    COMMANDS = new(panel=panel, closed=closed, setup=setup, about=about, copy_saves=copy_saves, put_saves=put_saves, clear_shared=clear_shared,
         file_list=file_list, file_read=file_read, file_write=file_write, file_time=file_time, file_move=file_move, file_delete=file_delete)
 
     def run(command):
@@ -624,11 +638,20 @@ init 999 python in renpytools_link:
             commands = S["commands"]
             S["commands"] = ()
         done = one(run(i) for i in commands)
-        editor = S["editor"]
+        editor, more = S["editor"], new()
+        if S["tools"]:
+            try:
+                S["tools"]["tick"]()
+                more = S["tools"]["report"]()
+            except (Exception,) as e:
+                if type(e).__module__.startswith("renpy"):
+                    raise  # how Ren'Py leaves a scene or loads a save
+                traceback.print_exc()
+                S["tools"] = None
         report = new(
             session=S["session"], connector=VERSION, running=running(), ticks=S["ticks"],
             renpy=".".join("%s" % i for i in renpy.version_tuple[:3]), game="%s" % config.version,
-            editor=editor and new(name=editor["name"], version=editor["version"]),
+            editor=editor and new(name=editor["name"], version=editor["version"]), **more
         )
         with LOCK:
             if S["dirty"]:

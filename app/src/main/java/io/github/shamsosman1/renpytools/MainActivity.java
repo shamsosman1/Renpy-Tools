@@ -18,11 +18,10 @@ import java.util.List;
 
 import rikka.shizuku.Shizuku;
 
-/** What still has to be set up, the games on this phone, and updates. */
+/** What still has to be set up, and the games on this phone. */
 public final class MainActivity extends Page {
 
     static final String INSTALL = "install";
-    private static Updates update;
 
     private final Shizuku.OnRequestPermissionResultListener answered = (code, result) -> handler.post(this::refresh);
     private final Shizuku.OnBinderReceivedListener started = () -> handler.post(this::refresh);
@@ -112,23 +111,9 @@ public final class MainActivity extends Page {
             })));
         }
 
-        card("Updates");
-        text("This is version " + BuildConfig.VERSION_NAME + ". Looking for updates asks GitHub, and sends nothing about you or your games.");
-        if (update != null) {
-            text("Version " + update.version + " is available.\n" + update.notes, Ui.TEXT);
-            button("Install version " + update.version, true, this::install);
-        }
-        button("Look for updates", false, () -> job("Looking for updates…", () -> {
-            String editors = Editors.refresh();
-            Updates found = Updates.look();
-            update = found;
-            String said = editors.isEmpty() ? "" : "New editors for: " + editors + ". Open the game's page to use them. ";
-            return said + (found == null ? "The app is up to date." : "There is a new version of the app.");
-        }));
-
-        card("Make your own tool");
-        text("The code of this app is free for everyone. The guide shows how to make an editor for your game, or an app of your own.");
-        button("Open the guide", false, () -> go(new Intent(Intent.ACTION_VIEW, Uri.parse(Web.GUIDE))));
+        card("Request a tool");
+        text("Is there something you would like this app to do for all games? Describe it, and it is sent to the app's page on GitHub.");
+        request("tool", null, "Request a tool", "What should the tool do?");
     }
 
     /** One step at a time, and nothing once all is done. */
@@ -203,7 +188,8 @@ public final class MainActivity extends Page {
         words.setOrientation(LinearLayout.VERTICAL);
         words.setPaddingRelative(Ui.dp(this, 14), 0, 0, 0);
         words.addView(Ui.bold(Ui.text(this, game.name, 18, Ui.TEXT)));
-        words.addView(Ui.text(this, !game.added() ? "Not added yet" : Editors.outdated(game) ? "Needs an update: tap here" : "Ready", 14,
+        words.addView(Ui.text(this, !game.added() ? "Not added yet" : Editors.outdated(game) ? "Needs an update: tap here"
+                : game.keptObject("editor").length() > 0 ? "Ready" : "Ready, with the basic editor", 14,
                 !game.added() ? Ui.DIM : Editors.outdated(game) ? Ui.WARN : Ui.LIGHT_GREEN));
         line.addView(words, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         if (game.added()) {
@@ -228,18 +214,5 @@ public final class MainActivity extends Page {
         Intent intent = page.getPackageManager().getLaunchIntentForPackage(game.id);
         if (intent == null) say(game.name + " is not installed any more.");
         else page.startActivity(intent);
-    }
-
-    private void install() {
-        if (!getPackageManager().canRequestPackageInstalls()) {
-            say("Allow Renpy Tools to install apps, go back, and tap Install again.");
-            go(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
-            return;
-        }
-        Updates found = update;
-        job("Downloading version " + found.version + "…", () -> {
-            found.install(this);
-            return "Downloaded. Android now asks whether to install it.";
-        });
     }
 }

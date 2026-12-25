@@ -8,17 +8,28 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.InputFilter;
+import android.text.InputType;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.LinearLayout.LayoutParams;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /** A screen of the app: a list of cards, and a line at the bottom that says what is going on. */
 abstract class Page extends Activity {
+
+    static final int DIALOG = android.R.style.Theme_DeviceDefault_Dialog_Alert;
+    /** Kept when sending fails, so that it does not have to be typed again. */
+    private static final Map<String, String> NOTES = new HashMap<>();
 
     interface Job {
         /** Returns what to tell the user, or null. */
@@ -203,14 +214,51 @@ abstract class Page extends Activity {
         if (shown != null) shown.showStatus();
     }
 
+    /** Something happened that no job was waiting for. */
+    static void tell(String line) {
+        say(line);
+        if (shown != null) shown.refresh();
+    }
+
     /** Comes back to this app after a job had to open a game. */
     void comeBack() {
         startActivity(new Intent(this, getClass()).putExtras(getIntent()).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
     void ask(String title, String message, String yes, Runnable action) {
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle(Lang.t(title)).setMessage(Lang.t(message))
+        new AlertDialog.Builder(this, DIALOG).setTitle(Lang.t(title)).setMessage(Lang.t(message))
                 .setPositiveButton(Lang.t(yes), (d, w) -> action.run()).setNegativeButton(Lang.t("Cancel"), null).show();
+    }
+
+    /** A button that asks for a text and sends it: see {@link Requests}. */
+    void request(String kind, Game game, String title, String hint) {
+        String key = kind + (game == null ? "" : game.id);
+        button(title, false, () -> {
+            EditText field = new EditText(this);
+            field.setText(NOTES.getOrDefault(key, ""));
+            field.setHint(Lang.t(hint));
+            field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+            field.setMinLines(3);
+            field.setMaxLines(8);
+            field.setGravity(Gravity.TOP | Gravity.START);
+            field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Requests.NOTES)});
+            FrameLayout around = new FrameLayout(this);
+            int gap = Ui.dp(this, 20);
+            around.setPadding(gap, 0, gap, 0);
+            around.addView(field);
+            new AlertDialog.Builder(this, DIALOG).setTitle(Lang.t(title))
+                    .setMessage(Lang.t(game == null ? "Your text is sent through ntfy.sh to this app's page on GitHub. Everyone can read it there, so write nothing personal."
+                            : "The name and version of the game and your notes are sent through ntfy.sh to this app's page on GitHub. Everyone can read them there, so write nothing personal."))
+                    .setView(around).setNegativeButton(Lang.t("Cancel"), null).setPositiveButton(Lang.t("Send"), (d, w) -> {
+                        String notes = field.getText().toString().trim();
+                        NOTES.put(key, notes);
+                        job("Sending…", () -> {
+                            Requests.send(kind, game, notes);
+                            NOTES.remove(key);
+                            return "Sent. It shows up on the app's page within a few hours.";
+                        });
+                    }).show();
+        });
     }
 
     void go(Intent intent) {

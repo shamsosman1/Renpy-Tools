@@ -12,8 +12,10 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /** An installed Ren'Py game, what the user keeps for it, and what its connector last said. Used from several threads. */
@@ -30,6 +32,7 @@ final class Game {
     private final JSONArray commands = new JSONArray();
     private final JSONObject results = new JSONObject();
     private JSONObject last = new JSONObject();
+    private final Set<String> pictures = new HashSet<>();
     private String session = "";
     private long seen;
     private long asked;
@@ -150,7 +153,14 @@ final class Game {
             session = report.getString("session");
             while (commands.length() > 0) commands.remove(0);
             commands.put(setup());
+            pictures.clear();
             App.log(name + " connected: Ren'Py " + report.optString("renpy") + ", game " + report.optString("game"));
+        }
+        JSONArray taken = report.optJSONArray("pictures");
+        for (int i = 0; taken != null && i < taken.length(); i++) {
+            String path = taken.getString(i);
+            // The game says it again until it hears that the app has the picture.
+            if (pictures.add(path)) App.WORK.execute(() -> Pictures.fetch(this, path));
         }
         if (report.has("mine")) {
             kept.put("mine", report.getJSONObject("mine"));

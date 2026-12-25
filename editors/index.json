@@ -18,10 +18,10 @@
       "pc": [
         "wts"
       ],
-      "version": 2,
+      "version": 3,
       "made_for": "1.50.0",
       "file": "witch-trainer-silver/zz_renpytools_editor.rpy",
-      "sha256": "34562338185b0685f68a2295ef14619f339e285439f356c5996f735c2f8cd071"
+      "sha256": "672711668ed1187d0c185941b62a5c8be52a64a1612d70817216c6c776400e80"
     },
     {
       "name": "The Headmaster",
@@ -44,6 +44,62 @@
       "made_for": "1.0",
       "file": "midnight-shifts/zz_renpytools_editor.rpy",
       "sha256": "4fc16ea45b6ac3809970b2e6f3609beedac92c2c24e2633d726e307a304256bb"
+    },
+    {
+      "name": "Harem Hotel",
+      "package": "pc.haremhotel",
+      "pc": [
+        "haremhotel"
+      ],
+      "version": 1,
+      "made_for": "0.19.1",
+      "file": "harem-hotel/zz_renpytools_editor.rpy",
+      "sha256": "bc2ced3940637584c76c40a16e68ffd2738bd703c85cddf1b0ab124d7de7808c"
+    },
+    {
+      "name": "Lust Hunter",
+      "package": "pc.lusthunter",
+      "pc": [
+        "lusthunter"
+      ],
+      "version": 1,
+      "made_for": "0.132.2",
+      "file": "lust-hunter/zz_renpytools_editor.rpy",
+      "sha256": "2e97c33cc9d02dbc5fbf4b1f4bd58937a7a438e0529cc9c6557b91e358e21f19"
+    },
+    {
+      "name": "NTR'd By Clumsiness",
+      "package": "pc.ntrdbyclumsiness",
+      "pc": [
+        "ntrdbyclumsiness"
+      ],
+      "version": 1,
+      "made_for": "1.0.0",
+      "file": "ntrd-by-clumsiness/zz_renpytools_editor.rpy",
+      "sha256": "69e02e4ee6744d2b750d51d84583151ff906e0967c64c35323d253d22624f225"
+    },
+    {
+      "name": "Indecent Wife Hana",
+      "package": "pc.iwh",
+      "pc": [
+        "iwh",
+        "indecentwifehana"
+      ],
+      "version": 1,
+      "made_for": "0.6.32",
+      "file": "indecent-wife-hana/zz_renpytools_editor.rpy",
+      "sha256": "b45e8f0dc40fbde70a91fcebfb317d3c7be8098c1fc6ef374fc34848af049a11"
+    },
+    {
+      "name": "ProjectERP",
+      "package": "pc.projecterp",
+      "pc": [
+        "projecterp"
+      ],
+      "version": 1,
+      "made_for": "0.21.0",
+      "file": "project-erp/zz_renpytools_editor.rpy",
+      "sha256": "284ef44461d024aa7cc15b74df325f4ebf898cdd718758c915ab2a990cbc86de"
     }
   ]
 }

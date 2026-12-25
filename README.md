@@ -2,19 +2,30 @@
 
 An app for Android and Windows that edits Ren'Py games while you play them. A green **EDIT** button floats over the game. Tap it to change money, stats, items and more. Changes work at once, without a restart.
 
-This is an early version. On Android it was tested on one phone (Samsung, Android 17) with four games. Pairing was tested on that phone, and on virtual phones with Android 12 and 17. On Windows it was tested on one computer (Windows 11) with four games, made with Ren'Py 7.4 to 8.5.
+This is an early version. On Android it was tested on one phone (Samsung, Android 17) with four games. Pairing was tested on that phone, and on virtual phones with Android 12 and 17. On Windows it was tested on one computer (Windows 11) with nine games, made with Ren'Py 7.4 to 8.6.
 
 ## What it does
 
 - **Finds your Ren'Py games** and adds a small connector file to the ones you choose. It can take that file out again.
-- **Works in games without an editor of their own.** Search for a name such as `money`, or for the number you see on the screen. Change it, lock it, undo it, or save it for next time.
-- **Special editors for four games:** Summertime Saga (21.0.0-wip.8648), Witch Trainer Silver (1.50.0), The Headmaster (0.17.3.7) and Midnight Shifts with Femboy (the Android demo and the PC version).
+- **Works in every game, with an automatic basic editor.** Search for a name such as `money`, or for the number you see on the screen. Change it, lock it, undo it, or save it for next time.
+- **Special editors for nine games:** Summertime Saga (21.0.0-wip.8648), Witch Trainer Silver (1.50.0), The Headmaster (0.17.3.7), Midnight Shifts with Femboy (the Android demo and the PC version), and for the PC versions of Harem Hotel (0.19.1), Lust Hunter (0.132.2), Indecent Wife Hana (0.6.32), NTR'd By Clumsiness (1.0.0) and ProjectERP (0.21.0, only the practice against the computer).
+- **Outfits without the stats:** in Witch Trainer Silver, Harem Hotel and Lust Hunter, change what a character wears. No level or value changes, so nothing else in the story unlocks.
+- **Tools for every game,** in the panel over the game:
+  - *Choices:* what each answer will change, before you choose it.
+  - *Scenes:* which ones you have not seen, what leads to them, and a way to watch one.
+  - *Gallery:* opens it.
+  - *Time machine:* saves by itself every few minutes, and goes back.
+  - *Reading:* bigger text, clearer fonts, a darker text box, faster skipping.
+  - *Speed:* for games that are slow or get warm.
+  - *Picture:* saves the scene without the text box.
+- **Moves saves between your phone and your PC** over your own Wi-Fi, encrypted, with a code that you type once.
+- **Turns mods on and off,** and shows which one was in the last error of a game.
 - **Backs up your saves** and brings them back, one at a time or all together.
 - **Presets:** set several values with one tap.
 - **Share editors** as small files, and add the ones others made.
 - **Voices** (you choose): reads the story aloud in any of your games, with a voice for each character. The speech is made by a computer, on your own phone or PC. There are 64 voices: women and men, younger and older adults. English only.
 - **Nine languages:** English, Arabic, Chinese, French, German, Indonesian, Portuguese, Russian and Spanish, for the app and the panel over the game. The app follows your phone or Windows, or choose one under Settings.
-- **Ask for an editor:** a game without one has a button for that on its page. The request appears in [this list](https://github.com/shamsosman1/Renpy-Tools/issues?q=label%3A%22editor+request%22).
+- **Ask for something:** a game without an editor has a button to request one, a game with an editor has a button to request a feature, and the first page has one to request a tool. The requests appear under [Issues](https://github.com/shamsosman1/Renpy-Tools/issues).
 
 ## Install on Android
 
@@ -34,9 +45,9 @@ You need Wi-Fi and the pairing only to add a game. After that the game can updat
 
 ## Install on Windows
 
-You need Windows 10 or 11, 64-bit. The app is one small file. There is nothing to install.
+You need Windows 10 or 11. The app is one small file. There is nothing to install.
 
-1. Download the newest `.exe` from [Releases](https://github.com/shamsosman1/Renpy-Tools/releases) and open it. Windows may say that it does not know the program, because it has no paid certificate. Then click **More info** and **Run anyway**.
+1. Download the newest `.exe` from [Releases](https://github.com/shamsosman1/Renpy-Tools/releases) and open it. The one with `32bit` in its name is only for a Windows with 32 bits. The normal one can also play the 32-bit version of a game. Windows may say that it does not know the program, because it has no paid certificate. Then click **More info** and **Run anyway**.
 2. Click **Choose a game** and pick the game's own `.exe`. Other Ren'Py games in the same place then show up by themselves.
 3. Click the game, then **Add**, then **Play**.
 4. Load a save and click the green button. If you do not see it, press **F** in the game to leave full screen.
@@ -46,10 +57,10 @@ To remove the app, first take it out of your games with the button on each game'
 ## Good to know
 
 - **Save your game before you change story values.** Money is harmless. Skipping story steps can leave a game stuck.
-- **Your saves and values never leave your phone or PC**, unless you share a file yourself. The app goes online only to look for updates on this page, to download the voices, and to send a request for an editor, each time when you tap a button for it.
-- **A request for an editor is public.** It holds the name and version of the game, your notes, and a code that is the same only for your device and this game, so that each device asks once. No name, no account and no save. It travels through [ntfy.sh](https://ntfy.sh), a free message service, and shows up under [Issues](https://github.com/shamsosman1/Renpy-Tools/issues) within a few hours.
+- **Your saves and values never leave your phone or PC**, unless you share a file yourself. The app goes online only to look for updates on this page, to download the voices, and to send a request, each time when you tap a button for it. Moving saves goes straight from one of your devices to the other.
+- **A request is public.** It holds the name and version of the game, your notes, and a code that is the same only for your device and this request, so that nobody can send the same one again and again. No name, no account and no save. It travels through [ntfy.sh](https://ntfy.sh), a free message service, and shows up under [Issues](https://github.com/shamsosman1/Renpy-Tools/issues) within a few hours.
 - **Editors that contain code** run inside the game and can damage saves. The app warns you before it adds one. Take them only from people you trust.
-- **The voices** need 137 MB to download and 400 MB of storage, once for all games. They stay on storage while they speak, so they take little memory. On Windows it is 153 MB to download and 200 MB of storage. The game shows **AUTO**, **VOICE** and **MORE** while someone talks. Android can cut off the app's contact with a game, for example after the phone restarts. The button then says "open Renpy Tools": do that once, and go back to the game.
+- **The voices** need 137 MB to download and 400 MB of storage, once for all games. They stay on storage while they speak, so they take little memory. On Windows it is 153 MB to download and 600 MB of storage. The game shows **AUTO**, **VOICE** and **MORE** while someone talks. Android can cut off the app's contact with a game, for example after the phone restarts. The button then says "open Renpy Tools": do that once, and go back to the game.
 - **What the pairing allows:** it uses Android's own Wireless debugging, which can do much more than open folders. Renpy Tools uses it only for the folders of your games. It switches Wireless debugging on when it needs it, and off again right after. The key stays locked in your phone. To take the access back, open Developer options, Wireless debugging, tap RenpyTools and then Forget.
 - **Uninstalling a game** can delete its saves. Removing Renpy Tools does not.
 - This project has no connection with the makers of Ren'Py, Shizuku or any game. It contains no game files, art or scripts.
@@ -65,14 +76,16 @@ To remove the app, first take it out of your games with the button on each game'
 | `app/` | The Android app, in plain Java. `sh build.sh` builds it on Windows with Git Bash. It needs the voice engine in `app/libs/`: see `build.gradle`. |
 | `pc/` | The Windows app, in plain C#. `build.cmd` builds it with the compiler that is part of Windows, so there is nothing to install. |
 | `app/src/main/assets/zz_renpytools_link.rpy` | The connector that goes into a game. It holds the automatic editor. |
+| `app/src/main/assets/zz_renpytools_tools.rpy` | The tools for every game. |
 | `app/src/main/assets/zz_voices.rpy` | The voices. On a phone the app makes the speech. On a PC this file does it alone, with the engine and voices that the app downloads. |
 | `app/src/main/assets/languages.txt` | The app's texts in all languages. Corrections are welcome: change a line and send it. |
 | `tools/` | Makes the list of official editors and the download with the voices, checks the translations, and turns requests for editors into issues. |
 | `editors/` | The official editors, and [how to make your own](editors/README.md). |
 | `standalone/` | Older editors for two games as single files that work without the app. Copy one into the `game` folder. |
 | `test-app/` | The small app this began with: a good example to start from. |
-| `tests/connector/` | Runs the connector in the engine of any Ren'Py game on a PC. |
+| `tests/connector/` | Runs the connector and the tools in the engine of any Ren'Py game on a PC. |
 | `tests/pc/` | Checks the Windows app without its windows. |
+| `tests/share/` | Moves files between the phone's code and the Windows app's code. |
 
 The connector asks the app for work: on Android through a content provider, on Windows through a named pipe that only your own programs can open. So nothing goes over the network, and a game needs no internet permission for it. It works with Ren'Py 7 and 8. It adds nothing to your saves, so they still open after you remove it.
 

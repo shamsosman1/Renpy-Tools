@@ -399,21 +399,73 @@ init 999 python in live_voices:
             safely(os.rename, path + ".part", path)  # another game may have been quicker
         return path
 
+    def new_engine(threads, models, settings=""):
+        """Loads the model. Returns None if that did not work."""
+        setup = S.Setup()
+        setup.model.num_threads = threads
+        setup.model.provider = b"cpu"
+        if settings:
+            path = os.path.join(S.folder, "engine-%d.txt" % (zlib.crc32(settings.encode("utf-8")) & 0xffffffff))
+            with open(path, "wb") as f:
+                f.write(settings.encode("utf-8"))
+            setup.model.provider = b"cpu:" + path.encode("utf-8")
+        setup.max_num_sentences = 1
+        setup.silence_scale = 1.0
+        for n, name in enumerate(builtins.list(models) + builtins.list(MODEL_FILES[4:])):
+            path = all_voices() if name == "voices.bin" else os.path.join(S.folder, name)
+            setattr(setup.model.supertonic, "f%d" % n, path.encode("utf-8"))
+        return S.create(ctypes.byref(setup))
+
+    # Without this, the engine keeps memory that it no longer needs.
+    LEAN = "EnableCpuMemArena=0\n"
+
+    def prepare():
+        """Windows only, and once. The engine rearranges the model for the
+        processor when it loads it, which takes 300 MB of the game's memory. Here
+        it writes the result to storage instead. From there, Windows reads the
+        parts it needs, and can forget them again when the memory is needed."""
+        mark = os.path.join(S.folder, "prepared-1")
+        # A 32-bit game has too few addresses to see that much storage at once.
+        if S.device != "windows-x64" or os.path.exists(mark):
+            return
+        system, free, part = ctypes.windll.kernel32, ctypes.c_ulonglong(), os.path.join(S.folder, "part")
+        system.GetDiskFreeSpaceExW(u"%s" % S.folder, ctypes.byref(free), None, None)
+        if free.value < 700 << 20:
+            return note("not enough free storage to prepare the voices")
+        if not os.path.isdir(part):
+            os.makedirs(part)
+        elif time.time() - os.path.getmtime(part) < 120:
+            return  # another game is doing it
+        session, small, names = "SessionConfig.session.", MODEL_FILES[0], MODEL_FILES[:4]
+        for n, name in enumerate(names):
+            S.status = "Preparing %d/4" % (n + 1)
+            # The engine only loads four models at a time, and each writes over
+            # the one before. So the one to prepare goes last.
+            engine = new_engine(2, (small, small, small, name), LEAN
+                + session + "optimized_model_filepath=" + os.path.join(part, name) + "\n"
+                + session + "optimized_model_external_initializers_file_name=" + name + ".data\n"
+                + session + "optimized_model_external_initializers_min_size_in_bytes=1024\n"
+                + session + "save_external_prepacked_constant_initializers=1\n")
+            if not engine:
+                return note("the voices could not be prepared")
+            S.destroy(engine)
+        for name in names:
+            for i in (name + ".data", name):
+                # Replaces the plain model. Games with an older version of this file can use both.
+                if not system.MoveFileExW(u"%s" % os.path.join(part, i), u"%s" % os.path.join(S.folder, i), 1):
+                    return note("the prepared voices could not be put in place")
+        os.rmdir(part)
+        with open(mark, "w") as f:
+            f.write(native("1"))
+
     def load_model(threads, cores):
         if S.engine:
             S.destroy(S.engine)
             S.engine = None
         if renpy.android:
             safely(stay_on, cores)
-        setup = S.Setup()
-        setup.model.num_threads = threads
-        setup.model.provider = b"cpu"
-        setup.max_num_sentences = 1
-        setup.silence_scale = 1.0
-        for n, name in enumerate(MODEL_FILES):
-            path = all_voices() if name == "voices.bin" else os.path.join(S.folder, name)
-            setattr(setup.model.supertonic, "f%d" % n, path.encode("utf-8"))
-        engine = S.create(ctypes.byref(setup))
+        # Without "spinning", a thread that waits leaves its core to the game.
+        engine = new_engine(threads, MODEL_FILES[:4], LEAN + "SessionConfig.session.intra_op.allow_spinning=0\n" if S.device == "windows-x64" else "")
         if not engine:
             raise Exception("The voice engine did not start.")
         S.engine = engine
@@ -552,6 +604,8 @@ init 999 python in live_voices:
         if renpy.android:
             way = tune()
         else:
+            safely(prepare)
+            S.status = "Loading"
             way = dict(threads=max(1, min(4, processors() // 2)), cores=[])
             load_model(way["threads"], [])
         os.remove(trap)

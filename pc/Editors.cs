@@ -11,6 +11,7 @@ namespace RenpyTools
     {
         public const string Folder = @"renpytools\";
         public const string Link = "zz_renpytools_link.rpy";
+        const string Tools = "zz_renpytools_tools.rpy";
         const string Editor = "zz_renpytools_editor.rpy";
         /// <summary>The highest version of the file format that this app understands.</summary>
         const int Format = 1;
@@ -21,6 +22,7 @@ namespace RenpyTools
         public static void AddTo(Game game)
         {
             Put(game, Link, App.Asset(Link));
+            Put(game, Tools, App.Asset(Tools));
             Dictionary<string, object> official = Official(game), now = Now(game);
             if (official != null && (now.Count == 0 || now.Yes("official"))) UseOfficial(game, official);
             if (Voices.On(game)) Voices.TurnOn(game);
@@ -30,14 +32,14 @@ namespace RenpyTools
         /// <summary>True when this app brings a newer connector or official editor than the game has.</summary>
         public static bool Outdated(Game game)
         {
-            if (!Same(game, Link) || Voices.Outdated(game)) return true;
+            if (!Same(game, Link) || !Same(game, Tools) || Voices.Outdated(game)) return true;
             Dictionary<string, object> official = Official(game), now = Now(game);
             return official != null && now.Yes("official") && now.Number("version") < official.Number("version");
         }
 
         public static void RemoveFrom(Game game)
         {
-            foreach (string name in new[] { Link, Editor }) Remove(game, name);
+            foreach (string name in new[] { Link, Tools, Editor }) Remove(game, name);
             Voices.TurnOff(game);
             string folder = game.InGame(Folder);
             if (Directory.Exists(folder) && !Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);

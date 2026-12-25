@@ -22,7 +22,7 @@ namespace RenpyTools
         public static MainWindow Shown;
 
         readonly StackPanel list = new StackPanel { Margin = new Thickness(18), MaxWidth = 640 };
-        readonly ScrollViewer scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        readonly ScrollViewer scroll;
         readonly Border line = Ui.Box(null, Ui.Card, 0, new Thickness(18, 10, 18, 10));
         readonly object jobs = new object();
         StackPanel card;
@@ -31,7 +31,7 @@ namespace RenpyTools
         bool working, failed;
         Dictionary<string, object> update;
         /// <summary>Kept when sending fails, so that it does not have to be typed again.</summary>
-        string notes = "";
+        readonly Dictionary<string, string> notes = new Dictionary<string, string>();
 
         /// <summary>For a dark title bar. Older versions of Windows 10 just say no.</summary>
         [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr window, int what, ref int value, int size);
@@ -49,7 +49,7 @@ namespace RenpyTools
             var all = new DockPanel();
             DockPanel.SetDock(line, Dock.Bottom);
             all.Children.Add(line);
-            scroll.Content = list;
+            scroll = Ui.Scroll(list);
             all.Children.Add(scroll);
             Content = all;
             AutomationProperties.SetLiveSetting(line, AutomationLiveSetting.Polite);
@@ -60,7 +60,11 @@ namespace RenpyTools
                 DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 20, ref dark, 4);
             };
             // What a game says about itself, such as its name.
-            Game.Changed = () => Later(() => { if (!working) Refresh(); });
+            Game.Changed = () => Later(() =>
+            {
+                if (said == Game.Starting) said = "";
+                if (!working) Refresh();
+            });
         }
 
         public void ToFront()
@@ -236,7 +240,7 @@ namespace RenpyTools
             if (Voices.Any)
             {
                 Card("Voices");
-                Text("The voices take 200 MB of storage. You can delete them and download them again later.");
+                Text("The voices take 600 MB of storage, so that they need less memory. You can delete them and download them again later.");
                 Button("Delete the voices", false, () =>
                 {
                     if (Ui.Sure(this, "Delete the voices?", "Games then play without voices.", "Delete")) Job("Deleting…", () =>
@@ -247,24 +251,9 @@ namespace RenpyTools
                 });
             }
 
-            Card("Updates");
-            Text("This is version " + App.Version + ". Looking for updates asks GitHub, and sends nothing about you or your games.");
-            if (update != null)
-            {
-                Text("Version " + update.Text("version") + " is available.\n" + update.Text("body"), Ui.Text);
-                Button("Open the download page", true, () => Open(Web.Releases + "latest"));
-            }
-            Button("Look for updates", false, () => Job("Looking for updates…", () =>
-            {
-                string editors = Editors.Refresh();
-                update = Web.Update();
-                return (editors == "" ? "" : "New editors for: " + editors + ". Open the game's page to use them. ")
-                    + (update == null ? "The app is up to date." : "There is a new version of the app.");
-            }));
-
-            Card("Make your own tool");
-            Text("The code of this app is free for everyone. The guide shows how to make an editor for your game, or an app of your own.");
-            Button("Open the guide", false, () => Open(Web.Guide));
+            Card("Request a tool");
+            Text("Is there something you would like this app to do for all games? Describe it, and it is sent to the app's page on GitHub.");
+            Ask("tool", null, "Request a tool", "What should the tool do?");
         }
 
         void Row(Game game)
@@ -275,13 +264,13 @@ namespace RenpyTools
             row.Children.Add(icon);
             if (added)
             {
-                Button play = Ui.Button("Play", Ui.Green, () => Try(game.Play), game.Name + ": Play");
+                Button play = Ui.Button("Play", Ui.Green, () => Play(game), game.Name + ": Play");
                 DockPanel.SetDock(play, Dock.Right);
                 row.Children.Add(play);
             }
             var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             words.Children.Add(Ui.Words(game.Name, 16, Ui.Text, true));
-            words.Children.Add(Ui.Words(!added ? "Not added yet" : old ? "Needs an update: tap here" : "Ready", 13, !added ? Ui.Dim : old ? Ui.Warn : Ui.LightGreen));
+            words.Children.Add(Ui.Words(!added ? "Not added yet" : old ? "Needs an update: tap here" : Editors.Now(game).Count > 0 ? "Ready" : "Ready, with the basic editor", 13, !added ? Ui.Dim : old ? Ui.Warn : Ui.LightGreen));
             row.Children.Add(words);
             Button all = Ui.Button("", Ui.Card, () => Go(() => One(game)), game.Name);
             all.Content = row;
@@ -289,6 +278,11 @@ namespace RenpyTools
             all.Padding = new Thickness(12);
             all.Margin = new Thickness(0, 0, 0, 10);
             list.Children.Add(all);
+        }
+
+        void Play(Game game, bool narrow = false)
+        {
+            Try(() => Say(game.Play(narrow)));
         }
 
         static readonly Dictionary<string, ImageSource> icons = new Dictionary<string, ImageSource>();
@@ -318,6 +312,25 @@ namespace RenpyTools
             Text("The app and the panel over the game use this language. Names that come from a game stay as they are, and the voices speak English.");
             Choice("", "Same as Windows");
             for (int i = 0; i < Lang.Codes.Length; i++) Choice(Lang.Codes[i], Lang.Names[i]);
+
+            Card("Updates");
+            Text("This is version " + App.Version + ". Looking for updates asks GitHub, and sends nothing about you or your games.");
+            if (update != null)
+            {
+                Text("Version " + update.Text("version") + " is available.\n" + update.Text("body"), Ui.Text);
+                Button("Open the download page", true, () => Open(Web.Releases + "latest"));
+            }
+            Button("Look for updates", false, () => Job("Looking for updates…", () =>
+            {
+                string editors = Editors.Refresh();
+                update = Web.Update();
+                return (editors == "" ? "" : "New editors for: " + editors + ". Open the game's page to use them. ")
+                    + (update == null ? "The app is up to date." : "There is a new version of the app.");
+            }));
+
+            Card("Make your own tool");
+            Text("The code of this app is free for everyone. The guide shows how to make an editor for your game, or an app of your own.");
+            Button("Open the guide", false, () => Open(Web.Guide));
         }
 
         void Choice(string code, string name)
@@ -361,7 +374,8 @@ namespace RenpyTools
             }
 
             Card(null);
-            Button("Play", true, () => Try(game.Play));
+            Button("Play", true, () => Play(game));
+            if (game.Exe32 != null) Button("Play the 32-bit version", false, () => Play(game, true));
             Text("Load a save, then tap the green EDIT button that floats over the game.");
             Text("If you do not see the button, press F in the game to leave full screen.");
             if (Editors.Outdated(game))
@@ -377,6 +391,7 @@ namespace RenpyTools
             Request(game);
             VoicesOf(game);
             SavesOf(game);
+            ModsOf(game);
 
             Card("Remove");
             Text("Takes our files out of the game. Backups of your saves stay in this app.");
@@ -423,7 +438,7 @@ namespace RenpyTools
                     return "Added. It starts the next time you open the game.";
                 }));
             }
-            if (official == null && now.Count == 0) Text("There is no editor made for this game yet. You can still search for any value, change it, lock it and undo it.");
+            if (official == null && now.Count == 0) Text("This game uses the automatic basic editor. Nobody has made a special editor with buttons for it yet. You can still search for any value, change it, lock it and undo it, and use the tools.", Ui.Text);
             foreach (string name in game.KeptList("editors").Select(i => (i as Dictionary<string, object>).Text("name")))
             {
                 string one = name;
@@ -466,32 +481,46 @@ namespace RenpyTools
             });
         }
 
-        /// <summary>For a game without an official editor: asks for one, once per computer and game.</summary>
+        /// <summary>Asks for an editor for a game that has none, once, or for something new in the editor it has.</summary>
         void Request(Game game)
         {
-            if (Editors.Official(game) != null) return;
+            if (Editors.Official(game) != null)
+            {
+                Card("Request a feature");
+                Text("Is something missing in the editor of this game? Describe it, and it is sent to the app's page on GitHub.");
+                Ask("feature", game, "Request a feature", "What should the editor be able to do?");
+                return;
+            }
             Card("Request an editor");
-            string day = Requests.Sent(game);
+            string day = Requests.Sent("editor", game);
             if (day != null)
             {
-                Text("You asked for an editor for this game on " + day + ". When there is one, \"Look for updates\" on the first screen finds it.", Ui.LightGreen);
+                Text("You asked for an editor for this game on " + day + ". When there is one, \"Look for updates\" in the settings finds it.", Ui.LightGreen);
                 return;
             }
             Text("Would you like an editor with buttons made for this game? You can ask for one, once for each game.");
-            Button("Request an editor", false, () =>
+            Ask("editor", game, "Request an editor", "Your notes, if you like. For example: more money, skip a day, open all places");
+        }
+
+        void Ask(string kind, Game game, string title, string hint)
+        {
+            string key = kind + (game == null ? "" : game.Id), before;
+            Button(title, false, () =>
             {
-                TextBox field = Ui.Field(notes, Requests.Notes);
+                TextBox field = Ui.Field(notes.TryGetValue(key, out before) ? before : "", Requests.Notes);
                 field.AcceptsReturn = true;
                 field.TextWrapping = TextWrapping.Wrap;
                 field.MinLines = 3;
                 field.MaxLines = 8;
-                AutomationProperties.SetName(field, Lang.T("Your notes, if you like. For example: more money, skip a day, open all places"));
-                bool send = Ui.Ask(this, "Request an editor", Lang.T("The name and version of the game and your notes are sent through ntfy.sh to this app's page on GitHub. Everyone can read them there, so write nothing personal.")
-                    + "\n\n" + Lang.T("Your notes, if you like. For example: more money, skip a day, open all places"), new[] { "Send" }, false, field) == 0;
-                notes = field.Text.Trim();
+                AutomationProperties.SetName(field, Lang.T(hint));
+                bool send = Ui.Ask(this, title, Lang.T(game == null ? "Your text is sent through ntfy.sh to this app's page on GitHub. Everyone can read it there, so write nothing personal."
+                    : "The name and version of the game and your notes are sent through ntfy.sh to this app's page on GitHub. Everyone can read them there, so write nothing personal.")
+                    + "\n\n" + Lang.T(hint), new[] { "Send" }, false, field) == 0;
+                string text = notes[key] = field.Text.Trim();
                 if (send) Job("Sending…", () =>
                 {
-                    Requests.Send(game, notes);
+                    Requests.Send(kind, game, text);
+                    notes.Remove(key);
                     return "Sent. It shows up on the app's page within a few hours.";
                 });
             });
@@ -533,6 +562,31 @@ namespace RenpyTools
             }
         }
 
+        void ModsOf(Game game)
+        {
+            Card("Mods");
+            Text("What was added to the game's folder later. If a game stops working, turn mods off one by one until it works again. Nothing is deleted.");
+            foreach (Mods.Mod one in Mods.All(game))
+            {
+                Mods.Mod mod = one;
+                if (mod.Blamed) Text("The last error of this game was in " + mod.Name + ".", Ui.Warn);
+                Button((mod.On ? "Turn off " : "Turn on ") + mod.Name, false, () => Job(mod.On ? "Turning off…" : "Turning on…", () =>
+                {
+                    Mods.Turn(game, mod);
+                    return (mod.On ? "Turned off." : "Turned on.") + " The game notices the next time it starts.";
+                }));
+            }
+            Button("Choose a mod that is not listed", false, () =>
+            {
+                string file = Pick("Choose a mod that is not listed", "Ren'Py|*.rpy;*.rpyc;*.rpa");
+                if (file != null) Try(() =>
+                {
+                    Mods.Choose(game, file);
+                    Refresh();
+                });
+            });
+        }
+
         // Saves -----------------------------------------------------------------------------------
 
         void SavesOf(Game game)
@@ -551,6 +605,7 @@ namespace RenpyTools
                 int n = Ui.Ask(this, "Older backups", "", backups.Skip(10).Select(NameOf), true);
                 if (n >= 0) Choose(game, backups[10 + n]);
             });
+            Button("Move saves to or from the phone", false, () => Phone(game));
             Button("Add a backup from a file", false, () =>
             {
                 string file = Pick("Add a backup from a file", "Zip|*.zip");
@@ -560,6 +615,42 @@ namespace RenpyTools
                     return "The backup is in the list now.";
                 });
             });
+        }
+
+        void Phone(Game game)
+        {
+            TextBox field = Ui.Field("", 30);
+            if (Ui.Ask(this, "Move saves to or from the phone", "On your phone, open the page of this game in Renpy Tools and tap \"Move saves to or from the PC\". Then type the code from there. Both have to use the same Wi-Fi.", new[] { "Next" }, false, field) != 0) return;
+            string code = field.Text;
+            Job("Looking for the phone…", () =>
+            {
+                Tuple<string, long> there = Share.Look(code);
+                Later(() => Move(game, code, there));
+                return "";
+            });
+        }
+
+        void Move(Game game, string code, Tuple<string, long> there)
+        {
+            var ways = new List<string> { "Send the saves of this PC to the phone" };
+            if (there.Item2 > 0) ways.Insert(0, "Get the saves of the phone");
+            int n = Ui.Ask(this, "The phone answers", Lang.T("On the phone, the page of this game is open: " + there.Item1) + "\n\n" + Lang.T("What arrives is only added to the list of backups. Nothing is replaced until you restore it."), ways, true);
+            if (n < 0) return;
+            if (n == 0 && ways.Count == 2) Job("Getting the saves…", () =>
+            {
+                string part = Path.Combine(App.Home, "from-the-phone.part");
+                try
+                {
+                    Share.Get(code, part);
+                    Saves.Add(game, part, " (from the phone)");
+                }
+                finally
+                {
+                    File.Delete(part);
+                }
+                return "The saves from the phone are in the list now. Tap them to restore them.";
+            });
+            else Job("Sending the saves…", () => Share.Put(code, Saves.BackUp(game, " (for the phone)")) + " saves are on the phone now. Restore them there.");
         }
 
         static string NameOf(string backup)
