@@ -15,26 +15,30 @@ An AI coding assistant can do much of parts 2 to 4. Give it this page and the wh
 
 ## 1. A list of values for a game
 
-You do all of this on the phone.
+You do all of this in the app, on a phone or on a PC.
 
 1. Open the game with Renpy Tools, load a save, and tap **EDIT**.
 2. Search for a value: its name, such as `money`, or the number you see in the game.
 3. Tap **Save** on the values you want to keep.
 4. Open the game's page in Renpy Tools and tap **Share my values and presets**.
 
-The file you get is your editor. Others open it with Renpy Tools. To give it pages, names and limits, open it in a text editor: [the format is explained here](editors/README.md#1-a-list-of-values).
+The file you get is your editor. Others open it with Renpy Tools on their phone, or add it on the game's page with **Import an editor from a file**. To give it pages, names and limits, open it in a text editor: [the format is explained here](editors/README.md#1-a-list-of-values).
 
 ## 2. An editor with its own buttons
 
 This is a Ren'Py file that runs inside the game. [The guide for editors](editors/README.md#2-an-editor-with-code) shows a small one that works. Those in [`editors/`](editors) are full examples.
 
+Every game already has the page **Tools**, with choices, scenes, the gallery, a time machine, easier reading, speed and pictures. So your editor only needs what is special in its game.
+
 To try it out:
 
-1. Put the text of your `.rpy` file in the `code` field of an editor file, and open that file with Renpy Tools on the phone. The app warns you and backs up the saves first.
+1. Put the text of your `.rpy` file in the `code` field of an editor file. Open that file with Renpy Tools on the phone, or add it on the game's page with **Import an editor from a file**. The app warns you and backs up the saves first.
 2. Start the game, load a save, and tap **EDIT**.
 3. If a page does not work, it says so in the panel. Longer messages are in `log.txt` and `traceback.txt` in the game's folder.
 
-To offer it to everyone here, open a pull request that adds a folder to `editors/` and a line to `editors/index.json`.
+An editor made on a PC also works on a phone, and the other way round. But the phone version of a game can be shorter. Before you offer a scene, ask `renpy.has_label("its_name")`.
+
+To offer it to everyone here, open a pull request that adds a folder to `editors/` and an entry to `editors/index.json`. Once it is in, the apps find it by themselves.
 
 ## 3. Your own version of the app
 
@@ -47,12 +51,24 @@ You need a computer with [Android Studio](https://developer.android.com/studio),
    - `applicationId` in `app/build.gradle`
    - `APP` in `app/src/main/assets/zz_renpytools_link.rpy`, with `.link` behind it
    - `find_app()` in `app/src/main/assets/zz_voices.rpy`, with `.voices/say` behind it
-5. Change the name people see: `android:label` in `app/src/main/AndroidManifest.xml`. For updates from your own page, change `REPO` in `Web.java`.
-6. Connect the phone and press **Run**.
+5. Change the name people see: `android:label` in `app/src/main/AndroidManifest.xml`.
+6. Send your users to your own page: change `REPO` in `Web.java`, and `TOPIC` in `Requests.java` and `tools/requests.py`. Otherwise your app offers the updates of this one, and the requests of your users arrive here. The voices come from that page too, so copy the files of the release [`voices-1`](https://github.com/shamsosman1/Renpy-Tools/releases/tag/voices-1) into a release of yours with the same name.
+7. Connect the phone and press **Run**.
 
 Before you share your app, make a signing key: **Build > Generate Signed App Bundle or APK**. Keep that file and its password safe. Without them, you can never update the app on anyone's phone. Never put them in a public repository.
 
-**For Windows** it is quicker: change what you like in the `pc` folder and double-click `build.cmd`. It uses the compiler that is part of Windows. Give your app its own name for the pipe, in `Link` in `pc/Game.cs` and in `PIPE` in the connector, and its own folder, in `Home` in `pc/App.cs`.
+**For Windows** it is quicker: change what you like in the `pc` folder and double-click `build.cmd`. It uses the compiler that is part of Windows. `build.cmd 32 FILE` makes the 32-bit version. Give your app its own names here too:
+
+- the pipe, in `Link` in `pc/Game.cs` and in `PIPE` in the connector
+- the folder, in `Home` in `pc/App.cs`
+- the two names that begin with `RenpyTools.` in `Main` in `pc/App.cs`, or only one of the two apps can be open
+- `Repo` and `Topic` in `pc/Web.cs`
+
+**Updates:** both apps look for the newest release on your page when they open. To publish one:
+
+1. Raise `versionCode` and `versionName` in `app/build.gradle`, and `Version` in `pc/App.cs`. Use the same number for both, with two or three parts, such as `1.1` or `1.1.2`.
+2. Make a release on GitHub with that number as its tag, such as `v1.1`.
+3. Add one `.apk` and one `.exe` to it. The 32-bit version needs `32bit` in its file name. An app that does not find its kind of file in the newest release shows no update.
 
 Where things are:
 
@@ -65,8 +81,13 @@ Where things are:
 | `Saves.java` | Backups |
 | `Editors.java` | Official and imported editors |
 | `Voices.java`, `VoiceProvider.java` | The download and the speech |
-| `pc/Overlay.cs`, `pc/Game.cs` | The same for Windows: the button and the panel, and the pipe to the game |
+| `Updates.java` | Finds and installs a newer version |
+| `Share.java`, `Mods.java`, `Pictures.java` | Move saves to a PC, turn mods off, and keep pictures |
+| `Requests.java`, `tools/requests.py` | Send a request, and turn it into an issue on GitHub |
+| `pc/` | The same for Windows. `Overlay.cs` has the button and the panel, `Game.cs` the pipe to the game, and `Web.cs` the updates, requests and voices |
 | `zz_renpytools_link.rpy` | The part inside the game. It finds, changes and locks values |
+| `zz_renpytools_tools.rpy` | The page **Tools**, for every game |
+| `languages.txt` | All texts in nine languages. `python tools/languages.py` finds mistakes |
 
 ## 4. A new tool from nothing
 
@@ -79,6 +100,8 @@ Where things are:
 3. The code in the game asks the app a few times a second: "Is there work for me?" It does that by calling a `ContentProvider` in the app through `jnius`, which comes with Ren'Py. The game needs no internet permission for that.
 4. The app gives only the games you chose access, with `grantUriPermission`. That also lets the game see the app at all.
 5. The game does the work on its main thread and sends the answer along with its next question.
+
+**On Windows** it is simpler. The game's folder is open, so the file goes straight into `game/`. The game asks its questions through a named pipe, which only programs of the same user can open.
 
 **What cost us crashes and lost values**
 
@@ -93,6 +116,8 @@ Where things are:
 - Android's window with the pairing code closes when the user leaves the settings, but not when they pull down the notifications. So let them type the code into a notification.
 - Android forgets a pairing after 7 days, even when it is used. Let games that have your code do their own file work.
 - Only from Android 12 may Wireless debugging open `Android/data` on every phone. Android 12 also stops telling its port some seconds after pairing, so connect at once.
+- People open a game twice, by mistake or not. Give each one its own connection, so that closing one does not take the button away from the other.
+- Windows does not let a running program be overwritten, but it can be renamed. That is how the app updates itself: see `Updates` in `pc/Web.cs`.
 - Speech engines need a lot of memory. `VoiceProvider.java` shows how to leave the model on storage and still be as fast.
 - Test like this: change a value, walk to another room, save, load, then take your tool out and load again.
 

@@ -36,11 +36,11 @@ The file is plain JSON, so you can also write it yourself:
 }
 ```
 
-- `package` is the Android name of the game. The app refuses the file for any other game.
+- `package` is the Android name of the game, or what the app wrote there when you shared from a PC. The app refuses the file for any other game.
 - `path` leads to the value: first the store, then names, or numbers for places in a list. The easiest way to get one is to save the value in the app and share it. Names that start with two underscores are refused.
 - `low`, `high`, `add`, `about`, `author`, `made_for` and `presets` can be left out.
 
-To add a file, open it on the phone with Renpy Tools, or tap **Import an editor from a file** on the game's page.
+To add a file, tap **Import an editor from a file** on the game's page. On a phone you can also open the file with Renpy Tools.
 
 ## 2. An editor with code
 
@@ -72,12 +72,13 @@ init 1000 python in renpytools_editor:
 - Call `link.keep()` after you change something in the game, or the change is lost when the player rolls back or loads.
 - Use `link.remember(back, note)` to make a change undoable.
 - Use `link.later(action)` for anything that leaves the screen, such as a jump.
+- For a rule such as "money never runs out", add `hold=check` to `link.register`. `check()` then runs a few times a second in a loaded game, and returns `True` when it changed something. `forget=clear` runs when another save is loaded.
 - It has to run in Python 2.7 as well if the game uses Ren'Py 7.
 
 The connector, `app/src/main/assets/zz_renpytools_link.rpy`, explains each of these where it is defined.
 
 ## Official editors
 
-`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. After a change, raise `version` in it and run `python tools/update-index.py`.
+`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. After a change, raise `version` in it and in the file, and run `python tools/update-index.py`. The apps look for new versions by themselves when they open.
 
 Not accepted here: game files, art or scripts, and anything that makes characters minors or relatives in sexual content.
