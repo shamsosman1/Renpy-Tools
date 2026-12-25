@@ -11,7 +11,7 @@ Pick what you want to make:
 | Your own version of this app | Some Java, or an AI assistant | [Part 3](#3-your-own-version-of-the-app) |
 | A new tool that talks to Ren'Py games | Yes, or an AI assistant | [Part 4](#4-a-new-tool-from-nothing) |
 
-An AI coding assistant can do much of parts 2 to 4. Give it this page and the whole repository. Always test with a copy of your saves.
+An AI coding assistant can do much of parts 2 to 4. Give it [the guide for AI assistants](AI-GUIDE.md), which holds everything it needs to know, and say what you want. Always test with a copy of your saves.
 
 ## 1. A list of values for a game
 

@@ -69,6 +69,8 @@ To remove the app, first take it out of your games with the button on each game'
 
 [Make your own tool](MAKE-YOUR-OWN-TOOL.md) explains it step by step, from a list of values that needs no programming to an app of your own.
 
+Do you use an AI assistant? Give it [the Ren'Py guide for AI assistants](AI-GUIDE.md). It holds all we learned about Ren'Py, with examples that were run in Ren'Py 7.4 to 8.6.
+
 ## For developers
 
 | Folder | What is in it |
