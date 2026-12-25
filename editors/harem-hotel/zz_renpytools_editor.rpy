@@ -1,7 +1,6 @@
 # Editor for Harem Hotel, for the Renpy Tools app (made for 0.19.1).
 # Changes money, time, the girls' values, outfits, the bar and the garden while the game runs.
-# The game says that every character is 18 or older. The android is left out,
-# because the story also calls her a child.
+# The game says that every character is 18 or older. Ally (A11-Y), the android's child, stays out.
 
 init 1000 python in renpytools_editor:
 
@@ -15,6 +14,7 @@ init 1000 python in renpytools_editor:
     GIRLS = (
         ("Lin", "lin", "lin", "lin"), ("Kali", "kali", "kali", "kali"), ("Ashley", "ash", "ashley", "ash"), ("Maria", "mar", "maria", "mar"),
         ("Felicity", "fel", "twins", "twin"), ("Emma", "em", "twins", "twin"), ("Autumn", "aut", "autumn", "aut"),
+        ("Android", "bot", "android", "bot"),
     )
     VALUES = (("ob", "Obedience"), ("aff", "Affection"), ("lust", "Lust"), ("slut", "Sluttiness"), ("ex", "Exhibitionism"), ("sub", "Submission"))
 
@@ -31,6 +31,9 @@ init 1000 python in renpytools_editor:
         fel=(("Rope", "hasfelrope", None), ("Catgirl", "hasfelcat", "felhascat"), ("Goth", "hasfelgoth", "felhasgoth"), ("Slut", "hasfelslut", "felhasslut")),
         em=(("Rope", "hasemmarope", None), ("Slut", "hasemslut", "emhasslut")),
         aut=(),
+        # Her Human Kit is part of the story, so it is not here.
+        bot=(("Submission set", "hasbotrope", None), ("Cowgirl", "haswest", None), ("Goth", "hasbotgoth", "bothasgoth"), ("Harem set", "hasbotveil", "bothasveil"),
+            ("Lingerie", "hasbotlin", "bothaslin"), ("Ninja", "hasbotnin", "bothasnin"), ("Slut", "hasbotslut", "bothasslut")),
     )
 
     # what the game's own code calls it, label
@@ -87,8 +90,12 @@ init 1000 python in renpytools_editor:
     def met(who):
         return get(who[3] + "_friendship", 0) > 0
 
+    def called(who):
+        # The player gives the android her name.
+        return u"%s" % get("botname", who[0]) if who[1] == "bot" else who[0]
+
     def choose():
-        return link.row(buttons=[link.button(i[0], ("e:who", i[1]), on=i[1] == S["who"]) for i in GIRLS if met(i) or i[1] == "lin"])
+        return link.row(buttons=[link.button(called(i), ("e:who", i[1]), on=i[1] == S["who"]) for i in GIRLS if met(i) or i[1] == "lin"])
 
     def set_who(name):
         S["who"] = name
@@ -189,7 +196,8 @@ init 1000 python in renpytools_editor:
     def give(who, bought):
         label, _, given = [i for i in OUTFITS[who] if i[1] == bought][0]
         # The shop shows it as sold then, like after buying it there.
-        values = builtins.dict(((bought, True), ("buy" + bought[3:], 1)))
+        # The cowgirl set has two such values: buywest and buybotwest. Names the game does not have are passed over.
+        values = builtins.dict(((bought, True), ("buy" + bought[3:], 1), ("buybot" + bought[3:], 1)))
         if given:
             values[given] = True
         change(values, label)
@@ -264,7 +272,7 @@ init 1000 python in renpytools_editor:
     VIEWS = builtins.dict(hotel=view_hotel, girls=view_girls, clothes=view_clothes, bar=view_bar, rules=view_rules)
 
     link.register(
-        "Harem Hotel", 1, TABS, lambda tab: VIEWS[tab](),
+        "Harem Hotel", 2, TABS, lambda tab: VIEWS[tab](),
         builtins.dict(who=set_who, time=set_time, now=end_waits, grow=grow, call=call_me, give=give, bar=set_bar, screens=add_screen, rule=toggle_rule),
         hold=hold, forget=lambda: S["best"].clear(),
     )
