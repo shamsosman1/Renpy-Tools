@@ -9,6 +9,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
@@ -18,7 +19,7 @@ namespace RenpyTools
     /// <summary>What the panel shows and does. Everything here runs on the game's main thread.</summary>
     public static class UnityLink
     {
-        const int Version = 5;
+        const int Version = 6;
 
         // Talking to the app. The lock is for what both threads touch.
         static readonly object Lock = new object();
@@ -50,6 +51,7 @@ namespace RenpyTools
                 AppDomain.CurrentDomain.ProcessExit += (s, e) => quitting = true;
                 new Thread(Talk) { IsBackground = true, Name = "renpytools" }.Start();
                 Unity.Each(Tick);
+                Repair();
                 started = true;
                 Unity.Log("started");
             }
@@ -129,13 +131,16 @@ namespace RenpyTools
                         watch = true.Equals(Json.Get(kept, "watch"));
                         hear = args.Count > 2 && ((List<object>)args[2]).Count > 0;
                         sources = new List<object>();
+                        var fixes = new List<object>();
                         foreach (object editor in editors)
                         {
                             var talk = Json.Get((Dictionary<string, object>)editor, "voices") as Dictionary<string, object>;
                             if (talk != null) sources.AddRange(Json.List(talk, "lines"));
                             foreach (object page in Json.List((Dictionary<string, object>)editor, "pages"))
-                                foreach (object item in Json.List((Dictionary<string, object>)page, "values")) Begin((Dictionary<string, object>)item);
+                                foreach (object item in Json.List((Dictionary<string, object>)page, "values"))
+                                    if (true.Equals(Json.Get((Dictionary<string, object>)item, "on"))) fixes.Add(item);
                         }
+                        Begin(fixes);
                         if (lines.Count != sources.Count) lines = sources.ConvertAll(i => "");
                         break;
                     case "back": Back(Convert.ToInt32(args[0])); break;
@@ -267,23 +272,46 @@ namespace RenpyTools
                     if (Yes((Dictionary<string, object>)Json.Map("is", step[1]), "is", false) == "if".Equals(step[0])) Steps((List<object>)step[2], own, before);
                     continue;
                 }
+                if ("each".Equals(step[0]))
+                {
+                    foreach (KeyValuePair<object, object> thing in Reach.Children(Values.Get((List<object>)step[1])))
+                        if (thing.Value != null) Steps((List<object>)step[2], new List<object>(own) { thing.Value }.ToArray(), before);
+                    continue;
+                }
                 if (!"set".Equals(step[0]))
                 {
                     Values.Call((List<object>)step[0], step.GetRange(1, step.Count - 1));
                     continue;
                 }
-                object now = Values.Get((List<object>)step[1]);
-                Values.Set((List<object>)step[1], now is string || now is bool || Values.Number(now) ? Like(now, step[2]) : step[2]);
+                object now = Values.Get((List<object>)step[1]), to = step[2] is List<object> ? Values.Get((List<object>)step[2]) : step[2];
+                if (noting != null) noting.Values.Add(new KeyValuePair<List<object>, object>((List<object>)step[1], Unity.Hold(now)));
+                Values.Set((List<object>)step[1], now is string || now is bool || Values.Number(now) ? Like(now, to) : to);
             }
         }
 
-        /// <summary>"$0" stands for the first thing that was remembered, and "&lt;0" for the same of the line before, or nothing.</summary>
+        /// <summary>"$0" stands for the first thing that was remembered, and "&lt;0" for the same of the line before, or nothing. It can be a path, which others then go on from.</summary>
         static object Fill(object part, object[] own, object[] before)
         {
+            var map = part as Dictionary<string, object>;
+            if (map != null)
+            {
+                var filled = new Dictionary<string, object>();
+                foreach (KeyValuePair<string, object> one in map) filled[one.Key] = Fill(one.Value, own, before);
+                return filled;
+            }
             var list = part as List<object>;
-            if (list != null) return list.ConvertAll(i => Fill(i, own, before));
+            if (list != null)
+            {
+                List<object> all = list.ConvertAll(i => Fill(i, own, before)), start = all.Count > 0 && list[0] is string && ((string)list[0]).StartsWith("$", StringComparison.Ordinal) ? all[0] as List<object> : null;
+                if (start == null) return all;
+                all.RemoveAt(0);
+                all.InsertRange(0, start);
+                return all;
+            }
             var text = part as string;
             if (text == null || text.Length != 2 || !char.IsDigit(text[1]) || text[0] != '$' && text[0] != '<') return part;
+            // The next one, "$1", is only known inside of an "each".
+            if (text[0] == '$' && text[1] - '0' >= own.Length) return part;
             return text[0] == '$' ? own[text[1] - '0'] : before == null ? 0 : before[text[1] - '0'];
         }
 
@@ -370,54 +398,142 @@ namespace RenpyTools
         // Things that are done again and again ---------------------------------------------
 
         static readonly Dictionary<string, Dictionary<string, object>> running = new Dictionary<string, Dictionary<string, object>>();
-        static readonly Dictionary<string, bool> begun = new Dictionary<string, bool>();
         static readonly Dictionary<string, DateTime> due = new Dictionary<string, DateTime>();
         static readonly Dictionary<string, List<object>> everyone = new Dictionary<string, List<object>>();
 
-        /// <summary>Some of them are on from the start, such as repairs of mistakes in a game.</summary>
-        static void Begin(Dictionary<string, object> item)
+        // Some are on from the start, such as repairs of mistakes in a game. They are written down next to this
+        // file, so that they also work when the app is not open, together with the names of those that the user turned off.
+        static List<object> repairs = new List<object>(), refused = new List<object>();
+        static readonly string notes = Path.Combine(Path.GetDirectoryName(typeof(UnityLink).Assembly.Location) ?? "", "repairs.json");
+
+        static void Repair()
         {
-            string label = Json.Text(item, "label");
-            if (!true.Equals(Json.Get(item, "on")) || begun.ContainsKey(label)) return;
-            begun[label] = true;
-            running[label] = item;
+            try
+            {
+                if (!File.Exists(notes)) return;
+                var kept = (Dictionary<string, object>)Json.Parse(File.ReadAllText(notes));
+                refused = Json.List(kept, "off");
+                Begin(Json.List(kept, "on"), false);
+            }
+            catch (Exception e)
+            {
+                Unity.Log(e.ToString());
+            }
+        }
+
+        static void Begin(List<object> now, bool write = true)
+        {
+            foreach (object old in repairs) if (!now.Exists(i => Label(i) == Label(old))) Stop(Label(old));
+            bool news = Json.Write(now) != Json.Write(repairs);
+            repairs = now;
+            foreach (object one in now)
+                if (!refused.Contains(Label(one)) && (news || !running.ContainsKey(Label(one)))) running[Label(one)] = (Dictionary<string, object>)one;
+            if (news && write) Note();
+        }
+
+        static string Label(object item)
+        {
+            return Json.Text((Dictionary<string, object>)item, "label");
+        }
+
+        static void Note()
+        {
+            try
+            {
+                if (repairs.Count == 0) File.Delete(notes);
+                else File.WriteAllText(notes, Json.Write(Json.Map("on", repairs, "off", refused)));
+            }
+            catch (Exception e)
+            {
+                // A folder that may not be written to. Then they only work while the app is open.
+                Unity.Log(e.Message);
+            }
+        }
+
+        /// <summary>What "undo" has to put back: the things that were already looked at, and their values from before.</summary>
+        sealed class Before
+        {
+            public readonly Dictionary<object, bool> Known = new Dictionary<object, bool>(Reach.Same);
+            public readonly List<KeyValuePair<List<object>, object>> Values = new List<KeyValuePair<List<object>, object>>();
+        }
+
+        static readonly Dictionary<string, Before> befores = new Dictionary<string, Before>();
+        static Before noting;
+
+        static void Stop(string label)
+        {
+            running.Remove(label);
+            Before before;
+            if (!befores.TryGetValue(label, out before)) return;
+            befores.Remove(label);
+            for (int i = before.Values.Count - 1; i >= 0; i--)
+                try
+                {
+                    Values.Set(before.Values[i].Key, before.Values[i].Value);
+                }
+                catch (Exception)
+                {
+                    // It is gone, and its value with it.
+                }
         }
 
         /// <summary>"each" is a list in the game and "all" a class of things in it; then it is done with every one of them, "$0".</summary>
+        static List<object> Everyone(Dictionary<string, object> item)
+        {
+            string all = Json.Text(item, "all");
+            if (all == "" && Json.Get(item, "each") == null) return new List<object> { null };
+            if (all == "")
+            {
+                var each = new List<object>();
+                foreach (KeyValuePair<object, object> one in Reach.Children(Values.Get(Json.List(item, "each")))) if (one.Value != null) each.Add(one.Value);
+                return each;
+            }
+            // Looking for them takes longer than doing something with them.
+            DateTime last;
+            due.TryGetValue("all " + all, out last);
+            if (DateTime.UtcNow >= last)
+            {
+                everyone[all] = new List<object>(Unity.Every(all));
+                due["all " + all] = DateTime.UtcNow.AddSeconds(0.5);
+            }
+            return everyone[all];
+        }
+
         static void Repeat(Dictionary<string, object> item)
         {
-            string label = Json.Text(item, "label"), all = Json.Text(item, "all");
+            string label = Json.Text(item, "label");
             DateTime last;
             due.TryGetValue(label, out last);
             if (DateTime.UtcNow < last) return;
             due[label] = DateTime.UtcNow.AddSeconds(Convert.ToDouble(Json.Get(item, "every") ?? 0.2, CultureInfo.InvariantCulture));
-            var each = new List<object>();
+            Before before = null;
+            if (true.Equals(Json.Get(item, "undo")) && !befores.TryGetValue(label, out before)) befores[label] = before = new Before();
             try
             {
-                if (all != "")
+                foreach (object one in Everyone(item))
                 {
-                    // Looking for them takes longer than doing something with them.
-                    due.TryGetValue("all " + all, out last);
-                    if (DateTime.UtcNow >= last) everyone[all] = new List<object>(Unity.Every(all));
-                    if (DateTime.UtcNow >= last) due["all " + all] = DateTime.UtcNow.AddSeconds(0.5);
-                    each = everyone[all];
+                    // Only the first time does a thing still have its own values.
+                    noting = before != null && (one == null ? before.Values.Count == 0 : !before.Known.ContainsKey(one)) ? before : null;
+                    int count = noting == null ? 0 : before.Values.Count;
+                    try
+                    {
+                        Steps(Json.List(item, "keep"), new[] { one }, null);
+                    }
+                    catch (Exception)
+                    {
+                        // This one has no such part.
+                    }
+                    if (noting != null && one != null && before.Values.Count > count) before.Known[Unity.Hold(one)] = true;
                 }
-                else if (Json.Get(item, "each") == null) each.Add(null);
-                else foreach (KeyValuePair<object, object> one in Reach.Children(Values.Get(Json.List(item, "each")))) if (one.Value != null) each.Add(one.Value);
             }
             catch (Exception)
             {
                 // Not in the menu of the game.
             }
-            foreach (object one in each)
-                try
-                {
-                    Steps(Json.List(item, "keep"), new[] { one }, null);
-                }
-                catch (Exception)
-                {
-                    // This one has no such part.
-                }
+            finally
+            {
+                noting = null;
+            }
         }
 
         // Values -------------------------------------------------------------------------
@@ -763,9 +879,13 @@ namespace RenpyTools
                 }
                 return rows;
             }
-            foreach (object one in Json.List((Dictionary<string, object>)Json.List(editor, "pages")[page], "values"))
+            var shown = (Dictionary<string, object>)Json.List(editor, "pages")[page];
+            int room = most;
+            if (true.Equals(Json.Get(shown, "find"))) rows.Add(Row("Find", "Type a part of the name", "", entry: new object[] { new object[] { "find" }, filter, "text" }));
+            foreach (object one in Json.List(shown, "values"))
             {
                 var item = (Dictionary<string, object>)one;
+                if (filter != "" && Json.Get(item, "rows") == null) continue;
                 if (Json.Get(item, "keep") != null)
                 {
                     string label = Json.Text(item, "label");
@@ -773,17 +893,92 @@ namespace RenpyTools
                     rows.Add(Row(label, Json.Text(item, "about"), "", new[] { Button(on ? "On" : "Off", new object[] { "keep", item }, on) }));
                     continue;
                 }
-                if (Json.Get(item, "path") != null)
+                if (Json.Get(item, "rows") != null)
                 {
-                    rows.Add(ValueRow(Json.Text(item, "label"), (List<object>)item["path"], Json.Text(item, "about"), item));
+                    foreach (Dictionary<string, object> made in Made(item, ref room)) rows.Add(Imported(made));
                     continue;
                 }
-                var buttons = new List<object>();
-                foreach (object button in Json.List(item, "buttons"))
-                    buttons.Add(Button(Json.Text((Dictionary<string, object>)button, "label"), new object[] { "do", button, item["label"] }, false, Json.Get((Dictionary<string, object>)button, "ask") as string));
-                rows.Add(Row(Json.Text(item, "label"), Json.Text(item, "about"), "", buttons.ToArray(), kind: Json.Text(item, "kind")));
+                rows.Add(Imported(item));
             }
+            if (filter != "" && rows.Count == 1) rows.Add(Row("Nothing found", kind: "dim"));
             return rows;
+        }
+
+        static object Imported(Dictionary<string, object> item)
+        {
+            if (Json.Get(item, "path") != null) return ValueRow(Json.Text(item, "label"), (List<object>)item["path"], Json.Text(item, "about"), item);
+            string label = Words(Json.Get(item, "label"), null);
+            var buttons = new List<object>();
+            if (true.Equals(Json.Get(item, "more"))) buttons.Add(Button("Show more", new object[] { "more" }));
+            foreach (object button in Json.List(item, "buttons"))
+                buttons.Add(Button(Json.Text((Dictionary<string, object>)button, "label"), new object[] { "do", button, label }, false, Json.Get((Dictionary<string, object>)button, "ask") as string));
+            return Row(label, Json.Text(item, "about"), Words(Json.Get(item, "value"), null), buttons.ToArray(), kind: Json.Text(item, "kind"));
+        }
+
+        static string filter = "";
+        static int most = 100;
+
+        /// <summary>
+        /// "rows" is a list in the game, and each thing in it gets a row like "row" says, where "$0" is that thing. So an editor
+        /// does not have to name them all, and they have the names that the game gives them in the user's language.
+        /// </summary>
+        static List<Dictionary<string, object>> Made(Dictionary<string, object> item, ref int room)
+        {
+            var made = new List<Dictionary<string, object>>();
+            var from = (List<object>)item["rows"];
+            var how = (Dictionary<string, object>)item["row"];
+            List<object> skip = Json.List(item, "skip"), only = Json.List(item, "only");
+            object list = Read(from, true);
+            int more = 0;
+            if (list != null) foreach (KeyValuePair<object, object> one in Reach.Children(list))
+            {
+                if (one.Value == null) continue;
+                object[] own = { one.Value };
+                string id = Words(Json.Get(item, "id"), own), label = Words(Json.Get(how, "label"), own);
+                if (skip.Contains(id) || only.Count > 0 && !only.Contains(id) || label == "" || label == "-") continue;
+                if (filter != "" && label.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                if (room == 0)
+                {
+                    more++;
+                    continue;
+                }
+                room--;
+                // The buttons come back later, when only the way to a thing is still good, not the thing itself.
+                var row = (Dictionary<string, object>)Fill(how, new object[] { new List<object>(from) { one.Key } }, null);
+                row["label"] = label;
+                row["about"] = Words(Json.Get(how, "about"), own);
+                made.Add(row);
+            }
+            if (made.Count == 0 && more == 0 && filter == "") made.Add(Json.Map("label", list == null ? "Not there right now" : "Nothing here right now", "kind", "dim"));
+            if (more > 0) made.Add(Json.Map("label", more + " more", "about", "Or type a part of the name above", "more", true));
+            return made;
+        }
+
+        /// <summary>A text as it is, what a path leads to, or ["text", ...] with such parts one after the other. ["each", path, text] in there is the text for each thing of a list, "$1".</summary>
+        static string Words(object part, object[] own)
+        {
+            var list = part as List<object>;
+            if (list == null) return part as string ?? "";
+            if (!"text".Equals(list[0])) return Shown(Read((List<object>)Fill(list, own, null)));
+            var to = new StringBuilder();
+            foreach (object one in list.GetRange(1, list.Count - 1))
+            {
+                var inner = one as List<object>;
+                if (inner == null || !"each".Equals(inner[0]))
+                {
+                    to.Append(Words(one, own));
+                    continue;
+                }
+                object things = Read((List<object>)Fill(inner[1], own, null), true);
+                bool first = true;
+                if (things != null) foreach (KeyValuePair<object, object> thing in Reach.Children(things))
+                {
+                    if (!first) to.Append(", ");
+                    first = false;
+                    to.Append(Words(inner[2], new[] { own[0], thing.Value }));
+                }
+            }
+            return to.ToString();
         }
 
         /// <summary>Does what a button says, then describes what the panel has to show.</summary>
@@ -835,7 +1030,16 @@ namespace RenpyTools
             var path = does.Count > 1 ? does[1] as List<object> : null;
             switch (name)
             {
-                case "tab": tab = (string)does[1]; break;
+                case "tab":
+                    tab = (string)does[1];
+                    filter = "";
+                    most = 100;
+                    break;
+                case "find":
+                    filter = ((string)does[1]).Trim();
+                    most = 100;
+                    break;
+                case "more": most += 120; break;
                 case "back": Back(Convert.ToInt32(does[1])); break;
                 case "hear": lock (Lock) speech.Add(Json.Map("text", does[1], "who", does[2], "name", "", "again", true)); break;
                 case "watch":
@@ -845,12 +1049,21 @@ namespace RenpyTools
                 case "keep":
                     var item = (Dictionary<string, object>)does[1];
                     string named = Json.Text(item, "label");
-                    if (running.Remove(named)) note = named + ": off";
+                    bool lasting = true.Equals(Json.Get(item, "on"));
+                    if (running.ContainsKey(named))
+                    {
+                        Stop(named);
+                        note = named + ": off";
+                    }
                     else
                     {
                         running[named] = item;
-                        note = named + ": on, until you turn it off or close the game";
+                        note = lasting ? named + ": on" : named + ": on, until you turn it off or close the game";
                     }
+                    if (!lasting) break;
+                    if (running.ContainsKey(named)) refused.Remove(named);
+                    else refused.Add(named);
+                    Note();
                     break;
                 case "search": Search((string)does[1], false); break;
                 case "within": Search((string)does[1], true); break;
@@ -916,9 +1129,30 @@ namespace RenpyTools
                         touched = true;
                         note = does[2] + ": " + button["label"];
                     }
+                    if (Json.List(button, "do").Count > 0) Do(button, does[2] + ": " + button["label"]);
                     break;
                 default: throw new Exception("Unknown: " + name);
             }
+        }
+
+        /// <summary>The steps of a button, once or with each thing of a list or a class. Fine when it worked with one of them.</summary>
+        static void Do(Dictionary<string, object> button, string done)
+        {
+            Exception wrong = null;
+            int good = 0;
+            foreach (object one in Everyone(button))
+                try
+                {
+                    Steps(Json.List(button, "do"), new[] { one }, null);
+                    good++;
+                }
+                catch (Exception e)
+                {
+                    wrong = e;
+                }
+            touched = true;
+            if (good == 0) throw wrong ?? new Exception("Nothing here right now");
+            note = done;
         }
 
         static void UsePreset(Dictionary<string, object> preset)
@@ -1001,6 +1235,7 @@ namespace RenpyTools
     /// Finds, reads and writes the game's values. A path is a list. It begins with "static" and a class,
     /// or with "object", a class, the name of the thing ("*" for any) and which one of that name. Then come
     /// the names, keys or positions that lead to the value; "#" and a class is the one of that class in a list.
+    /// "new", a class and a list of what to pass is a new thing of that class.
     /// "prefs", a kind and a name is one of Unity's settings. ["()", a method, what to pass...] in a path is what it gives back.
     /// How a game holds its things depends on its kind: see Reach in Mono.cs and Il2Cpp.cs.
     /// </summary>
@@ -1054,7 +1289,7 @@ namespace RenpyTools
 
         static int Start(List<object> path)
         {
-            return !(path[0] is string) ? 1 : (string)path[0] == "object" ? 4 : 2;
+            return !(path[0] is string) ? 1 : (string)path[0] == "object" ? 4 : (string)path[0] == "new" ? 3 : 2;
         }
 
         public static string Last(List<object> path)
@@ -1079,6 +1314,7 @@ namespace RenpyTools
         {
             if (!(path[0] is string)) return path[0];
             string name = (string)path[1];
+            if ((string)path[0] == "new") return Reach.New(name, ((List<object>)path[2]).ConvertAll(i => i is List<object> ? Get((List<object>)i) : i));
             if ((string)path[0] == "static")
             {
                 object type = Reach.Class(name);

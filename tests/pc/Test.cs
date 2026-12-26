@@ -253,6 +253,7 @@ namespace RenpyTools
             string bad1 = Path.Combine(home, "bad.zip");
             using (ZipArchive zip = ZipFile.Open(bad1, ZipArchiveMode.Create)) foreach (string name in new[] { "../out.txt", "a/../../out.txt", "/out.txt", "C:/out.txt", "a\\out.txt" }) zip.CreateEntry(name);
             Check("a backup cannot lead out of the folder", Saves.In(dragon, bad1).Count == 0 && Fails(() => Saves.Add(dragon, bad1)) != "");
+            File.WriteAllText(Path.Combine(data, "Managed", "repairs.json"), "{}");
             Editors.RemoveFrom(dragon);
             Check("taken out, the lists are as before", !dragon.Added && File.ReadAllText(names) == named && File.ReadAllText(starts) == started && Directory.GetFiles(Path.Combine(data, "Managed")).Length == 1);
 
@@ -266,6 +267,9 @@ namespace RenpyTools
                 Editors.AddTo(dragon);
                 Check("the way in for " + width.Substring(5, 2) + " bits", dragon.Added && !Editors.Outdated(dragon) && File.ReadAllBytes(door).SequenceEqual(App.Asset(width)) && Directory.GetFiles(Path.Combine(unity, "renpytools")).Length == 2);
                 File.WriteAllText(Path.Combine(unity, "renpytools", "log.txt"), "");
+                File.WriteAllText(Path.Combine(unity, "renpytools", "repairs.json"), "{}");
+                Editors.AddTo(dragon);
+                Check("an update keeps what the connector wrote down", File.Exists(Path.Combine(unity, "renpytools", "repairs.json")));
                 Editors.RemoveFrom(dragon);
                 Check("and out again", !dragon.Added && !File.Exists(door) && !Directory.Exists(Path.Combine(unity, "renpytools")));
             }

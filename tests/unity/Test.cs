@@ -87,6 +87,14 @@ namespace TheGame
     public static class Services { public static List<Service> all = new List<Service> { new Service(), new Gems() }; }
     public class Shop : UnityEngine.ScriptableObject { public int price = 77; }
     public static class Bank { public static int money = 900; public const int most = 901; public static readonly int fixedOne = 902; }
+    public class Good { public string id; public int worth; public Good[] parts = new Good[0]; public Good() { } public Good(string id, int worth) { this.id = id; this.worth = worth; } public string Name() { return "The " + id; } }
+    /// <summary>A game with more things than an editor wants to name.</summary>
+    public static class Store
+    {
+        public static List<Good> goods = new List<Good>(Enumerable.Range(0, 130).Select(i => new Good("good" + i, i) { parts = new[] { new Good("screw", i), new Good("nail", 2) } }));
+        public static List<Good> bag = new List<Good>();
+        public static void Put(Good one, int times) { for (int i = 0; i < times; i++) bag.Add(one); }
+    }
     public class Payment { public string what; public int amount; public bool income; }
     /// <summary>A game that looks whether its statement still adds up to the money.</summary>
     public static class Ledger
@@ -178,6 +186,8 @@ namespace TheGame
         }
 
         static object answered;
+        static string Library;
+        static Type Link;
 
         static Dictionary<string, object> Ask(string op, params object[] args)
         {
@@ -418,6 +428,57 @@ namespace TheGame
             Talk.at = 0;
             Check("and off again", Heard() == "");
 
+            // Rows for each thing of a list, steps for each of them, and switches that put back what was there
+            Func<string, object[]> store = i => new object[] { "static", "TheGame.Store", i };
+            Func<object[], Dictionary<string, object>> only = i => new Dictionary<string, object> { { "name", "S" }, { "pages", new object[] { new Dictionary<string, object> { { "title", "Store" }, { "find", true }, { "values", i } } } } };
+            Dictionary<string, object> shelf = only(new object[] {
+                new Dictionary<string, object> { { "label", new object[] { "static", "TheGame.Store", "goods", 1, "Name()" } }, { "value", new object[] { "static", "TheGame.Store", "bag", "get_Count()" } }, { "buttons", new object[] {
+                    new Dictionary<string, object> { { "label", "Cheaper" }, { "each", store("goods") }, { "do", new object[] { new object[] { "each", new object[] { "$0", "parts" }, new object[] { new object[] { "set", new object[] { "$1", "worth" }, 1 } } } } } } } } },
+                new Dictionary<string, object> { { "label", "Free" }, { "undo", true }, { "each", store("goods") }, { "keep", new object[] { new object[] { "set", new object[] { "$0", "worth" }, 0 } } } },
+                new Dictionary<string, object> { { "rows", store("goods") }, { "id", new object[] { "$0", "id" } }, { "skip", new object[] { "good0" } }, { "row", new Dictionary<string, object> {
+                    { "label", new object[] { "$0", "Name()" } }, { "about", new object[] { "text", new object[] { "$0", "worth" }, " made of ", new object[] { "each", new object[] { "$0", "parts" }, new object[] { "text", new object[] { "$1", "worth" }, " ", new object[] { "$1", "id" } } } } },
+                    { "buttons", new object[] {
+                        new Dictionary<string, object> { { "label", "Take" }, { "do", new object[] { new object[] { store("Put"), new object[] { "$0" }, 2 } } } },
+                        new Dictionary<string, object> { { "label", "New" }, { "do", new object[] { new object[] { store("Put"), new object[] { "new", "TheGame.Good", new object[] { new object[] { "$0", "id" }, 7 } }, 1 } } } } } } } } },
+            });
+            Ask("setup", new object[] { shelf }, mine);
+            page = Panel("tab", "i:0:0");
+            Check("a row for each, but not all at once", ((object[])page["rows"]).Length == 104 && (string)Row(page, "The good2")["sub"] == "2 made of 2 screw, 2 nail" && ((object[])page["rows"]).Cast<Dictionary<string, object>>().Count(i => (string)i["label"] == "The good0") == 0 && Row(page, "29 more") != null);
+            Check("the rest", ((object[])Press(Row(page, "29 more"), "Show more")["rows"]).Length == 132);
+            Check("found by a part of its name", ((object[])Type(Row(page, "Find"), "GOOD12")["rows"]).Length == 12 && Row(Panel(), "Free") == null && Row(Panel("find", "zzz"), "Nothing found") != null);
+            page = Panel("tab", "i:0:0");
+            Press(Row(page, "The good5"), "Take");
+            Check("a button in such a row is for its own thing", Store.bag.Count == 2 && Store.bag[0] == Store.goods[5]);
+            page = Press(Row(page, "The good5"), "New");
+            Check("a new thing", Store.bag.Count == 3 && Store.bag[2] != Store.goods[5] && Store.bag[2].id == "good5" && Store.bag[2].worth == 7);
+            Check("a name and a value from the game", (string)((Dictionary<string, object>)((object[])page["rows"])[1])["label"] == "The good1" && (string)((Dictionary<string, object>)((object[])page["rows"])[1])["value"] == "3");
+            Panel((object[])((Dictionary<string, object>)((object[])((Dictionary<string, object>)((object[])page["rows"])[1])["buttons"])[0])["do"]);
+            Check("steps for the parts of each", Store.goods.All(i => i.parts.All(k => k.worth == 1)));
+            Press(Row(page, "Free"), "Off");
+            Heard();
+            Check("a switch for each", Store.goods.All(i => i.worth == 0));
+            Press(Row(Panel(), "Free"), "On");
+            Check("puts back what was there", Store.goods[5].worth == 5 && Store.goods[129].worth == 129);
+
+            // Repairs also work without the app, and stay off when the user turned them off
+            string notes = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Library), "repairs.json");
+            Action again = () => Link.GetMethod("Repair", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
+            Dictionary<string, object> repair = only(new object[] { new Dictionary<string, object> { { "label", "Bank" }, { "on", true }, { "undo", true }, { "keep", new object[] { new object[] { "set", new object[] { "static", "TheGame.Bank", "money" }, 901 } } } } });
+            Ask("setup", new object[] { repair }, mine);
+            Heard();
+            Check("a repair is written down for the time without the app", Bank.money == 901 && System.IO.File.ReadAllText(notes).Contains("901"));
+            Press(Row(Panel("tab", "i:0:0"), "Bank"), "On");
+            Check("turned off", Bank.money == 900);
+            Ask("setup", new object[] { repair }, mine);
+            again();
+            Heard();
+            Check("it stays off", Bank.money == 900 && System.IO.File.Exists(notes));
+            Press(Row(Panel("tab", "i:0:0"), "Bank"), "Off");
+            Heard();
+            Check("until it is turned on", Bank.money == 901);
+            Ask("setup", new object[0], mine);
+            Check("without its editor it is over", Bank.money == 900 && !System.IO.File.Exists(notes));
+
             // Texts on the screen of a game without an editor
             var sign = new UnityEngine.UI.Text { text = "One two three four 5", body = hero.body };
             Press(Row(Panel("tab", "back"), "Remember the texts on the screen"), "Off");
@@ -444,7 +505,9 @@ namespace TheGame
             hero.friend = Make("Hero", true);
             var main = new Main();
             SynchronizationContext.SetSynchronizationContext(main);
-            Assembly.LoadFrom(args[0]).GetType("RenpyTools.UnityLink").GetMethod("Start").Invoke(null, null);
+            Library = args[0];
+            Link = Assembly.LoadFrom(Library).GetType("RenpyTools.UnityLink");
+            Link.GetMethod("Start").Invoke(null, null);
             Exception wrong = null;
             var app = new Thread(() => { try { App(); } catch (Exception e) { wrong = e; } }) { IsBackground = true };
             app.Start();

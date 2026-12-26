@@ -58,6 +58,7 @@ namespace RenpyTools
         [DllImport(Dll, CallingConvention = C)] public static extern int il2cpp_method_get_flags(IntPtr method, out int more);
         [DllImport(Dll, CallingConvention = C)] public static extern IntPtr il2cpp_runtime_invoke(IntPtr method, IntPtr thing, IntPtr[] args, out IntPtr error);
         [DllImport(Dll, CallingConvention = C)] public static extern void il2cpp_format_exception(IntPtr error, byte[] text, int size);
+        [DllImport(Dll, CallingConvention = C)] public static extern IntPtr il2cpp_object_new(IntPtr klass);
         [DllImport(Dll, CallingConvention = C)] public static extern IntPtr il2cpp_object_get_class(IntPtr thing);
         [DllImport(Dll, CallingConvention = C)] public static extern IntPtr il2cpp_object_unbox(IntPtr thing);
         [DllImport(Dll, CallingConvention = C, CharSet = CharSet.Unicode)] public static extern IntPtr il2cpp_string_new_utf16(string text, int length);
@@ -257,6 +258,14 @@ namespace RenpyTools
         static void Write(Cell cell, object value)
         {
             int sort = Sort(cell.Type);
+            var thing = value as Thing;
+            if (value == null || thing != null)
+            {
+                IntPtr klass = Api.il2cpp_class_from_type(cell.Type);
+                if (Api.il2cpp_class_is_valuetype(klass) || thing != null && !Api.il2cpp_class_is_assignable_from(klass, thing.Class)) throw new Exception("This kind of value cannot be changed.");
+                Api.il2cpp_gc_wbarrier_set_field(IntPtr.Zero, cell.At, thing == null ? IntPtr.Zero : thing.At);
+                return;
+            }
             if (sort == 14)
             {
                 var text = (string)value;
@@ -453,7 +462,7 @@ namespace RenpyTools
             var thing = (Thing)owner;
             Cell cell = In(thing, key);
             // Many games keep "_gold" and let "Gold" tell the screen about a change. Ask that one first.
-            IntPtr way = Items(thing) == null ? Way(thing, (string)key, cell.Type) : IntPtr.Zero;
+            IntPtr way = Items(thing) == null && value != null ? Way(thing, (string)key, cell.Type) : IntPtr.Zero;
             if (way != IntPtr.Zero)
                 try
                 {
@@ -590,6 +599,15 @@ namespace RenpyTools
                 if (fits) return Invoke(method, thing, args);
             }
             throw new Exception("not there: " + name);
+        }
+
+        public static object New(string name, List<object> args)
+        {
+            IntPtr klass = Find(name);
+            if (klass == IntPtr.Zero) throw new Exception("not there: " + name);
+            var thing = new Thing { At = Api.il2cpp_object_new(klass), Class = klass };
+            Call(thing, ".ctor", args);
+            return thing;
         }
 
         /// <summary>Has the game run one of its methods. An error in there comes back as an exception.</summary>

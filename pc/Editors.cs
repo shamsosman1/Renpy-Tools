@@ -16,7 +16,7 @@ namespace RenpyTools
         /// <summary>The highest version of the file format that this app understands.</summary>
         const int Format = 1;
         /// <summary>The same for the list of official editors. 2 is an editor for a Unity game: a list of values and buttons.</summary>
-        const int Newest = 2;
+        const int Newest = 3;
         public const string NoAccess = "Windows does not let this app write into the game's folder. Move the game to a folder of your own, such as Documents.";
 
         // The connector ------------------------------------------------------------------

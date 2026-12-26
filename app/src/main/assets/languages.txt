@@ -9002,3 +9002,843 @@ id Kisi
 pt Grade
 ru Сетка
 zh 网格
+
+= Never hungry
+ar لا جوع أبدًا
+de Nie hungrig
+es Nunca con hambre
+fr Jamais faim
+id Tidak pernah lapar
+pt Nunca com fome
+ru Никогда не голодать
+zh 永不饥饿
+
+= Run and jump as long as you like
+ar اركض واقفز قدر ما تشاء
+de Laufe und springe, so lange du willst
+es Corre y salta todo lo que quieras
+fr Courez et sautez autant que vous voulez
+id Lari dan lompat sesukamu
+pt Corra e pule o quanto quiser
+ru Бегайте и прыгайте сколько угодно
+zh 想跑多久、跳多久都行
+
+= No harm from falling
+ar لا ضرر من السقوط
+de Kein Schaden durch Stürze
+es Sin daño por caídas
+fr Aucun dégât de chute
+id Tidak terluka saat jatuh
+pt Sem dano de queda
+ru Нет урона от падения
+zh 坠落不受伤
+
+= Normal is 4
+ar الطبيعي 4
+de Normal ist 4
+es Lo normal es 4
+fr La normale est 4
+id Normalnya 4
+pt O normal é 4
+ru Обычно 4
+zh 正常为 4
+
+= Jump height
+ar ارتفاع القفز
+de Sprunghöhe
+es Altura del salto
+fr Hauteur de saut
+id Tinggi lompatan
+pt Altura do pulo
+ru Высота прыжка
+zh 跳跃高度
+
+= Normal is 0.8
+ar الطبيعي 0.8
+de Normal ist 0.8
+es Lo normal es 0.8
+fr La normale est 0.8
+id Normalnya 0.8
+pt O normal é 0.8
+ru Обычно 0.8
+zh 正常为 0.8
+
+= Stronger tools
+ar أدوات أقوى
+de Stärkere Werkzeuge
+es Herramientas más fuertes
+fr Outils plus puissants
+id Alat lebih kuat
+pt Ferramentas mais fortes
+ru Инструменты сильнее
+zh 更强的工具
+
+= 0 is normal, 1 is twice as strong. Trees and rocks break faster.
+ar 0 هو الطبيعي و1 ضعف القوة. تتحطم الأشجار والصخور أسرع.
+de 0 ist normal, 1 ist doppelt so stark. Bäume und Felsen brechen schneller.
+es 0 es lo normal, 1 es el doble de fuerte. Los árboles y las rocas se rompen más rápido.
+fr 0 est la normale, 1 est deux fois plus fort. Les arbres et les rochers cassent plus vite.
+id 0 itu normal, 1 dua kali lebih kuat. Pohon dan batu lebih cepat hancur.
+pt 0 é o normal, 1 é duas vezes mais forte. Árvores e pedras quebram mais rápido.
+ru 0 — обычно, 1 — вдвое сильнее. Деревья и камни ломаются быстрее.
+zh 0 为正常，1 为两倍强度。树木和岩石碎得更快。
+
+= Stronger swords
+ar سيوف أقوى
+de Stärkere Schwerter
+es Espadas más fuertes
+fr Épées plus puissantes
+id Pedang lebih kuat
+pt Espadas mais fortes
+ru Мечи сильнее
+zh 更强的剑
+
+= 0 is normal, 1 is twice as strong
+ar 0 هو الطبيعي و1 ضعف القوة
+de 0 ist normal, 1 ist doppelt so stark
+es 0 es lo normal, 1 es el doble de fuerte
+fr 0 est la normale, 1 est deux fois plus fort
+id 0 itu normal, 1 dua kali lebih kuat
+pt 0 é o normal, 1 é duas vezes mais forte
+ru 0 — обычно, 1 — вдвое сильнее
+zh 0 为正常，1 为两倍强度
+
+= Stronger bows
+ar أقواس أقوى
+de Stärkere Bögen
+es Arcos más fuertes
+fr Arcs plus puissants
+id Busur lebih kuat
+pt Arcos mais fortes
+ru Луки сильнее
+zh 更强的弓
+
+= Craft
+ar الصناعة
+de Herstellen
+es Fabricar
+fr Fabriquer
+id Kerajinan
+pt Criar
+ru Изготовление
+zh 制作
+
+= Crafting costs nothing
+ar الصناعة بلا مواد
+de Herstellen kostet nichts
+es Fabricar no cuesta nada
+fr Fabriquer ne coûte rien
+id Membuat barang tanpa bahan
+pt Criar não custa nada
+ru Изготовление бесплатно
+zh 制作不消耗材料
+
+= At every station. What you take apart or smelt also costs nothing then.
+ar في كل محطة. وما تفككه أو تصهره لا يُستهلك أيضًا.
+de An jeder Station. Auch was du zerlegst oder einschmilzt, kostet dann nichts.
+es En todas las estaciones. Lo que desmontas o fundes tampoco cuesta nada.
+fr À chaque station. Ce que vous démontez ou fondez ne coûte rien non plus.
+id Di setiap stasiun. Yang kamu bongkar atau lebur juga tidak berkurang.
+pt Em todas as estações. O que você desmonta ou derrete também não custa nada.
+ru На каждой станции. То, что вы разбираете или плавите, тоже не тратится.
+zh 适用于所有工作台。拆解或熔炼的物品也不会被消耗。
+
+= Crafting takes no time
+ar الصناعة فورية
+de Herstellen geht sofort
+es Fabricar es instantáneo
+fr Fabrication instantanée
+id Membuat barang seketika
+pt Criar é instantâneo
+ru Изготовление мгновенно
+zh 立即制作完成
+
+= Hidden recipes
+ar وصفات مخفية
+de Versteckte Rezepte
+es Recetas ocultas
+fr Recettes cachées
+id Resep tersembunyi
+pt Receitas ocultas
+ru Скрытые рецепты
+zh 隐藏的配方
+
+= The stations hide a recipe until you had all its materials once. This stays in your save.
+ar تخفي المحطات الوصفة حتى تحصل على كل موادها مرة. يبقى هذا في حفظك.
+de Die Stationen verstecken ein Rezept, bis du alle seine Materialien einmal hattest. Das bleibt in deinem Spielstand.
+es Las estaciones ocultan una receta hasta que hayas tenido todos sus materiales una vez. Esto queda en tu partida.
+fr Les stations cachent une recette tant que vous n'avez pas eu une fois tous ses matériaux. Cela reste dans votre sauvegarde.
+id Stasiun menyembunyikan resep sampai kamu pernah punya semua bahannya. Ini tetap ada di simpananmu.
+pt As estações escondem uma receita até você ter tido todos os materiais uma vez. Isso fica no seu save.
+ru Станции скрывают рецепт, пока у вас хоть раз не было всех его материалов. Это останется в сохранении.
+zh 在你集齐过一次全部材料之前，工作台会隐藏配方。此更改会保留在存档中。
+
+= Show all
+ar إظهار الكل
+de Alle zeigen
+es Mostrar todas
+fr Tout afficher
+id Tampilkan semua
+pt Mostrar todas
+ru Показать все
+zh 全部显示
+
+= What does not fit in your bag falls to your feet.
+ar ما لا تتسع له حقيبتك يسقط عند قدميك.
+de Was nicht in deine Tasche passt, fällt dir vor die Füße.
+es Lo que no cabe en tu bolsa cae a tus pies.
+fr Ce qui n'entre pas dans votre sac tombe à vos pieds.
+id Yang tidak muat di tas jatuh di dekat kakimu.
+pt O que não cabe na bolsa cai aos seus pés.
+ru Что не помещается в сумку, падает к вашим ногам.
+zh 背包放不下的东西会掉在你脚边。
+
+= By hand
+ar باليد
+de Von Hand
+es A mano
+fr À la main
+id Dengan tangan
+pt À mão
+ru Вручную
+zh 徒手制作
+
+= Things that you can also make without a station
+ar أشياء يمكنك صنعها أيضًا بلا محطة
+de Dinge, die du auch ohne Station herstellen kannst
+es Cosas que también puedes hacer sin estación
+fr Ce que vous pouvez aussi fabriquer sans station
+id Barang yang juga bisa dibuat tanpa stasiun
+pt Coisas que você também pode fazer sem estação
+ru То, что можно сделать и без станции
+zh 不用工作台也能制作的东西
+
+= Get 1
+ar خذ 1
+de 1 holen
+es Obtener 1
+fr Obtenir 1
+id Ambil 1
+pt Pegar 1
+ru Взять 1
+zh 获得 1 个
+
+= Get 10
+ar خذ 10
+de 10 holen
+es Obtener 10
+fr Obtenir 10
+id Ambil 10
+pt Pegar 10
+ru Взять 10
+zh 获得 10 个
+
+= Get 100
+ar خذ 100
+de 100 holen
+es Obtener 100
+fr Obtenir 100
+id Ambil 100
+pt Pegar 100
+ru Взять 100
+zh 获得 100 个
+
+= What you make by hand can be made here too
+ar ما تصنعه باليد يمكن صنعه هنا أيضًا
+de Was du von Hand machst, geht auch hier
+es Lo que haces a mano también se puede hacer aquí
+fr Ce que vous faites à la main se fait aussi ici
+id Yang dibuat dengan tangan juga bisa dibuat di sini
+pt O que você faz à mão também pode ser feito aqui
+ru Всё, что делается вручную, можно сделать и здесь
+zh 徒手能做的东西这里也能做
+
+= Buildings
+ar المباني
+de Gebäude
+es Construcciones
+fr Constructions
+id Bangunan
+pt Construções
+ru Постройки
+zh 建筑
+
+= Building costs nothing
+ar البناء بلا مواد
+de Bauen kostet nichts
+es Construir no cuesta nada
+fr Construire ne coûte rien
+id Membangun tanpa bahan
+pt Construir não custa nada
+ru Строительство бесплатно
+zh 建造不消耗材料
+
+= Build without a floor
+ar البناء بلا أرضية
+de Ohne Boden bauen
+es Construir sin suelo
+fr Construire sans sol
+id Membangun tanpa lantai
+pt Construir sem piso
+ru Строить без пола
+zh 无需地板即可建造
+
+= Also where the game wants a floor or a wall first
+ar حتى حيث تطلب اللعبة أرضية أو جدارًا أولًا
+de Auch dort, wo das Spiel zuerst einen Boden oder eine Wand will
+es También donde el juego pide antes un suelo o una pared
+fr Même là où le jeu veut d'abord un sol ou un mur
+id Juga di tempat yang seharusnya perlu lantai atau dinding dulu
+pt Também onde o jogo pede antes um piso ou uma parede
+ru Даже там, где игра сначала требует пол или стену
+zh 即使游戏要求先有地板或墙壁
+
+= Put it down
+ar ضعه
+de Hinstellen
+es Colocarlo
+fr Le poser
+id Letakkan
+pt Colocar
+ru Поставить
+zh 放置
+
+= First press Choose at a building, then look at the place for it. With the build hammer in your hand you can also click in the game.
+ar اضغط أولًا «اختيار» عند مبنى ثم انظر إلى مكانه. ومع مطرقة البناء في يدك يمكنك أيضًا النقر داخل اللعبة.
+de Drücke zuerst bei einem Gebäude auf „Wählen“, dann schau auf die Stelle dafür. Mit dem Bauhammer in der Hand kannst du auch im Spiel klicken.
+es Primero pulsa Elegir en una construcción y luego mira al lugar. Con el martillo de construcción en la mano también puedes hacer clic en el juego.
+fr Appuyez d'abord sur Choisir pour une construction, puis regardez l'endroit voulu. Avec le marteau de construction en main, vous pouvez aussi cliquer dans le jeu.
+id Tekan Pilih pada bangunan dulu, lalu lihat ke tempatnya. Dengan palu bangunan di tangan, kamu juga bisa klik di dalam game.
+pt Primeiro aperte Escolher em uma construção e depois olhe para o lugar. Com o martelo de construção na mão, você também pode clicar no jogo.
+ru Сначала нажмите «Выбрать» у постройки, затем посмотрите на место для неё. Со строительным молотком в руках можно также щёлкнуть в игре.
+zh 先在某个建筑处按“选择”，再看向要放的位置。手持建造锤时也可以直接在游戏中点击。
+
+= Here
+ar هنا
+de Hier
+es Aquí
+fr Ici
+id Di sini
+pt Aqui
+ru Здесь
+zh 这里
+
+= My buildings
+ar مبانيّ
+de Meine Gebäude
+es Mis construcciones
+fr Mes constructions
+id Bangunanku
+pt Minhas construções
+ru Мои постройки
+zh 我的建筑
+
+= Repair all
+ar إصلاح الكل
+de Alle reparieren
+es Reparar todo
+fr Tout réparer
+id Perbaiki semua
+pt Consertar tudo
+ru Починить всё
+zh 全部修复
+
+= Choose
+ar اختيار
+de Wählen
+es Elegir
+fr Choisir
+id Pilih
+pt Escolher
+ru Выбрать
+zh 选择
+
+= Materials
+ar المواد
+de Materialien
+es Materiales
+fr Matériaux
+id Bahan
+pt Materiais
+ru Материалы
+zh 材料
+
+= World
+ar العالم
+de Welt
+es Mundo
+fr Monde
+id Dunia
+pt Mundo
+ru Мир
+zh 世界
+
+= No raids
+ar بلا غارات
+de Keine Überfälle
+es Sin asaltos
+fr Pas de raids
+id Tanpa serbuan
+pt Sem invasões
+ru Без набегов
+zh 没有突袭
+
+= No groups come to attack you
+ar لا تأتي جماعات لمهاجمتك
+de Keine Gruppen greifen dich an
+es Ningún grupo viene a atacarte
+fr Aucun groupe ne vient vous attaquer
+id Tidak ada kelompok yang datang menyerang
+pt Nenhum grupo vem atacar você
+ru Отряды не приходят нападать на вас
+zh 不会有敌人成群来袭
+
+= Raid
+ar غارة
+de Überfall
+es Asalto
+fr Raid
+id Serbuan
+pt Invasão
+ru Набег
+zh 突袭
+
+= Start one
+ar ابدأ واحدة
+de Starten
+es Empezar uno
+fr En lancer un
+id Mulai
+pt Começar uma
+ru Начать
+zh 开始一次
+
+= End it
+ar أنهِها
+de Beenden
+es Terminarlo
+fr L'arrêter
+id Akhiri
+pt Terminar
+ru Закончить
+zh 结束
+
+= Farm plots
+ar أحواض الزراعة
+de Beete
+es Parcelas de cultivo
+fr Parcelles de culture
+id Petak kebun
+pt Canteiros
+ru Грядки
+zh 农田
+
+= Ripe at once
+ar تنضج فورًا
+de Sofort reif
+es Madurar ya
+fr Mûres tout de suite
+id Langsung matang
+pt Maduros já
+ru Созреть сразу
+zh 立即成熟
+
+= Done
+ar تم
+de Fertig
+es Hecho
+fr Terminé
+id Selesai
+pt Concluir
+ru Готово
+zh 完成
+
+= Monsters
+ar الوحوش
+de Monster
+es Monstruos
+fr Monstres
+id Monster
+pt Monstros
+ru Монстры
+zh 怪物
+
+= One hit is enough
+ar ضربة واحدة تكفي
+de Ein Treffer reicht
+es Basta un golpe
+fr Un coup suffit
+id Satu pukulan cukup
+pt Um golpe basta
+ru Хватает одного удара
+zh 一击即倒
+
+= Monsters stand still
+ar الوحوش لا تتحرك
+de Monster stehen still
+es Los monstruos no se mueven
+fr Les monstres ne bougent plus
+id Monster diam di tempat
+pt Os monstros ficam parados
+ru Монстры стоят на месте
+zh 怪物静止不动
+
+= Bosses
+ar الزعماء
+de Bosse
+es Jefes
+fr Boss
+id Bos
+pt Chefes
+ru Боссы
+zh 首领
+
+= Go there first, then call the boss
+ar اذهب إلى هناك أولًا ثم استدعِ الزعيم
+de Geh zuerst hin, dann rufe den Boss
+es Ve primero allí y luego llama al jefe
+fr Allez-y d'abord, puis appelez le boss
+id Pergi ke sana dulu, lalu panggil bosnya
+pt Vá até lá primeiro e depois chame o chefe
+ru Сначала отправьтесь туда, затем призовите босса
+zh 先前往那里，再召唤首领
+
+= Beaten %s times
+ar هُزم %s مرة
+de %s-mal besiegt
+es Vencido %s veces
+fr Vaincu %s fois
+id Dikalahkan %s kali
+pt Derrotado %s vezes
+ru Побеждён раз: %s
+zh 已击败 %s 次
+
+= Go there
+ar اذهب إلى هناك
+de Hingehen
+es Ir allí
+fr Y aller
+id Pergi ke sana
+pt Ir até lá
+ru Отправиться
+zh 前往
+
+= Call for free
+ar استدعاء مجاني
+de Gratis rufen
+es Llamar gratis
+fr Appeler gratuitement
+id Panggil gratis
+pt Chamar de graça
+ru Призвать даром
+zh 免费召唤
+
+= Travel
+ar السفر
+de Reisen
+es Viajar
+fr Voyager
+id Bepergian
+pt Viajar
+ru Перемещение
+zh 传送
+
+= Home
+ar المنزل
+de Zuhause
+es Casa
+fr Maison
+id Rumah
+pt Casa
+ru Дом
+zh 家
+
+= To the place where you wake up again
+ar إلى المكان الذي تستيقظ فيه من جديد
+de Zu dem Ort, an dem du wieder aufwachst
+es Al lugar donde vuelves a despertar
+fr À l'endroit où vous vous réveillez
+id Ke tempat kamu bangun lagi
+pt Ao lugar onde você acorda de novo
+ru Туда, где вы снова просыпаетесь
+zh 前往你重新醒来的地方
+
+= Stuck
+ar عالق
+de Festgesteckt
+es Atascado
+fr Coincé
+id Tersangkut
+pt Preso
+ru Застряли
+zh 卡住了
+
+= The game's own way out when you cannot move
+ar مخرج اللعبة نفسها حين لا تستطيع الحركة
+de Der eigene Ausweg des Spiels, wenn du dich nicht bewegen kannst
+es La salida del propio juego cuando no puedes moverte
+fr La solution du jeu lui-même quand vous ne pouvez plus bouger
+id Jalan keluar dari game sendiri saat kamu tidak bisa bergerak
+pt A saída do próprio jogo quando você não consegue se mover
+ru Собственный выход игры, когда нельзя двигаться
+zh 无法移动时游戏自带的脱困方法
+
+= Free me
+ar حرّرني
+de Befreien
+es Liberarme
+fr Me libérer
+id Bebaskan aku
+pt Me soltar
+ru Освободить
+zh 脱困
+
+= Orbs to spend
+ar كرات للإنفاق
+de Kugeln zum Ausgeben
+es Orbes para gastar
+fr Orbes à dépenser
+id Orb untuk dipakai
+pt Orbes para gastar
+ru Сферы для траты
+zh 可用宝珠
+
+= They pay for skill runes
+ar تُدفع مقابل رونات المهارات
+de Damit bezahlst du Fertigkeitsrunen
+es Con ellos pagas las runas de habilidad
+fr Elles paient les runes de compétence
+id Untuk membayar rune keahlian
+pt Pagam as runas de habilidade
+ru Ими оплачивают руны навыков
+zh 用于购买技能符文
+
+= Orbs left to find
+ar كرات لم تُوجد بعد
+de Noch nicht gefundene Kugeln
+es Orbes por encontrar
+fr Orbes à trouver
+id Orb yang belum ditemukan
+pt Orbes por encontrar
+ru Ещё не найденные сферы
+zh 尚未找到的宝珠
+
+= Go to one
+ar اذهب إلى واحدة
+de Zu einer hingehen
+es Ir a uno
+fr Aller à une
+id Pergi ke satu
+pt Ir até um
+ru К одной из них
+zh 前往一颗
+
+= Collect all
+ar اجمع الكل
+de Alle einsammeln
+es Recoger todos
+fr Tout ramasser
+id Kumpulkan semua
+pt Coletar todos
+ru Собрать все
+zh 全部收集
+
+= Collect all orbs of the island?
+ar هل تريد جمع كل كرات الجزيرة؟
+de Alle Kugeln der Insel einsammeln?
+es ¿Recoger todos los orbes de la isla?
+fr Ramasser toutes les orbes de l'île ?
+id Kumpulkan semua orb di pulau ini?
+pt Coletar todos os orbes da ilha?
+ru Собрать все сферы острова?
+zh 收集岛上的所有宝珠？
+
+= Portals
+ar البوابات
+de Portale
+es Portales
+fr Portails
+id Portal
+pt Portais
+ru Порталы
+zh 传送门
+
+= The ones that you built
+ar التي بنيتها أنت
+de Die du gebaut hast
+es Los que has construido
+fr Ceux que vous avez construits
+id Yang kamu bangun
+pt Os que você construiu
+ru Те, что построили вы
+zh 你建造的传送门
+
+= Companions
+ar الرفيقات
+de Gefährtinnen
+es Compañeras
+fr Compagnes
+id Pendamping
+pt Companheiras
+ru Спутницы
+zh 同伴
+
+= Come here
+ar تعالي إلى هنا
+de Herkommen
+es Ven aquí
+fr Viens ici
+id Kemari
+pt Venha aqui
+ru Ко мне
+zh 过来
+
+= Best level
+ar أعلى مستوى
+de Höchste Stufe
+es Mejor nivel
+fr Meilleur niveau
+id Level tertinggi
+pt Melhor nível
+ru Высший уровень
+zh 最高等级
+
+= Heal
+ar شفاء
+de Heilen
+es Curar
+fr Soigner
+id Sembuhkan
+pt Curar
+ru Вылечить
+zh 治疗
+
+= Where they are found
+ar أين توجد
+de Wo man sie findet
+es Dónde se encuentran
+fr Où les trouver
+id Tempat menemukannya
+pt Onde são encontradas
+ru Где их найти
+zh 在哪里能找到
+
+= Mistakes in the game
+ar أخطاء في اللعبة
+de Fehler im Spiel
+es Errores del juego
+fr Erreurs du jeu
+id Kesalahan dalam game
+pt Erros no jogo
+ru Ошибки в игре
+zh 游戏中的错误
+
+= These are on from the start and also work when Renpy Tools is not open.
+ar هذه تعمل من البداية، وتعمل أيضًا عندما لا يكون Renpy Tools مفتوحًا.
+de Diese sind von Anfang an an und wirken auch, wenn Renpy Tools nicht offen ist.
+es Están activos desde el principio y también funcionan cuando Renpy Tools no está abierto.
+fr Elles sont actives dès le début et marchent aussi quand Renpy Tools n'est pas ouvert.
+id Ini aktif sejak awal dan juga bekerja saat Renpy Tools tidak dibuka.
+pt Estão ligados desde o início e também funcionam com o Renpy Tools fechado.
+ru Они включены с самого начала и работают, даже когда Renpy Tools не открыт.
+zh 这些从一开始就启用，即使没有打开 Renpy Tools 也有效。
+
+= Pickaxes can be smelted
+ar يمكن صهر المعاول
+de Spitzhacken lassen sich einschmelzen
+es Los picos se pueden fundir
+fr Les pioches peuvent être fondues
+id Beliung bisa dilebur
+pt As picaretas podem ser derretidas
+ru Кирки можно переплавить
+zh 镐可以熔炼
+
+= The furnace asked for an axe where it means the iron or mithril pickaxe.
+ar كان الفرن يطلب فأسًا حيث يقصد معول الحديد أو الميثريل.
+de Der Ofen wollte eine Axt, wo er die Spitzhacke aus Eisen oder Mithril meint.
+es El horno pedía un hacha donde se refiere al pico de hierro o de mithril.
+fr Le four demandait une hache là où il s'agit de la pioche en fer ou en mithril.
+id Tungku meminta kapak padahal maksudnya beliung besi atau mithril.
+pt O forno pedia um machado onde quer dizer a picareta de ferro ou mithril.
+ru Печь требовала топор там, где нужна железная или мифриловая кирка.
+zh 熔炉本应要铁镐或秘银镐，却要求斧头。
+
+= Clear words
+ar كلمات واضحة
+de Klare Worte
+es Textos claros
+fr Des mots clairs
+id Kata-kata yang jelas
+pt Textos claros
+ru Понятные слова
+zh 清楚的说明
+
+= The workbench quest says how to build one, and the Sewing Station is no longer called Campfire.
+ar تشرح مهمة طاولة العمل كيفية بنائها، ولم تعد محطة الخياطة تسمى نار المخيم.
+de Die Aufgabe zur Werkbank sagt, wie man eine baut, und die Nähstation heißt nicht mehr Lagerfeuer.
+es La misión de la mesa de trabajo dice cómo construirla y la estación de sastre ya no se llama hoguera.
+fr La quête de l'établi explique comment en construire un, et la station de couture ne s'appelle plus feu de camp.
+id Misi meja kerja menjelaskan cara membuatnya, dan Stasiun Jahit tidak lagi disebut Api Unggun.
+pt A missão da bancada diz como construir uma, e a estação de costura não se chama mais fogueira.
+ru Задание о верстаке объясняет, как его построить, а швейная станция больше не называется костром.
+zh 工作台任务会说明如何建造，缝纫站也不再被叫作营火。
+
+= Type a part of the name
+ar اكتب جزءًا من الاسم
+de Gib einen Teil des Namens ein
+es Escribe una parte del nombre
+fr Saisissez une partie du nom
+id Ketik sebagian namanya
+pt Digite uma parte do nome
+ru Введите часть названия
+zh 输入名称的一部分
+
+= Show more
+ar إظهار المزيد
+de Mehr zeigen
+es Mostrar más
+fr Afficher plus
+id Tampilkan lagi
+pt Mostrar mais
+ru Показать ещё
+zh 显示更多
+
+= %s more
+ar %s أخرى
+de %s weitere
+es %s más
+fr %s de plus
+id %s lagi
+pt Mais %s
+ru Ещё %s
+zh 还有 %s 个
+
+= Or type a part of the name above
+ar أو اكتب جزءًا من الاسم في الأعلى
+de Oder gib oben einen Teil des Namens ein
+es O escribe arriba una parte del nombre
+fr Ou saisissez une partie du nom en haut
+id Atau ketik sebagian namanya di atas
+pt Ou digite uma parte do nome acima
+ru Или введите часть названия выше
+zh 或在上方输入名称的一部分
+
+= Nothing here right now
+ar لا شيء هنا الآن
+de Hier ist gerade nichts
+es No hay nada aquí ahora
+fr Rien ici pour le moment
+id Tidak ada apa-apa di sini sekarang
+pt Nada aqui no momento
+ru Сейчас здесь ничего нет
+zh 目前这里什么也没有
+
+= %s: on
+ar %s: مفعّل
+de %s: an
+es %s: activado
+fr %s : activé
+id %s: aktif
+pt %s: ligado
+ru %s: вкл.
+zh %s：开

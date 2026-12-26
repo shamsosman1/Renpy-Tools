@@ -135,6 +135,23 @@ namespace RenpyTools
             throw new Exception("not there: " + name);
         }
 
+        public static object New(string name, List<object> args)
+        {
+            var type = Class(name) as Type;
+            if (type == null) throw new Exception("not there: " + name);
+            foreach (ConstructorInfo way in type.GetConstructors(All))
+            {
+                ParameterInfo[] takes = way.GetParameters();
+                bool fits = !way.IsStatic && takes.Length == args.Count;
+                for (int i = 0; fits && i < takes.Length; i++) fits = Fits(args[i], takes[i].ParameterType);
+                if (!fits) continue;
+                var real = new object[takes.Length];
+                for (int i = 0; i < real.Length; i++) real[i] = Like(args[i], takes[i].ParameterType);
+                return way.Invoke(real);
+            }
+            throw new Exception("not there: " + name);
+        }
+
         /// <summary>A game can have several methods with one name.</summary>
         static bool Fits(object value, Type type)
         {

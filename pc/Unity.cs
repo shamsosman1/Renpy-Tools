@@ -152,7 +152,12 @@ namespace RenpyTools
 
         public static void RemoveFrom(Game game)
         {
-            Change(game, () => TakeOut(game));
+            Change(game, () =>
+            {
+                // What the connector has written down for itself, see Repair in unity\Connector.cs. An update leaves it alone.
+                foreach (string folder in new[] { Beside(game.Exe, Editors.Folder), Path.Combine(Data(game.Exe), "Managed") }) if (Directory.Exists(folder)) File.Delete(Path.Combine(folder, "repairs.json"));
+                TakeOut(game);
+            });
         }
 
         static void Change(Game game, Action action)

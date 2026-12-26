@@ -222,6 +222,147 @@
      ]
     },
     {
+     "label": "Never hungry",
+     "about": "",
+     "keep": [
+      [
+       [
+        "static",
+        "Player",
+        "Current",
+        "stats",
+        "SetHunger"
+       ],
+       0
+      ]
+     ],
+     "every": 2
+    },
+    {
+     "label": "Never tired",
+     "about": "Run and jump as long as you like",
+     "keep": [
+      [
+       [
+        "static",
+        "Player",
+        "Current",
+        "stats",
+        "SetStamina"
+       ],
+       9999
+      ]
+     ],
+     "every": 0.3
+    },
+    {
+     "label": "No harm from falling",
+     "about": "",
+     "keep": [
+      [
+       "set",
+       [
+        "static",
+        "Player",
+        "Current",
+        "movement",
+        "_fallStartPos",
+        "y"
+       ],
+       [
+        "static",
+        "Player",
+        "Current",
+        "get_transform()",
+        "get_position()",
+        "y"
+       ]
+      ]
+     ],
+     "every": 0.05
+    },
+    {
+     "label": "Running speed",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "movement",
+      "_normalMoveSettings",
+      "RunSpeed"
+     ],
+     "about": "Normal is 4",
+     "low": 1,
+     "high": 40,
+     "add": [
+      2
+     ]
+    },
+    {
+     "label": "Jump height",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "movement",
+      "jumpHeight"
+     ],
+     "about": "Normal is 0.8",
+     "low": 0.1,
+     "high": 20,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Stronger tools",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "statModifier",
+      "_toolDamageMult"
+     ],
+     "about": "0 is normal, 1 is twice as strong. Trees and rocks break faster.",
+     "low": 0,
+     "high": 100,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Stronger swords",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "statModifier",
+      "_meleeDamageMult"
+     ],
+     "about": "0 is normal, 1 is twice as strong",
+     "low": 0,
+     "high": 100,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Stronger bows",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "statModifier",
+      "_rangedDamageMult"
+     ],
+     "about": "0 is normal, 1 is twice as strong",
+     "low": 0,
+     "high": 100,
+     "add": [
+      1
+     ]
+    },
+    {
      "label": "Health",
      "path": [
       "static",
@@ -318,6 +459,1793 @@
      "add": [
       10
      ]
+    }
+   ]
+  },
+  {
+   "title": "Craft",
+   "find": true,
+   "values": [
+    {
+     "label": "Crafting costs nothing",
+     "about": "At every station. What you take apart or smelt also costs nothing then.",
+     "keep": [
+      [
+       "each",
+       [
+        "$0",
+        "Inputs"
+       ],
+       [
+        [
+         "set",
+         [
+          "$1",
+          "Count"
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "each": [
+      "static",
+      "CakeLib.GameDatabase",
+      "CraftRecipes",
+      "List"
+     ],
+     "every": 3,
+     "undo": true
+    },
+    {
+     "label": "Crafting takes no time",
+     "about": "",
+     "keep": [
+      [
+       "set",
+       [
+        "$0",
+        "Duration"
+       ],
+       0.05
+      ]
+     ],
+     "each": [
+      "static",
+      "CakeLib.GameDatabase",
+      "CraftRecipes",
+      "List"
+     ],
+     "every": 3,
+     "undo": true
+    },
+    {
+     "label": "Hidden recipes",
+     "about": "The stations hide a recipe until you had all its materials once. This stays in your save.",
+     "buttons": [
+      {
+       "label": "Show all",
+       "do": [
+        [
+         [
+          "static",
+          "CakeLib.FileManager",
+          "GetFile_Player()",
+          [
+           "()",
+           "GetActiveSave",
+           false
+          ],
+          "MarkCraftRecipeUnlocked"
+         ],
+         [
+          "$0",
+          "ID"
+         ],
+         false
+        ]
+       ],
+       "each": [
+        "static",
+        "CakeLib.GameDatabase",
+        "CraftRecipes",
+        "List"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "What does not fit in your bag falls to your feet.",
+     "about": "",
+     "kind": "dim",
+     "buttons": []
+    },
+    {
+     "label": "By hand",
+     "about": "Things that you can also make without a station",
+     "buttons": [
+      {
+       "label": "Open",
+       "call": [
+        [
+         [
+          "static",
+          "CakeLib.UIScreen",
+          "Registered",
+          "#UIS_Crafting",
+          "CustomOpen"
+         ],
+         [
+          "object",
+          "CraftingSet",
+          "Player",
+          0
+         ]
+        ]
+       ]
+      }
+     ],
+     "kind": "head"
+    },
+    {
+     "rows": [
+      "object",
+      "CraftingSet",
+      "Player",
+      0,
+      "Recipes"
+     ],
+     "id": [
+      "$0",
+      "ID"
+     ],
+     "skip": [
+      "rope_x10",
+      "stick_x10",
+      "bowl_x3"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "Outputs",
+       0,
+       "ItemDef",
+       "DisplayName",
+       "ToString()"
+      ],
+      "about": [
+       "text",
+       [
+        "each",
+        [
+         "$0",
+         "Inputs"
+        ],
+        [
+         "text",
+         [
+          "$1",
+          "ItemDef",
+          "DisplayName",
+          "ToString()"
+         ],
+         " ×",
+         [
+          "$1",
+          "Count"
+         ]
+        ]
+       ]
+      ],
+      "buttons": [
+       {
+        "label": "Get 1",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          1,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Get 10",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          10,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": [
+      "object",
+      "CraftingSet",
+      "Workbench",
+      0,
+      "Header",
+      "ToString()"
+     ],
+     "about": "What you make by hand can be made here too",
+     "buttons": [
+      {
+       "label": "Open",
+       "call": [
+        [
+         [
+          "static",
+          "CakeLib.UIScreen",
+          "Registered",
+          "#UIS_Crafting",
+          "CustomOpen"
+         ],
+         [
+          "object",
+          "CraftingSet",
+          "Workbench",
+          0
+         ]
+        ]
+       ]
+      }
+     ],
+     "kind": "head"
+    },
+    {
+     "rows": [
+      "object",
+      "CraftingSet",
+      "Workbench",
+      0,
+      "Recipes"
+     ],
+     "id": [
+      "$0",
+      "ID"
+     ],
+     "skip": [
+      "axe_wood",
+      "wood_club",
+      "arrow_wood",
+      "arrow_stone",
+      "arrow_bone",
+      "arrow_fire",
+      "torch",
+      "torch_gel",
+      "rope",
+      "rope_x10",
+      "stick",
+      "stick_x10",
+      "bowl",
+      "bowl_x3",
+      "build_hammer",
+      "tattered_chest",
+      "tattered_legs",
+      "tattered_feet",
+      "cloth_head",
+      "cloth_chest",
+      "cloth_legs",
+      "cloth_feet"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "Outputs",
+       0,
+       "ItemDef",
+       "DisplayName",
+       "ToString()"
+      ],
+      "about": [
+       "text",
+       [
+        "each",
+        [
+         "$0",
+         "Inputs"
+        ],
+        [
+         "text",
+         [
+          "$1",
+          "ItemDef",
+          "DisplayName",
+          "ToString()"
+         ],
+         " ×",
+         [
+          "$1",
+          "Count"
+         ]
+        ]
+       ]
+      ],
+      "buttons": [
+       {
+        "label": "Get 1",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          1,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Get 10",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          10,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": [
+      "object",
+      "CraftingSet",
+      "SmithingStation",
+      0,
+      "Header",
+      "ToString()"
+     ],
+     "about": "",
+     "buttons": [
+      {
+       "label": "Open",
+       "call": [
+        [
+         [
+          "static",
+          "CakeLib.UIScreen",
+          "Registered",
+          "#UIS_Crafting",
+          "CustomOpen"
+         ],
+         [
+          "object",
+          "CraftingSet",
+          "SmithingStation",
+          0
+         ]
+        ]
+       ]
+      }
+     ],
+     "kind": "head"
+    },
+    {
+     "rows": [
+      "object",
+      "CraftingSet",
+      "SmithingStation",
+      0,
+      "Recipes"
+     ],
+     "id": [
+      "$0",
+      "ID"
+     ],
+     "skip": [
+      "sword_wood",
+      "axe_wood",
+      "axe_stone",
+      "pickaxe_stone",
+      "bow_makeshift",
+      "arrow_wood",
+      "arrow_stone",
+      "arrow_bone",
+      "arrow_fire",
+      "tattered_chest",
+      "tattered_legs",
+      "cloth_head",
+      "cloth_chest",
+      "cloth_legs",
+      "cloth_feet",
+      "leather_head",
+      "leather_chest",
+      "leather_legs",
+      "leather_feet"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "Outputs",
+       0,
+       "ItemDef",
+       "DisplayName",
+       "ToString()"
+      ],
+      "about": [
+       "text",
+       [
+        "each",
+        [
+         "$0",
+         "Inputs"
+        ],
+        [
+         "text",
+         [
+          "$1",
+          "ItemDef",
+          "DisplayName",
+          "ToString()"
+         ],
+         " ×",
+         [
+          "$1",
+          "Count"
+         ]
+        ]
+       ]
+      ],
+      "buttons": [
+       {
+        "label": "Get 1",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          1,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Get 10",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          10,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": [
+      "object",
+      "CraftingSet",
+      "Mithril_Forge",
+      0,
+      "Header",
+      "ToString()"
+     ],
+     "about": "",
+     "buttons": [
+      {
+       "label": "Open",
+       "call": [
+        [
+         [
+          "static",
+          "CakeLib.UIScreen",
+          "Registered",
+          "#UIS_Crafting",
+          "CustomOpen"
+         ],
+         [
+          "object",
+          "CraftingSet",
+          "Mithril_Forge",
+          0
+         ]
+        ]
+       ]
+      }
+     ],
+     "kind": "head"
+    },
+    {
+     "rows": [
+      "object",
+      "CraftingSet",
+      "Mithril_Forge",
+      0,
+      "Recipes"
+     ],
+     "id": [
+      "$0",
+      "ID"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "Outputs",
+       0,
+       "ItemDef",
+       "DisplayName",
+       "ToString()"
+      ],
+      "about": [
+       "text",
+       [
+        "each",
+        [
+         "$0",
+         "Inputs"
+        ],
+        [
+         "text",
+         [
+          "$1",
+          "ItemDef",
+          "DisplayName",
+          "ToString()"
+         ],
+         " ×",
+         [
+          "$1",
+          "Count"
+         ]
+        ]
+       ]
+      ],
+      "buttons": [
+       {
+        "label": "Get 1",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          1,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Get 10",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          10,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": [
+      "object",
+      "CraftingSet",
+      "Furnace_Lv1",
+      0,
+      "Header",
+      "ToString()"
+     ],
+     "about": "",
+     "buttons": [
+      {
+       "label": "Open",
+       "call": [
+        [
+         [
+          "static",
+          "CakeLib.UIScreen",
+          "Registered",
+          "#UIS_Crafting",
+          "CustomOpen"
+         ],
+         [
+          "object",
+          "CraftingSet",
+          "Furnace_Lv1",
+          0
+         ]
+        ]
+       ]
+      }
+     ],
+     "kind": "head"
+    },
+    {
+     "rows": [
+      "object",
+      "CraftingSet",
+      "Furnace_Lv1",
+      0,
+      "Recipes"
+     ],
+     "id": [
+      "$0",
+      "ID"
+     ],
+     "only": [
+      "bar_copper",
+      "bar_iron",
+      "bar_mithril"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "Outputs",
+       0,
+       "ItemDef",
+       "DisplayName",
+       "ToString()"
+      ],
+      "about": [
+       "text",
+       [
+        "each",
+        [
+         "$0",
+         "Inputs"
+        ],
+        [
+         "text",
+         [
+          "$1",
+          "ItemDef",
+          "DisplayName",
+          "ToString()"
+         ],
+         " ×",
+         [
+          "$1",
+          "Count"
+         ]
+        ]
+       ]
+      ],
+      "buttons": [
+       {
+        "label": "Get 1",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          1,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Get 10",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          10,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": [
+      "object",
+      "CraftingSet",
+      "Campfire",
+      0,
+      "Header",
+      "ToString()"
+     ],
+     "about": "",
+     "buttons": [
+      {
+       "label": "Open",
+       "call": [
+        [
+         [
+          "static",
+          "CakeLib.UIScreen",
+          "Registered",
+          "#UIS_Crafting",
+          "CustomOpen"
+         ],
+         [
+          "object",
+          "CraftingSet",
+          "Campfire",
+          0
+         ]
+        ]
+       ]
+      }
+     ],
+     "kind": "head"
+    },
+    {
+     "rows": [
+      "object",
+      "CraftingSet",
+      "Campfire",
+      0,
+      "Recipes"
+     ],
+     "id": [
+      "$0",
+      "ID"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "Outputs",
+       0,
+       "ItemDef",
+       "DisplayName",
+       "ToString()"
+      ],
+      "about": [
+       "text",
+       [
+        "each",
+        [
+         "$0",
+         "Inputs"
+        ],
+        [
+         "text",
+         [
+          "$1",
+          "ItemDef",
+          "DisplayName",
+          "ToString()"
+         ],
+         " ×",
+         [
+          "$1",
+          "Count"
+         ]
+        ]
+       ]
+      ],
+      "buttons": [
+       {
+        "label": "Get 1",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          1,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Get 10",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          10,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": [
+      "object",
+      "CraftingSet",
+      "Merchant_Witch_1",
+      0,
+      "Header",
+      "ToString()"
+     ],
+     "about": "",
+     "buttons": [
+      {
+       "label": "Open",
+       "call": [
+        [
+         [
+          "static",
+          "CakeLib.UIScreen",
+          "Registered",
+          "#UIS_Crafting",
+          "CustomOpen"
+         ],
+         [
+          "object",
+          "CraftingSet",
+          "Merchant_Witch_1",
+          0
+         ]
+        ]
+       ]
+      }
+     ],
+     "kind": "head"
+    },
+    {
+     "rows": [
+      "object",
+      "CraftingSet",
+      "Merchant_Witch_1",
+      0,
+      "Recipes"
+     ],
+     "id": [
+      "$0",
+      "ID"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "Outputs",
+       0,
+       "ItemDef",
+       "DisplayName",
+       "ToString()"
+      ],
+      "about": [
+       "text",
+       [
+        "each",
+        [
+         "$0",
+         "Inputs"
+        ],
+        [
+         "text",
+         [
+          "$1",
+          "ItemDef",
+          "DisplayName",
+          "ToString()"
+         ],
+         " ×",
+         [
+          "$1",
+          "Count"
+         ]
+        ]
+       ]
+      ],
+      "buttons": [
+       {
+        "label": "Get 1",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          1,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Get 10",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          10,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Clothes",
+   "find": true,
+   "values": [
+    {
+     "label": [
+      "static",
+      "CakeLib.GameDatabase",
+      "BuildRecipes",
+      "Dict",
+      "clothes_station",
+      "Output",
+      "BuildablePrefab",
+      "DisplayName",
+      "ToString()"
+     ],
+     "about": "",
+     "buttons": [
+      {
+       "label": "Open",
+       "call": [
+        [
+         [
+          "static",
+          "CakeLib.UIScreen",
+          "Registered",
+          "#UIS_Crafting",
+          "CustomOpen"
+         ],
+         [
+          "object",
+          "CraftingSet",
+          "ClothesStation",
+          0
+         ]
+        ]
+       ]
+      }
+     ],
+     "kind": "head"
+    },
+    {
+     "rows": [
+      "object",
+      "CraftingSet",
+      "ClothesStation",
+      0,
+      "Recipes"
+     ],
+     "id": [
+      "$0",
+      "ID"
+     ],
+     "skip": [
+      "school_socks",
+      "school_uni_cardigan",
+      "school_uniform",
+      "sera_school_uni_bottom",
+      "sera_school_uni_shoes",
+      "sera_school_uni_top"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "Outputs",
+       0,
+       "ItemDef",
+       "DisplayName",
+       "ToString()"
+      ],
+      "about": [
+       "text",
+       [
+        "each",
+        [
+         "$0",
+         "Inputs"
+        ],
+        [
+         "text",
+         [
+          "$1",
+          "ItemDef",
+          "DisplayName",
+          "ToString()"
+         ],
+         " ×",
+         [
+          "$1",
+          "Count"
+         ]
+        ]
+       ]
+      ],
+      "buttons": [
+       {
+        "label": "Get 1",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0",
+             "Outputs",
+             0,
+             "ItemDef"
+            ]
+           ]
+          ],
+          1,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Buildings",
+   "find": true,
+   "values": [
+    {
+     "label": "Building costs nothing",
+     "about": "",
+     "keep": [
+      [
+       "each",
+       [
+        "$0",
+        "Inputs"
+       ],
+       [
+        [
+         "set",
+         [
+          "$1",
+          "Count"
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "each": [
+      "static",
+      "CakeLib.GameDatabase",
+      "BuildRecipes",
+      "List"
+     ],
+     "every": 3,
+     "undo": true
+    },
+    {
+     "label": "Build without a floor",
+     "about": "Also where the game wants a floor or a wall first",
+     "keep": [
+      [
+       "set",
+       [
+        "$0",
+        "Output",
+        "BuildablePrefab",
+        "RequireFoundation"
+       ],
+       false
+      ],
+      [
+       "set",
+       [
+        "$0",
+        "Output",
+        "BuildablePrefab",
+        "RequireSnapPoint"
+       ],
+       false
+      ]
+     ],
+     "each": [
+      "static",
+      "CakeLib.GameDatabase",
+      "BuildRecipes",
+      "List"
+     ],
+     "every": 3,
+     "undo": true
+    },
+    {
+     "label": "Put it down",
+     "about": "First press Choose at a building, then look at the place for it. With the build hammer in your hand you can also click in the game.",
+     "buttons": [
+      {
+       "label": "Here",
+       "call": [
+        [
+         [
+          "static",
+          "Player",
+          "Current",
+          "building",
+          "TryPlaceBuildable"
+         ]
+        ]
+       ]
+      },
+      {
+       "label": "Stop",
+       "call": [
+        [
+         [
+          "static",
+          "Player",
+          "Current",
+          "building",
+          "SelectBuildable"
+         ],
+         null
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "My buildings",
+     "about": "",
+     "buttons": [
+      {
+       "label": "Repair all",
+       "do": [
+        [
+         "set",
+         [
+          "$0",
+          "health2",
+          "_hp"
+         ],
+         [
+          "$0",
+          "health2",
+          "maxHealth"
+         ]
+        ]
+       ],
+       "each": [
+        "static",
+        "Buildable",
+        "List"
+       ]
+      }
+     ]
+    },
+    {
+     "rows": [
+      "static",
+      "CakeLib.GameDatabase",
+      "BuildRecipes",
+      "List"
+     ],
+     "id": [
+      "$0",
+      "ID"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "Output",
+       "BuildablePrefab",
+       "DisplayName",
+       "ToString()"
+      ],
+      "about": [
+       "text",
+       [
+        "each",
+        [
+         "$0",
+         "Inputs"
+        ],
+        [
+         "text",
+         [
+          "$1",
+          "ItemDef",
+          "DisplayName",
+          "ToString()"
+         ],
+         " ×",
+         [
+          "$1",
+          "Count"
+         ]
+        ]
+       ]
+      ],
+      "buttons": [
+       {
+        "label": "Choose",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "building",
+           "SelectBuildable"
+          ],
+          [
+           "$0"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Materials",
+   "find": true,
+   "values": [
+    {
+     "label": "What does not fit in your bag falls to your feet.",
+     "about": "",
+     "kind": "dim",
+     "buttons": []
+    },
+    {
+     "rows": [
+      "static",
+      "CakeLib.GameDatabase",
+      "Items",
+      "List"
+     ],
+     "id": [
+      "$0",
+      "ID"
+     ],
+     "only": [
+      "it_cave_feet",
+      "red_berry",
+      "purple_berry",
+      "carrot",
+      "cheesecake",
+      "monster_candy",
+      "mushroom_blue",
+      "mushroom_dark",
+      "mushroom_red",
+      "onion",
+      "radish",
+      "ramen",
+      "raw_meat",
+      "snow_plant",
+      "essence_dragon",
+      "essence_spider",
+      "essence_succ",
+      "essence_sun",
+      "gel_dark",
+      "coal",
+      "ore_copper",
+      "ore_iron",
+      "ore_mithril",
+      "rock",
+      "wood",
+      "bone",
+      "fiber",
+      "gel",
+      "leather",
+      "succ_loot",
+      "sun_crystal"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "DisplayName",
+       "ToString()"
+      ],
+      "buttons": [
+       {
+        "label": "Get 1",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0"
+            ]
+           ]
+          ],
+          1,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Get 10",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0"
+            ]
+           ]
+          ],
+          10,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Get 100",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "inventory",
+           "get_Main()",
+           "AddItem"
+          ],
+          [
+           "new",
+           "ItemRuntimeData",
+           [
+            [
+             "$0"
+            ]
+           ]
+          ],
+          100,
+          false,
+          0,
+          0,
+          true,
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
     }
    ]
   },
@@ -832,8 +2760,672 @@
    ]
   },
   {
+   "title": "World",
+   "values": [
+    {
+     "label": "The clock stands still",
+     "path": [
+      "static",
+      "WorldTimeManager",
+      "Instance",
+      "_timePaused"
+     ],
+     "about": ""
+    },
+    {
+     "label": "Go to",
+     "about": "",
+     "buttons": [
+      {
+       "label": "Morning",
+       "call": [
+        [
+         [
+          "static",
+          "WorldTimeManager",
+          "Instance",
+          "SetTimeOfDay"
+         ],
+         420
+        ]
+       ]
+      },
+      {
+       "label": "Noon",
+       "call": [
+        [
+         [
+          "static",
+          "WorldTimeManager",
+          "Instance",
+          "SetTimeOfDay"
+         ],
+         720
+        ]
+       ]
+      },
+      {
+       "label": "Evening",
+       "call": [
+        [
+         [
+          "static",
+          "WorldTimeManager",
+          "Instance",
+          "SetTimeOfDay"
+         ],
+         1170
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "No raids",
+     "about": "No groups come to attack you",
+     "keep": [
+      [
+       "set",
+       [
+        "static",
+        "RaidManager",
+        "Instance",
+        "_data",
+        "TimeSinceLastRaid"
+       ],
+       0
+      ]
+     ],
+     "every": 5
+    },
+    {
+     "label": "Raid",
+     "about": "",
+     "buttons": [
+      {
+       "label": "Start one",
+       "call": [
+        [
+         [
+          "static",
+          "RaidManager",
+          "Instance",
+          "StartRaid"
+         ]
+        ]
+       ]
+      },
+      {
+       "label": "End it",
+       "call": [
+        [
+         [
+          "static",
+          "RaidManager",
+          "Instance",
+          "StopRaid"
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Farm plots",
+     "about": "",
+     "buttons": [
+      {
+       "label": "Ripe at once",
+       "do": [
+        [
+         "each",
+         [
+          "$0",
+          "Stages"
+         ],
+         [
+          [
+           [
+            "$0",
+            "ProgressStage"
+           ]
+          ]
+         ]
+        ],
+        [
+         [
+          "$0",
+          "SetState"
+         ],
+         "HarvestMe"
+        ]
+       ],
+       "each": [
+        "static",
+        "FarmPlot",
+        "List"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Quests",
+     "about": "",
+     "kind": "dim",
+     "buttons": []
+    },
+    {
+     "rows": [
+      "static",
+      "CakeLib.FileManager",
+      "GetFile_Player()",
+      [
+       "()",
+       "GetActiveSave",
+       false
+      ],
+      "GetActiveQuests()"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "GetText()"
+      ],
+      "buttons": [
+       {
+        "label": "Done",
+        "do": [
+         [
+          [
+           "static",
+           "CakeLib.FileManager",
+           "GetFile_Player()",
+           [
+            "()",
+            "GetActiveSave",
+            false
+           ],
+           "MarkQuestCompleted"
+          ],
+          [
+           "$0",
+           "ID"
+          ],
+          true
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Monsters",
+   "values": [
+    {
+     "label": "One hit is enough",
+     "about": "",
+     "keep": [
+      [
+       "set",
+       [
+        "$0",
+        "sharedEvents",
+        "_health",
+        "_hp"
+       ],
+       1
+      ]
+     ],
+     "each": [
+      "static",
+      "Enemy",
+      "List"
+     ],
+     "every": 0.3,
+     "undo": true
+    },
+    {
+     "label": "Monsters stand still",
+     "about": "",
+     "keep": [
+      [
+       "set",
+       [
+        "$0",
+        "_landMovement",
+        "_freezeTimer"
+       ],
+       2
+      ]
+     ],
+     "all": "EnemyMastermind",
+     "every": 1
+    },
+    {
+     "label": "Bosses",
+     "about": "Go there first, then call the boss",
+     "kind": "dim",
+     "buttons": []
+    },
+    {
+     "rows": [
+      "static",
+      "BossArea",
+      "List"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "bossPrefab",
+       "DisplayName",
+       "ToString()"
+      ],
+      "about": [
+       "text",
+       "Beaten ",
+       [
+        "$0",
+        "GetData()",
+        "DefeatCount"
+       ],
+       " times"
+      ],
+      "buttons": [
+       {
+        "label": "Go there",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "movement",
+           "Teleport"
+          ],
+          [
+           "$0",
+           "bossSpawnPoint",
+           "get_position()"
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Call for free",
+        "do": [
+         [
+          [
+           "$0",
+           "SummonBoss"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Travel",
+   "values": [
+    {
+     "label": "Home",
+     "about": "To the place where you wake up again",
+     "buttons": [
+      {
+       "label": "Go there",
+       "call": [
+        [
+         [
+          "static",
+          "Player",
+          "Current",
+          "movement",
+          "Teleport"
+         ],
+         [
+          "static",
+          "PlayerRespawnPos",
+          [
+           "()",
+           "GetListByPriority"
+          ],
+          0,
+          "get_transform()",
+          "get_position()"
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Stuck",
+     "about": "The game's own way out when you cannot move",
+     "buttons": [
+      {
+       "label": "Free me",
+       "call": [
+        [
+         [
+          "static",
+          "Player",
+          "Current",
+          "movement",
+          "TeleportStuck"
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Orbs to spend",
+     "about": "They pay for skill runes",
+     "buttons": [
+      {
+       "label": "+1",
+       "call": [
+        [
+         [
+          "static",
+          "CakeLib.FileManager",
+          "GetFile_Player()",
+          [
+           "()",
+           "GetActiveSave",
+           false
+          ],
+          "SpendOrb"
+         ],
+         -1
+        ]
+       ]
+      },
+      {
+       "label": "+5",
+       "call": [
+        [
+         [
+          "static",
+          "CakeLib.FileManager",
+          "GetFile_Player()",
+          [
+           "()",
+           "GetActiveSave",
+           false
+          ],
+          "SpendOrb"
+         ],
+         -5
+        ]
+       ]
+      },
+      {
+       "label": "+20",
+       "call": [
+        [
+         [
+          "static",
+          "CakeLib.FileManager",
+          "GetFile_Player()",
+          [
+           "()",
+           "GetActiveSave",
+           false
+          ],
+          "SpendOrb"
+         ],
+         -20
+        ]
+       ]
+      }
+     ],
+     "value": [
+      "static",
+      "CakeLib.FileManager",
+      "GetFile_Player()",
+      [
+       "()",
+       "GetActiveSave",
+       false
+      ],
+      "GetSpendableOrbsCount()"
+     ]
+    },
+    {
+     "label": "Orbs left to find",
+     "about": "",
+     "buttons": [
+      {
+       "label": "Go to one",
+       "call": [
+        [
+         [
+          "static",
+          "Player",
+          "Current",
+          "movement",
+          "Teleport"
+         ],
+         [
+          "static",
+          "Orb",
+          "List",
+          0,
+          "get_transform()",
+          "get_position()"
+         ]
+        ]
+       ]
+      },
+      {
+       "label": "Collect all",
+       "do": [
+        [
+         [
+          "$0",
+          "Collect"
+         ]
+        ]
+       ],
+       "ask": "Collect all orbs of the island?",
+       "each": [
+        "static",
+        "Orb",
+        "List"
+       ]
+      }
+     ],
+     "value": [
+      "static",
+      "Orb",
+      "List",
+      "get_Count()"
+     ]
+    },
+    {
+     "label": "Portals",
+     "about": "The ones that you built",
+     "kind": "dim",
+     "buttons": []
+    },
+    {
+     "rows": [
+      "static",
+      "Portal",
+      "List"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "GetPortalName()"
+      ],
+      "about": "",
+      "buttons": [
+       {
+        "label": "Go there",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "movement",
+           "Teleport"
+          ],
+          [
+           "$0",
+           "exitPoint",
+           "get_position()"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Companions",
+   "values": [
+    {
+     "rows": [
+      "static",
+      "Companion2",
+      "List"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "GetName()"
+      ],
+      "about": [
+       "text",
+       "Level ",
+       [
+        "$0",
+        "GetLevel()"
+       ]
+      ],
+      "buttons": [
+       {
+        "label": "Come here",
+        "do": [
+         [
+          [
+           "$0",
+           "mind",
+           "_movement",
+           "_agent",
+           "Teleport"
+          ],
+          [
+           "static",
+           "Player",
+           "Current",
+           "get_transform()",
+           "get_position()"
+          ],
+          true
+         ]
+        ]
+       },
+       {
+        "label": "Best level",
+        "do": [
+         [
+          [
+           "$0",
+           "SetLevel"
+          ],
+          [
+           "static",
+           "Companion2",
+           "MaxLevel"
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Heal",
+        "do": [
+         [
+          "set",
+          [
+           "$0",
+           "health",
+           "_hp"
+          ],
+          [
+           "$0",
+           "health",
+           "maxHealth"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "Where they are found",
+     "about": "",
+     "kind": "dim",
+     "buttons": []
+    },
+    {
+     "rows": [
+      "static",
+      "CRecruitPoint",
+      "List"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "companionPrefab",
+       "DefaultName",
+       "ToString()"
+      ],
+      "about": "",
+      "buttons": [
+       {
+        "label": "Go there",
+        "do": [
+         [
+          [
+           "static",
+           "Player",
+           "Current",
+           "movement",
+           "Teleport"
+          ],
+          [
+           "$0",
+           "get_transform()",
+           "get_position()"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
    "title": "Repairs",
    "values": [
+    {
+     "label": "Mistakes in the game",
+     "about": "These are on from the start and also work when Renpy Tools is not open.",
+     "kind": "dim",
+     "buttons": []
+    },
     {
      "label": "Monsters stay on the ground",
      "about": "A mistake in the game lets monsters sink into the ground, such as the goblin of the first fight. This puts them back on it.",
@@ -988,69 +3580,240 @@
      "all": "LandMovement",
      "every": 0.04,
      "on": true
-    }
-   ]
-  },
-  {
-   "title": "Time",
-   "values": [
-    {
-     "label": "The clock stands still",
-     "path": [
-      "static",
-      "WorldTimeManager",
-      "Instance",
-      "_timePaused"
-     ],
-     "about": ""
     },
     {
-     "label": "Go to",
-     "about": "",
-     "buttons": [
-      {
-       "label": "Morning",
-       "call": [
-        [
-         [
-          "static",
-          "WorldTimeManager",
-          "Instance",
-          "SetTimeOfDay"
-         ],
-         420
-        ]
+     "label": "Pickaxes can be smelted",
+     "about": "The furnace asked for an axe where it means the iron or mithril pickaxe.",
+     "keep": [
+      [
+       "set",
+       [
+        "static",
+        "CakeLib.GameDatabase",
+        "CraftRecipes",
+        "Dict",
+        "smelt_pick_iron",
+        "Inputs",
+        0,
+        "ItemDef"
+       ],
+       [
+        "static",
+        "CakeLib.GameDatabase",
+        "Items",
+        "Dict",
+        "iron_pick"
        ]
-      },
-      {
-       "label": "Noon",
-       "call": [
-        [
-         [
-          "static",
-          "WorldTimeManager",
-          "Instance",
-          "SetTimeOfDay"
-         ],
-         720
-        ]
+      ],
+      [
+       "set",
+       [
+        "static",
+        "CakeLib.GameDatabase",
+        "CraftRecipes",
+        "Dict",
+        "smelt_pick_mithril",
+        "Inputs",
+        0,
+        "ItemDef"
+       ],
+       [
+        "static",
+        "CakeLib.GameDatabase",
+        "Items",
+        "Dict",
+        "mithril_pick"
        ]
-      },
-      {
-       "label": "Evening",
-       "call": [
-        [
-         [
-          "static",
-          "WorldTimeManager",
-          "Instance",
-          "SetTimeOfDay"
-         ],
-         1170
-        ]
+      ]
+     ],
+     "every": 5,
+     "on": true
+    },
+    {
+     "label": "Clear words",
+     "about": "The workbench quest says how to build one, and the Sewing Station is no longer called Campfire.",
+     "keep": [
+      [
+       "set",
+       [
+        "object",
+        "CraftingSet",
+        "ClothesStation",
+        0,
+        "Header",
+        "Key"
+       ],
+       [
+        "static",
+        "CakeLib.GameDatabase",
+        "BuildRecipes",
+        "Dict",
+        "clothes_station",
+        "Output",
+        "BuildablePrefab",
+        "DisplayName",
+        "GetFullKey()"
        ]
-      }
-     ]
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "en"
+       ],
+       "Build a workbench: take the build hammer in your hand, open its menu with the right mouse button and choose Crafting."
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "it"
+       ],
+       "Costruisci un banco da lavoro: prendi in mano il martello da costruzione, apri il suo menu con il tasto destro del mouse e scegli Crafting."
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "es"
+       ],
+       "Construye una mesa de trabajo: toma el martillo de construcción, abre su menú con el botón derecho del ratón y elige Creación."
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "ko"
+       ],
+       "작업대를 만드세요: 건설 망치를 손에 들고 마우스 오른쪽 버튼으로 메뉴를 열어 제작을 선택하세요."
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "pl"
+       ],
+       "Zbuduj stół rzemieślniczy: weź do ręki młot budowlany, otwórz jego menu prawym przyciskiem myszy i wybierz Wytwarzanie."
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "tr"
+       ],
+       "Bir çalışma tezgahı yapın: inşa çekicini elinize alın, sağ fare tuşuyla menüsünü açın ve İşçilik bölümünü seçin."
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "fr"
+       ],
+       "Construisez un établi : prenez le marteau de construction en main, ouvrez son menu avec le bouton droit de la souris et choisissez Fabrication."
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "de"
+       ],
+       "Baue eine Werkbank: Nimm den Bauhammer in die Hand, öffne sein Menü mit der rechten Maustaste und wähle Handwerk."
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "ja"
+       ],
+       "作業台を作ります。ビルドハンマーを手に持ち、右クリックでメニューを開いて「クラフト」を選んでください。"
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "pt-BR"
+       ],
+       "Construa uma bancada: segure o martelo de construção, abra o menu dele com o botão direito do mouse e escolha Criação."
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "zh-CN"
+       ],
+       "搭建一个工作台：手持建造锤，点击鼠标右键打开菜单，然后选择“制作”。"
+      ],
+      [
+       "set",
+       [
+        "object",
+        "CakeLib.Lang",
+        "*",
+        0,
+        "localizations",
+        "Tip_MakeWorkbench",
+        "ru"
+       ],
+       "Постройте верстак: возьмите в руки строительный молоток, откройте его меню правой кнопкой мыши и выберите «Ремесло»."
+      ]
+     ],
+     "every": 5,
+     "on": true
     }
    ]
   }

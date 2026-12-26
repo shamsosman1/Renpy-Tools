@@ -49,8 +49,10 @@ The same file, with paths that begin in another way: `["static", "Namespace.Clas
 | `"with": [[path to a method], "$"]` | Changes the value through a method of the game, so that the screen and everything else notices. `$` is the new value. |
 | `"also": [[path], ...]` | Writes the same value there as well. |
 | `"empty": 0` | Shown when a list or dictionary has no such entry yet. |
-| `"keep": [step, ...]` | An On/Off button. While it is on, the steps are repeated, `every` so many seconds (0.2 when you leave it out). `"on": true` starts it with the game. With `"all": "Namespace.Class"` or `"each": [path of a list]`, the steps run for each one, which is `$0` in them. |
-| `"buttons": [{"label": "...", "ask": "...", "set": [[path, value], ...], "call": [[[path to a method], argument, ...], ...]}]` | Buttons instead of a value. `ask` is a question to say yes to first. |
+| `"keep": [step, ...]` | An On/Off button. While it is on, the steps are repeated, `every` so many seconds (0.2 when you leave it out). `"on": true` starts it with the game. With `"all": "Namespace.Class"` or `"each": [path of a list]`, the steps run for each one, which is `$0` in them. With `"undo": true`, turning it off puts back the values that `set` had changed. A rule with `"on": true` also works while the app is closed: the connector writes it down in `repairs.json` next to itself, until the editor or the connector is taken out. |
+| `"buttons": [{"label": "...", "ask": "...", "set": [[path, value], ...], "call": [[[path to a method], argument, ...], ...]}]` | Buttons instead of a value. `ask` is a question to say yes to first. Instead of `set` and `call`, a button can have steps: `"do": [step, ...]`, with `each` or `all` like above. A `value` (a path) next to `buttons` is shown there, and `label` can be a path too. |
+| `"rows": [path of a list], "row": {...}` | A row for every thing in a list of the game, with the names that the game itself uses. `row` is written like any other value, and `$0` in it is that thing. `label` and `about` can be paths, or `["text", part, ["each", [path of a list], part], ...]`, where `$1` is the thing of the inner list. `id` (a path) with `skip` or `only` (lists of ids) leaves some out. |
+| `"find": true`, next to the `title` of a page | A search box on top. Without it, 100 rows are shown at once. |
 
 | In a path | What it does |
 | --- | --- |
@@ -58,8 +60,9 @@ The same file, with paths that begin in another way: `["static", "Namespace.Clas
 | `"name()"` | Calls a method without arguments and goes on with what it gives back. |
 | a path in the path | Its value is the next step, for example the number of the open save. |
 | `["()", "name", argument, ...]` | Calls a method with arguments. An argument can be a path. |
+| `["new", "Namespace.Class", [argument, ...]]` at the start | Makes a new thing of that class. |
 
-A **step** is one of these: `[path of a method, argument, ...]`, `["set", path, value]`, `["if", path, [steps]]` and `["unless", path, [steps]]`. A path counts as true when it leads to something that is on, more than nothing, or there at all.
+A **step** is one of these: `[path of a method, argument, ...]`, `["set", path, value]`, `["if", path, [steps]]`, `["unless", path, [steps]]` and `["each", [path of a list], [steps]]`, where the thing is `$1`. A path counts as true when it leads to something that is on, more than nothing, or there at all.
 
 `"voices"` next to `pages` says where the game keeps the line on the screen (`text`), who says it (`who`, a list of paths: the first that is not empty counts) and whether it is on the screen at all (`shown`). `cast` gives a name, or a part of one, its voice (a number from the list in the app, the pitch and the speed), and `others` is `women` or `men` for everybody else. The Windows app then reads the lines aloud. More for each entry in `lines`: `name` is a path to the name on the screen (or `names` a list of names for what `who` gives), and `spoken` leads to something that is there while the game plays a recording of its own.
 
@@ -107,6 +110,6 @@ The connector, `app/src/main/assets/zz_renpytools_link.rpy`, explains each of th
 
 ## Official editors
 
-`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. Unity editors have `"format": 2`, so that versions of the app from before 0.8 pass over them. After a change, raise `version` in it and in the file, and run `python tools/update-index.py`. The apps look for new versions by themselves when they open.
+`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. Unity editors have `"format": 2`, so that versions of the app from before 0.8 pass over them, and those with `rows` or `do` have `"format": 3` (from 0.9.1). After a change, raise `version` in it and in the file, and run `python tools/update-index.py`. The apps look for new versions by themselves when they open.
 
 Not accepted here: game files, art or scripts, and anything that makes characters minors or relatives in sexual content.
