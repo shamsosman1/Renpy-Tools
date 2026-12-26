@@ -259,7 +259,7 @@ namespace RenpyTools
         const int ModelSize = 137488207;
         public const int Mb = 153;
 
-        static readonly string home = Path.Combine(Environment.GetEnvironmentVariable("APPDATA"), "RenPy", "live_voices");
+        public static readonly string Home = Path.Combine(Environment.GetEnvironmentVariable("APPDATA"), "RenPy", "live_voices");
 
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         static extern bool CreateHardLink(string name, string existing, IntPtr nothing);
@@ -267,27 +267,28 @@ namespace RenpyTools
         /// <summary>True when a game of this kind finds an engine it can load.</summary>
         public static bool Here(Game game)
         {
+            if (game.IsUnity) return File.Exists(Path.Combine(Speech.Folder, "ready-1"));
             string lib = Path.Combine(game.Folder, "lib");
             bool wide = Directory.Exists(lib) && Directory.GetDirectories(lib, "*windows-x86_64").Length > 0;
-            return File.Exists(Path.Combine(home, wide ? "windows-x64" : "windows-x86", "ready-1")) || File.Exists(Path.Combine(home, "live_voices_pc.dat"));
+            return File.Exists(Path.Combine(Home, wide ? "windows-x64" : "windows-x86", "ready-1")) || File.Exists(Path.Combine(Home, "live_voices_pc.dat"));
         }
 
         public static bool Any
         {
-            get { return Directory.Exists(Path.Combine(home, "windows-x64")); }
+            get { return Directory.Exists(Path.Combine(Home, "windows-x64")); }
         }
 
         public static void Download(Action<int> percent)
         {
-            Directory.CreateDirectory(home);
-            string model = Path.Combine(home, "voices.part"), engine = Path.Combine(home, "engine.part");
+            Directory.CreateDirectory(Home);
+            string model = Path.Combine(Home, "voices.part"), engine = Path.Combine(Home, "engine.part");
             try
             {
                 Web.Download(Engine, engine, EngineSum, null);
                 Web.Download(Model, model, ModelSum, n => percent((int)(n * 100 / ModelSize)));
                 Delete();
-                string x64 = Path.Combine(home, "windows-x64"), x86 = Path.Combine(home, "windows-x86");
-                ZipFile.ExtractToDirectory(engine, home);
+                string x64 = Path.Combine(Home, "windows-x64"), x86 = Path.Combine(Home, "windows-x86");
+                ZipFile.ExtractToDirectory(engine, Home);
                 ZipFile.ExtractToDirectory(model, x64);
                 // Older games need another engine, but the same voices.
                 foreach (string file in Directory.GetFiles(x64).Where(i => !i.EndsWith(".dll")))
@@ -309,20 +310,28 @@ namespace RenpyTools
             try
             {
                 foreach (string name in new[] { "windows-x64", "windows-x86" })
-                    if (Directory.Exists(Path.Combine(home, name))) Directory.Delete(Path.Combine(home, name), true);
-                foreach (string name in new[] { "live_voices_pc.dat", "engine-licences.txt" }) File.Delete(Path.Combine(home, name));
+                    if (Directory.Exists(Path.Combine(Home, name))) Directory.Delete(Path.Combine(Home, name), true);
+                foreach (string name in new[] { "live_voices_pc.dat", "engine-licences.txt" }) File.Delete(Path.Combine(Home, name));
             }
             catch (UnauthorizedAccessException)
             {
-                throw new Exception("A game still uses the voices. Close it first.");
+                throw new Exception("The voices are still in use. Close the game, open this app again and try once more.");
             }
         }
 
         // In a game ----------------------------------------------------------------------------
 
+        /// <summary>For a Unity game, this app does the speaking itself. Its official editor says where the lines are, if they have no voices yet.</summary>
+        public static bool Can(Game game)
+        {
+            if (!game.IsUnity) return true;
+            Dictionary<string, object> official = Editors.ForUnity(game);
+            return official != null && official.Get("voices") != null;
+        }
+
         public static bool On(Game game)
         {
-            return File.Exists(game.InGame(Editors.Folder + Script));
+            return game.IsUnity ? game.KeptText("voices") != "" : File.Exists(game.InGame(Editors.Folder + Script));
         }
 
         public static bool Outdated(Game game)
@@ -333,12 +342,17 @@ namespace RenpyTools
         /// <summary>The same script, put into the game by hand before this app was there.</summary>
         public static bool Older(Game game)
         {
-            return File.Exists(game.InGame(Script)) || File.Exists(game.InGame(Script + "c"));
+            return !game.IsUnity && (File.Exists(game.InGame(Script)) || File.Exists(game.InGame(Script + "c")));
         }
 
         /// <summary>Also brings an older script up to date.</summary>
         public static void TurnOn(Game game)
         {
+            if (game.IsUnity)
+            {
+                game.Keep("voices", "on");
+                return;
+            }
             if (File.Exists(game.InGame(Script)))
             {
                 // Ren'Py only reads .rpy files, so this one rests now, and nothing is lost.
@@ -351,7 +365,8 @@ namespace RenpyTools
 
         public static void TurnOff(Game game)
         {
-            Editors.Remove(game, Script);
+            if (game.IsUnity) game.Keep("voices", null);
+            else Editors.Remove(game, Script);
         }
     }
 }

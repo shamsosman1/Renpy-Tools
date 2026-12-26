@@ -1,0 +1,240 @@
+{
+ "renpytools": 1,
+ "name": "Lifeguard Holic",
+ "package": "pc.lifeguardholic",
+ "game": "Lifeguard Holic",
+ "made_for": "2.1",
+ "pages": [
+  {
+   "title": "Resort",
+   "values": [
+    {
+     "label": "Money",
+     "path": [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Money.MoneyService",
+      "Balance"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 9999999,
+     "add": [
+      100,
+      1000
+     ],
+     "with": [
+      [
+       "static",
+       "Naninovel.Engine",
+       "services",
+       "#Money.MoneyService",
+       "Set"
+      ],
+      "$"
+     ]
+    },
+    {
+     "label": "Action points",
+     "path": [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#ActionPointsService",
+      "Current"
+     ],
+     "about": "For today",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Endless action points",
+     "path": [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#ActionPointsService",
+      "IsInfinite"
+     ],
+     "about": "",
+     "with": [
+      [
+       "static",
+       "Naninovel.Engine",
+       "services",
+       "#ActionPointsService",
+       "SetInfinite"
+      ],
+      "$"
+     ]
+    },
+    {
+     "label": "Daily limits",
+     "about": "What can only be done so many times a day can be done again",
+     "buttons": [
+      {
+       "label": "Start over",
+       "call": [
+        [
+         [
+          "static",
+          "Naninovel.Engine",
+          "services",
+          "#UsageLimitService",
+          "_usageToday",
+          "Clear"
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Popularity",
+     "path": [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Popularity.PopularityService",
+      "Current"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 100000,
+     "add": [
+      10,
+      100
+     ]
+    },
+    {
+     "label": "Most popularity",
+     "path": [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Popularity.PopularityService",
+      "Max"
+     ],
+     "about": "Popularity cannot go over this",
+     "low": 0,
+     "high": 100000,
+     "add": [
+      10,
+      100
+     ],
+     "with": [
+      [
+       "static",
+       "Naninovel.Engine",
+       "services",
+       "#Popularity.PopularityService",
+       "SetMax"
+      ],
+      "$",
+      false,
+      "Renpy Tools"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "People",
+   "values": [
+    {
+     "label": "Aoi",
+     "path": [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Corruption.CorruptionService",
+      "_values",
+      "Aoi"
+     ],
+     "about": "Corruption",
+     "low": 0,
+     "high": 1000,
+     "add": [
+      5
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Naninovel.Engine",
+       "services",
+       "#Corruption.CorruptionService",
+       "Set"
+      ],
+      "Aoi",
+      "$",
+      "Renpy Tools"
+     ]
+    },
+    {
+     "label": "Minami",
+     "path": [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Corruption.CorruptionService",
+      "_values",
+      "Minami"
+     ],
+     "about": "Corruption",
+     "low": 0,
+     "high": 1000,
+     "add": [
+      5
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Naninovel.Engine",
+       "services",
+       "#Corruption.CorruptionService",
+       "Set"
+      ],
+      "Minami",
+      "$",
+      "Renpy Tools"
+     ]
+    },
+    {
+     "label": "Kagura",
+     "path": [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Corruption.CorruptionService",
+      "_values",
+      "Kagura"
+     ],
+     "about": "Corruption",
+     "low": 0,
+     "high": 1000,
+     "add": [
+      5
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Naninovel.Engine",
+       "services",
+       "#Corruption.CorruptionService",
+       "Set"
+      ],
+      "Kagura",
+      "$",
+      "Renpy Tools"
+     ]
+    }
+   ]
+  }
+ ]
+}

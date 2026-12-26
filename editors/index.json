@@ -100,6 +100,78 @@
       "made_for": "0.21.0",
       "file": "project-erp/zz_renpytools_editor.rpy",
       "sha256": "284ef44461d024aa7cc15b74df325f4ebf898cdd718758c915ab2a990cbc86de"
+    },
+    {
+      "name": "Janitor of Love",
+      "package": "pc.janitoroflove",
+      "pc": [
+        "janitoroflove"
+      ],
+      "format": 2,
+      "version": 1,
+      "made_for": "0.16",
+      "file": "janitor-of-love/editor.json",
+      "sha256": "f7e05223c0283a133168b8e8b7fe4a00389520ce9800dfb128ace8cb2c3f61d8"
+    },
+    {
+      "name": "Dragn Wash",
+      "package": "pc.dragnwash",
+      "pc": [
+        "dragnwash"
+      ],
+      "format": 2,
+      "version": 1,
+      "made_for": "9/9/2026",
+      "file": "dragn-wash/editor.json",
+      "sha256": "0b0aee442fba218c32a3522f45c3b8947fb941b8aeaf5c76faa07756e52dabef"
+    },
+    {
+      "name": "FAP Nights at Frenni's",
+      "package": "pc.fapnightsatfrennis",
+      "pc": [
+        "fapnightsatfrennis"
+      ],
+      "format": 2,
+      "version": 1,
+      "made_for": "0.2.2",
+      "file": "fap-nights-at-frennis/editor.json",
+      "sha256": "e6d6aa02758a92ea263c58be81e1265573a6a9c4021b79d137eb25babccf3afe"
+    },
+    {
+      "name": "Tropical Monster Girls",
+      "package": "pc.tropical",
+      "pc": [
+        "tropical"
+      ],
+      "format": 2,
+      "version": 1,
+      "made_for": "1.6.0",
+      "file": "tropical-monster-girls/editor.json",
+      "sha256": "b62bf248134f27af293a34ace267df558f8e7d0b51bf30c221b92a6af82a400b"
+    },
+    {
+      "name": "Roshutsu",
+      "package": "pc.roshutsu",
+      "pc": [
+        "roshutsu"
+      ],
+      "format": 2,
+      "version": 1,
+      "made_for": "alpha.7.1",
+      "file": "roshutsu/editor.json",
+      "sha256": "a0bdf5ce72339c46fedd5f5b8d4c1ea1e3f4367061fe28df611712d574aef950"
+    },
+    {
+      "name": "Lifeguard Holic",
+      "package": "pc.lifeguardholic",
+      "pc": [
+        "lifeguardholic"
+      ],
+      "format": 2,
+      "version": 1,
+      "made_for": "2.1",
+      "file": "lifeguard-holic/editor.json",
+      "sha256": "3fbebdf4e087b345e149e9f6b94821b4acd4e6197de791afe3047de5081a06e2"
     }
   ]
 }

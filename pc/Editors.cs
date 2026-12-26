@@ -15,6 +15,8 @@ namespace RenpyTools
         const string Editor = "zz_renpytools_editor.rpy";
         /// <summary>The highest version of the file format that this app understands.</summary>
         const int Format = 1;
+        /// <summary>The same for the list of official editors. 2 is an editor for a Unity game: a list of values and buttons.</summary>
+        const int Newest = 2;
         public const string NoAccess = "Windows does not let this app write into the game's folder. Move the game to a folder of your own, such as Documents.";
 
         // The connector ------------------------------------------------------------------
@@ -109,7 +111,14 @@ namespace RenpyTools
         {
             string id = game.Id;
             return index.List("editors").OfType<Dictionary<string, object>>().FirstOrDefault(i =>
-                i.List("pc").Contains(id) && (i.Get("format") == null || i.Number("format") <= Format));
+                i.List("pc").Contains(id) && (i.Get("format") == null || i.Number("format") <= Newest));
+        }
+
+        /// <summary>The official editor for a Unity game, or null. It stays in this app, and the game gets it over the connection.</summary>
+        public static Dictionary<string, object> ForUnity(Game game)
+        {
+            Dictionary<string, object> official = game.IsUnity ? Official(game) : null;
+            return official == null ? null : Json.Parse(official.Text("code") != "" ? official.Text("code") : Encoding.UTF8.GetString(App.Asset(official.Text("file"))));
         }
 
         public static void UseOfficial(Game game, Dictionary<string, object> editor)
@@ -219,8 +228,8 @@ namespace RenpyTools
             for (int i = 0; i < path.Length; i++)
             {
                 if (!(path[i] is string || i > 0 && path[i] is int)) throw Mistake("a path has a wrong part");
-                // Names such as __class__ lead out of the game's values.
-                if (path[i] is string && ((string)path[i]).StartsWith("__")) throw Mistake("a path has a hidden name");
+                // Names such as __class__ lead out of the game's values, and names() would run something of the game.
+                if (path[i] is string && (((string)path[i]).StartsWith("__") || ((string)path[i]).EndsWith("()"))) throw Mistake("a path has a hidden name");
             }
             return path;
         }

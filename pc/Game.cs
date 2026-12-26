@@ -32,6 +32,7 @@ namespace RenpyTools
         int process;
         DateTime seen, asked;
         int nextId;
+        Dictionary<string, object> voices;  // of a Unity game, while they are on
 
         Game(string folder, Dictionary<string, object> kept)
         {
@@ -251,7 +252,10 @@ namespace RenpyTools
 
         Dictionary<string, object> SetUp()
         {
-            return Command("setup", kept.List("editors"), kept.Object("mine"));
+            if (!IsUnity) return Command("setup", kept.List("editors"), kept.Object("mine"));
+            Dictionary<string, object> official = Editors.ForUnity(this);
+            voices = official == null || !Voices.On(this) ? null : official.Get("voices") as Dictionary<string, object>;
+            return Command("setup", official == null ? kept.List("editors") : new object[] { official }.Concat(kept.List("editors")).ToArray(), kept.Object("mine"), voices.List("lines"));
         }
 
         Dictionary<string, object> About()
@@ -298,6 +302,11 @@ namespace RenpyTools
                 {
                     Store();
                     Changed();
+                }
+                if (voices != null)
+                {
+                    Speech.Need();
+                    foreach (Dictionary<string, object> said in report.List("speech").OfType<Dictionary<string, object>>()) Speech.Say(voices, said.Text("who"), said.Text("text"));
                 }
                 foreach (Dictionary<string, object> result in report.List("results").OfType<Dictionary<string, object>>()) results[result.Text("id")] = result;
                 Monitor.PulseAll(this);
@@ -378,7 +387,8 @@ namespace RenpyTools
     /// </summary>
     static class Link
     {
-        const string Pipe = "renpytools";
+        /// <summary>The end of the name is for tests, so that they and a game that is being played do not get mixed up.</summary>
+        static readonly string Pipe = "renpytools" + Environment.GetEnvironmentVariable("RENPYTOOLS_PIPE");
         const int Most = 64 << 20;
 
         public static void Start()

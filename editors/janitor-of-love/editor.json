@@ -1,0 +1,579 @@
+{
+ "renpytools": 1,
+ "name": "Janitor of Love",
+ "package": "pc.janitoroflove",
+ "game": "Janitor of Love",
+ "made_for": "0.16",
+ "statement": {
+  "lines": [
+   "static",
+   "SistemaMemoria",
+   "Partida",
+   "Cartola"
+  ],
+  "amount": "Dinero",
+  "income": "Ingreso",
+  "start": 120,
+  "total": [
+   "static",
+   "SistemaMemoria",
+   "Partida",
+   "Dinero"
+  ],
+  "add": [
+   "static",
+   "SistemaMemoria",
+   "AgregarCartola"
+  ],
+  "text": "dineroExtra"
+ },
+ "after": [
+  [
+   "static",
+   "ControladorJuego",
+   "Instancia",
+   "ActualizarTodo"
+  ]
+ ],
+ "voices": {
+  "lines": [
+   {
+    "text": [
+     "static",
+     "ControladorJuego",
+     "Instancia",
+     "diálogos",
+     "diálogoActual",
+     "Diálogos",
+     [
+      "static",
+      "ControladorJuego",
+      "Instancia",
+      "diálogos",
+      "textoActual"
+     ],
+     "Texto"
+    ],
+    "who": [
+     [
+      "static",
+      "ControladorJuego",
+      "Instancia",
+      "diálogos",
+      "diálogoActual",
+      "Diálogos",
+      [
+       "static",
+       "ControladorJuego",
+       "Instancia",
+       "diálogos",
+       "textoActual"
+      ],
+      "Personaje"
+     ]
+    ],
+    "with": [
+     [
+      "static",
+      "SistemaTraduccion",
+      "FormatearTexto"
+     ],
+     "$"
+    ]
+   },
+   {
+    "text": [
+     "static",
+     "ControladorJuego",
+     "Instancia",
+     "diálogosConserje",
+     "diálogoActual",
+     "Diálogos",
+     [
+      "static",
+      "ControladorJuego",
+      "Instancia",
+      "diálogosConserje",
+      "textoActual"
+     ],
+     "Texto"
+    ],
+    "who": [
+     [
+      "static",
+      "ControladorJuego",
+      "Instancia",
+      "diálogosConserje",
+      "diálogoActual",
+      "Diálogos",
+      [
+       "static",
+       "ControladorJuego",
+       "Instancia",
+       "diálogosConserje",
+       "textoActual"
+      ],
+      "Personaje"
+     ]
+    ],
+    "with": [
+     [
+      "static",
+      "SistemaTraduccion",
+      "FormatearTexto"
+     ],
+     "$"
+    ]
+   }
+  ],
+  "cast": {
+   "conserje": [
+    15,
+    1,
+    1
+   ],
+   "cartero": [
+    17,
+    0.97,
+    1
+   ],
+   "repartidor": [
+    40,
+    1,
+    1
+   ],
+   "sadodere": [
+    31,
+    1,
+    1
+   ],
+   "otaku": [
+    29,
+    1,
+    1
+   ],
+   "genki": [
+    33,
+    1,
+    1
+   ],
+   "tsundere": [
+    28,
+    1,
+    1
+   ],
+   "utsudere": [
+    30,
+    1,
+    1
+   ],
+   "idol": [
+    35,
+    1,
+    1
+   ],
+   "fantasma": [
+    47,
+    1,
+    1
+   ],
+   "doble": [
+    45,
+    1,
+    1
+   ],
+   "fuerte": [
+    44,
+    1,
+    1
+   ]
+  },
+  "others": "women"
+ },
+ "pages": [
+  {
+   "title": "Money",
+   "values": [
+    {
+     "label": "Money",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Dinero"
+     ],
+     "about": "The game checks this against its list of payments. The editor adds the missing payment to that list, as found money, so you are not taken for a cheater.",
+     "low": 0,
+     "high": 9999999,
+     "add": [
+      100,
+      1000
+     ]
+    },
+    {
+     "label": "Tokens",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "FichasCasino"
+     ],
+     "about": "For the casino",
+     "low": 0,
+     "high": 9999,
+     "add": [
+      1,
+      10
+     ]
+    },
+    {
+     "label": "Completed tasks",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Tareas"
+     ],
+     "about": "Of today",
+     "low": 0,
+     "high": 999,
+     "add": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "title": "You",
+   "values": [
+    {
+     "label": "Rested",
+     "about": "Health and energy to 100",
+     "buttons": [
+      {
+       "label": "Fill up",
+       "set": [
+        [
+         [
+          "static",
+          "ControladorJuego",
+          "Instancia",
+          "salud"
+         ],
+         100
+        ],
+        [
+         [
+          "static",
+          "ControladorJuego",
+          "Instancia",
+          "energía"
+         ],
+         100
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Health",
+     "path": [
+      "static",
+      "ControladorJuego",
+      "Instancia",
+      "salud"
+     ],
+     "about": "",
+     "low": 1,
+     "high": 100,
+     "add": [
+      10
+     ]
+    },
+    {
+     "label": "Energy",
+     "path": [
+      "static",
+      "ControladorJuego",
+      "Instancia",
+      "energía"
+     ],
+     "about": "",
+     "low": 1,
+     "high": 100,
+     "add": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Items",
+   "values": [
+    {
+     "label": "Soft Aphrodisiac",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Consumibles",
+      "afrodisíacoPequeño"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ],
+     "empty": 0
+    },
+    {
+     "label": "Strong Aphrodisiac",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Consumibles",
+      "afrodisíacoGrande"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ],
+     "empty": 0
+    },
+    {
+     "label": "Energy Drink",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Consumibles",
+      "bebidaEnergética"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ],
+     "empty": 0
+    },
+    {
+     "label": "Relaxing Pills",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Consumibles",
+      "pastillaCorazón"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ],
+     "empty": 0
+    },
+    {
+     "label": "Magic Syrup",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Consumibles",
+      "jarabeMágico"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ],
+     "empty": 0
+    },
+    {
+     "label": "Ouija pointer",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Consumibles",
+      "uñeta"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ],
+     "empty": 0
+    }
+   ]
+  },
+  {
+   "title": "People",
+   "values": [
+    {
+     "label": "Relation",
+     "about": "Only for people you have met. Over 0 is Acquaintances, over 40 Friends, over 70 Flirters, and 100 is Lovers.",
+     "kind": "dim",
+     "buttons": []
+    },
+    {
+     "label": "Mio",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Relaciones",
+      "sadodere"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 100,
+     "add": [
+      10
+     ]
+    },
+    {
+     "label": "Vivi",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Relaciones",
+      "otaku"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 100,
+     "add": [
+      10
+     ]
+    },
+    {
+     "label": "Hana",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Relaciones",
+      "genki"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 100,
+     "add": [
+      10
+     ]
+    },
+    {
+     "label": "Juno",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Relaciones",
+      "tsundere"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 100,
+     "add": [
+      10
+     ]
+    },
+    {
+     "label": "Saya",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Relaciones",
+      "utsudere"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 100,
+     "add": [
+      10
+     ]
+    },
+    {
+     "label": "Lili",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Relaciones",
+      "idol"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 100,
+     "add": [
+      10
+     ]
+    },
+    {
+     "label": "Luna",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Relaciones",
+      "fantasma"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 100,
+     "add": [
+      10
+     ]
+    },
+    {
+     "label": "Diana",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Relaciones",
+      "doble"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 100,
+     "add": [
+      10
+     ]
+    },
+    {
+     "label": "Aila",
+     "path": [
+      "static",
+      "SistemaMemoria",
+      "Partida",
+      "Relaciones",
+      "fuerte"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 100,
+     "add": [
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

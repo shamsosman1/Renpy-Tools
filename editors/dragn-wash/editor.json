@@ -1,0 +1,230 @@
+{
+ "renpytools": 1,
+ "name": "Dragn Wash",
+ "package": "pc.dragnwash",
+ "game": "Dragn Wash",
+ "made_for": "9/9/2026",
+ "voices": {
+  "lines": [
+   {
+    "text": [
+     "static",
+     "DialogCommands",
+     "_instance",
+     "linePresenter",
+     "lineText",
+     "get_text()"
+    ],
+    "who": [
+     [
+      "static",
+      "WalkNWashSceneState",
+      "instance",
+      "activeDragon",
+      "gameObject",
+      "get_name()"
+     ],
+     [
+      "static",
+      "DialogCommands",
+      "_instance",
+      "linePresenter",
+      "characterNameText",
+      "get_text()"
+     ]
+    ],
+    "shown": [
+     "static",
+     "DialogCommands",
+     "_instance",
+     "linePresenter",
+     "canvasGroup",
+     "get_alpha()"
+    ]
+   }
+  ],
+  "cast": {
+   "Ryan": [
+    17,
+    0.97,
+    1
+   ],
+   "Conrad": [
+    15,
+    1,
+    1
+   ],
+   "Alexander": [
+    22,
+    1,
+    0.97
+   ]
+  },
+  "others": "men"
+ },
+ "pages": [
+  {
+   "title": "Wash",
+   "values": [
+    {
+     "label": "The dragon",
+     "about": "The game's own magic: all dirt is gone at once",
+     "buttons": [
+      {
+       "label": "Clean",
+       "call": [
+        [
+         [
+          "static",
+          "WalkNWashSceneState",
+          "SparkleClean"
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Weather",
+     "about": "",
+     "buttons": [
+      {
+       "label": "Sun",
+       "call": [
+        [
+         [
+          "static",
+          "WalkNWashSceneState",
+          "SetWeatherState"
+         ],
+         "Sunny"
+        ]
+       ]
+      },
+      {
+       "label": "Rain",
+       "call": [
+        [
+         [
+          "static",
+          "WalkNWashSceneState",
+          "SetWeatherState"
+         ],
+         "Rainy"
+        ]
+       ]
+      },
+      {
+       "label": "Night",
+       "call": [
+        [
+         [
+          "static",
+          "WalkNWashSceneState",
+          "SetWeatherState"
+         ],
+         "Night"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Customer",
+     "about": "Sends this one away. Talks and scenes you did not see yet are missed.",
+     "buttons": [
+      {
+       "label": "Next one",
+       "call": [
+        [
+         [
+          "static",
+          "WalkNWashSceneState",
+          "SkipLevel"
+         ]
+        ]
+       ],
+       "ask": "Skip to the next customer?"
+      }
+     ]
+    },
+    {
+     "label": "Save",
+     "about": "The game itself only saves between customers",
+     "buttons": [
+      {
+       "label": "Save now",
+       "call": [
+        [
+         [
+          "static",
+          "WalkNWashSceneState",
+          "ForceSave"
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dragon",
+   "values": [
+    {
+     "label": "Arousal",
+     "path": [
+      "object",
+      "WalkNWashDragonBoner",
+      "*",
+      0,
+      "stimulation"
+     ],
+     "about": "It reaches its end above 4 and slowly falls by itself. Lock it to hold it.",
+     "low": 0,
+     "high": 4,
+     "add": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "title": "You",
+   "values": [
+    {
+     "label": "Walking speed",
+     "path": [
+      "object",
+      "WalkingMovementMode",
+      "*",
+      0,
+      "walkingMovementSpeed"
+     ],
+     "about": "Normal is 5",
+     "low": 1,
+     "high": 30,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Crouching speed",
+     "path": [
+      "object",
+      "WalkingMovementMode",
+      "*",
+      0,
+      "crouchingMovementSpeed"
+     ],
+     "about": "",
+     "low": 0.5,
+     "high": 30,
+     "add": [
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

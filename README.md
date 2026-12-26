@@ -1,15 +1,16 @@
 # Renpy Tools
 
-An app for Android and Windows that edits Ren'Py games while you play them. A green **EDIT** button floats over the game. Tap it to change money, stats, items and more. Changes work at once, without a restart. On Windows it also works in many games made with Unity.
+An app for Android and Windows that edits Ren'Py games while you play them. A green **EDIT** button floats over the game. Tap it to change money, stats, items and more. Changes work at once, without a restart. On Windows it also works in most games made with Unity.
 
-This is an early version. On Android it was tested on one phone (Samsung, Android 17) with four games. Pairing was tested on that phone, and on virtual phones with Android 12 and 17. On Windows it was tested on one computer (Windows 11) with nine games, made with Ren'Py 7.4 to 8.6.
+This is an early version. On Android it was tested on one phone (Samsung, Android 17) with four games. Pairing was tested on that phone, and on virtual phones with Android 12 and 17. On Windows it was tested on one computer (Windows 11) with nine games made with Ren'Py 7.4 to 8.6, and six made with Unity 2020.3 to 6.3.
 
 ## What it does
 
 - **Finds your Ren'Py games** and adds a small connector file to the ones you choose. It can take that file out again.
 - **Works in every game, with an automatic basic editor.** Search for a name such as `money`, or for the number you see on the screen. Change it, lock it, undo it, or save it for next time.
-- **Unity games, on Windows** (new, a first step): search, change, lock and undo values, keep them for next time, and back up your saves. It was tested with two games, made with Unity 2022.3 and 6.3. Many Unity games are built in another way (IL2CPP), which does not work yet: the app says so when you choose one. Online games are refused, because changed values are unfair there and can get you banned.
+- **Unity games, on Windows** (comes with version 0.8, which is not out yet): search, change, lock and undo values, keep them for next time, and back up your saves. Both kinds of Unity games work, Mono and IL2CPP. Very old ones do not, and neither do games that their makers locked against tools. Online games are refused, because changed values are unfair there and can get you banned.
 - **Special editors for nine games:** Summertime Saga (21.0.0-wip.8648), Witch Trainer Silver (1.50.0), The Headmaster (0.17.3.7), Midnight Shifts with Femboy (the Android demo and the PC version), and for the PC versions of Harem Hotel (0.19.1), Lust Hunter (0.132.2), Indecent Wife Hana (0.6.32), NTR'd By Clumsiness (1.0.0) and ProjectERP (0.21.0, only the practice against the computer).
+- **Special editors for six Unity games on Windows:** Janitor of Love (0.16), Dragn Wash (9/9/2026), FAP Nights at Frenni's (0.2.2), Tropical Monster Girls (1.6.0), Roshutsu (alpha 7.1) and Lifeguard Holic (2.1).
 - **Outfits without the stats:** in Witch Trainer Silver, Harem Hotel and Lust Hunter, change what a character wears. No level or value changes, so nothing else in the story unlocks.
 - **Tools for every game,** in the panel over the game:
   - *Choices:* what each answer will change, before you choose it.
@@ -24,7 +25,7 @@ This is an early version. On Android it was tested on one phone (Samsung, Androi
 - **Backs up your saves** and brings them back, one at a time or all together.
 - **Presets:** set several values with one tap.
 - **Share editors** as small files, and add the ones others made.
-- **Voices** (you choose): reads the story aloud in any of your games, with a voice for each character. The speech is made by a computer, on your own phone or PC. There are 64 voices: women and men, younger and older adults. English only.
+- **Voices** (you choose): reads the story aloud in any of your games, with a voice for each character. The speech is made by a computer, on your own phone or PC. There are 64 voices: women and men, younger and older adults. English only. Among Unity games, Janitor of Love, Dragn Wash and Tropical Monster Girls have them. There the app itself speaks, so leave it open.
 - **Nine languages:** English, Arabic, Chinese, French, German, Indonesian, Portuguese, Russian and Spanish, for the app and the panel over the game. The app follows your phone or Windows, or choose one under Settings.
 - **Ask for something:** a game without an editor has a button to request one, a game with an editor has a button to request a feature, and the first page has one to request a tool. The requests appear under [Issues](https://github.com/shamsosman1/Renpy-Tools/issues).
 
@@ -82,7 +83,7 @@ Do you use an AI assistant? Give it [the Ren'Py guide for AI assistants](AI-GUID
 | `app/src/main/assets/zz_renpytools_link.rpy` | The connector that goes into a game. It holds the automatic editor. |
 | `app/src/main/assets/zz_renpytools_tools.rpy` | The tools for every game. |
 | `app/src/main/assets/zz_voices.rpy` | The voices. On a phone the app makes the speech. On a PC this file does it alone, with the engine and voices that the app downloads. |
-| `unity/Connector.cs` | The same for Unity games. `build.cmd` builds it into the Windows app. |
+| `unity/` | The same for Unity games: the connector, and the way into the games that need one. `build.cmd` builds it into the Windows app. |
 | `app/src/main/assets/languages.txt` | The app's texts in all languages. Corrections are welcome: change a line and send it. |
 | `tools/` | Makes the list of official editors and the download with the voices, checks the translations, and turns requests for editors into issues. |
 | `editors/` | The official editors, and [how to make your own](editors/README.md). |

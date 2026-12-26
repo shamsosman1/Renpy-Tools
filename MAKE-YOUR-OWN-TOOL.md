@@ -87,7 +87,8 @@ Where things are:
 | `pc/` | The same for Windows. `Overlay.cs` has the button and the panel, `Game.cs` the pipe to the game, and `Web.cs` the updates, requests and voices |
 | `zz_renpytools_link.rpy` | The part inside the game. It finds, changes and locks values |
 | `zz_renpytools_tools.rpy` | The page **Tools**, for every game |
-| `unity/Connector.cs`, `pc/Unity.cs` | The part inside a Unity game, and how the Windows app puts it there |
+| `unity/`, `pc/Unity.cs` | The part inside a Unity game, and how the Windows app puts it there |
+| `pc/Speech.cs` | The voices for Unity games: there the app itself speaks |
 | `languages.txt` | All texts in nine languages. `python tools/languages.py` finds mistakes |
 
 ## 4. A new tool from nothing

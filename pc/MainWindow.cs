@@ -277,7 +277,7 @@ namespace RenpyTools
             }
             var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             words.Children.Add(Ui.Words(game.Name, 16, Ui.Text, true));
-            words.Children.Add(Ui.Words(!added ? "Not added yet" : old ? "Needs an update: tap here" : Editors.Now(game).Count > 0 ? "Ready" : "Ready, with the basic editor", 13, !added ? Ui.Dim : old ? Ui.Warn : Ui.LightGreen));
+            words.Children.Add(Ui.Words(!added ? "Not added yet" : old ? "Needs an update: tap here" : Editors.Now(game).Count > 0 || game.IsUnity && Editors.Official(game) != null ? "Ready" : "Ready, with the basic editor", 13, !added ? Ui.Dim : old ? Ui.Warn : Ui.LightGreen));
             row.Children.Add(words);
             Button all = Ui.Button("", Ui.Card, () => Go(() => One(game)), game.Name);
             all.Content = row;
@@ -400,7 +400,7 @@ namespace RenpyTools
             if (!game.Added)
             {
                 Card("Add Renpy Tools to this game");
-                Text(game.IsUnity ? "This puts one small file into the game's folder and adds it to the game's list of files to load. Your saves are not changed, and you can take it out again."
+                Text(game.IsUnity ? "This puts a few small files into the game's folder. No file of the game is replaced. Your saves are not changed, and you can take it out again."
                     : "This puts one small file into the game's folder. The game itself and your saves are not changed, and you can take it out again.");
                 Button("Add", true, () => Job("Adding…", () =>
                 {
@@ -438,7 +438,7 @@ namespace RenpyTools
             }
             EditorsOf(game);
             Request(game);
-            if (!game.IsUnity) VoicesOf(game);
+            if (Voices.Can(game)) VoicesOf(game);
             SavesOf(game);
             if (!game.IsUnity) ModsOf(game);
 
@@ -478,7 +478,7 @@ namespace RenpyTools
                     return "Turned off. The game notices the next time it starts.";
                 }));
             }
-            if (official != null && !now.Yes("official"))
+            if (official != null && !game.IsUnity && !now.Yes("official"))
             {
                 Text("There is an official editor for this game, made for version " + official.Text("made_for") + ".");
                 Button("Use the official editor", true, () => Job("Adding the editor…", () =>
@@ -487,7 +487,8 @@ namespace RenpyTools
                     return "Added. It starts the next time you open the game.";
                 }));
             }
-            if (game.IsUnity) Text("This game uses the automatic basic editor. You can search for any value, change it, lock it and undo it. Values you save stay on the page \"My values\".", Ui.Text);
+            if (game.IsUnity && official != null) Text("This game has an official editor, made for version " + official.Text("made_for") + ". It has its own pages when you open the editor, and you can still search for any other value.", Ui.Text);
+            else if (game.IsUnity) Text("This game uses the automatic basic editor. You can search for any value, change it, lock it and undo it. Values you save stay on the page \"My values\".", Ui.Text);
             else if (official == null && now.Count == 0) Text("This game uses the automatic basic editor. Nobody has made a special editor with buttons for it yet. You can still search for any value, change it, lock it and undo it, and use the tools.", Ui.Text);
             foreach (string name in game.KeptList("editors").Select(i => (i as Dictionary<string, object>).Text("name")))
             {
@@ -582,11 +583,12 @@ namespace RenpyTools
             Text("Reads the story aloud, with a voice for each character. The speech is made by a computer, on this computer: nothing is sent anywhere.");
             if (Voices.On(game))
             {
-                Text("On. While someone talks, the game shows the buttons AUTO, VOICE and MORE. Under MORE you can choose another voice.", Ui.Text);
+                Text(game.IsUnity ? "On. In this game the app does the speaking, so leave it open while you play." : "On. While someone talks, the game shows the buttons AUTO, VOICE and MORE. Under MORE you can choose another voice.", Ui.Text);
+                if (game.IsUnity && Speech.Problem != null) Text(Speech.Problem, Ui.Warn);
                 Button("Turn off voices", false, () => Job("Turning off the voices…", () =>
                 {
                     Voices.TurnOff(game);
-                    return "Turned off. The game notices the next time it starts.";
+                    return game.IsUnity ? "Turned off." : "Turned off. The game notices the next time it starts.";
                 }));
             }
             if (!Voices.Here(game))
@@ -607,7 +609,7 @@ namespace RenpyTools
                 Button("Turn on voices", false, () => Job("Turning on the voices…", () =>
                 {
                     Voices.TurnOn(game);
-                    return "Turned on. It starts the next time you open the game.";
+                    return game.IsUnity ? "Turned on." : "Turned on. It starts the next time you open the game.";
                 }));
             }
         }

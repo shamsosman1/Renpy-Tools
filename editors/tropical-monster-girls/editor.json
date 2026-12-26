@@ -1,0 +1,827 @@
+{
+ "renpytools": 1,
+ "name": "Tropical Monster Girls",
+ "package": "pc.tropical",
+ "game": "Tropical Monster Girls",
+ "made_for": "1.6.0",
+ "voices": {
+  "lines": [
+   {
+    "text": [
+     "static",
+     "CakeLib.UIScreen",
+     "Registered",
+     "#CakeLib.UIS_Dialogue",
+     "text_dialogue",
+     "get_text()"
+    ],
+    "who": [
+     [
+      "static",
+      "CakeLib.UIScreen",
+      "Registered",
+      "#CakeLib.UIS_Dialogue",
+      "_curNode",
+      "Name",
+      "Key"
+     ]
+    ],
+    "shown": [
+     "static",
+     "CakeLib.UIScreen",
+     "Registered",
+     "#CakeLib.UIS_Dialogue",
+     "IsOpen()"
+    ]
+   }
+  ],
+  "cast": {
+   "helper_name": [
+    33,
+    1,
+    1
+   ],
+   "7cc2bbb7": [
+    29,
+    1,
+    1
+   ],
+   "9d544dc4": [
+    45,
+    1,
+    1
+   ],
+   "64844959": [
+    31,
+    1,
+    1
+   ],
+   "3ca26f0f": [
+    47,
+    1,
+    1
+   ],
+   "24c1f6dc": [
+    28,
+    1,
+    1
+   ]
+  },
+  "others": "women"
+ },
+ "pages": [
+  {
+   "title": "You",
+   "values": [
+    {
+     "label": "Rested",
+     "about": "Full health and stamina, not hungry",
+     "buttons": [
+      {
+       "label": "Fill up",
+       "call": [
+        [
+         [
+          "static",
+          "Player",
+          "Current",
+          "stats",
+          "SetHP"
+         ],
+         9999
+        ],
+        [
+         [
+          "static",
+          "Player",
+          "Current",
+          "stats",
+          "SetStamina"
+         ],
+         9999
+        ],
+        [
+         [
+          "static",
+          "Player",
+          "Current",
+          "stats",
+          "SetHunger"
+         ],
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Nothing hurts me",
+     "about": "",
+     "buttons": [
+      {
+       "label": "On",
+       "call": [
+        [
+         [
+          "static",
+          "Player",
+          "Current",
+          "health",
+          "SetImmuneToDamage"
+         ],
+         true
+        ]
+       ]
+      },
+      {
+       "label": "Off",
+       "call": [
+        [
+         [
+          "static",
+          "Player",
+          "Current",
+          "health",
+          "SetImmuneToDamage"
+         ],
+         false
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Health",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "HP"
+     ],
+     "about": "",
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetHP"
+      ],
+      "$"
+     ],
+     "low": 1,
+     "high": 9999,
+     "add": [
+      10
+     ]
+    },
+    {
+     "label": "Most health",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "MaxHP"
+     ],
+     "about": "",
+     "low": 1,
+     "high": 9999,
+     "add": [
+      50
+     ]
+    },
+    {
+     "label": "Hunger",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Hunger"
+     ],
+     "about": "0 is full",
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetHunger"
+      ],
+      "$"
+     ],
+     "low": 0,
+     "high": 100,
+     "add": [
+      10
+     ]
+    },
+    {
+     "label": "Stamina",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Stamina"
+     ],
+     "about": "",
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetStamina"
+      ],
+      "$"
+     ],
+     "low": 0,
+     "high": 100,
+     "add": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Level",
+   "values": [
+    {
+     "label": "Level",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Level"
+     ],
+     "about": "",
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetLevel"
+      ],
+      "$"
+     ],
+     "low": 1,
+     "high": 100,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Experience",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Experience"
+     ],
+     "about": "",
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetExperience"
+      ],
+      "$"
+     ],
+     "low": 0,
+     "high": 9999999,
+     "add": [
+      100,
+      1000
+     ]
+    },
+    {
+     "label": "Skill points",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "SkillPoints"
+     ],
+     "about": "",
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillPoints"
+      ],
+      "$"
+     ],
+     "low": 0,
+     "high": 999,
+     "add": [
+      1,
+      10
+     ]
+    },
+    {
+     "label": "Tier points",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "TierPoints"
+     ],
+     "about": "",
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetTierPoints"
+      ],
+      "$"
+     ],
+     "low": 0,
+     "high": 999,
+     "add": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skills",
+   "values": [
+    {
+     "label": "Running longer",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "RunDuration"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "RunDuration",
+      "$"
+     ]
+    },
+    {
+     "label": "Bigger bag",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "InventoryExpand"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "InventoryExpand",
+      "$"
+     ]
+    },
+    {
+     "label": "Sword damage",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "SwordDamage"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "SwordDamage",
+      "$"
+     ]
+    },
+    {
+     "label": "Axe damage",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "AxeDamage"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "AxeDamage",
+      "$"
+     ]
+    },
+    {
+     "label": "Pickaxe damage",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "PickaxeDamage"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "PickaxeDamage",
+      "$"
+     ]
+    },
+    {
+     "label": "Bow damage",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "BowDamage"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "BowDamage",
+      "$"
+     ]
+    },
+    {
+     "label": "Fire resistance",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "FireResist"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "FireResist",
+      "$"
+     ]
+    },
+    {
+     "label": "Poison resistance",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "PoisonResist"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "PoisonResist",
+      "$"
+     ]
+    },
+    {
+     "label": "Riding",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "UseMount"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "UseMount",
+      "$"
+     ]
+    },
+    {
+     "label": "Faster mounts",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "MountSpeed"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "MountSpeed",
+      "$"
+     ]
+    },
+    {
+     "label": "Stone buildings",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "StoneBuilding"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "StoneBuilding",
+      "$"
+     ]
+    },
+    {
+     "label": "Metal buildings",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "MetalBuilding"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "MetalBuilding",
+      "$"
+     ]
+    },
+    {
+     "label": "Mithril buildings",
+     "path": [
+      "static",
+      "Player",
+      "Current",
+      "stats",
+      "_data",
+      "Skills",
+      "MithrilBuilding"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "empty": 0,
+     "with": [
+      [
+       "static",
+       "Player",
+       "Current",
+       "stats",
+       "SetSkillLevel"
+      ],
+      "MithrilBuilding",
+      "$"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Time",
+   "values": [
+    {
+     "label": "The clock stands still",
+     "path": [
+      "static",
+      "WorldTimeManager",
+      "Instance",
+      "_timePaused"
+     ],
+     "about": ""
+    },
+    {
+     "label": "Go to",
+     "about": "",
+     "buttons": [
+      {
+       "label": "Morning",
+       "call": [
+        [
+         [
+          "static",
+          "WorldTimeManager",
+          "Instance",
+          "SetTimeOfDay"
+         ],
+         420
+        ]
+       ]
+      },
+      {
+       "label": "Noon",
+       "call": [
+        [
+         [
+          "static",
+          "WorldTimeManager",
+          "Instance",
+          "SetTimeOfDay"
+         ],
+         720
+        ]
+       ]
+      },
+      {
+       "label": "Evening",
+       "call": [
+        [
+         [
+          "static",
+          "WorldTimeManager",
+          "Instance",
+          "SetTimeOfDay"
+         ],
+         1170
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

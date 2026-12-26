@@ -1,0 +1,868 @@
+{
+ "renpytools": 1,
+ "name": "FAP Nights at Frenni's",
+ "package": "pc.fapnightsatfrennis",
+ "game": "FAP Nights at Frenni's",
+ "made_for": "0.2.2",
+ "after": [
+  [
+   "object",
+   "CONTROL_DINEROS",
+   "*",
+   0,
+   "ACTUALIZACION"
+  ],
+  [
+   "object",
+   "CONTROL_TIENDA",
+   "*",
+   0,
+   "ACTUALIZACION"
+  ]
+ ],
+ "pages": [
+  {
+   "title": "Shop",
+   "values": [
+    {
+     "label": "Money",
+     "path": [
+      "prefs",
+      "int",
+      "XP"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 9999999,
+     "add": [
+      500,
+      5000
+     ],
+     "also": [
+      [
+       "static",
+       "CONTROL_TIENDA",
+       "m_XP"
+      ],
+      [
+       "static",
+       "CONTROL_DINEROS",
+       "m_XP"
+      ],
+      [
+       "static",
+       "GameControll",
+       "m_XP"
+      ],
+      [
+       "static",
+       "MainMenu",
+       "m_XP"
+      ]
+     ]
+    },
+    {
+     "label": "Sprays",
+     "path": [
+      "prefs",
+      "int",
+      "SPRAY_1"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ],
+     "also": [
+      [
+       "object",
+       "SPRAYcontrol",
+       "*",
+       0,
+       "NUMERO_SPRAYS"
+      ],
+      [
+       "object",
+       "CONTROL_TIENDA",
+       "*",
+       0,
+       "NUMERO_SPRAYS1"
+      ]
+     ]
+    },
+    {
+     "label": "Adrenaline",
+     "path": [
+      "prefs",
+      "int",
+      "ADRENALINA"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ],
+     "also": [
+      [
+       "object",
+       "CONTROL_TIENDA",
+       "*",
+       0,
+       "NUMERO_ADRENALINAS"
+      ]
+     ]
+    },
+    {
+     "label": "Empty jars",
+     "path": [
+      "prefs",
+      "int",
+      "CUMJAR"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ],
+     "also": [
+      [
+       "object",
+       "CONTROL_TIENDA",
+       "*",
+       0,
+       "NUMERO_CUMJARS"
+      ]
+     ]
+    },
+    {
+     "label": "Full jars",
+     "path": [
+      "prefs",
+      "int",
+      "CUMJAR_LLENO"
+     ],
+     "about": "The shop buys them",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ],
+     "also": [
+      [
+       "object",
+       "CONTROL_TIENDA",
+       "*",
+       0,
+       "NUMERO_CUMJAR_LLENOS"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Night",
+   "values": [
+    {
+     "label": "Never tired",
+     "path": [
+      "object",
+      "PlayerController",
+      "*",
+      0,
+      "m_unlimitedStamina"
+     ],
+     "about": "You can run as long as you like"
+    },
+    {
+     "label": "Walking speed",
+     "path": [
+      "object",
+      "PlayerController",
+      "*",
+      0,
+      "walkSpeed"
+     ],
+     "about": "",
+     "low": 0.5,
+     "high": 20,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Running speed",
+     "path": [
+      "object",
+      "PlayerController",
+      "*",
+      0,
+      "runSpeed"
+     ],
+     "about": "",
+     "low": 0.5,
+     "high": 30,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "The others",
+     "about": "Undo brings it back. It is also gone when the next part of the night starts.",
+     "buttons": [
+      {
+       "label": "They do not see me",
+       "set": [
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          0,
+          "seeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          0,
+          "seeDistanceSPECIAL"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          0,
+          "closeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          0,
+          "alwaysSeePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          0,
+          "seePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          1,
+          "seeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          1,
+          "seeDistanceSPECIAL"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          1,
+          "closeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          1,
+          "alwaysSeePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          1,
+          "seePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          2,
+          "seeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          2,
+          "seeDistanceSPECIAL"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          2,
+          "closeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          2,
+          "alwaysSeePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          2,
+          "seePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          3,
+          "seeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          3,
+          "seeDistanceSPECIAL"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          3,
+          "closeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          3,
+          "alwaysSeePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          3,
+          "seePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          4,
+          "seeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          4,
+          "seeDistanceSPECIAL"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          4,
+          "closeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          4,
+          "alwaysSeePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          4,
+          "seePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          5,
+          "seeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          5,
+          "seeDistanceSPECIAL"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          5,
+          "closeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          5,
+          "alwaysSeePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          5,
+          "seePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          6,
+          "seeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          6,
+          "seeDistanceSPECIAL"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          6,
+          "closeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          6,
+          "alwaysSeePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          6,
+          "seePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          7,
+          "seeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          7,
+          "seeDistanceSPECIAL"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          7,
+          "closeDistance"
+         ],
+         0
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          7,
+          "alwaysSeePlayer"
+         ],
+         false
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          7,
+          "seePlayer"
+         ],
+         false
+        ]
+       ]
+      },
+      {
+       "label": "They are slow",
+       "set": [
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          0,
+          "walkSpeed"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          0,
+          "velocidadCORRE"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          1,
+          "walkSpeed"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          1,
+          "velocidadCORRE"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          2,
+          "walkSpeed"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          2,
+          "velocidadCORRE"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          3,
+          "walkSpeed"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          3,
+          "velocidadCORRE"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          4,
+          "walkSpeed"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          4,
+          "velocidadCORRE"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          5,
+          "walkSpeed"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          5,
+          "velocidadCORRE"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          6,
+          "walkSpeed"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          6,
+          "velocidadCORRE"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          7,
+          "walkSpeed"
+         ],
+         0.6
+        ],
+        [
+         [
+          "object",
+          "Enemy",
+          "*",
+          7,
+          "velocidadCORRE"
+         ],
+         0.6
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Christmas mode",
+   "values": [
+    {
+     "label": "Gems",
+     "path": [
+      "prefs",
+      "int",
+      "GEMAS"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 9999,
+     "add": [
+      10
+     ],
+     "also": [
+      [
+       "object",
+       "STATS_CONTROL_NAVIDAD",
+       "*",
+       0,
+       "GEMAS"
+      ]
+     ]
+    },
+    {
+     "label": "Coins",
+     "path": [
+      "prefs",
+      "int",
+      "PECETAS"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99999,
+     "add": [
+      50
+     ],
+     "also": [
+      [
+       "object",
+       "STATS_CONTROL_NAVIDAD",
+       "*",
+       0,
+       "PECETAS"
+      ]
+     ]
+    },
+    {
+     "label": "First-aid kits",
+     "path": [
+      "prefs",
+      "int",
+      "BOTIQUINES"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1
+     ],
+     "also": [
+      [
+       "object",
+       "STATS_CONTROL_NAVIDAD",
+       "*",
+       0,
+       "BOTIQUINES"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

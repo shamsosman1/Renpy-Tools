@@ -37,6 +37,13 @@ namespace UnityEngine
         public static string version { get { return "0.1"; } }
         public static bool runInBackground { get; set; }
     }
+    public static class PlayerPrefs
+    {
+        public static readonly Dictionary<string, int> kept = new Dictionary<string, int> { { "XP", 10 } };
+        public static int GetInt(string key) { return GetInt(key, 0); }
+        public static int GetInt(string key, int other) { int now; return kept.TryGetValue(key, out now) ? now : other; }
+        public static void SetInt(string key, int value) { kept[key] = value; }
+    }
 }
 
 namespace Unity.Jobs { public interface IJob { } }
@@ -68,8 +75,37 @@ namespace TheGame
         public Player() { bag.next = bag; Speed = 2.5; }
         public float Life { get { return life; } }
     }
+    public class Service { }
+    public class Gems : Service
+    {
+        public int count = 5, copy = 5, told;
+        public void Set(string who, int value) { count = Math.Min(value, 50); told++; }
+    }
+    public static class Services { public static List<Service> all = new List<Service> { new Service(), new Gems() }; }
     public class Shop : UnityEngine.ScriptableObject { public int price = 77; }
     public static class Bank { public static int money = 900; public const int most = 901; public static readonly int fixedOne = 902; }
+    public class Payment { public string what; public int amount; public bool income; }
+    /// <summary>A game that looks whether its statement still adds up to the money.</summary>
+    public static class Ledger
+    {
+        public static int money = 120, shown;
+        public static List<Payment> lines = new List<Payment>();
+        public static void Pay(string what, int amount, bool income) { lines.Add(new Payment { what = what, amount = amount, income = income }); }
+        public static bool Honest { get { return 120 + lines.Sum(i => i.income ? i.amount : -i.amount) == money; } }
+        public static void Show() { shown = money; }
+        public static void Give(Player to, int amount, float more) { }
+        public static void Give(string name, int amount, float more) { money += amount + (int)more; }
+    }
+    /// <summary>A game in which people talk.</summary>
+    public static class Talk
+    {
+        public class Said { public string who, text; }
+        public static List<Said> story = new List<Said> { new Said { who = "Ann", text = "Hi. How are you?&1" }, new Said { who = "Bob", text = "Fine.&2" } };
+        public static int at;
+        public static float dark = 1;
+        public static float Light() { return 1 - dark; }
+        public static string Plain(string text) { return text.Split('&')[0]; }
+    }
     public static class Sleeper { public static bool awake; }
     public static class Careful { public static int secret = 903; static Careful() { Sleeper.awake = true; } }
 
@@ -95,7 +131,7 @@ namespace TheGame
     {
         static int bad, next;
         static readonly JavaScriptSerializer json = new JavaScriptSerializer();
-        static readonly NamedPipeServerStream pipe = new NamedPipeServerStream("renpytools", PipeDirection.InOut, 1);
+        static readonly NamedPipeServerStream pipe = new NamedPipeServerStream("renpytools" + Environment.GetEnvironmentVariable("RENPYTOOLS_PIPE"), PipeDirection.InOut, 1);
         static Dictionary<string, object> report, mine;
 
         static void Check(string what, bool good)
@@ -116,10 +152,21 @@ namespace TheGame
             return data;
         }
 
+        static readonly List<string> speech = new List<string>();
+
+        /// <summary>What the app would read aloud in the next moment.</summary>
+        static string Heard()
+        {
+            speech.Clear();
+            for (DateTime end = DateTime.UtcNow.AddSeconds(0.3); DateTime.UtcNow < end;) Exchange();
+            return string.Join("|", speech);
+        }
+
         /// <summary>One message from the game and its answer, like the app does it.</summary>
         static void Exchange(params object[] commands)
         {
             report = (Dictionary<string, object>)json.DeserializeObject(Encoding.UTF8.GetString(Read(BitConverter.ToInt32(Read(4), 0))));
+            foreach (Dictionary<string, object> one in (object[])report["speech"]) speech.Add(one["who"] + ":" + one["text"]);
             if (report.ContainsKey("mine")) mine = (Dictionary<string, object>)report["mine"];
             byte[] answer = Encoding.UTF8.GetBytes(json.Serialize(new Dictionary<string, object> { { "commands", commands }, { "pause", 0.01 } }));
             pipe.Write(BitConverter.GetBytes(answer.Length).Concat(answer).ToArray(), 0, answer.Length + 4);
@@ -233,6 +280,78 @@ namespace TheGame
             Press(Row(Panel(), "Now"), "Use");
             Check("a preset", hero.gold == 555);
 
+            // What only the editors of this project can do
+            Func<string, object[], object[], Dictionary<string, object>> item = (label, to, more) =>
+            {
+                var one = new Dictionary<string, object> { { "label", label } };
+                if (to != null) one["path"] = to;
+                for (int i = 0; i < more.Length; i += 2) one[(string)more[i]] = more[i + 1];
+                return one;
+            };
+            Func<string, object[], object[], Dictionary<string, object>> button = (label, set, call) => new Dictionary<string, object> { { "label", label }, { "set", set }, { "call", call } };
+            object[] money = { "static", "TheGame.Ledger", "money" };
+            Ask("setup", new object[] { new Dictionary<string, object> {
+                { "name", "E" }, { "after", new object[] { new object[] { "static", "TheGame.Ledger", "Show" } } },
+                { "statement", new Dictionary<string, object> { { "lines", new object[] { "static", "TheGame.Ledger", "lines" } }, { "amount", "amount" }, { "income", "income" }, { "start", 120 },
+                    { "total", money }, { "add", new object[] { "static", "TheGame.Ledger", "Pay" } }, { "text", "Found" } } },
+                { "pages", new object[] { new Dictionary<string, object> { { "title", "Bank" }, { "values", new object[] {
+                    item("Money", money, new object[] { "add", new object[] { 100 } }),
+                    item("Plums", new object[] { "object", "TheGame.Player", "*", 0, "items", "plum" }, new object[] { "empty", 0, "add", new object[] { 1 } }),
+                    item("Nothing", new object[] { "object", "TheGame.Player", "*", 0, "nothing", "plum" }, new object[] { "empty", 0 }),
+                    item("Gems", new object[] { "static", "TheGame.Services", "all", "#TheGame.Gems", "count" }, new object[] {
+                        "with", new object[] { new object[] { "static", "TheGame.Services", "all", "#TheGame.Gems", "Set" }, "me", "$" }, "also", new object[] { new object[] { "static", "TheGame.Services", "all", 1, "copy" } } }),
+                    item("Points", new object[] { "prefs", "int", "XP" }, new object[] { "add", new object[] { 5 } }),
+                    item("Gift", null, new object[] { "buttons", new object[] {
+                        button("Rich", new object[] { new object[] { money, 1000 } }, new object[0]),
+                        button("Call", new object[0], new object[] { new object[] { new object[] { "static", "TheGame.Ledger", "Give" }, "me", 7, 1 } }) } }) } } } } } } }, mine);
+            page = Panel("tab", "i:0:0");
+            Press(Row(page, "Money"), "+100");
+            Check("a payment for the changed money", Ledger.money == 220 && Ledger.Honest && Ledger.lines.Count == 1 && Ledger.lines[0].what == "Found" && Ledger.shown == 220);
+            Panel("undo");
+            Check("also when it goes back", Ledger.money == 120 && Ledger.Honest && Ledger.lines.Count == 2);
+            Ledger.money -= 20;
+            Ledger.Pay("Bread", 20, false);
+            Press(Row(page, "Money"), "Lock");
+            Ledger.money -= 50;
+            Ledger.Pay("Wine", 50, false);
+            Exchange();
+            Exchange();
+            Check("and with a lock", Ledger.money == 100 && Ledger.Honest);
+            Press(Row(page, "Money"), "Lock");
+            Check("the first of a kind", (string)Row(page, "Plums")["value"] == "0" && (string)Row(page, "Nothing")["value"] == "-" && !hero.items.ContainsKey("plum"));
+            Press(Row(page, "Plums"), "+1");
+            Check("is added", hero.items["plum"] == 1);
+            var gems = (Gems)Services.all[1];
+            Check("through a method of the game, which has the last word", (string)Type(Row(page, "Gems"), "80")["note"] == "Gems is now 50" && gems.count == 50 && gems.told == 1);
+            Check("with its copy", gems.copy == 80);
+            Panel("undo");
+            Check("and back the same way", gems.count == 5 && gems.copy == 5 && gems.told == 2);
+            Press(Row(page, "Points"), "+5");
+            Check("a setting of Unity", UnityEngine.PlayerPrefs.kept["XP"] == 15);
+            Press(Row(page, "Gift"), "Rich");
+            Check("a button that sets", Ledger.money == 1000 && Ledger.Honest);
+            Press(Row(page, "Gift"), "Call");
+            Check("a button that calls the right one of two", Ledger.money == 1008 && Ledger.Honest);
+
+            // What is said, for the voices
+            Check("nothing is said without voices", Heard() == "");
+            object[] now = { "static", "TheGame.Talk", "story", new object[] { "static", "TheGame.Talk", "at" } };
+            Ask("setup", new object[0], mine, new object[] {
+                new Dictionary<string, object> { { "text", now.Concat(new[] { "text" }).ToArray() }, { "who", new object[] { new object[] { "static", "TheGame.Nobody", "name" }, now.Concat(new[] { "who" }).ToArray() } },
+                    { "shown", new object[] { "static", "TheGame.Talk", "Light()" } }, { "with", new object[] { new object[] { "static", "TheGame.Talk", "Plain" }, "$" } } } });
+            Check("a hidden line is not said", Heard() == "");
+            Talk.dark = 0;
+            Check("a line and who says it", Heard() == "Ann:Hi. How are you?");
+            Check("only once", Heard() == "");
+            Talk.at = 1;
+            Check("the next one", Heard() == "Bob:Fine.");
+            Talk.at = 2;
+            Check("the end of the talk", Heard() == ":");
+            Ask("setup", new object[0], mine);
+            Talk.at = 0;
+            Check("and off again", Heard() == "");
+
+            Panel("tab", "mine");
             hero.gone = true;
             Player second = Make("Hero", true);
             Thread.Sleep(2100);  // it does not look again more often

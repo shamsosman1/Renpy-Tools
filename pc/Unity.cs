@@ -8,13 +8,14 @@ using System.Text.RegularExpressions;
 namespace RenpyTools
 {
     /// <summary>
-    /// Unity games: finding them, and having them load the connector. A Unity game has two small text
-    /// lists: its code files, and what to start first. Our part is added at the end of both, so nothing
-    /// of the game is replaced and no mod loader is needed. Taking it out leaves the lists as they were.
+    /// Unity games: finding them, and having them load the connector. Newer games of the "Mono" kind have two
+    /// small text lists: their code files, and what to start first. Our part is added at the end of both.
+    /// Other games get a file that they load by themselves, see unity\Door.cs. Either way nothing of the game
+    /// is replaced, no mod loader is needed, and taking it out leaves the game as it was.
     /// </summary>
     static class UnityGames
     {
-        const string Dll = "RenpyToolsUnity.dll", Source = "Connector.cs";
+        const string Dll = "RenpyToolsUnity.dll", Part = "RenpyToolsStart.dll", Door = "winmm.dll", Source = "unity-source.txt";
         const string Names = "ScriptingAssemblies.json", Starts = "RuntimeInitializeOnLoads.json";
         const string Start = "{\"assemblyName\":\"RenpyToolsUnity\",\"nameSpace\":\"RenpyTools\",\"className\":\"UnityLink\",\"methodName\":\"Start\",\"loadTypes\":1,\"isUnityClass\":false}";
 
@@ -29,28 +30,100 @@ namespace RenpyTools
             return File.Exists(Path.Combine(Data(exe), "globalgamemanagers")) || File.Exists(Path.Combine(Data(exe), "data.unity3d"));
         }
 
+        static string Beside(string exe, string name)
+        {
+            return Path.Combine(Path.GetDirectoryName(exe), name);
+        }
+
+        /// <summary>Whether the game has the two lists, and reads them.</summary>
+        static bool Lists(string exe)
+        {
+            return !File.Exists(Beside(exe, "GameAssembly.dll")) && Directory.Exists(Path.Combine(Data(exe), "Managed")) && new[] { Names, Starts }.All(i => File.Exists(Path.Combine(Data(exe), i)));
+        }
+
         /// <summary>Why this app cannot work with a Unity game, or null when it can.</summary>
         public static string Problem(string exe)
         {
-            string managed = Path.Combine(Data(exe), "Managed"), folder = Path.GetDirectoryName(exe);
+            string folder = Path.GetDirectoryName(exe), code = Beside(exe, "GameAssembly.dll"), names = Path.Combine(Data(exe), Names);
             // Changed values would be unfair to others there, and can get the user banned.
-            if (new[] { folder, managed, Path.Combine(Data(exe), "Plugins") }.Where(Directory.Exists).SelectMany(Directory.EnumerateFileSystemEntries).Select(Path.GetFileName)
-                .Any(i => Regex.IsMatch(i, @"^(EasyAntiCheat|BattlEye|BEService|Photon|Fusion\.|Mirror\.|Mirror$|FishNet|Unity\.Netcode|com\.unity\.multiplayer)", RegexOptions.IgnoreCase)))
+            IEnumerable<string> parts = new[] { folder, Path.Combine(Data(exe), "Managed"), Path.Combine(Data(exe), "Plugins") }.Where(Directory.Exists).SelectMany(Directory.EnumerateFileSystemEntries).Select(Path.GetFileName);
+            if (File.Exists(names)) parts = parts.Concat(Regex.Matches(File.ReadAllText(names), "\"([^\"]+\\.dll)\"").Cast<Match>().Select(i => i.Groups[1].Value));
+            if (parts.Any(i => Regex.IsMatch(i, @"^(EasyAntiCheat|BattlEye|BEService|Photon|Fusion\.|Mirror\.|Mirror$|FishNet|Unity\.Netcode|com\.unity\.multiplayer)", RegexOptions.IgnoreCase)))
                 return "This is an online game. Renpy Tools stays out of those: changed values are unfair to other players and can get you banned.";
-            if (File.Exists(Path.Combine(folder, "GameAssembly.dll")) || !Directory.Exists(managed))
-                return "This Unity game was built in a way (IL2CPP) that this app cannot open yet.";
-            return File.Exists(Path.Combine(Data(exe), Names)) && File.Exists(Path.Combine(Data(exe), Starts)) ? null : "This Unity game is too old for this app.";
+            if (Lists(exe)) return null;
+            if (File.Exists(code) ? !Offers(code, "il2cpp_domain_get") : !new[] { folder, Data(exe) }.Any(i => Directory.Exists(Path.Combine(i, "MonoBleedingEdge"))))
+                return File.Exists(code) ? "The makers of this game have locked it against tools like this one. Renpy Tools does not break such locks." : "This Unity game is too old for this app.";
+            return File.Exists(Beside(exe, Door)) && !Ours(exe) ? "This game already has a file named winmm.dll from another tool. Take that tool out first." : null;
+        }
+
+        /// <summary>Where a program file has something: the start of its header.</summary>
+        static int Head(BinaryReader file)
+        {
+            file.BaseStream.Position = 60;
+            int head = file.ReadInt32();
+            file.BaseStream.Position = head + 4;
+            return head;
+        }
+
+        /// <summary>Whether a program file is for 64 bits.</summary>
+        static bool Wide(string path)
+        {
+            using (var file = new BinaryReader(File.OpenRead(path)))
+            {
+                Head(file);
+                return file.ReadUInt16() == 0x8664;
+            }
+        }
+
+        /// <summary>Whether a library lets others call a function of this name. Only reads the list of names, because the file can be huge.</summary>
+        static bool Offers(string path, string name)
+        {
+            try
+            {
+                using (var file = new BinaryReader(File.OpenRead(path)))
+                {
+                    int head = Head(file), sections = file.ReadInt32() >> 16;
+                    file.BaseStream.Position = head + 20;
+                    int more = file.ReadUInt16();
+                    file.BaseStream.Position = head + 24;
+                    file.BaseStream.Position = head + 24 + (file.ReadUInt16() == 0x20B ? 112 : 96);
+                    uint at = file.ReadUInt32(), size = file.ReadUInt32();
+                    for (int i = 0; i < sections; i++)
+                    {
+                        file.BaseStream.Position = head + 24 + more + 40 * i + 8;
+                        uint length = file.ReadUInt32(), start = file.ReadUInt32();
+                        file.ReadUInt32();
+                        uint there = file.ReadUInt32();
+                        if (at < start || at >= start + length) continue;
+                        file.BaseStream.Position = at - start + there;
+                        return Encoding.ASCII.GetString(file.ReadBytes((int)Math.Min(size, 4 << 20))).Contains("\0" + name + "\0");
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                App.Log(path + ": " + e.Message);
+            }
+            return false;
+        }
+
+        /// <summary>Whether the file that the game loads by itself is the one from this app.</summary>
+        static bool Ours(string exe)
+        {
+            string door = Beside(exe, Door);
+            return File.Exists(door) && new FileInfo(door).Length < 1 << 20 && Encoding.GetEncoding(28591).GetString(File.ReadAllBytes(door)).Contains(string.Join("\0", Part.ToCharArray()));
         }
 
         public static bool Added(string exe)
         {
-            return File.Exists(Path.Combine(Data(exe), "Managed", Dll));
+            return File.Exists(Path.Combine(Data(exe), "Managed", Dll)) || Ours(exe);
         }
 
         /// <summary>Also true after an update of the game, which brings lists without our part.</summary>
         public static bool Outdated(Game game)
         {
-            return game.KeptText("unity") != App.Sha256(App.Asset(Source)) || !new[] { Names, Starts }.All(i => Text(game, i).Contains("RenpyToolsUnity"));
+            return game.KeptText("unity") != App.Sha256(App.Asset(Source))
+                || (Lists(game.Exe) ? !new[] { Names, Starts }.All(i => Text(game, i).Contains("RenpyToolsUnity")) : !new[] { Dll, Part }.All(i => File.Exists(Beside(game.Exe, Editors.Folder + i))));
         }
 
         public static void AddTo(Game game)
@@ -60,6 +133,13 @@ namespace RenpyTools
             Change(game, () =>
             {
                 TakeOut(game);  // so that it is never in there twice
+                if (!Lists(game.Exe))
+                {
+                    Directory.CreateDirectory(Beside(game.Exe, Editors.Folder));
+                    foreach (string part in new[] { Dll, Part }) App.Write(Beside(game.Exe, Editors.Folder + part), App.Asset(part));
+                    App.Write(Beside(game.Exe, Door), App.Asset(Wide(game.Exe) ? "winmm64.dll" : "winmm32.dll"));
+                    return;
+                }
                 string names = Text(game, Names), starts = Text(game, Starts);
                 Match name = List(names), start = Regex.Match(starts, @"^(\uFEFF?\s*\{\s*""root""\s*:\s*\[)(.*?)(\s*\]\s*\}\s*)$", RegexOptions.Singleline);
                 if (!name.Success || !start.Success) throw new Exception("The lists of this Unity game look different from what this app knows.");
@@ -91,6 +171,11 @@ namespace RenpyTools
         /// <summary>The lists first: a game that lists a file it does not have could fail to start.</summary>
         static void TakeOut(Game game)
         {
+            string folder = Beside(game.Exe, Editors.Folder);
+            if (Ours(game.Exe)) File.Delete(Beside(game.Exe, Door));
+            foreach (string part in new[] { Dll, Part, "log.txt" }) if (File.Exists(folder + part)) File.Delete(folder + part);
+            if (Directory.Exists(folder) && !Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);
+            if (!Lists(game.Exe)) return;
             string names = Text(game, Names), starts = Text(game, Starts);
             if (starts.Contains(Start)) Write(game, Starts, starts.Replace("," + Start, "").Replace(Start + ",", "").Replace(Start, ""));
             Match name = List(names);

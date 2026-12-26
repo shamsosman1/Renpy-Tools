@@ -1,0 +1,115 @@
+{
+ "renpytools": 1,
+ "name": "Roshutsu",
+ "package": "pc.roshutsu",
+ "game": "Roshutsu",
+ "made_for": "alpha.7.1",
+ "pages": [
+  {
+   "title": "Rika",
+   "values": [
+    {
+     "label": "Confidence",
+     "path": [
+      "object",
+      "BareBottomGames.Roshutsu.Confidence",
+      "*",
+      0,
+      "current"
+     ],
+     "about": "At 0 the round is over. Lock it to be safe.",
+     "low": 1,
+     "high": 99999,
+     "add": [
+      100
+     ]
+    },
+    {
+     "label": "Most confidence",
+     "path": [
+      "object",
+      "BareBottomGames.Roshutsu.Confidence",
+      "*",
+      0,
+      "maxConfidence"
+     ],
+     "about": "",
+     "low": 1,
+     "high": 99999,
+     "add": [
+      500
+     ]
+    },
+    {
+     "label": "Comes back by itself",
+     "path": [
+      "object",
+      "BareBottomGames.Roshutsu.Confidence",
+      "*",
+      0,
+      "baseRecoveryRate"
+     ],
+     "about": "How fast confidence returns",
+     "low": 0,
+     "high": 1000,
+     "add": [
+      5
+     ]
+    },
+    {
+     "label": "Arousal",
+     "path": [
+      "object",
+      "BareBottomGames.Roshutsu.Arousal",
+      "*",
+      0,
+      "arousal",
+      "arousal"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 500,
+     "add": [
+      50
+     ]
+    },
+    {
+     "label": "Arousal stays",
+     "path": [
+      "object",
+      "BareBottomGames.Roshutsu.Arousal",
+      "*",
+      0,
+      "arousal",
+      "decay"
+     ],
+     "about": "How fast arousal falls. 0 keeps it.",
+     "low": 0,
+     "high": 100
+    }
+   ]
+  },
+  {
+   "title": "Score",
+   "values": [
+    {
+     "label": "Score",
+     "path": [
+      "object",
+      "BareBottomGames.Roshutsu.Score.ScoreTracker",
+      "*",
+      0,
+      "Score"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99999999,
+     "add": [
+      100,
+      1000
+     ]
+    }
+   ]
+  }
+ ]
+}

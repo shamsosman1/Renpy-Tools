@@ -1,15 +1,14 @@
-// Renpy Tools connector for Unity games of the "Mono" kind.
+// Renpy Tools connector for Unity games.
 // Lets the Renpy Tools app on the same computer read and change values while the game runs.
 // It sends nothing anywhere else. The Ren'Py one is zz_renpytools_link.rpy; both speak the same way.
 //
-// Only mscorlib is used, and Unity itself is only reached by name. So one file fits all versions of
-// Unity, and also games whose other libraries were cut down. C# 5, like the app.
+// This file is for all Unity games. What differs between the two kinds is in Mono.cs and Il2Cpp.cs,
+// and each of them is built together with this file. C# 5, like the app.
 
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
@@ -19,7 +18,7 @@ namespace RenpyTools
     /// <summary>What the panel shows and does. Everything here runs on the game's main thread.</summary>
     public static class UnityLink
     {
-        const int Version = 3;
+        const int Version = 4;
 
         // Talking to the app. The lock is for what both threads touch.
         static readonly object Lock = new object();
@@ -30,9 +29,8 @@ namespace RenpyTools
         static readonly Dictionary<string, object> about = new Dictionary<string, object>();
         static DateTime ticked;
         static int ticks, errors, pause = 250;
-        static bool dirty, quitting;
-        static SynchronizationContext main;
-        static Type sound;
+        static bool started, dirty, quitting, touched;
+        static readonly bool silent = Environment.GetEnvironmentVariable("RENPYTOOLS_TEST") != null;
 
         // The panel
         static string tab = "", note = "", query = "";
@@ -44,26 +42,15 @@ namespace RenpyTools
         /// <summary>Unity calls this by name, because it is in the game's list of things to start.</summary>
         public static void Start()
         {
-            if (main != null) return;
+            if (started) return;
             try
             {
-                main = SynchronizationContext.Current;
-                if (main == null) throw new Exception("no main thread");
-                // Tests are silent.
-                if (Environment.GetEnvironmentVariable("RENPYTOOLS_TEST") != null) sound = Unity.Find("UnityEngine.AudioListener");
-                Type app = Unity.Find("UnityEngine.Application");
-                string data = (string)Unity.Read(app, "dataPath");
-                about["folder"] = data.Substring(0, data.LastIndexOf('/')).Replace('/', '\\');
-                about["name"] = Unity.Read(app, "productName");
-                about["saves"] = ((string)Unity.Read(app, "persistentDataPath")).Replace('/', '\\');
-                about["renpy"] = "Unity " + Unity.Read(app, "unityVersion");
-                about["game"] = Unity.Read(app, "version");
+                Unity.About(about);
                 about["pid"] = GetCurrentProcessId();
-                // Otherwise the game stands still while the user is in the panel, and cannot answer.
-                Unity.Write(app, "runInBackground", true);
                 AppDomain.CurrentDomain.ProcessExit += (s, e) => quitting = true;
                 new Thread(Talk) { IsBackground = true, Name = "renpytools" }.Start();
-                main.Post(Tick, null);
+                Unity.Each(Tick);
+                started = true;
                 Unity.Log("started");
             }
             catch (Exception e)
@@ -78,16 +65,17 @@ namespace RenpyTools
         // The main thread ----------------------------------------------------------------
 
         /// <summary>Runs once in every picture of the game, so it stays cheap.</summary>
-        static void Tick(object nothing)
+        static void Tick()
         {
             if (quitting) return;
-            main.Post(Tick, null);
             try
             {
                 ticks++;
                 ticked = DateTime.UtcNow;
-                if (sound != null) Unity.Write(sound, "volume", 0f);
+                if (silent) Unity.Silence();
                 if (locks.Count > 0) Hold();
+                if (ticks % 6 == 0) Listen();
+                if (touched || ticks % 60 == 0) Settle();
                 List<object> now;
                 lock (Lock)
                 {
@@ -97,6 +85,7 @@ namespace RenpyTools
                 }
                 var done = new List<object>();
                 foreach (object command in now) done.Add(Run((Dictionary<string, object>)command));
+                if (touched) Settle();
                 lock (Lock)
                 {
                     report = new Dictionary<string, object>(about);
@@ -133,6 +122,8 @@ namespace RenpyTools
                         var kept = (Dictionary<string, object>)args[1];
                         values = Json.List(kept, "values");
                         presets = Json.List(kept, "presets");
+                        sources = args.Count < 3 ? new List<object>() : (List<object>)args[2];
+                        lines = sources.ConvertAll(i => "");
                         break;
                     case "closed": case "about": case "put_saves": break;
                     default: throw new Exception("Unknown: " + Json.Text(command, "op"));
@@ -146,14 +137,62 @@ namespace RenpyTools
             }
         }
 
+        // Voices -------------------------------------------------------------------------
+
+        // Where the game keeps the line on the screen and who speaks. The app reads it aloud. Empty while the voices are off.
+        static List<object> sources = new List<object>(), speech = new List<object>();
+        static List<string> lines = new List<string>();
+
+        static void Listen()
+        {
+            for (int i = 0; i < sources.Count; i++)
+            {
+                var source = (Dictionary<string, object>)sources[i];
+                string text = "", who = "";
+                try
+                {
+                    object shown = source.ContainsKey("shown") ? Values.Get(Json.List(source, "shown")) : true;
+                    if (shown is bool ? (bool)shown : Convert.ToDouble(shown) > 0)
+                    {
+                        object now = Values.Get(Json.List(source, "text"));
+                        text = (source.ContainsKey("with") ? With(source, now) : now) as string ?? "";
+                        // Several places can tell who speaks. The first that is not empty does.
+                        foreach (List<object> path in Json.List(source, "who")) if (who == "") who = Convert.ToString(Read(path, true), CultureInfo.InvariantCulture);
+                    }
+                }
+                catch (Exception)
+                {
+                    // Nobody is speaking.
+                }
+                if (text == lines[i]) continue;
+                lines[i] = text;
+                lock (Lock) speech.Add(Json.Map("text", text, "who", who));
+            }
+        }
+
         // Values -------------------------------------------------------------------------
 
-        static object Read(List<object> path)
+        static object Read(List<object> path, bool any = false)
         {
             try
             {
                 object value = Values.Get(path);
-                return Values.Simple(value) ? value : null;
+                return any || Values.Simple(value) ? value : null;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>The same, but "empty" when only the last step is missing: the player has none of this yet.</summary>
+        static object Read(List<object> path, object empty)
+        {
+            object now = Read(path);
+            if (now != null || empty == null) return now;
+            try
+            {
+                return Values.Get(path.GetRange(0, path.Count - 1)) == null ? null : empty;
             }
             catch (Exception)
             {
@@ -193,7 +232,9 @@ namespace RenpyTools
         /// <summary>Writes a value and moves its lock, if it has one, along with it.</summary>
         static void Put(List<object> path, object value)
         {
-            Values.Set(path, value);
+            if (Read(path) == null) Values.Add(path, value);
+            else Values.Set(path, value);
+            touched = true;
             string key = Json.Write(path);
             if (locks.ContainsKey(key)) locks[key] = new KeyValuePair<List<object>, object>(path, value);
         }
@@ -207,7 +248,7 @@ namespace RenpyTools
         static void Change(List<object> path, object value, Dictionary<string, object> limits)
         {
             string label = Json.Text(limits, "label");
-            object old = Read(path);
+            object old = Read(path, Json.Get(limits, "empty"));
             if (old == null) throw new Exception(label + " is not there right now.");
             foreach (string end in new[] { "low", "high" })
             {
@@ -218,10 +259,35 @@ namespace RenpyTools
             }
             if (!value.Equals(old))
             {
-                Put(path, value);
-                Remember(() => Put(path, old), label + " is back to " + Shown(old));
+                Bring(path, value, limits);
+                Remember(() => Bring(path, old, limits), label + " is back to " + Shown(old));
             }
-            note = label + " is now " + Shown(value);
+            note = label + " is now " + Shown(Read(path) ?? value);
+        }
+
+        /// <summary>Calls the method that an editor names, with a value in the place of "$".</summary>
+        static object With(Dictionary<string, object> how, object value)
+        {
+            List<object> with = Json.List(how, "with");
+            return Values.Call((List<object>)with[0], with.GetRange(1, with.Count - 1).ConvertAll(i => "$".Equals(i) ? value : i));
+        }
+
+        /// <summary>Writes a value the way its editor says: through a method of the game, or together with the copies that the game has of it.</summary>
+        static void Bring(List<object> path, object value, Dictionary<string, object> how)
+        {
+            if (Json.List(how, "with").Count == 0) Put(path, value);
+            else
+            {
+                With(how, value);
+                touched = true;
+                string key = Json.Write(path);
+                if (locks.ContainsKey(key)) locks[key] = new KeyValuePair<List<object>, object>(path, Read(path));
+            }
+            foreach (object other in Json.List(how, "also"))
+            {
+                object now = Read((List<object>)other);
+                if (now != null) Put((List<object>)other, Like(now, value));
+            }
         }
 
         static void Hold()
@@ -229,8 +295,52 @@ namespace RenpyTools
             foreach (KeyValuePair<List<object>, object> one in new List<KeyValuePair<List<object>, object>>(locks.Values))
             {
                 object now = Read(one.Key);
-                if (now != null && !now.Equals(one.Value)) Values.Set(one.Key, one.Value);
+                if (now == null || now.Equals(one.Value)) continue;
+                Values.Set(one.Key, one.Value);
+                touched = true;
             }
+        }
+
+        /// <summary>What an editor says has to happen after a change, so that the game itself does not stumble over it.</summary>
+        static void Settle()
+        {
+            foreach (object one in editors)
+            {
+                var editor = (Dictionary<string, object>)one;
+                var steps = new List<Action>();
+                if (Json.Get(editor, "statement") != null) steps.Add(() => Balance((Dictionary<string, object>)editor["statement"]));
+                if (touched) foreach (object call in Json.List(editor, "after"))
+                {
+                    var path = (List<object>)call;
+                    steps.Add(() => Values.Call(path, new List<object>()));
+                }
+                foreach (Action step in steps)
+                    try
+                    {
+                        step();
+                    }
+                    catch (Exception)
+                    {
+                        // It is not there in the game's menu.
+                    }
+            }
+            touched = false;
+        }
+
+        /// <summary>
+        /// Some games keep a statement of all payments and look whether it still adds up to the money the
+        /// player has. This enters what is missing, the way the game itself would.
+        /// </summary>
+        static void Balance(Dictionary<string, object> rule)
+        {
+            decimal sum = Convert.ToDecimal(rule["start"]);
+            foreach (KeyValuePair<object, object> line in Reach.Children(Values.Get((List<object>)rule["lines"])))
+            {
+                decimal amount = Convert.ToDecimal(Reach.Inner(line.Value, rule["amount"]));
+                sum += (bool)Reach.Inner(line.Value, rule["income"]) ? amount : -amount;
+            }
+            decimal more = Convert.ToDecimal(Values.Get((List<object>)rule["total"])) - sum;
+            if (more != 0) Values.Call((List<object>)rule["add"], new List<object> { rule["text"], Math.Abs(more), more > 0 });
         }
 
         // Searching ------------------------------------------------------------------------
@@ -298,15 +408,16 @@ namespace RenpyTools
         }
 
         /// <summary>One value that can be typed, stepped, locked and undone.</summary>
-        static object ValueRow(string label, List<object> path, string sub, object low, object high, List<object> add, params object[] extra)
+        static object ValueRow(string label, List<object> path, string sub, Dictionary<string, object> item, params object[] extra)
         {
-            object now = Read(path);
+            object now = Read(path, Json.Get(item, "empty"));
             if (now == null) return Row(label, sub == "" ? "Not there right now" : sub, "-", extra);
-            object limits = Json.Map("label", label, "low", low, "high", high);
+            Dictionary<string, object> limits = Json.Map("label", label);
+            foreach (string key in new[] { "low", "high", "empty", "with", "also" }) if (Json.Get(item, key) != null) limits[key] = item[key];
             bool locked = locks.ContainsKey(Json.Write(path));
             var buttons = new List<object>();
             if (now is bool) buttons.Add(Button(Shown(now), new object[] { "flip", path, limits }, (bool)now));
-            else if (Values.Number(now) && add != null) foreach (object i in add) buttons.Add(Button("+" + Shown(i), new object[] { "add", path, i, limits }));
+            else if (Values.Number(now)) foreach (object i in Json.List(item, "add")) buttons.Add(Button("+" + Shown(i), new object[] { "add", path, i, limits }));
             buttons.Add(Button(locked ? "Locked" : "Lock", new object[] { "lock", path, label }, locked));
             buttons.AddRange(extra);
             if (now is bool) return Row(label, sub, "", buttons.ToArray());
@@ -331,7 +442,7 @@ namespace RenpyTools
             for (int i = 0; i < found.Count && i < 60; i++)
             {
                 bool have = Pinned(found[i]);
-                rows.Add(ValueRow(Values.Last(found[i]), found[i], Values.Where(found[i]), null, null, null, Button(have ? "Saved" : "Save", new object[] { have ? "unpin" : "pin", found[i] }, have)));
+                rows.Add(ValueRow(Values.Last(found[i]), found[i], Values.Where(found[i]), Json.Map(), Button(have ? "Saved" : "Save", new object[] { have ? "unpin" : "pin", found[i] }, have)));
             }
             if (found.Count > 60) rows.Add(Row((found.Count - 60) + " more. Type more letters to see them.", kind: "dim"));
             return rows;
@@ -344,7 +455,7 @@ namespace RenpyTools
             {
                 var item = (Dictionary<string, object>)one;
                 var path = (List<object>)item["path"];
-                rows.Add(ValueRow(Json.Text(item, "label"), path, Values.Where(path), null, null, null, Button("Remove", new object[] { "unpin", path })));
+                rows.Add(ValueRow(Json.Text(item, "label"), path, Values.Where(path), Json.Map(), Button("Remove", new object[] { "unpin", path })));
             }
             if (rows.Count == 0)
             {
@@ -369,7 +480,7 @@ namespace RenpyTools
             return string.Join(", ", parts.ToArray());
         }
 
-        /// <summary>A page of an editor that is only a list of values. Page -1 has its presets.</summary>
+        /// <summary>A page of an editor made for this game. Page -1 has its presets.</summary>
         static List<object> ViewImported(Dictionary<string, object> editor, int page)
         {
             var rows = new List<object>();
@@ -385,7 +496,15 @@ namespace RenpyTools
             foreach (object one in Json.List((Dictionary<string, object>)Json.List(editor, "pages")[page], "values"))
             {
                 var item = (Dictionary<string, object>)one;
-                rows.Add(ValueRow(Json.Text(item, "label"), (List<object>)item["path"], Json.Text(item, "about"), Json.Get(item, "low"), Json.Get(item, "high"), Json.List(item, "add")));
+                if (Json.Get(item, "path") != null)
+                {
+                    rows.Add(ValueRow(Json.Text(item, "label"), (List<object>)item["path"], Json.Text(item, "about"), item));
+                    continue;
+                }
+                var buttons = new List<object>();
+                foreach (object button in Json.List(item, "buttons"))
+                    buttons.Add(Button(Json.Text((Dictionary<string, object>)button, "label"), new object[] { "do", button, item["label"] }, false, Json.Get((Dictionary<string, object>)button, "ask") as string));
+                rows.Add(Row(Json.Text(item, "label"), Json.Text(item, "about"), "", buttons.ToArray(), kind: Json.Text(item, "kind")));
             }
             return rows;
         }
@@ -441,9 +560,9 @@ namespace RenpyTools
                 case "tab": tab = (string)does[1]; break;
                 case "search": Search((string)does[1], false); break;
                 case "within": Search((string)does[1], true); break;
-                case "set": Change(path, Like(Read(path), does[3]), (Dictionary<string, object>)does[2]); break;
+                case "set": Change(path, Like(Read(path, Json.Get((Dictionary<string, object>)does[2], "empty")), does[3]), (Dictionary<string, object>)does[2]); break;
                 case "add":
-                    object now = Read(path);
+                    object now = Read(path, Json.Get((Dictionary<string, object>)does[3], "empty"));
                     Change(path, Like(now, Convert.ToDecimal(now) + Convert.ToDecimal(does[2])), (Dictionary<string, object>)does[3]);
                     break;
                 case "flip": Change(path, !(bool)Read(path), (Dictionary<string, object>)does[2]); break;
@@ -452,6 +571,7 @@ namespace RenpyTools
                     if (locks.Remove(key)) note = does[2] + " is unlocked";
                     else
                     {
+                        if (Read(path) == null) throw new Exception(does[2] + " is not there right now.");
                         locks[key] = new KeyValuePair<List<object>, object>(path, Read(path));
                         note = does[2] + " stays at " + Shown(Read(path)) + " until you unlock it or close the game";
                     }
@@ -492,6 +612,17 @@ namespace RenpyTools
                     dirty = true;
                     break;
                 case "preset": UsePreset((Dictionary<string, object>)does[1]); break;
+                case "do":
+                    var button = (Dictionary<string, object>)does[1];
+                    if (Json.List(button, "set").Count > 0) UsePreset(Json.Map("name", does[2] + ": " + button["label"], "set", button["set"]));
+                    foreach (object call in Json.List(button, "call"))
+                    {
+                        var parts = (List<object>)call;
+                        Values.Call((List<object>)parts[0], parts.GetRange(1, parts.Count - 1));
+                        touched = true;
+                        note = does[2] + ": " + button["label"];
+                    }
+                    break;
                 default: throw new Exception("Unknown: " + name);
             }
         }
@@ -534,6 +665,7 @@ namespace RenpyTools
                     {
                         // The app is not there, or has not been opened yet.
                         Pipe.Close();
+                        lock (Lock) speech.Clear();
                         now = "waiting: " + e.Message;
                         rest = 3000;
                     }
@@ -546,13 +678,15 @@ namespace RenpyTools
         static void Exchange()
         {
             string text;
-            int sent;
+            int sent, spoken;
             object told;
             lock (Lock)
             {
                 var all = new Dictionary<string, object>(report);
                 all["results"] = results;
                 sent = results.Count;
+                all["speech"] = speech;
+                spoken = speech.Count;
                 told = Json.Get(report, "mine");
                 text = Json.Write(all);
             }
@@ -560,6 +694,7 @@ namespace RenpyTools
             lock (Lock)
             {
                 results.RemoveRange(0, sent);
+                speech.RemoveRange(0, spoken);
                 if (told != null && told == mine) mine = null;
                 commands.AddRange(Json.List(answer, "commands"));
                 pause = (int)(Convert.ToDouble(answer["pause"]) * 1000);
@@ -569,17 +704,17 @@ namespace RenpyTools
 
     /// <summary>
     /// Finds, reads and writes the game's values. A path is a list. It begins with "static" and a class,
-    /// or with "object", a class, the name of the thing and which one of that name. Then come the names,
-    /// keys or positions that lead to the value.
+    /// or with "object", a class, the name of the thing ("*" for any) and which one of that name. Then come
+    /// the names, keys or positions that lead to the value; "#" and a class is the one of that class in a list.
+    /// "prefs", a kind and a name is one of Unity's settings.
+    /// How a game holds its things depends on its kind: see Reach in Mono.cs and Il2Cpp.cs.
     /// </summary>
     static class Values
     {
-        const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
-        const int Deep = 6, Long = 2000;
+        const int Deep = 6;
+        public const int Long = 2000;
 
         static readonly Dictionary<string, object> things = new Dictionary<string, object>();
-        static readonly Dictionary<Assembly, bool> own = new Dictionary<Assembly, bool>();
-        static List<FieldInfo> statics;
 
         public static bool Number(object value)
         {
@@ -591,23 +726,40 @@ namespace RenpyTools
             return value is bool || value is string || Number(value);
         }
 
-        /// <summary>Whether a class was made for the game, and not for Unity, .NET or this app.</summary>
-        static bool Own(Type type)
+        /// <summary>Whether a library was made for the game, and not for Unity, .NET or this app.</summary>
+        public static bool Own(string library)
         {
-            bool good;
-            if (own.TryGetValue(type.Assembly, out good)) return good;
-            string name = type.Assembly.GetName().Name;
-            good = type.Assembly != typeof(Values).Assembly;
-            foreach (string other in new[] { "UnityEngine", "Unity.", "UnityEditor", "System", "mscorlib", "netstandard", "Mono.", "Microsoft.", "Newtonsoft.", "DOTween", "DemiLib", "Sirenix.", "com.rlabrecque", "Google.", "Yarn." })
-                if (name.StartsWith(other, StringComparison.Ordinal)) good = false;
-            return own[type.Assembly] = good;
+            foreach (string other in new[] { "RenpyTools", "UnityEngine", "Unity.", "UnityEditor", "System", "mscorlib", "netstandard", "Mono.", "Microsoft.", "Newtonsoft.", "DOTween", "DemiLib", "Sirenix.", "com.rlabrecque", "Google.", "Yarn.", "__Generated" })
+                if (library.StartsWith(other, StringComparison.Ordinal)) return false;
+            return true;
+        }
+
+        // Names ----------------------------------------------------------------------------
+
+        const string Behind = ">k__BackingField";
+
+        /// <summary>The compiler hides the value of "Gold { get; set; }" in "&lt;Gold&gt;k__BackingField".</summary>
+        public static string Plain(string name)
+        {
+            return name.StartsWith("<", StringComparison.Ordinal) && name.EndsWith(Behind, StringComparison.Ordinal) ? name.Substring(1, name.Length - 1 - Behind.Length) : name;
+        }
+
+        public static string Hidden(string name)
+        {
+            return "<" + name + Behind;
+        }
+
+        public static string Bare(string name)
+        {
+            name = Plain(name);
+            return (name.StartsWith("m_", StringComparison.Ordinal) ? name.Substring(2) : name.TrimStart('_')).ToLowerInvariant();
         }
 
         // Paths ----------------------------------------------------------------------------
 
         static int Start(List<object> path)
         {
-            return (string)path[0] == "static" ? 2 : 4;
+            return (string)path[0] == "object" ? 4 : 2;
         }
 
         public static string Last(List<object> path)
@@ -625,7 +777,7 @@ namespace RenpyTools
         /// <summary>The name, and on which thing in the game it is.</summary>
         public static string Where(List<object> path)
         {
-            return Name(path) + ((string)path[0] == "static" ? "" : "  (" + path[2] + (Convert.ToInt32(path[3]) == 0 ? "" : " " + (Convert.ToInt32(path[3]) + 1)) + ")");
+            return Name(path) + ((string)path[0] != "object" ? "" : "  (" + path[2] + (Convert.ToInt32(path[3]) == 0 ? "" : " " + (Convert.ToInt32(path[3]) + 1)) + ")");
         }
 
         static object Root(List<object> path)
@@ -633,12 +785,8 @@ namespace RenpyTools
             string name = (string)path[1];
             if ((string)path[0] == "static")
             {
-                // Libraries can bring a class with the same name as one of .NET, so not just the first one.
-                foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
-                {
-                    Type type = assembly.GetType(name, false);
-                    if (type != null && Own(type)) return type;
-                }
+                object type = Reach.Class(name);
+                if (type != null) return type;
                 throw new Exception("not there: " + name);
             }
             string key = name + "\n" + path[2] + "\n" + path[3];
@@ -661,212 +809,80 @@ namespace RenpyTools
             var count = new Dictionary<string, int>();
             foreach (object thing in Unity.Things())
             {
-                if (!Own(thing.GetType())) continue;
-                string name = thing.GetType().FullName, called = Unity.NameOf(thing), key = name + "\n" + called;
-                int n;
-                count.TryGetValue(key, out n);
-                count[key] = n + 1;
-                things[key + "\n" + n] = thing;
-                if (into != null) into.Add(new KeyValuePair<List<object>, object>(new List<object> { "object", name, called, n }, thing));
+                string name = Reach.Kind(thing);
+                if (name == null) continue;
+                string called = Unity.NameOf(thing);
+                foreach (string by in new[] { called, "*" })
+                {
+                    int n;
+                    count.TryGetValue(name + "\n" + by, out n);
+                    count[name + "\n" + by] = n + 1;
+                    things[name + "\n" + by + "\n" + n] = thing;
+                    if (into != null && by != "*") into.Add(new KeyValuePair<List<object>, object>(new List<object> { "object", name, called, n }, thing));
+                }
             }
         }
 
         public static object Get(List<object> path)
         {
+            if ((string)path[0] == "prefs") return Setting(path, "Get", null);
             object now = Root(path);
-            for (int i = Start(path); i < path.Count; i++) now = Inner(now, path[i]);
+            for (int i = Start(path); i < path.Count; i++) now = Inner(now, path[i] is List<object> ? Get((List<object>)path[i]) : path[i]);
             return now;
+        }
+
+        static object There(object thing)
+        {
+            if (thing == null) throw new Exception("This is not there right now. Load a save first.");
+            return thing;
+        }
+
+        static object Inner(object owner, object key)
+        {
+            There(owner);
+            var kind = key as string;
+            if (kind != null && kind.EndsWith("()", StringComparison.Ordinal)) return Reach.Call(owner, kind.Substring(0, kind.Length - 2), new List<object>());
+            if (kind == null || !kind.StartsWith("#", StringComparison.Ordinal)) return Reach.Inner(owner, key);
+            foreach (KeyValuePair<object, object> one in Reach.Children(owner)) if (one.Value != null && Reach.Kind(one.Value) == kind.Substring(1)) return one.Value;
+            throw new Exception("not there: " + kind);
         }
 
         public static void Set(List<object> path, object value)
         {
-            Set(Root(path), path, Start(path), value);
+            if ((string)path[0] == "prefs") Setting(path, "Set", value);
+            else Set(Root(path), path, Start(path), value);
         }
 
         static void Set(object owner, List<object> path, int at, object value)
         {
             if (at == path.Count - 1)
             {
-                Place(owner, path[at], value);
+                Reach.Place(owner, path[at], value);
                 return;
             }
             object inner = Inner(owner, path[at]);
             Set(inner, path, at + 1, value);
-            // A struct is only a copy, so it has to go back to where it came from.
-            if (inner.GetType().IsValueType) Place(owner, path[at], inner);
+            // It has to go back to where it came from.
+            if (Reach.Copy(inner)) Reach.Place(owner, path[at], inner);
         }
 
-        static object Inner(object owner, object key)
+        /// <summary>Unity's own store for settings, where small games also keep their money.</summary>
+        static object Setting(List<object> path, string what, object value)
         {
-            var map = owner as IDictionary;
-            if (map != null) return map[KeyIn(map, key)];
-            var list = owner as IList;
-            if (list != null) return list[Convert.ToInt32(key)];
-            return Field(owner, (string)key).GetValue(owner is Type ? null : owner);
+            var kind = (string)path[1];
+            return Reach.Call(Reach.Class("UnityEngine.PlayerPrefs"), what + kind.Substring(0, 1).ToUpperInvariant() + kind.Substring(1), new List<object> { path[2], value ?? (kind == "string" ? "" : (object)0) });
         }
 
-        static void Place(object owner, object key, object value)
+        /// <summary>Adds what a list by names does not have yet, such as the first of a kind of thing the player owns.</summary>
+        public static void Add(List<object> path, object value)
         {
-            var map = owner as IDictionary;
-            var list = owner as IList;
-            if (map != null) map[KeyIn(map, key)] = value;
-            else if (list != null) list[Convert.ToInt32(key)] = value;
-            else
-            {
-                FieldInfo field = Field(owner, (string)key);
-                object target = owner is Type ? null : owner;
-                // Many games keep "_gold" and let "Gold" tell the screen about a change. Ask that one first.
-                PropertyInfo way = Way(field);
-                if (way != null)
-                    try
-                    {
-                        way.GetSetMethod(true).Invoke(target, new[] { value });
-                        if (value.Equals(field.GetValue(target))) return;
-                    }
-                    catch (Exception e)
-                    {
-                        Unity.Log(e.Message);
-                    }
-                field.SetValue(target, value);
-            }
+            Reach.Add(Get(path.GetRange(0, path.Count - 1)), path[path.Count - 1], value);
         }
 
-        static object KeyIn(IDictionary map, object key)
+        /// <summary>Has the game do something of its own. The last part of the path is the name of it.</summary>
+        public static object Call(List<object> path, List<object> args)
         {
-            string text = Convert.ToString(key, CultureInfo.InvariantCulture);
-            foreach (object one in map.Keys) if (Convert.ToString(one, CultureInfo.InvariantCulture) == text) return one;
-            throw new Exception("not there: " + text);
-        }
-
-        // Fields ----------------------------------------------------------------------------
-
-        const string Behind = ">k__BackingField";
-
-        /// <summary>The compiler hides the value of "Gold { get; set; }" in "&lt;Gold&gt;k__BackingField".</summary>
-        static string Plain(string name)
-        {
-            return name.StartsWith("<", StringComparison.Ordinal) && name.EndsWith(Behind, StringComparison.Ordinal) ? name.Substring(1, name.Length - 1 - Behind.Length) : name;
-        }
-
-        static readonly Dictionary<string, FieldInfo> fields = new Dictionary<string, FieldInfo>();
-
-        static FieldInfo Field(object owner, string name)
-        {
-            Type start = owner as Type ?? owner.GetType();
-            string key = start.AssemblyQualifiedName + "\n" + name;
-            FieldInfo field;
-            if (fields.TryGetValue(key, out field)) return field;
-            for (Type type = start; type != null; type = type.BaseType)
-            {
-                field = type.GetField(name, All) ?? type.GetField("<" + name + Behind, All);
-                if (field != null) return fields[key] = field;
-            }
-            throw new Exception("not there: " + name);
-        }
-
-        static string Bare(string name)
-        {
-            name = Plain(name);
-            return (name.StartsWith("m_", StringComparison.Ordinal) ? name.Substring(2) : name.TrimStart('_')).ToLowerInvariant();
-        }
-
-        static readonly Dictionary<FieldInfo, PropertyInfo> ways = new Dictionary<FieldInfo, PropertyInfo>();
-
-        /// <summary>The property that looks after a field, or null.</summary>
-        static PropertyInfo Way(FieldInfo field)
-        {
-            PropertyInfo good;
-            if (ways.TryGetValue(field, out good)) return good;
-            if (Plain(field.Name) == field.Name)
-                foreach (PropertyInfo one in field.DeclaringType.GetProperties(All))
-                    if (one.PropertyType == field.FieldType && one.GetSetMethod(true) != null && one.GetSetMethod(true).IsStatic == field.IsStatic && one.GetIndexParameters().Length == 0 && Bare(one.Name) == Bare(field.Name)) good = one;
-            return ways[field] = good;
-        }
-
-        /// <summary>Whether it is worth looking at, before its value is asked for.</summary>
-        static bool Worth(FieldInfo field)
-        {
-            Type type = field.FieldType;
-            if (field.IsLiteral || type.IsPointer || typeof(Delegate).IsAssignableFrom(type) || type.IsEnum || typeof(MemberInfo).IsAssignableFrom(type)) return false;
-            if (Unity.Object.IsAssignableFrom(type)) return false;  // it is found by itself
-            if (Shared(type)) return false;
-            return !(field.IsInitOnly && (type.IsPrimitive || type == typeof(string)));
-        }
-
-        static readonly Dictionary<Type, bool> shared = new Dictionary<Type, bool>();
-
-        /// <summary>
-        /// Work that Unity gives to several processor cores, and memory outside of .NET. A changed number
-        /// in there does not fit the others any more, and Unity then ends the game at once.
-        /// </summary>
-        static bool Shared(Type type)
-        {
-            bool yes;
-            if (!type.IsValueType || type.IsPrimitive) return false;
-            if (shared.TryGetValue(type, out yes)) return yes;
-            foreach (Type one in type.GetInterfaces()) yes |= one.Namespace == "Unity.Jobs" || one.Namespace == "UnityEngine.Jobs";
-            foreach (FieldInfo field in type.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
-                yes |= field.FieldType.IsPointer || (field.FieldType.Namespace ?? "").StartsWith("Unity.Collections", StringComparison.Ordinal);
-            return shared[type] = yes;
-        }
-
-        /// <summary>What a value holds, when it is worth looking inside.</summary>
-        static IEnumerable<KeyValuePair<object, object>> Children(object thing)
-        {
-            var map = thing as IDictionary;
-            var list = thing as IList;
-            var found = new List<KeyValuePair<object, object>>();
-            if (map != null)
-            {
-                if (map.Count <= Long)
-                    foreach (DictionaryEntry one in map)
-                        if (one.Key is string || one.Key is int || one.Key is Enum) found.Add(new KeyValuePair<object, object>(one.Key is int ? one.Key : one.Key.ToString(), one.Value));
-            }
-            else if (list != null)
-            {
-                if (list.Count <= Long && !(thing is Array && ((Array)thing).Rank > 1)) for (int i = 0; i < list.Count; i++) found.Add(new KeyValuePair<object, object>(i, list[i]));
-            }
-            else
-            {
-                for (Type type = thing.GetType(); type != null && Own(type); type = type.BaseType)
-                    foreach (FieldInfo field in type.GetFields(All))
-                        if (!field.IsStatic && Worth(field)) found.Add(new KeyValuePair<object, object>(Plain(field.Name), field.GetValue(thing)));
-            }
-            return found;
-        }
-
-        static List<FieldInfo> Statics()
-        {
-            if (statics != null) return statics;
-            statics = new List<FieldInfo>();
-            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                Type[] types;
-                try
-                {
-                    types = assembly.GetTypes();
-                }
-                catch (ReflectionTypeLoadException e)
-                {
-                    types = e.Types;
-                }
-                foreach (Type type in types)
-                {
-                    if (type == null) continue;
-                    if (!Own(type)) break;
-                    // Asking for a value starts a class that was not used yet. One with start-up code of its own is left alone.
-                    if (type.IsEnum || type.ContainsGenericParameters || type.Name.StartsWith("<", StringComparison.Ordinal) || type.TypeInitializer != null && (type.Attributes & TypeAttributes.BeforeFieldInit) == 0) continue;
-                    foreach (FieldInfo field in type.GetFields(All)) if (field.IsStatic && Worth(field)) statics.Add(field);
-                }
-            }
-            return statics;
-        }
-
-        /// <summary>Compares by being the same thing, and never asks the game's own code.</summary>
-        sealed class Same : IEqualityComparer<object>
-        {
-            bool IEqualityComparer<object>.Equals(object a, object b) { return ReferenceEquals(a, b); }
-            int IEqualityComparer<object>.GetHashCode(object a) { return System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(a); }
+            return Reach.Call(There(Get(path.GetRange(0, path.Count - 1))), (string)path[path.Count - 1], args);
         }
 
         /// <summary>Every simple value of the game with its path, those closest to the surface first.</summary>
@@ -877,20 +893,8 @@ namespace RenpyTools
             var roots = new List<KeyValuePair<List<object>, object>>();
             Look(roots);
             foreach (KeyValuePair<List<object>, object> root in roots) Inside(root.Key, root.Value, level);
-            foreach (FieldInfo field in Statics())
-            {
-                object value = null;
-                try
-                {
-                    value = field.GetValue(null);
-                }
-                catch (Exception)
-                {
-                    // A class that cannot start here.
-                }
-                if (value != null) level.Add(new KeyValuePair<List<object>, object>(new List<object> { "static", field.DeclaringType.FullName, Plain(field.Name) }, value));
-            }
-            var seen = new Dictionary<object, bool>(new Same());
+            level.AddRange(Reach.Statics());
+            var seen = new Dictionary<object, bool>(Reach.Same);
             int steps = 0;
             while (level.Count > 0)
             {
@@ -899,7 +903,7 @@ namespace RenpyTools
                 {
                     if (++steps % 500 == 0 && DateTime.UtcNow > end) yield break;
                     if (Simple(one.Value)) yield return one;
-                    else if (one.Key.Count - Start(one.Key) < Deep && !Unity.Object.IsInstanceOfType(one.Value) && !seen.ContainsKey(one.Value))
+                    else if (one.Key.Count - Start(one.Key) < Deep && !Reach.OfUnity(one.Value) && !seen.ContainsKey(one.Value))
                     {
                         seen[one.Value] = true;
                         Inside(one.Key, one.Value, deeper);
@@ -913,7 +917,7 @@ namespace RenpyTools
         {
             try
             {
-                foreach (KeyValuePair<object, object> inner in Children(thing))
+                foreach (KeyValuePair<object, object> inner in Reach.Children(thing))
                     if (inner.Value != null) into.Add(new KeyValuePair<List<object>, object>(new List<object>(path) { inner.Key }, inner.Value));
             }
             catch (Exception e)
@@ -921,72 +925,6 @@ namespace RenpyTools
                 // A list of the game's own making may refuse.
                 Unity.Log(Name(path) + ": " + e.Message);
             }
-        }
-    }
-
-    /// <summary>The few things of Unity that are needed, reached by name.</summary>
-    static class Unity
-    {
-        const BindingFlags Any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
-        static readonly Dictionary<string, Type> types = new Dictionary<string, Type>();
-
-        public static readonly Type Object = Find("UnityEngine.Object");
-        static readonly MethodInfo alive = Object.GetMethod("op_Implicit", new[] { Object }), log = Find("UnityEngine.Debug").GetMethod("Log", new[] { typeof(object) }),
-            all = Find("UnityEngine.Resources").GetMethod("FindObjectsOfTypeAll", new[] { typeof(Type) });
-        static readonly PropertyInfo name = Object.GetProperty("name"), body = Find("UnityEngine.Component").GetProperty("gameObject"), scene = Find("UnityEngine.GameObject").GetProperty("scene");
-        static readonly MethodInfo valid = scene.PropertyType.GetMethod("IsValid", Type.EmptyTypes);
-
-        public static Type Find(string called)
-        {
-            Type type;
-            if (types.TryGetValue(called, out type)) return type;
-            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                type = assembly.GetType(called, false);
-                if (type != null) return types[called] = type;
-            }
-            return null;
-        }
-
-        public static object Read(Type type, string property)
-        {
-            return type.GetProperty(property, Any).GetValue(null, null);
-        }
-
-        public static void Write(Type type, string property, object value)
-        {
-            type.GetProperty(property, Any).SetValue(null, value, null);
-        }
-
-        public static void Log(string text)
-        {
-            try
-            {
-                log.Invoke(null, new object[] { "renpytools: " + text });
-            }
-            catch (Exception)
-            {
-                // Only the log.
-            }
-        }
-
-        /// <summary>False once Unity has thrown it away, for example with its scene.</summary>
-        public static bool Alive(object thing)
-        {
-            return (bool)alive.Invoke(null, new[] { thing });
-        }
-
-        public static string NameOf(object thing)
-        {
-            return (string)name.GetValue(thing, null);
-        }
-
-        /// <summary>The scripts in the open scenes, without the patterns that new things are made from, and data files.</summary>
-        public static IEnumerable<object> Things()
-        {
-            foreach (object thing in (IEnumerable)all.Invoke(null, new object[] { Find("UnityEngine.MonoBehaviour") }))
-                if ((bool)valid.Invoke(scene.GetValue(body.GetValue(thing, null), null), null)) yield return thing;
-            foreach (object thing in (IEnumerable)all.Invoke(null, new object[] { Find("UnityEngine.ScriptableObject") })) yield return thing;
         }
     }
 
@@ -998,13 +936,15 @@ namespace RenpyTools
         [DllImport("kernel32.dll")] static extern bool WriteFile(IntPtr file, byte[] data, int size, out int done, IntPtr overlapped);
         [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr file);
 
+        // The end of the name is for tests, so that they and a game that is being played do not get mixed up.
+        static readonly string name = @"\\.\pipe\renpytools" + Environment.GetEnvironmentVariable("RENPYTOOLS_PIPE");
         static readonly IntPtr none = new IntPtr(-1);
         static IntPtr pipe = none;
 
         /// <summary>Each message has its length in front.</summary>
         public static string Ask(string text)
         {
-            if (pipe == none) pipe = CreateFileW(@"\\.\pipe\renpytools", 0xC0000000, 0, IntPtr.Zero, 3, 0, IntPtr.Zero);
+            if (pipe == none) pipe = CreateFileW(name, 0xC0000000, 0, IntPtr.Zero, 3, 0, IntPtr.Zero);
             if (pipe == none) throw new Exception("the app is not there");
             byte[] data = Encoding.UTF8.GetBytes(text), all = new byte[data.Length + 4];
             BitConverter.GetBytes(data.Length).CopyTo(all, 0);

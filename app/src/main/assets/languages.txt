@@ -4443,16 +4443,6 @@ pt Este jogo tem um arquivo de vozes próprio, mais antigo. Ele é posto de lado
 ru У этой игры есть свой, более старый файл голосов. Он будет отложен, когда вы включите эти.
 zh 这个游戏自带一个较旧的语音文件。开启这些语音时，它会被搁置。
 
-= A game still uses the voices. Close it first.
-ar ما زالت لعبة تستخدم الأصوات. أغلقها أولًا.
-de Ein Spiel benutzt die Stimmen noch. Schließe es zuerst.
-es Un juego todavía usa las voces. Ciérralo primero.
-fr Un jeu utilise encore les voix. Fermez-le d'abord.
-id Sebuah game masih memakai suara. Tutup dulu gamenya.
-pt Um jogo ainda está usando as vozes. Feche-o primeiro.
-ru Какая-то игра ещё использует голоса. Сначала закройте её.
-zh 有游戏仍在使用语音，请先关闭它。
-
 = Windows does not let this app write into the game's folder. Move the game to a folder of your own, such as Documents.
 ar لا يسمح ويندوز لهذا التطبيق بالكتابة في مجلد اللعبة. انقل اللعبة إلى أحد مجلداتك، مثل المستندات.
 de Windows lässt diese App nicht in den Ordner des Spiels schreiben. Verschiebe das Spiel in einen eigenen Ordner, zum Beispiel Dokumente.
@@ -7403,16 +7393,6 @@ pt Este é um jogo online. O Renpy Tools fica fora desses: valores alterados sã
 ru Это онлайн-игра. Renpy Tools в такие не вмешивается: изменённые значения нечестны по отношению к другим игрокам и могут привести к блокировке.
 zh 这是在线游戏。Renpy Tools 不会介入这类游戏：更改数值对其他玩家不公平，还可能导致你被封号。
 
-= This Unity game was built in a way (IL2CPP) that this app cannot open yet.
-ar بُنيت لعبة Unity هذه بطريقة (IL2CPP) لا يستطيع هذا التطبيق فتحها بعد.
-de Dieses Unity-Spiel wurde auf eine Art gebaut (IL2CPP), die diese App noch nicht öffnen kann.
-es Este juego de Unity está hecho de una forma (IL2CPP) que esta app todavía no puede abrir.
-fr Ce jeu Unity a été construit d'une façon (IL2CPP) que cette application ne sait pas encore ouvrir.
-id Game Unity ini dibuat dengan cara (IL2CPP) yang belum bisa dibuka aplikasi ini.
-pt Este jogo Unity foi feito de um jeito (IL2CPP) que este app ainda não consegue abrir.
-ru Эта игра на Unity собрана способом (IL2CPP), который приложение пока не умеет открывать.
-zh 这个 Unity 游戏的构建方式（IL2CPP）本应用暂时无法打开。
-
 = This Unity game is too old for this app.
 ar لعبة Unity هذه قديمة جدًا بالنسبة لهذا التطبيق.
 de Dieses Unity-Spiel ist zu alt für diese App.
@@ -7452,16 +7432,6 @@ id Editor ini berisi kode program untuk game Ren'Py, sedangkan ini game Unity.
 pt Este editor contém código para um jogo Ren'Py, e este é um jogo Unity.
 ru Этот редактор содержит программный код для игры на Ren'Py, а это игра на Unity.
 zh 此编辑器包含用于 Ren'Py 游戏的程序代码，而这是 Unity 游戏。
-
-= This puts one small file into the game's folder and adds it to the game's list of files to load. Your saves are not changed, and you can take it out again.
-ar يضع هذا ملفًا صغيرًا واحدًا في مجلد اللعبة ويضيفه إلى قائمة الملفات التي تحمّلها اللعبة. لا تتغير ملفات الحفظ، ويمكنك إزالته لاحقًا.
-de Das legt eine kleine Datei in den Ordner des Spiels und trägt sie in die Liste der Dateien ein, die das Spiel lädt. Deine Spielstände werden nicht geändert, und du kannst sie wieder herausnehmen.
-es Esto pone un pequeño archivo en la carpeta del juego y lo añade a la lista de archivos que carga el juego. Tus partidas no cambian y puedes quitarlo después.
-fr Cela met un petit fichier dans le dossier du jeu et l'ajoute à la liste des fichiers que le jeu charge. Vos sauvegardes ne changent pas, et vous pouvez le retirer.
-id Ini menaruh satu file kecil di folder game dan menambahkannya ke daftar file yang dimuat game. Simpanan Anda tidak diubah, dan file itu bisa dikeluarkan lagi.
-pt Isto põe um pequeno arquivo na pasta do jogo e o adiciona à lista de arquivos que o jogo carrega. Seus saves não mudam, e você pode tirá-lo depois.
-ru Один маленький файл кладётся в папку игры и добавляется в список файлов, которые она загружает. Сохранения не меняются, и файл можно убрать.
-zh 这会在游戏文件夹中放入一个小文件，并把它加入游戏要加载的文件列表。你的存档不会改变，也可以随时移除。
 
 = If you do not see the button, press Alt and Enter in the game to leave full screen.
 ar إذا لم ترَ الزر، فاضغط Alt وEnter داخل اللعبة للخروج من ملء الشاشة.
@@ -7542,3 +7512,1053 @@ id Simpan di dalam game sebelum mengubah sesuatu. Nilai yang salah bisa membuat 
 pt Salve no jogo antes de mudar algo. Um valor errado pode fechar um jogo Unity.
 ru Сохранитесь в игре, прежде чем что-то менять. Неверное значение может закрыть игру на Unity.
 zh 更改之前请先在游戏中存档。错误的数值可能会让 Unity 游戏关闭。
+
+= This puts a few small files into the game's folder. No file of the game is replaced. Your saves are not changed, and you can take it out again.
+ar يضع هذا بضعة ملفات صغيرة في مجلد اللعبة. لا يُستبدل أي ملف من ملفات اللعبة. لا تتغير ملفات الحفظ، ويمكنك إزالته لاحقًا.
+de Das legt ein paar kleine Dateien in den Ordner des Spiels. Keine Datei des Spiels wird ersetzt. Deine Spielstände bleiben unverändert, und du kannst es wieder entfernen.
+es Esto pone unos pocos archivos pequeños en la carpeta del juego. No se reemplaza ningún archivo del juego. Tus partidas no cambian y puedes quitarlo cuando quieras.
+fr Quelques petits fichiers sont ajoutés au dossier du jeu. Aucun fichier du jeu n'est remplacé. Vos sauvegardes ne changent pas, et vous pouvez les retirer.
+id Ini menaruh beberapa file kecil di folder game. Tidak ada file game yang diganti. Simpanan Anda tidak berubah, dan Anda bisa mengeluarkannya lagi.
+pt Isto coloca alguns arquivos pequenos na pasta do jogo. Nenhum arquivo do jogo é substituído. Seus saves não mudam, e você pode retirar tudo depois.
+ru Несколько небольших файлов добавляются в папку игры. Ни один файл игры не заменяется. Сохранения не меняются, и всё можно убрать обратно.
+zh 这会把几个小文件放进游戏文件夹。不会替换游戏的任何文件，不会改动您的存档，之后也可以取出。
+
+= This game has an official editor, made for version %s. It has its own pages when you open the editor, and you can still search for any other value.
+ar لهذه اللعبة محرر رسمي صُنع للإصدار %s. له صفحاته الخاصة عند فتح المحرر، ولا يزال بإمكانك البحث عن أي قيمة أخرى.
+de Dieses Spiel hat einen offiziellen Editor, gemacht für Version %s. Er hat eigene Seiten, wenn du den Editor öffnest, und du kannst weiterhin nach jedem anderen Wert suchen.
+es Este juego tiene un editor oficial, hecho para la versión %s. Tiene sus propias páginas al abrir el editor, y aún puedes buscar cualquier otro valor.
+fr Ce jeu a un éditeur officiel, fait pour la version %s. Il a ses propres pages quand vous ouvrez l'éditeur, et vous pouvez toujours chercher toute autre valeur.
+id Game ini punya editor resmi, dibuat untuk versi %s. Editor itu punya halamannya sendiri saat dibuka, dan Anda tetap bisa mencari nilai lain.
+pt Este jogo tem um editor oficial, feito para a versão %s. Ele tem páginas próprias quando você abre o editor, e ainda dá para procurar qualquer outro valor.
+ru Для этой игры есть официальный редактор, сделанный для версии %s. У него свои страницы, когда вы открываете редактор, и по-прежнему можно искать любое другое значение.
+zh 这个游戏有官方编辑器，适用于版本 %s。打开编辑器时会看到它自己的页面，您仍然可以搜索其他任何数值。
+
+= On. In this game the app does the speaking, so leave it open while you play.
+ar مفعّلة. في هذه اللعبة يتولى التطبيق القراءة، فاتركه مفتوحًا أثناء اللعب.
+de An. In diesem Spiel spricht die App, also lass sie beim Spielen offen.
+es Activadas. En este juego habla la aplicación, así que déjala abierta mientras juegas.
+fr Activées. Dans ce jeu, c'est l'application qui parle : laissez-la ouverte pendant que vous jouez.
+id Aktif. Dalam game ini aplikasilah yang berbicara, jadi biarkan terbuka selama Anda bermain.
+pt Ativadas. Neste jogo quem fala é o aplicativo, então deixe-o aberto enquanto joga.
+ru Включены. В этой игре говорит само приложение, поэтому не закрывайте его во время игры.
+zh 已开启。在这个游戏中由本应用朗读，所以玩的时候请保持它打开。
+
+= The voices are still in use. Close the game, open this app again and try once more.
+ar لا تزال الأصوات قيد الاستخدام. أغلق اللعبة، وافتح هذا التطبيق من جديد، ثم حاول مرة أخرى.
+de Die Stimmen werden noch benutzt. Schließe das Spiel, öffne diese App neu und versuche es noch einmal.
+es Las voces todavía se están usando. Cierra el juego, vuelve a abrir esta aplicación e inténtalo otra vez.
+fr Les voix sont encore utilisées. Fermez le jeu, rouvrez cette application et réessayez.
+id Suara masih dipakai. Tutup game, buka lagi aplikasi ini, lalu coba sekali lagi.
+pt As vozes ainda estão em uso. Feche o jogo, abra este aplicativo de novo e tente outra vez.
+ru Голоса ещё используются. Закройте игру, откройте приложение заново и попробуйте ещё раз.
+zh 语音仍在使用中。请关闭游戏，重新打开本应用，然后再试一次。
+
+= The voices did not start. Download them again.
+ar لم تبدأ الأصوات. نزّلها من جديد.
+de Die Stimmen sind nicht gestartet. Lade sie noch einmal herunter.
+es Las voces no se iniciaron. Descárgalas de nuevo.
+fr Les voix n'ont pas démarré. Téléchargez-les à nouveau.
+id Suara tidak bisa dimulai. Unduh lagi.
+pt As vozes não iniciaram. Baixe-as de novo.
+ru Голоса не запустились. Скачайте их заново.
+zh 语音没有启动。请重新下载。
+
+= The voices could not be prepared.
+ar تعذّر تجهيز الأصوات.
+de Die Stimmen konnten nicht vorbereitet werden.
+es No se pudieron preparar las voces.
+fr Les voix n'ont pas pu être préparées.
+id Suara tidak bisa disiapkan.
+pt Não foi possível preparar as vozes.
+ru Не удалось подготовить голоса.
+zh 无法准备语音。
+
+= The makers of this game have locked it against tools like this one. Renpy Tools does not break such locks.
+ar أغلق صانعو هذه اللعبة لعبتهم أمام أدوات كهذه. لا يكسر Renpy Tools مثل هذه الأقفال.
+de Die Macher dieses Spiels haben es gegen Werkzeuge wie dieses gesperrt. Renpy Tools bricht solche Sperren nicht.
+es Los creadores de este juego lo han bloqueado contra herramientas como esta. Renpy Tools no rompe esos bloqueos.
+fr Les créateurs de ce jeu l'ont verrouillé contre les outils comme celui-ci. Renpy Tools ne force pas ces verrous.
+id Pembuat game ini menguncinya dari alat seperti ini. Renpy Tools tidak membobol kunci semacam itu.
+pt Os criadores deste jogo o trancaram contra ferramentas como esta. O Renpy Tools não quebra essas travas.
+ru Создатели этой игры закрыли её от таких инструментов. Renpy Tools не взламывает такую защиту.
+zh 这个游戏的制作者把它锁上了，不让此类工具使用。Renpy Tools 不会破解这种锁。
+
+= This game already has a file named winmm.dll from another tool. Take that tool out first.
+ar تحتوي هذه اللعبة بالفعل على ملف باسم winmm.dll من أداة أخرى. أزل تلك الأداة أولًا.
+de Dieses Spiel hat schon eine Datei namens winmm.dll von einem anderen Werkzeug. Entferne zuerst dieses Werkzeug.
+es Este juego ya tiene un archivo llamado winmm.dll de otra herramienta. Quita primero esa herramienta.
+fr Ce jeu contient déjà un fichier nommé winmm.dll, qui vient d'un autre outil. Retirez d'abord cet outil.
+id Game ini sudah punya file bernama winmm.dll dari alat lain. Keluarkan alat itu dulu.
+pt Este jogo já tem um arquivo chamado winmm.dll de outra ferramenta. Retire essa ferramenta primeiro.
+ru В этой игре уже есть файл winmm.dll от другого инструмента. Сначала уберите тот инструмент.
+zh 这个游戏里已经有另一个工具的 winmm.dll 文件。请先移除那个工具。
+
+= This is not there right now. Load a save first.
+ar هذا غير موجود الآن. حمّل ملف حفظ أولًا.
+de Das ist gerade nicht da. Lade zuerst einen Spielstand.
+es Esto no está ahora mismo. Carga primero una partida.
+fr Ce n'est pas là pour le moment. Chargez d'abord une sauvegarde.
+id Ini belum ada sekarang. Muat simpanan dulu.
+pt Isto não está aí agora. Carregue um save primeiro.
+ru Сейчас этого здесь нет. Сначала загрузите сохранение.
+zh 现在还没有这一项。请先读取存档。
+
+= Turned off.
+ar تم الإيقاف.
+de Ausgeschaltet.
+es Desactivado.
+fr Désactivé.
+id Dimatikan.
+pt Desativado.
+ru Выключено.
+zh 已关闭。
+
+= Turned on.
+ar تم التفعيل.
+de Eingeschaltet.
+es Activado.
+fr Activé.
+id Dinyalakan.
+pt Ativado.
+ru Включено.
+zh 已开启。
+
+= This kind of value cannot be changed.
+ar لا يمكن تغيير هذا النوع من القيم.
+de Diese Art von Wert lässt sich nicht ändern.
+es Este tipo de valor no se puede cambiar.
+fr Ce type de valeur ne peut pas être modifié.
+id Jenis nilai ini tidak bisa diubah.
+pt Este tipo de valor não pode ser mudado.
+ru Значение такого вида изменить нельзя.
+zh 这种数值无法更改。
+
+= The game says: %s
+ar تقول اللعبة: %s
+de Das Spiel meldet: %s
+es El juego dice: %s
+fr Le jeu dit : %s
+id Kata game: %s
+pt O jogo diz: %s
+ru Игра сообщает: %s
+zh 游戏提示：%s
+
+= Wash
+ar غسيل
+de Waschen
+es Lavado
+fr Lavage
+id Cuci
+pt Lavagem
+ru Мойка
+zh 清洗
+
+= The dragon
+ar التنين
+de Der Drache
+es El dragón
+fr Le dragon
+id Naga
+pt O dragão
+ru Дракон
+zh 龙
+
+= The game's own magic: all dirt is gone at once
+ar سحر اللعبة نفسها: يختفي كل الوسخ دفعة واحدة
+de Die Magie des Spiels selbst: Aller Schmutz ist auf einmal weg
+es La magia del propio juego: toda la suciedad desaparece de golpe
+fr La magie du jeu lui-même : toute la saleté disparaît d'un coup
+id Sihir dari game itu sendiri: semua kotoran langsung hilang
+pt A magia do próprio jogo: toda a sujeira some de uma vez
+ru Волшебство самой игры: вся грязь исчезает сразу
+zh 游戏自带的魔法：所有污垢一下子消失
+
+= Clean
+ar تنظيف
+de Säubern
+es Limpiar
+fr Nettoyer
+id Bersihkan
+pt Limpar
+ru Очистить
+zh 清洁
+
+= Sun
+ar شمس
+de Sonne
+es Sol
+fr Soleil
+id Cerah
+pt Sol
+ru Солнце
+zh 晴天
+
+= Rain
+ar مطر
+de Regen
+es Lluvia
+fr Pluie
+id Hujan
+pt Chuva
+ru Дождь
+zh 下雨
+
+= Customer
+ar الزبون
+de Kunde
+es Cliente
+fr Client
+id Pelanggan
+pt Cliente
+ru Клиент
+zh 顾客
+
+= Sends this one away. Talks and scenes you did not see yet are missed.
+ar يصرف هذا الزبون. تفوتك المحادثات والمشاهد التي لم ترها بعد.
+de Schickt diesen weg. Gespräche und Szenen, die du noch nicht gesehen hast, verpasst du.
+es Despide a este. Te pierdes las charlas y escenas que aún no has visto.
+fr Renvoie celui-ci. Les dialogues et scènes que vous n'avez pas encore vus sont perdus.
+id Menyuruh yang ini pergi. Percakapan dan adegan yang belum Anda lihat akan terlewat.
+pt Manda este embora. Conversas e cenas que você ainda não viu são perdidas.
+ru Отправляет этого клиента. Разговоры и сцены, которых вы ещё не видели, пропадут.
+zh 送走这位顾客。还没看过的对话和场景会错过。
+
+= Next one
+ar التالي
+de Nächster
+es El siguiente
+fr Suivant
+id Berikutnya
+pt Próximo
+ru Следующий
+zh 下一位
+
+= Skip to the next customer?
+ar الانتقال إلى الزبون التالي؟
+de Zum nächsten Kunden springen?
+es ¿Pasar al siguiente cliente?
+fr Passer au client suivant ?
+id Lewati ke pelanggan berikutnya?
+pt Pular para o próximo cliente?
+ru Перейти к следующему клиенту?
+zh 跳到下一位顾客？
+
+= The game itself only saves between customers
+ar اللعبة نفسها تحفظ بين الزبائن فقط
+de Das Spiel selbst speichert nur zwischen den Kunden
+es El juego solo guarda entre clientes
+fr Le jeu ne sauvegarde qu'entre deux clients
+id Game ini hanya menyimpan di antara pelanggan
+pt O jogo só salva entre um cliente e outro
+ru Сама игра сохраняется только между клиентами
+zh 游戏本身只在顾客之间存档
+
+= Save now
+ar احفظ الآن
+de Jetzt speichern
+es Guardar ahora
+fr Sauvegarder maintenant
+id Simpan sekarang
+pt Salvar agora
+ru Сохранить сейчас
+zh 立即存档
+
+= Dragon
+ar التنين
+de Drache
+es Dragón
+fr Dragon
+id Naga
+pt Dragão
+ru Дракон
+zh 龙
+
+= Arousal
+ar الإثارة
+de Erregung
+es Excitación
+fr Excitation
+id Gairah
+pt Excitação
+ru Возбуждение
+zh 兴奋度
+
+= It reaches its end above 4 and slowly falls by itself. Lock it to hold it.
+ar تبلغ نهايتها فوق 4 وتنخفض ببطء من تلقاء نفسها. اقفلها لتثبيتها.
+de Über 4 kommt sie zum Ende, und von selbst sinkt sie langsam. Sperre sie, um sie zu halten.
+es Llega a su fin por encima de 4 y baja sola poco a poco. Bloquéala para mantenerla.
+fr Elle arrive à son terme au-dessus de 4 et baisse lentement d'elle-même. Verrouillez-la pour la maintenir.
+id Berakhir di atas 4 dan perlahan turun sendiri. Kunci agar tetap.
+pt Chega ao fim acima de 4 e cai devagar sozinha. Trave para manter.
+ru Выше 4 наступает конец, а сама по себе она медленно падает. Закрепите, чтобы удержать.
+zh 超过 4 就会结束，平时会自己慢慢下降。锁定即可保持。
+
+= You
+ar أنت
+de Du
+es Tú
+fr Vous
+id Anda
+pt Você
+ru Вы
+zh 你
+
+= Walking speed
+ar سرعة المشي
+de Gehtempo
+es Velocidad al caminar
+fr Vitesse de marche
+id Kecepatan jalan
+pt Velocidade ao andar
+ru Скорость ходьбы
+zh 行走速度
+
+= Normal is 5
+ar المعتاد 5
+de Normal ist 5
+es Lo normal es 5
+fr La normale est 5
+id Normalnya 5
+pt O normal é 5
+ru Обычно 5
+zh 正常为 5
+
+= Crouching speed
+ar سرعة المشي منحنيًا
+de Tempo beim Ducken
+es Velocidad agachado
+fr Vitesse accroupi
+id Kecepatan jongkok
+pt Velocidade agachado
+ru Скорость вприсядку
+zh 蹲行速度
+
+= Sprays
+ar بخاخات
+de Sprays
+es Aerosoles
+fr Sprays
+id Semprotan
+pt Sprays
+ru Спреи
+zh 喷雾
+
+= Adrenaline
+ar أدرينالين
+de Adrenalin
+es Adrenalina
+fr Adrénaline
+id Adrenalin
+pt Adrenalina
+ru Адреналин
+zh 肾上腺素
+
+= Empty jars
+ar جرار فارغة
+de Leere Gläser
+es Frascos vacíos
+fr Bocaux vides
+id Stoples kosong
+pt Potes vazios
+ru Пустые банки
+zh 空罐子
+
+= Full jars
+ar جرار ممتلئة
+de Volle Gläser
+es Frascos llenos
+fr Bocaux pleins
+id Stoples penuh
+pt Potes cheios
+ru Полные банки
+zh 装满的罐子
+
+= The shop buys them
+ar يشتريها المتجر
+de Der Laden kauft sie
+es La tienda los compra
+fr La boutique les achète
+id Toko membelinya
+pt A loja compra
+ru Магазин их покупает
+zh 商店会收购
+
+= Never tired
+ar بلا تعب
+de Nie müde
+es Nunca te cansas
+fr Jamais fatigué
+id Tidak pernah lelah
+pt Nunca cansa
+ru Без усталости
+zh 永不疲倦
+
+= You can run as long as you like
+ar يمكنك الجري قدر ما تشاء
+de Du kannst rennen, so lange du willst
+es Puedes correr todo lo que quieras
+fr Vous pouvez courir aussi longtemps que vous voulez
+id Anda bisa berlari sepuasnya
+pt Você pode correr o quanto quiser
+ru Можно бежать сколько угодно
+zh 想跑多久就跑多久
+
+= Running speed
+ar سرعة الجري
+de Lauftempo
+es Velocidad al correr
+fr Vitesse de course
+id Kecepatan lari
+pt Velocidade ao correr
+ru Скорость бега
+zh 奔跑速度
+
+= The others
+ar الآخرون
+de Die anderen
+es Los demás
+fr Les autres
+id Yang lain
+pt Os outros
+ru Остальные
+zh 其他角色
+
+= Undo brings it back. It is also gone when the next part of the night starts.
+ar التراجع يعيدها كما كانت. وتزول أيضًا عند بدء الجزء التالي من الليلة.
+de Rückgängig stellt es wieder her. Auch mit dem nächsten Teil der Nacht ist es vorbei.
+es Deshacer lo devuelve a como estaba. También termina cuando empieza la siguiente parte de la noche.
+fr Annuler remet tout en place. L'effet cesse aussi quand la partie suivante de la nuit commence.
+id Urungkan untuk mengembalikan. Efeknya juga hilang saat bagian malam berikutnya dimulai.
+pt Desfazer traz de volta. O efeito também acaba quando começa a próxima parte da noite.
+ru Отмена вернёт всё назад. Действие также кончается со следующей частью ночи.
+zh 撤销可以恢复。进入夜晚的下一部分时也会失效。
+
+= They do not see me
+ar لا يرونني
+de Sie sehen mich nicht
+es No me ven
+fr Ils ne me voient pas
+id Mereka tidak melihatku
+pt Eles não me veem
+ru Они меня не видят
+zh 他们看不见我
+
+= They are slow
+ar بطيئون
+de Sie sind langsam
+es Son lentos
+fr Ils sont lents
+id Mereka lambat
+pt Eles são lentos
+ru Они медленные
+zh 他们很慢
+
+= Christmas mode
+ar وضع عيد الميلاد
+de Weihnachtsmodus
+es Modo navideño
+fr Mode Noël
+id Mode Natal
+pt Modo de Natal
+ru Рождественский режим
+zh 圣诞模式
+
+= Gems
+ar جواهر
+de Edelsteine
+es Gemas
+fr Gemmes
+id Permata
+pt Gemas
+ru Самоцветы
+zh 宝石
+
+= First-aid kits
+ar حقائب إسعاف
+de Verbandskästen
+es Botiquines
+fr Trousses de soins
+id Kotak P3K
+pt Kits de primeiros socorros
+ru Аптечки
+zh 急救包
+
+= The game checks this against its list of payments. The editor adds the missing payment to that list, as found money, so you are not taken for a cheater.
+ar تقارن اللعبة هذا المبلغ بقائمة مدفوعاتها. يضيف المحرر الدفعة الناقصة إلى تلك القائمة كمال عُثر عليه، فلا تُعدّ غشاشًا.
+de Das Spiel vergleicht das mit seiner Liste der Zahlungen. Der Editor trägt die fehlende Zahlung dort als gefundenes Geld ein, damit du nicht als Betrüger giltst.
+es El juego lo compara con su lista de pagos. El editor añade a esa lista el pago que falta, como dinero encontrado, para que no te tome por tramposo.
+fr Le jeu compare ce montant à sa liste de paiements. L'éditeur y ajoute le paiement manquant, comme argent trouvé, pour que vous ne passiez pas pour un tricheur.
+id Game mencocokkan ini dengan daftar pembayarannya. Editor menambahkan pembayaran yang kurang ke daftar itu sebagai uang temuan, sehingga Anda tidak dianggap curang.
+pt O jogo compara isto com a lista de pagamentos dele. O editor acrescenta o pagamento que falta como dinheiro encontrado, para você não ser visto como trapaceiro.
+ru Игра сверяет это со своим списком платежей. Редактор вносит туда недостающий платёж как найденные деньги, чтобы вас не сочли жуликом.
+zh 游戏会把这个数和它的收支记录核对。编辑器会把差额作为捡到的钱记进去，这样您就不会被当成作弊者。
+
+= For the casino
+ar للكازينو
+de Für das Casino
+es Para el casino
+fr Pour le casino
+id Untuk kasino
+pt Para o cassino
+ru Для казино
+zh 用于赌场
+
+= Completed tasks
+ar مهام منجزة
+de Erledigte Aufgaben
+es Tareas completadas
+fr Tâches terminées
+id Tugas selesai
+pt Tarefas concluídas
+ru Выполненные задания
+zh 已完成的任务
+
+= Of today
+ar لهذا اليوم
+de Von heute
+es De hoy
+fr D'aujourd'hui
+id Hari ini
+pt De hoje
+ru За сегодня
+zh 今天的
+
+= Rested
+ar مرتاح
+de Ausgeruht
+es Descansado
+fr Reposé
+id Segar
+pt Descansado
+ru Отдохнуть
+zh 精力充沛
+
+= Health and energy to 100
+ar الصحة والطاقة إلى 100
+de Gesundheit und Energie auf 100
+es Salud y energía a 100
+fr Santé et énergie à 100
+id Kesehatan dan energi jadi 100
+pt Saúde e energia em 100
+ru Здоровье и энергия до 100
+zh 生命和体力恢复到 100
+
+= Fill up
+ar املأ
+de Auffüllen
+es Llenar
+fr Remplir
+id Isi penuh
+pt Encher
+ru Заполнить
+zh 补满
+
+= Energy
+ar الطاقة
+de Energie
+es Energía
+fr Énergie
+id Energi
+pt Energia
+ru Энергия
+zh 体力
+
+= Soft Aphrodisiac
+ar منشط خفيف
+de Leichtes Aphrodisiakum
+es Afrodisíaco suave
+fr Aphrodisiaque léger
+id Afrodisiak ringan
+pt Afrodisíaco leve
+ru Слабый афродизиак
+zh 弱效催情药
+
+= Strong Aphrodisiac
+ar منشط قوي
+de Starkes Aphrodisiakum
+es Afrodisíaco fuerte
+fr Aphrodisiaque puissant
+id Afrodisiak kuat
+pt Afrodisíaco forte
+ru Сильный афродизиак
+zh 强效催情药
+
+= Energy Drink
+ar مشروب طاقة
+de Energydrink
+es Bebida energética
+fr Boisson énergisante
+id Minuman energi
+pt Bebida energética
+ru Энергетик
+zh 能量饮料
+
+= Relaxing Pills
+ar حبوب مهدئة
+de Beruhigungspillen
+es Pastillas relajantes
+fr Pilules relaxantes
+id Pil penenang
+pt Pílulas relaxantes
+ru Успокоительные таблетки
+zh 放松药片
+
+= Magic Syrup
+ar شراب سحري
+de Magischer Sirup
+es Jarabe mágico
+fr Sirop magique
+id Sirup ajaib
+pt Xarope mágico
+ru Волшебный сироп
+zh 魔法糖浆
+
+= Ouija pointer
+ar مؤشر ويجا
+de Ouija-Zeiger
+es Puntero de ouija
+fr Curseur de ouija
+id Penunjuk ouija
+pt Ponteiro de ouija
+ru Указатель уиджи
+zh 通灵板指针
+
+= Relation
+ar العلاقة
+de Beziehung
+es Relación
+fr Relation
+id Hubungan
+pt Relação
+ru Отношения
+zh 关系
+
+= Only for people you have met. Over 0 is Acquaintances, over 40 Friends, over 70 Flirters, and 100 is Lovers.
+ar فقط لمن قابلتهم. فوق 0 معارف، وفوق 40 أصدقاء، وفوق 70 مغازلة، و100 عشاق.
+de Nur für Leute, die du kennst. Über 0 sind es Bekannte, über 40 Freunde, über 70 Flirts, und 100 sind Liebende.
+es Solo para personas que ya conoces. Más de 0 son conocidos, más de 40 amigos, más de 70 coqueteo y 100 amantes.
+fr Seulement pour les personnes déjà rencontrées. Au-dessus de 0 : connaissances, de 40 : amis, de 70 : flirt, et 100 : amants.
+id Hanya untuk orang yang sudah Anda temui. Di atas 0 kenalan, di atas 40 teman, di atas 70 saling goda, dan 100 kekasih.
+pt Só para pessoas que você já conheceu. Acima de 0 são conhecidos, acima de 40 amigos, acima de 70 paquera, e 100 é amantes.
+ru Только для тех, с кем вы знакомы. Больше 0: знакомые, больше 40: друзья, больше 70: флирт, 100: любовники.
+zh 只对已经认识的人有效。大于 0 是熟人，大于 40 是朋友，大于 70 是暧昧，100 是恋人。
+
+= Resort
+ar المنتجع
+de Resort
+es Resort
+fr Station balnéaire
+id Resor
+pt Resort
+ru Курорт
+zh 度假村
+
+= Action points
+ar نقاط الحركة
+de Aktionspunkte
+es Puntos de acción
+fr Points d'action
+id Poin aksi
+pt Pontos de ação
+ru Очки действий
+zh 行动点
+
+= For today
+ar لهذا اليوم
+de Für heute
+es Para hoy
+fr Pour aujourd'hui
+id Untuk hari ini
+pt Para hoje
+ru На сегодня
+zh 今天可用
+
+= Endless action points
+ar نقاط حركة بلا نهاية
+de Endlose Aktionspunkte
+es Puntos de acción infinitos
+fr Points d'action infinis
+id Poin aksi tanpa batas
+pt Pontos de ação infinitos
+ru Бесконечные очки действий
+zh 无限行动点
+
+= Daily limits
+ar حدود اليوم
+de Tägliche Grenzen
+es Límites diarios
+fr Limites du jour
+id Batas harian
+pt Limites diários
+ru Дневные ограничения
+zh 每日限制
+
+= What can only be done so many times a day can be done again
+ar ما لا يمكن فعله إلا مرات محدودة في اليوم يصبح متاحًا من جديد
+de Was nur ein paarmal am Tag geht, geht wieder
+es Lo que solo se puede hacer unas veces al día se puede volver a hacer
+fr Ce qui n'est possible que quelques fois par jour l'est à nouveau
+id Hal yang hanya bisa dilakukan beberapa kali sehari bisa dilakukan lagi
+pt O que só dá para fazer algumas vezes por dia pode ser feito de novo
+ru То, что можно делать лишь несколько раз в день, снова доступно
+zh 每天只能做几次的事情可以再做
+
+= Start over
+ar ابدأ من جديد
+de Neu anfangen
+es Empezar de nuevo
+fr Recommencer
+id Mulai lagi
+pt Recomeçar
+ru Начать заново
+zh 重新开始
+
+= Most popularity
+ar أقصى شعبية
+de Höchste Beliebtheit
+es Popularidad máxima
+fr Popularité maximale
+id Popularitas maksimal
+pt Popularidade máxima
+ru Предел популярности
+zh 人气上限
+
+= Popularity cannot go over this
+ar لا يمكن أن تتجاوز الشعبية هذا الحد
+de Höher kann die Beliebtheit nicht steigen
+es La popularidad no puede pasar de aquí
+fr La popularité ne peut pas dépasser ce nombre
+id Popularitas tidak bisa melebihi ini
+pt A popularidade não passa disto
+ru Популярность не может быть выше
+zh 人气不能超过这个数
+
+= Corruption
+ar الفساد
+de Verdorbenheit
+es Corrupción
+fr Corruption
+id Korupsi
+pt Corrupção
+ru Развращённость
+zh 堕落度
+
+= Confidence
+ar الثقة
+de Selbstvertrauen
+es Confianza
+fr Confiance
+id Percaya diri
+pt Confiança
+ru Уверенность
+zh 自信
+
+= At 0 the round is over. Lock it to be safe.
+ar عند 0 تنتهي الجولة. اقفلها لتكون في أمان.
+de Bei 0 ist die Runde vorbei. Sperre es, um sicher zu sein.
+es A 0 se acaba la ronda. Bloquéala para estar a salvo.
+fr À 0, la partie est finie. Verrouillez-la pour être tranquille.
+id Di angka 0 ronde berakhir. Kunci agar aman.
+pt Em 0 a rodada acaba. Trave para ficar seguro.
+ru При 0 раунд заканчивается. Закрепите, чтобы не рисковать.
+zh 降到 0 这一局就结束。锁定即可保证安全。
+
+= Most confidence
+ar أقصى ثقة
+de Höchstes Selbstvertrauen
+es Confianza máxima
+fr Confiance maximale
+id Percaya diri maksimal
+pt Confiança máxima
+ru Предел уверенности
+zh 自信上限
+
+= Comes back by itself
+ar تعود من تلقاء نفسها
+de Kommt von selbst zurück
+es Vuelve sola
+fr Revient d'elle-même
+id Pulih sendiri
+pt Volta sozinha
+ru Восстанавливается сама
+zh 自动恢复
+
+= How fast confidence returns
+ar سرعة عودة الثقة
+de Wie schnell das Selbstvertrauen zurückkommt
+es Lo rápido que vuelve la confianza
+fr La vitesse à laquelle la confiance revient
+id Seberapa cepat percaya diri pulih
+pt A rapidez com que a confiança volta
+ru Как быстро возвращается уверенность
+zh 自信恢复的速度
+
+= Arousal stays
+ar ثبات الإثارة
+de Erregung bleibt
+es La excitación se mantiene
+fr L'excitation reste
+id Gairah bertahan
+pt A excitação fica
+ru Возбуждение держится
+zh 兴奋度保持
+
+= How fast arousal falls. 0 keeps it.
+ar سرعة انخفاض الإثارة. 0 يثبتها.
+de Wie schnell die Erregung sinkt. 0 hält sie.
+es Lo rápido que baja la excitación. 0 la mantiene.
+fr La vitesse à laquelle l'excitation baisse. 0 la maintient.
+id Seberapa cepat gairah turun. 0 membuatnya tetap.
+pt A rapidez com que a excitação cai. 0 mantém.
+ru Как быстро падает возбуждение. При 0 оно не падает.
+zh 兴奋度下降的速度。0 表示保持不变。
+
+= Score
+ar النقاط
+de Punkte
+es Puntuación
+fr Score
+id Skor
+pt Pontuação
+ru Счёт
+zh 得分
+
+= Full health and stamina, not hungry
+ar صحة وقدرة تحمل كاملتان، دون جوع
+de Volle Gesundheit und Ausdauer, kein Hunger
+es Salud y resistencia al máximo, sin hambre
+fr Santé et endurance au maximum, pas faim
+id Kesehatan dan stamina penuh, tidak lapar
+pt Saúde e fôlego cheios, sem fome
+ru Полное здоровье и выносливость, без голода
+zh 生命和耐力全满，不饿
+
+= Nothing hurts me
+ar لا شيء يؤذيني
+de Nichts verletzt mich
+es Nada me hace daño
+fr Rien ne me blesse
+id Tidak ada yang melukaiku
+pt Nada me machuca
+ru Ничто мне не вредит
+zh 不会受伤
+
+= Hunger
+ar الجوع
+de Hunger
+es Hambre
+fr Faim
+id Lapar
+pt Fome
+ru Голод
+zh 饥饿
+
+= 0 is full
+ar 0 يعني شبعان
+de 0 ist satt
+es 0 es saciado
+fr 0 : rassasié
+id 0 berarti kenyang
+pt 0 é sem fome
+ru 0 значит сыт
+zh 0 表示吃饱
+
+= Stamina
+ar قدرة التحمل
+de Ausdauer
+es Resistencia
+fr Endurance
+id Stamina
+pt Fôlego
+ru Выносливость
+zh 耐力
+
+= Experience
+ar الخبرة
+de Erfahrung
+es Experiencia
+fr Expérience
+id Pengalaman
+pt Experiência
+ru Опыт
+zh 经验
+
+= Skill points
+ar نقاط المهارة
+de Fähigkeitspunkte
+es Puntos de habilidad
+fr Points de compétence
+id Poin keahlian
+pt Pontos de habilidade
+ru Очки навыков
+zh 技能点
+
+= Tier points
+ar نقاط المرتبة
+de Rangpunkte
+es Puntos de rango
+fr Points de rang
+id Poin tingkat
+pt Pontos de nível
+ru Очки ранга
+zh 阶级点
+
+= Skills
+ar المهارات
+de Fähigkeiten
+es Habilidades
+fr Compétences
+id Keahlian
+pt Habilidades
+ru Навыки
+zh 技能
+
+= Running longer
+ar جري أطول
+de Länger rennen
+es Correr más tiempo
+fr Courir plus longtemps
+id Lari lebih lama
+pt Correr por mais tempo
+ru Дольше бегать
+zh 跑得更久
+
+= Bigger bag
+ar حقيبة أكبر
+de Größere Tasche
+es Bolsa más grande
+fr Plus grand sac
+id Tas lebih besar
+pt Bolsa maior
+ru Сумка побольше
+zh 更大的背包
+
+= Sword damage
+ar ضرر السيف
+de Schwertschaden
+es Daño de espada
+fr Dégâts d'épée
+id Kerusakan pedang
+pt Dano de espada
+ru Урон мечом
+zh 剑伤害
+
+= Axe damage
+ar ضرر الفأس
+de Axtschaden
+es Daño de hacha
+fr Dégâts de hache
+id Kerusakan kapak
+pt Dano de machado
+ru Урон топором
+zh 斧伤害
+
+= Pickaxe damage
+ar ضرر المعول
+de Spitzhackenschaden
+es Daño de pico
+fr Dégâts de pioche
+id Kerusakan beliung
+pt Dano de picareta
+ru Урон киркой
+zh 镐伤害
+
+= Bow damage
+ar ضرر القوس
+de Bogenschaden
+es Daño de arco
+fr Dégâts d'arc
+id Kerusakan busur
+pt Dano de arco
+ru Урон луком
+zh 弓伤害
+
+= Fire resistance
+ar مقاومة النار
+de Feuerfestigkeit
+es Resistencia al fuego
+fr Résistance au feu
+id Tahan api
+pt Resistência a fogo
+ru Защита от огня
+zh 火焰抗性
+
+= Poison resistance
+ar مقاومة السم
+de Giftfestigkeit
+es Resistencia al veneno
+fr Résistance au poison
+id Tahan racun
+pt Resistência a veneno
+ru Защита от яда
+zh 毒素抗性
+
+= Riding
+ar الركوب
+de Reiten
+es Montar
+fr Monture
+id Menunggang
+pt Montaria
+ru Езда верхом
+zh 骑乘
+
+= Faster mounts
+ar دواب أسرع
+de Schnellere Reittiere
+es Monturas más rápidas
+fr Montures plus rapides
+id Tunggangan lebih cepat
+pt Montarias mais rápidas
+ru Быстрее верхом
+zh 更快的坐骑
+
+= Stone buildings
+ar مبانٍ حجرية
+de Bauten aus Stein
+es Construcciones de piedra
+fr Constructions en pierre
+id Bangunan batu
+pt Construções de pedra
+ru Каменные постройки
+zh 石制建筑
+
+= Metal buildings
+ar مبانٍ معدنية
+de Bauten aus Metall
+es Construcciones de metal
+fr Constructions en métal
+id Bangunan logam
+pt Construções de metal
+ru Металлические постройки
+zh 金属建筑
+
+= Mithril buildings
+ar مبانٍ من الميثريل
+de Bauten aus Mithril
+es Construcciones de mithril
+fr Constructions en mithril
+id Bangunan mithril
+pt Construções de mithril
+ru Мифриловые постройки
+zh 秘银建筑
+
+= The clock stands still
+ar الساعة متوقفة
+de Die Uhr steht still
+es El reloj está parado
+fr L'horloge est arrêtée
+id Jam berhenti
+pt O relógio fica parado
+ru Часы стоят
+zh 时间停止
+
+= Go to
+ar الانتقال إلى
+de Springen zu
+es Ir a
+fr Aller à
+id Pergi ke
+pt Ir para
+ru Перейти к
+zh 跳到

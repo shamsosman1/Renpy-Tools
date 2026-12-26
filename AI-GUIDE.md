@@ -69,7 +69,7 @@ Many people who ask for this are not programmers. Do the work for them, use plai
 | Dialogue read aloud | `zz_voices.rpy` | [9](#9-voices) |
 | Something in the phone app or the PC app | Java or C# | 6, 10 or 11, 14 |
 | Their own app | Rename it first: see [Make your own tool, part 3](MAKE-YOUR-OWN-TOOL.md#3-your-own-version-of-the-app) | 10, 11, 14 |
-| A Unity game on Windows | The basic editor works in Mono games. An editor is a list of values | [16](#16-unity-and-what-is-not-made-yet) |
+| A Unity game on Windows | The basic editor works in most games. An editor is a list of values and buttons | [16](#16-unity-and-what-is-not-made-yet) |
 
 **How the parts belong together**
 
@@ -1008,28 +1008,35 @@ The voices are in a release of their own, `voices-1`, marked as a prerelease. So
 
 ### 16.1 Unity games on Windows
 
-`unity/Connector.cs` is the connector for Unity games, and `pc/Unity.cs` puts it into a game. It speaks the same JSON through the same pipe as the Ren'Py one ([6](#6-the-connector)), so the button, the panel and the languages are shared.
+`unity/Connector.cs` is the connector for Unity games, with `Mono.cs` or `Il2Cpp.cs` for the two kinds of games, and `pc/Unity.cs` puts it into a game. It speaks the same JSON through the same pipe as the Ren'Py one ([6](#6-the-connector)), so the button, the panel and the languages are shared.
 
-- **Two kinds of games.** `<Game>_Data/Managed/Assembly-CSharp.dll` means Mono: this works. `GameAssembly.dll` next to the game means IL2CPP: it does not work yet, see below.
-- **The way in needs no mod loader.** `<Game>_Data` has two lists as JSON. `ScriptingAssemblies.json` names the code files (`names`, and in `types` a 16 for each one of the game). `RuntimeInitializeOnLoads.json` names static methods to start (`loadTypes` 1 is before the first scene). Our DLL goes into `Managed`, with one entry at the end of each list. Removing the entries leaves the lists byte for byte as they were. An update of the game brings new lists: the app notices, and offers to add it again. Games from before about 2020 do not have these lists.
-- **One DLL for all versions.** It uses only `mscorlib` and reaches Unity by reflection. Games come with cut-down libraries, so no LINQ, no `HashSet`, no `Regex`.
+- **Two kinds of games.** `<Game>_Data/Managed/Assembly-CSharp.dll` means Mono: C# code that the game brings along. `GameAssembly.dll` next to the game means IL2CPP: the same code turned into machine code. Both work, 32 and 64 bits.
+- **The way in needs no mod loader.** There are two:
+  - *Newer Mono games* have two lists as JSON in `<Game>_Data`. `ScriptingAssemblies.json` names the code files (`names`, and in `types` a 16 for each one of the game). `RuntimeInitializeOnLoads.json` names static methods to start (`loadTypes` 1 is before the first scene). Our DLL goes into `Managed`, with one entry at the end of each list. Removing the entries leaves the lists byte for byte as they were. An update of the game brings new lists: the app notices, and offers to add it again. Games from before about 2020 do not have these lists.
+  - *All others* get a file `winmm.dll` next to the game, made by `Door.cs`. Windows loads it because the game asks for a library of that name. It passes every call on to the real one, and starts `RenpyToolsStart.dll` (`Start.cs`) with the .NET Framework that is part of Windows. That one waits for the game's window and goes on from a timer on its thread, because that is where Unity lets itself be asked. In an IL2CPP game the connector then runs in this .NET Framework, outside the game's own code. In a Mono game it is loaded into the game's Mono.
+- **IL2CPP without generated files.** `GameAssembly.dll` offers functions named `il2cpp_...`: classes, fields, methods and arrays can be found by name, also after an update of the game. Rules: attach each thread first, hold objects with a handle, and remember that generic lists and maps are read through their own fields (`_items`, `_entries`). A game may build its own map on top of the usual one, so look at the parent classes too.
+- **Locked games stay locked.** When the makers hid those functions or encrypted the files, the app says so and does nothing. Do not break such locks.
+- **One DLL for all Mono versions.** It uses only `mscorlib` and reaches Unity by reflection. Games come with cut-down libraries, so no LINQ, no `HashSet`, no `Regex`.
 - **The main thread:** `SynchronizationContext.Current` in the start method is Unity's. A callback that posts itself again runs once in every picture. `Application.runInBackground` must be true, or the game stops while the panel is in front.
 - **The pipe** is opened with `CreateFileW` from `kernel32`, on a thread of its own. Unity's `NamedPipeClientStream` does not work in all versions.
 - **Where values are:** static fields of the game's own classes, and live scripts and data files from `Resources.FindObjectsOfTypeAll`, without prefabs (`gameObject.scene.IsValid()`). From there through fields, lists, dictionaries and structs. A class with a static constructor is left alone, because reading it would start it.
-- **Paths:** `["static", "Namespace.Class", "field", ...]`, or `["object", "Namespace.Class", "Name of the thing", 0, "field", ...]`, where the number says which one of that name. An editor file ([7.1](#71-a-list-of-values)) with such paths works.
-- **Writing:** a struct is a copy, so it goes back into its owner afterwards. When a private field `_gold` has a property `Gold`, the property is set, so that the screen of the game notices.
+- **Paths:** `["static", "Namespace.Class", "field", ...]`, or `["object", "Namespace.Class", "Name of the thing", 0, "field", ...]`, where the number says which one of that name. An editor file ([7.1](#71-a-list-of-values)) with such paths works. The official Unity editors are such files too, with a few more abilities (`with`, `also`, `buttons`, `voices`, steps such as `"#Class"` and `"name()"`): see [editors/README.md](editors/README.md#for-a-unity-game-on-windows).
+- **Writing:** a struct is a copy, so it goes back into its owner afterwards. When a private field `_gold` has a property `Gold`, the property is set, so that the screen of the game notices. For anything bigger, call the game's own method (`with`): it also updates bars, shops and quests.
+- **A game can check itself.** Janitor of Love adds up its list of payments and compares the sum with your money. Only changing the money ends the game with "Cheater". So its editor adds the difference to that list as found money (`statement`), and does so again whenever the two differ. Look for words like `cheat`, `tramp`, `integrity` or a list of transactions before you write a money row.
+- **Studying a Unity game:** list classes, fields and methods from `Assembly-CSharp.dll` (Mono), or from `global-metadata.dat` together with `GameAssembly.dll` (IL2CPP). Then try every row in a copy: read, change, read, undo, read.
+- **Voices.** The connector only sends the line and the speaker when they change (`speech` in the report). The app speaks (`pc/Speech.cs`), because the engine cannot be loaded into every game. Skip games that have recorded voices.
 - **A crash to know:** Unity's jobs with Burst end the whole game on an error. Locking the clock of a physics library did that ("Time difference is zero, cannot interpolate"). Structs that are jobs or hold `NativeArray` are left out of the search, but other clocks can still do it. Tell people to save first.
 - **Saves** are in `Application.persistentDataPath`, with folders. Some games keep progress in the registry (`PlayerPrefs`) instead: that is not in a backup.
 - **Online games are refused:** EasyAntiCheat, BattlEye, Photon, Mirror, FishNet, Netcode. Keep it that way.
+- **One app, one pipe.** A game that is started while you test connects to any open app of the same person. Set `RENPYTOOLS_PIPE` to an ending of your own for the test copy and for your test program, and the two never meet.
 - **Testing:** `tests\unity\run.cmd` plays the few parts of Unity that are needed. Before you start a copy of a real game, change the maker's name inside its `globalgamemanagers` (same length). Saves and settings are kept under that name, not under the one in `app.info`, so the copy would write into the person's real saves.
 
 ### 16.2 Not made yet
 
 **A translator for the dialogue.** The page in the tools and the way for a line to the app are there (`line` in the report, `languages` in `about`). The plan: small OPUS-MT models (`Xenova/opus-mt-en-...`), about 110 MB per language, run by the ONNX Runtime that comes with the voices, on the device. The app has to show the text, because fonts of games lack many letters.
 
-**Unity games of the IL2CPP kind, and Unity on Android.** Only researched, nothing built:
+**Unity games on Android.** Only researched, nothing built:
 
-- An IL2CPP game is machine code. The way in on Windows is [BepInEx](https://github.com/BepInEx/BepInEx) 6, which works out the names again. A small plugin would take the place of the connector.
 - Editing save files is not enough: in most games we looked at, they were packed or locked.
 - On Android, Unity does not read extra files from a folder. It would need a changed copy of the game, which cannot replace the original without removing it, and with it perhaps the saves.
 - UnityExplorer and RuntimeUnityEditor are GPL. Learn from them, but do not copy their code into this MIT project.

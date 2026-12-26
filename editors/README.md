@@ -40,11 +40,30 @@ The file is plain JSON, so you can also write it yourself:
 - `path` leads to the value: first the store, then names, or numbers for places in a list. The easiest way to get one is to save the value in the app and share it. Names that start with two underscores are refused.
 - `low`, `high`, `add`, `about`, `author`, `made_for` and `presets` can be left out.
 
+### For a Unity game, on Windows
+
+The same file, with paths that begin in another way: `["static", "Namespace.Class", "field", ...]` for a value that a class holds, or `["object", "Namespace.Class", "Name of the thing", 0, "field", ...]` for one that a thing in the game holds. Save a value in the app and share it, and you see its path. Our own Unity editors are such files too, for example [`fap-nights-at-frennis`](fap-nights-at-frennis/editor.json) (short) and [`janitor-of-love`](janitor-of-love/editor.json) (long). They can do more than a shared file may:
+
+| In a value | What it does |
+| --- | --- |
+| `"with": [[path to a method], "$"]` | Changes the value through a method of the game, so that the screen and everything else notices. `$` is the new value. |
+| `"also": [[path], ...]` | Writes the same value there as well. |
+| `"empty": 0` | Shown when a list or dictionary has no such entry yet. |
+| `"buttons": [{"label": "...", "ask": "...", "set": [[path, value], ...], "call": [[[path to a method], argument, ...], ...]}]` | Buttons instead of a value. `ask` is a question to say yes to first. |
+
+| In a path | What it does |
+| --- | --- |
+| `"#Namespace.Class"` | In a list: the first thing of that kind. |
+| `"name()"` | Calls a method without arguments and goes on with what it gives back. |
+| a path in the path | Its value is the next step, for example the number of the open save. |
+
+`"voices"` next to `pages` says where the game keeps the line on the screen (`text`), who says it (`who`, a list of paths: the first that is not empty counts) and whether it is on the screen at all (`shown`). `cast` gives a name, or a part of one, its voice (a number from the list in the app, the pitch and the speed), and `others` is `women` or `men` for everybody else. The Windows app then reads the lines aloud.
+
 To add a file, tap **Import an editor from a file** on the game's page. On a phone you can also open the file with Renpy Tools.
 
 ## 2. An editor with code
 
-The official editors here are of this kind. They are Ren'Py files that run in the game, so they can do anything the game can, and can break it too. A shared file can hold one in a field named `code`. The app warns people before it adds such a file, and makes a backup of their saves first.
+The official editors for Ren'Py games are of this kind. They are Ren'Py files that run in the game, so they can do anything the game can, and can break it too. A shared file can hold one in a field named `code`. The app warns people before it adds such a file, and makes a backup of their saves first.
 
 The file describes rows, and the app draws them:
 
@@ -79,6 +98,6 @@ The connector, `app/src/main/assets/zz_renpytools_link.rpy`, explains each of th
 
 ## Official editors
 
-`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. After a change, raise `version` in it and in the file, and run `python tools/update-index.py`. The apps look for new versions by themselves when they open.
+`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. Unity editors have `"format": 2`, so that versions of the app from before 0.8 pass over them. After a change, raise `version` in it and in the file, and run `python tools/update-index.py`. The apps look for new versions by themselves when they open.
 
 Not accepted here: game files, art or scripts, and anything that makes characters minors or relatives in sexual content.

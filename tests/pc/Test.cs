@@ -152,13 +152,13 @@ namespace RenpyTools
             Editors.Use(game, Editors.Parse(Bytes(good)));
             Editors.Use(game, Editors.Parse(Bytes(good)));
             Check("an editor is used once", game.KeptList("editors").Length == 1);
-            foreach (string wrong in new[] { "hello", "{}", good.Replace("'renpytools':1", "'renpytools':2"), good.Replace("['store','gold'],'low'", "['store','__class__'],'low'"), good.Replace("['store','gold'],'low'", "['store'],'low'"),
+            foreach (string wrong in new[] { "hello", "{}", good.Replace("'renpytools':1", "'renpytools':2"), good.Replace("['store','gold'],'low'", "['store','__class__'],'low'"), good.Replace("['store','gold'],'low'", "['store','gold()'],'low'"), good.Replace("['store','gold'],'low'", "['store'],'low'"),
                 good.Replace("[10]", "['x']"), good.Replace("'name':'E'", "'name':' '"), good.Replace(",5]", ",[1]]"), "{'renpytools':1,'name':'E','package':'a.b'}" })
                 Check("refused: " + wrong.Substring(0, Math.Min(40, wrong.Length)), Fails(() => Editors.Parse(Bytes(wrong))) != "");
 
             // The pipe
             Link.Start();
-            using (var pipe = new NamedPipeClientStream(".", "renpytools", PipeDirection.InOut))
+            using (var pipe = new NamedPipeClientStream(".", "renpytools" + Environment.GetEnvironmentVariable("RENPYTOOLS_PIPE"), PipeDirection.InOut))
             {
                 pipe.Connect(3000);
                 object[] commands = Poll(pipe, folder, "").List("commands");
@@ -222,7 +222,7 @@ namespace RenpyTools
             foreach (string online in new[] { "EasyAntiCheat", "Dragon_Data\\Managed\\Photon3Unity3D.dll", "GameAssembly.dll" })
             {
                 File.WriteAllText(Path.Combine(unity, online), "");
-                Check("left alone with " + Path.GetFileName(online), !Game.IsGame(unity) && Fails(() => Editors.AddTo(dragon)).Contains(online == "GameAssembly.dll" ? "IL2CPP" : "online"));
+                Check("left alone with " + Path.GetFileName(online), !Game.IsGame(unity) && Fails(() => Editors.AddTo(dragon)).Contains(online == "GameAssembly.dll" ? "locked" : "online"));
                 File.Delete(Path.Combine(unity, online));
             }
             for (int i = 0; i < 2; i++) Editors.AddTo(dragon);
@@ -247,6 +247,50 @@ namespace RenpyTools
             Check("a backup cannot lead out of the folder", Saves.In(dragon, bad1).Count == 0 && Fails(() => Saves.Add(dragon, bad1)) != "");
             Editors.RemoveFrom(dragon);
             Check("taken out, the lists are as before", !dragon.Added && File.ReadAllText(names) == named && File.ReadAllText(starts) == started && Directory.GetFiles(Path.Combine(data, "Managed")).Length == 1);
+
+            // One without the lists, for which the app brings the file that the game loads by itself
+            string exe = Path.Combine(unity, "Dragon.exe"), door = Path.Combine(unity, "winmm.dll");
+            foreach (string name in new[] { names, starts }) File.Delete(name);
+            Directory.CreateDirectory(Path.Combine(unity, "MonoBleedingEdge"));
+            foreach (string width in new[] { "winmm64.dll", "winmm32.dll" })
+            {
+                File.WriteAllBytes(exe, App.Asset(width));
+                Editors.AddTo(dragon);
+                Check("the way in for " + width.Substring(5, 2) + " bits", dragon.Added && !Editors.Outdated(dragon) && File.ReadAllBytes(door).SequenceEqual(App.Asset(width)) && Directory.GetFiles(Path.Combine(unity, "renpytools")).Length == 2);
+                File.WriteAllText(Path.Combine(unity, "renpytools", "log.txt"), "");
+                Editors.RemoveFrom(dragon);
+                Check("and out again", !dragon.Added && !File.Exists(door) && !Directory.Exists(Path.Combine(unity, "renpytools")));
+            }
+            File.WriteAllText(names, "{\"names\":[\"A.dll\",\"FishNet.Runtime.dll\"],\"types\":[2,16]}");
+            Check("an online game is known by its list alone", UnityGames.Problem(exe).Contains("online"));
+            File.Delete(names);
+            File.WriteAllText(door, "another tool");
+            Check("the file of another tool stays", !dragon.Added && Fails(() => Editors.AddTo(dragon)).Contains("another tool") && File.ReadAllText(door) == "another tool");
+            File.Delete(door);
+            string code = Path.Combine(unity, "GameAssembly.dll");
+            File.WriteAllBytes(code, App.Asset("winmm64.dll"));  // it has functions, but not those of a Unity game
+            Check("a locked game is left alone", UnityGames.Problem(exe).Contains("locked"));
+            File.Delete(code);
+
+            // Its official editor and its voices, which this app speaks
+            string wash = Path.Combine(home, "Wash");
+            Directory.CreateDirectory(Path.Combine(wash, "DragnWash_Data\\Managed"));
+            foreach (string name in new[] { "DragnWash.exe", "DragnWash_Data\\globalgamemanagers", "DragnWash_Data\\Managed\\Assembly-CSharp.dll", "DragnWash_Data\\ScriptingAssemblies.json" }) File.WriteAllText(Path.Combine(wash, name), "{}");
+            Game talks = Game.At(wash);
+            Check("voices only where the game has lines and none of its own", Voices.Can(talks) && !Voices.Can(dragon) && !Voices.On(talks) && !Voices.Here(talks));
+            Func<string, object[]> hello = session => (Json.Parse(talks.Exchange(Json.Parse(("{'session':'" + session + "','results':[],'speech':[{'who':'Ryan','text':'Hello?'}]}").Replace('\'', '"')))).List("commands")[0] as Dictionary<string, object>).List("args");
+            object[] off = hello("1");
+            Check("the game gets its editor", (off[0] as object[]).Length == 1 && (off[2] as object[]).Length == 0 && Speech.Problem == null);
+            Voices.TurnOn(talks);
+            Check("and says its lines when they are on", (hello("2")[2] as object[]).Length == 1 && Voices.On(talks));
+            for (int i = 0; i < 50 && Speech.Problem == null; i++) Thread.Sleep(100);
+            Check("without the download it says so", Speech.Problem == "The voices did not start. Download them again.");
+            Voices.TurnOff(talks);
+            Check("and off again", !Voices.On(talks));
+            foreach (string[] said in new[] { new[] { "<b>W-what?!</b> I can't... *sighs* do <color=#ff0>that</color>\u2026", "W, what?! I can't... <sigh> do that..." }, new[] { "GO AWAY, he said *really* loud", "go away, he said really loud" },
+                new[] { "*door opens*", "" }, new[] { "...", "" }, new[] { "NO", "no" }, new[] { "FBI? No!!!", "FBI? No!" }, new[] { "{shake}Hey{/shake} \u2014 you", "Hey, you" }, new[] { "<noparse></noparse>You're real lucky.", "You're real lucky." } })
+                Check("read aloud: " + said[0], Speech.Speakable(said[0]) == said[1]);
+            Check("a long line in parts", string.Join("|", Speech.Pieces("One is short. Two is a bit longer than the first one was. " + new string('a', 150) + ". End.")) == "One is short. Two is a bit longer than the first one was.|" + new string('a', 150) + ". End.");
             Console.WriteLine(bad == 0 ? "all good" : bad + " FAILED");
             return bad;
         }
