@@ -5,6 +5,7 @@ using System.IO.Compression;
 using System.IO.Pipes;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 
 namespace RenpyTools
@@ -236,6 +237,27 @@ namespace RenpyTools
             Editors.RemoveFrom(game);
             Check("removed without a trace", !Directory.Exists(game.InGame("renpytools")) && !game.Listed && File.Exists(Path.Combine(own, "1-1-LT1.save")));
 
+            // An RPG Maker game
+            string tale = Path.Combine(home, "english"), list = Path.Combine(tale, "js\\plugins.js"), plugins = "// Made by the engine\nvar $plugins =\n[\n{\"name\":\"A\",\"status\":true,\"parameters\":{\"b\":\"[1]\"}}\n];\n";
+            foreach (string name in new[] { "js", "data" }) Directory.CreateDirectory(Path.Combine(tale, name));
+            foreach (string name in new[] { "Game.exe", "chromedriver.exe", "js\\rmmz_core.js" }) File.WriteAllText(Path.Combine(tale, name), "");
+            File.WriteAllText(Path.Combine(tale, "data\\System.json"), "{\"a\":1,\"gameTitle\":\"NTR Hunter: Hisako's Secret (v.1.4.0) (Steam Version)\",\"b\":2}");
+            File.WriteAllText(list, plugins);
+            Game maker = Game.At(tale);
+            Check("an RPG Maker game is found", Game.IsGame(tale) && maker.IsMaker && !maker.IsRenpy && !maker.Added && Path.GetFileName(maker.Exe) == "Game.exe" && maker.Name.StartsWith("NTR Hunter"));
+            Check("by its title, in every version", maker.Id == "ntrhunterhisakossecret" && Editors.Official(maker).Text("name") == "NTR Hunter" && Editors.ToSend(maker).List("pages").Length > 2);
+            for (int i = 0; i < 2; i++) Editors.AddTo(maker);
+            Check("our plugin comes once, as the last one", maker.Added && !Editors.Outdated(maker) && Regex.Matches(File.ReadAllText(list), "RenpyTools\"").Count == 1 && File.ReadAllText(list).Contains("}},\n{\"name\":\"RenpyTools\"") && File.ReadAllText(list).EndsWith("}}\n];\n"));
+            Check("voices without an editor of its own", Voices.Talk(maker, null).List("lines").Length == 1 && Voices.Can(maker));
+            File.WriteAllText(list, plugins);
+            Check("an update of that game is noticed", Editors.Outdated(maker));
+            Editors.AddTo(maker);
+            Editors.RemoveFrom(maker);
+            Check("taken out without a trace", File.ReadAllText(list) == plugins && !maker.Added);
+            File.WriteAllText(list, "var $plugins = [];");
+            Editors.AddTo(maker);
+            Check("the only plugin", File.ReadAllText(list).StartsWith("var $plugins = [\n{\"name\":\"RenpyTools\"") && File.ReadAllText(list).EndsWith("}];"));
+
             // A Unity game
             string unity = Path.Combine(home, "Dragons"), data = Path.Combine(unity, "Dragon_Data"), kept = Path.Combine(unity, "own");
             foreach (string name in new[] { "Managed", "Plugins" }) Directory.CreateDirectory(Path.Combine(data, name));
@@ -260,7 +282,7 @@ namespace RenpyTools
             File.WriteAllText(names, named);
             Check("an update of the game is noticed", dragon.Added && Editors.Outdated(dragon));
             Editors.AddTo(dragon);
-            Check("no editor with Ren'Py code", Fails(() => Editors.Use(dragon, Editors.Parse(Bytes("{'renpytools':1,'name':'E','package':'a.b','code':'x'}")))).Contains("Unity"));
+            Check("no editor with Ren'Py code", Fails(() => Editors.Use(dragon, Editors.Parse(Bytes("{'renpytools':1,'name':'E','package':'a.b','code':'x'}")))).Contains("not made with Ren'Py"));
             Directory.CreateDirectory(Path.Combine(kept, "slot 1"));
             foreach (string name in new[] { "slot 1\\save.dat", "options", "Player.log" }) File.WriteAllText(Path.Combine(kept, name), "first");
             dragon.Keep("saves", kept);

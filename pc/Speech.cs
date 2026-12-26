@@ -12,7 +12,7 @@ using System.Threading;
 namespace RenpyTools
 {
     /// <summary>
-    /// Reads the lines of Unity games aloud. Ren'Py games do this themselves, with zz_voices.rpy. The engine
+    /// Reads the lines of Unity and RPG Maker games aloud. Ren'Py games do this themselves, with zz_voices.rpy. The engine
     /// and the voices are the same, and so is their folder. The engine is only in memory while a game needs it.
     /// </summary>
     static class Speech
@@ -84,7 +84,7 @@ namespace RenpyTools
             {
                 Prepare();
                 engine = Engine(models, Math.Max(1, Math.Min(4, Environment.ProcessorCount / 2)), "SessionConfig.session.intra_op.allow_spinning=0\n");
-                App.Log("Voices ready for a Unity game");
+                App.Log("Voices ready");
                 while (true)
                 {
                     Piece piece;

@@ -1,0 +1,628 @@
+{
+ "renpytools": 1,
+ "name": "NTR Office",
+ "package": "pc.ntroffice",
+ "game": "NTR Office",
+ "made_for": "0.1",
+ "voices": {
+  "lines": [
+   {
+    "text": [
+     "object",
+     "DialogHandleCmpt",
+     "*",
+     0,
+     "dialogTween",
+     "dialog"
+    ],
+    "who": [
+     [
+      "object",
+      "DialogHandleCmpt",
+      "*",
+      0,
+      "nameInput"
+     ]
+    ],
+    "shown": [
+     "object",
+     "DialogHandleCmpt",
+     "*",
+     0,
+     "isShowDialogBox"
+    ],
+    "back": {
+     "if": [
+      "object",
+      "Playscript.PlayscriptDashboardCmpt",
+      "*",
+      0,
+      "isPlaying"
+     ],
+     "same": [
+      "object",
+      "Playscript.PlayscriptSystem",
+      "*",
+      0,
+      "_process"
+     ],
+     "spot": [
+      [
+       "object",
+       "Playscript.PlayscriptDashboardCmpt",
+       "*",
+       0,
+       "currCommandIdx"
+      ]
+     ],
+     "do": [
+      [
+       "if",
+       [
+        "object",
+        "Choice.ChoiceHandleCmpt",
+        "*",
+        0,
+        "buttonContexts",
+        "get_Count()"
+       ],
+       [
+        [
+         [
+          "object",
+          "Choice.ChoiceHandleCmpt",
+          "*",
+          0,
+          "buttonContexts",
+          "Clear"
+         ]
+        ]
+       ]
+      ],
+      [
+       "set",
+       [
+        "object",
+        "DialogHandleCmpt",
+        "*",
+        0,
+        "isShowWaitToken"
+       ],
+       false
+      ],
+      [
+       "set",
+       [
+        "object",
+        "Playscript.PlayscriptDashboardCmpt",
+        "*",
+        0,
+        "currCommandIdx"
+       ],
+       [
+        "last",
+        [
+         "object",
+         "Playscript.PlayscriptSystem",
+         "*",
+         0,
+         "_process",
+         "nodes"
+        ],
+        "$0",
+        "Playscript.Command.ClearDialogCommand"
+       ]
+      ]
+     ]
+    },
+    "next": {
+     "if": [
+      "object",
+      "Playscript.PlayscriptDashboardCmpt",
+      "*",
+      0,
+      "isPlaying"
+     ],
+     "unless": [
+      "object",
+      "Choice.ChoiceHandleCmpt",
+      "*",
+      0,
+      "buttonContexts",
+      "get_Count()"
+     ],
+     "do": [
+      [
+       "set",
+       [
+        "object",
+        "Chess.System.ControlDashboardCmpt",
+        "*",
+        0,
+        "key"
+       ],
+       128
+      ]
+     ]
+    }
+   }
+  ],
+  "cast": {
+   "Yui": [
+    28,
+    1,
+    1
+   ],
+   "Shiho": [
+    45,
+    1,
+    1
+   ],
+   "Accountant": [
+    33,
+    1,
+    1
+   ],
+   "Employee": [
+    34,
+    1,
+    1
+   ],
+   "Woman": [
+    31,
+    1,
+    1
+   ],
+   "Sasaki": [
+    17,
+    1,
+    1
+   ],
+   "Kento": [
+    22,
+    1,
+    1
+   ],
+   "Ryuya": [
+    15,
+    1,
+    1
+   ],
+   "Thug": [
+    19,
+    1,
+    1
+   ]
+  },
+  "others": "men"
+ },
+ "pages": [
+  {
+   "title": "Story",
+   "values": [
+    {
+     "label": "Day",
+     "path": [
+      "object",
+      "FlagContainerCmpt",
+      "*",
+      0,
+      "flagContain",
+      "intFlags",
+      "DayCount"
+     ],
+     "about": "It goes up when you sleep",
+     "empty": 0,
+     "low": 0,
+     "high": 99,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Yui: closer to you",
+     "path": [
+      "object",
+      "FlagContainerCmpt",
+      "*",
+      0,
+      "flagContain",
+      "intFlags",
+      "SenpaiLoveValue"
+     ],
+     "about": "How far the story with her has come. The game looks at it when a day begins.",
+     "empty": 0,
+     "low": 0,
+     "high": 3,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Yui: away from you",
+     "path": [
+      "object",
+      "FlagContainerCmpt",
+      "*",
+      0,
+      "flagContain",
+      "intFlags",
+      "SenpaiNtrValue"
+     ],
+     "about": "The same for the other way. The game goes up to 8.",
+     "empty": 0,
+     "low": 0,
+     "high": 8,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Shiho: away from you",
+     "path": [
+      "object",
+      "FlagContainerCmpt",
+      "*",
+      0,
+      "flagContain",
+      "intFlags",
+      "DoctorNtrValue"
+     ],
+     "about": "The game goes up to 5",
+     "empty": 0,
+     "low": 0,
+     "high": 5,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Evidence",
+     "path": [
+      "object",
+      "FlagContainerCmpt",
+      "*",
+      0,
+      "flagContain",
+      "intFlags",
+      "TrueEndValue"
+     ],
+     "about": "The true ending needs 3",
+     "empty": 0,
+     "low": 0,
+     "high": 3,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "You may always leave the office",
+     "about": "The game no longer says that you have to do something first",
+     "keep": [
+      [
+       "if",
+       [
+        "object",
+        "FlagContainerCmpt",
+        "*",
+        0,
+        "flagContain",
+        "boolFlags",
+        "SenpaiLockOffice"
+       ],
+       [
+        [
+         "set",
+         [
+          "object",
+          "FlagContainerCmpt",
+          "*",
+          0,
+          "flagContain",
+          "boolFlags",
+          "SenpaiLockOffice"
+         ],
+         false
+        ]
+       ]
+      ],
+      [
+       "if",
+       [
+        "object",
+        "FlagContainerCmpt",
+        "*",
+        0,
+        "flagContain",
+        "boolFlags",
+        "DoctorLockOffice"
+       ],
+       [
+        [
+         "set",
+         [
+          "object",
+          "FlagContainerCmpt",
+          "*",
+          0,
+          "flagContain",
+          "boolFlags",
+          "DoctorLockOffice"
+         ],
+         false
+        ]
+       ]
+      ]
+     ],
+     "every": 0.5
+    },
+    {
+     "label": "You may always go to sleep",
+     "about": "You can end the day before everything is done. What you skip is missing later.",
+     "keep": [
+      [
+       "if",
+       [
+        "object",
+        "FlagContainerCmpt",
+        "*",
+        0,
+        "flagContain",
+        "boolFlags",
+        "SenpaiBranchLockSleep"
+       ],
+       [
+        [
+         "set",
+         [
+          "object",
+          "FlagContainerCmpt",
+          "*",
+          0,
+          "flagContain",
+          "boolFlags",
+          "SenpaiBranchLockSleep"
+         ],
+         false
+        ]
+       ]
+      ],
+      [
+       "if",
+       [
+        "object",
+        "FlagContainerCmpt",
+        "*",
+        0,
+        "flagContain",
+        "boolFlags",
+        "DoctorBranchLockSleep"
+       ],
+       [
+        [
+         "set",
+         [
+          "object",
+          "FlagContainerCmpt",
+          "*",
+          0,
+          "flagContain",
+          "boolFlags",
+          "DoctorBranchLockSleep"
+         ],
+         false
+        ]
+       ]
+      ]
+     ],
+     "every": 0.5
+    }
+   ]
+  },
+  {
+   "title": "Places",
+   "values": [
+    {
+     "label": "Main office",
+     "path": [
+      "object",
+      "FlagContainerCmpt",
+      "*",
+      0,
+      "flagContain",
+      "boolFlags",
+      "MainOffice"
+     ],
+     "about": "Whether the way there is open",
+     "empty": false
+    },
+    {
+     "label": "Shopping street",
+     "path": [
+      "object",
+      "FlagContainerCmpt",
+      "*",
+      0,
+      "flagContain",
+      "boolFlags",
+      "ShoppingStreet"
+     ],
+     "about": "Whether the way there is open",
+     "empty": false
+    },
+    {
+     "label": "Home",
+     "path": [
+      "object",
+      "FlagContainerCmpt",
+      "*",
+      0,
+      "flagContain",
+      "boolFlags",
+      "Home"
+     ],
+     "about": "Whether the way there is open",
+     "empty": false
+    },
+    {
+     "label": "Home of Yui and Shiho",
+     "path": [
+      "object",
+      "FlagContainerCmpt",
+      "*",
+      0,
+      "flagContain",
+      "boolFlags",
+      "GirlHome"
+     ],
+     "about": "Whether the way there is open",
+     "empty": false
+    }
+   ]
+  },
+  {
+   "title": "You",
+   "values": [
+    {
+     "label": "Walking speed",
+     "path": [
+      "object",
+      "LDHandle.PlayerTokenCmpt",
+      "*",
+      0,
+      "speed"
+     ],
+     "about": "Normal is 5",
+     "low": 1,
+     "high": 30,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Speed of the texts",
+     "path": [
+      "object",
+      "Playscript.PlayscriptDashboardCmpt",
+      "*",
+      0,
+      "dialogSpeed"
+     ],
+     "about": "Normal is 40",
+     "low": 5,
+     "high": 1000,
+     "add": [
+      20
+     ]
+    },
+    {
+     "label": "Speed of the game",
+     "path": [
+      "static",
+      "UnityEngine.Time",
+      "get_timeScale()"
+     ],
+     "about": "1 is normal",
+     "low": 0.1,
+     "high": 10,
+     "add": [
+      1
+     ],
+     "with": [
+      [
+       "static",
+       "UnityEngine.Time",
+       "set_timeScale"
+      ],
+      "$"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pictures",
+   "values": [
+    {
+     "label": "Gallery and memories",
+     "about": "In the game's main menu",
+     "buttons": [
+      {
+       "label": "Open all",
+       "do": [
+        [
+         "each",
+         [
+          "object",
+          "DreamOsProxy.GalleryWindowHandleCmpt",
+          "*",
+          0,
+          "galleryContexts"
+         ],
+         [
+          [
+           [
+            "object",
+            "PersistentDataContainCmpt",
+            "*",
+            0,
+            "publicData",
+            "SetFlag"
+           ],
+           [
+            "$0",
+            "flag"
+           ],
+           true
+          ]
+         ]
+        ],
+        [
+         "each",
+         [
+          "object",
+          "DreamOsProxy.MemoryWindowHandleCmpt",
+          "*",
+          0,
+          "galleryContexts"
+         ],
+         [
+          [
+           [
+            "object",
+            "PersistentDataContainCmpt",
+            "*",
+            0,
+            "publicData",
+            "SetFlag"
+           ],
+           [
+            "$0",
+            "flag"
+           ],
+           true
+          ]
+         ]
+        ],
+        [
+         [
+          "object",
+          "Playscript.PlayscriptSystem",
+          "*",
+          0,
+          "Broadcast"
+         ],
+         [
+          "new",
+          "SavePersistentPublicDataRadio",
+          []
+         ]
+        ]
+       ],
+       "ask": "Open everything? You also see what the story has not shown you yet, and it stays open."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

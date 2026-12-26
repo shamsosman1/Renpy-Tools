@@ -13,7 +13,7 @@ using System.Threading;
 
 namespace RenpyTools
 {
-    /// <summary>A Ren'Py or Unity game on this computer, what the app keeps for it, and what its connector last said. Used from several threads.</summary>
+    /// <summary>A Ren'Py, Unity or RPG Maker game on this computer, what the app keeps for it, and what its connector last said. Used from several threads.</summary>
     sealed class Game
     {
         static readonly Dictionary<string, Game> known = new Dictionary<string, Game>(StringComparer.OrdinalIgnoreCase);
@@ -32,7 +32,7 @@ namespace RenpyTools
         int process;
         DateTime seen, asked;
         int nextId;
-        Dictionary<string, object> talk = new Dictionary<string, object>();  // what the editor of a Unity game says about its talk
+        Dictionary<string, object> talk = new Dictionary<string, object>();  // how a game that is not made with Ren'Py talks, from its editor
         Dictionary<string, object> line;  // what someone is saying there now
         DateTime since, tried;
 
@@ -58,7 +58,7 @@ namespace RenpyTools
         public static bool IsGame(string folder)
         {
             string exe = ExeOf(folder);
-            return exe != null && (UnityGames.Is(exe) ? UnityGames.Problem(exe) == null : Directory.Exists(Path.Combine(folder, "game")) && Directory.Exists(Path.Combine(folder, "renpy")));
+            return exe != null && (UnityGames.Is(exe) ? UnityGames.Problem(exe) == null : MakerGames.Is(exe) || Directory.Exists(Path.Combine(folder, "game")) && Directory.Exists(Path.Combine(folder, "renpy")));
         }
 
         /// <summary>Ren'Py puts a script with the same name next to each game's program, and Unity a folder.</summary>
@@ -69,7 +69,7 @@ namespace RenpyTools
 
         static IEnumerable<string> ExesOf(string folder)
         {
-            return Directory.GetFiles(folder, "*.exe").Where(i => File.Exists(Regex.Replace(i, @"(-32)?\.exe$", ".py", RegexOptions.IgnoreCase)) || UnityGames.Is(i));
+            return Directory.GetFiles(folder, "*.exe").Where(i => File.Exists(Regex.Replace(i, @"(-32)?\.exe$", ".py", RegexOptions.IgnoreCase)) || UnityGames.Is(i) || MakerGames.Is(i));
         }
 
         /// <summary>Some games bring a second program, for Windows with 32 bits.</summary>
@@ -129,6 +129,17 @@ namespace RenpyTools
             get { return Exe != null && UnityGames.Is(Exe); }
         }
 
+        public bool IsMaker
+        {
+            get { return Exe != null && MakerGames.Is(Exe); }
+        }
+
+        /// <summary>The others get their editor and their voices over the connection, not as files.</summary>
+        public bool IsRenpy
+        {
+            get { return !IsUnity && !IsMaker; }
+        }
+
         /// <summary>The 32-bit program of a game that has both, or null.</summary>
         public string Exe32
         {
@@ -141,7 +152,7 @@ namespace RenpyTools
             get
             {
                 string name = KeptText("name");
-                return name == "" ? Path.GetFileName(Folder) : name;
+                return name != "" ? name : IsMaker ? MakerGames.Title(Folder) : Path.GetFileName(Folder);
             }
         }
 
@@ -151,7 +162,7 @@ namespace RenpyTools
             get
             {
                 string exe = Exe;
-                return exe == null ? "" : Regex.Replace(Regex.Replace(Path.GetFileNameWithoutExtension(exe), "-32$", "").ToLowerInvariant(), "[^a-z0-9]+", "");
+                return exe == null ? "" : MakerGames.Is(exe) ? MakerGames.Id(Folder) : Regex.Replace(Regex.Replace(Path.GetFileNameWithoutExtension(exe), "-32$", "").ToLowerInvariant(), "[^a-z0-9]+", "");
             }
         }
 
@@ -162,7 +173,7 @@ namespace RenpyTools
 
         public bool Added
         {
-            get { return IsUnity ? UnityGames.Added(Exe) : File.Exists(InGame(Editors.Folder + Editors.Link)); }
+            get { return IsUnity ? UnityGames.Added(Exe) : IsMaker ? MakerGames.Added(this) : File.Exists(InGame(Editors.Folder + Editors.Link)); }
         }
 
         /// <summary>Whether the user or a connector told us about it, not just because it lies next to another game.</summary>
@@ -254,9 +265,9 @@ namespace RenpyTools
 
         Dictionary<string, object> SetUp()
         {
-            if (!IsUnity) return Command("setup", kept.List("editors"), kept.Object("mine"));
-            Dictionary<string, object> official = Editors.ForUnity(this);
-            talk = official.Object("voices");
+            if (IsRenpy) return Command("setup", kept.List("editors"), kept.Object("mine"));
+            Dictionary<string, object> official = Editors.ToSend(this);
+            talk = Voices.Talk(this, official);
             return Command("setup", official == null ? kept.List("editors") : new object[] { official }.Concat(kept.List("editors")).ToArray(), kept.Object("mine"), Voices.On(this) ? talk.List("lines") : new object[0]);
         }
 
@@ -274,8 +285,9 @@ namespace RenpyTools
             lock (this)
             {
                 bool changed = false;
+                int pid = report.Number("pid") == 0 ? Shown() : report.Number("pid");
                 // The game is open twice. Only one of them can have the editor: the one the user looked at last.
-                if (session != report.Text("session") && Connected && report.Number("pid") != process && report.Number("pid") != Overlay.Front())
+                if (session != report.Text("session") && Connected && pid != process && pid != Overlay.Front())
                     return Json.Write(new Dictionary<string, object> { { "commands", new object[0] }, { "pause", 1 } });
                 last = report;
                 seen = DateTime.UtcNow;
@@ -283,7 +295,7 @@ namespace RenpyTools
                 {
                     // The game was started again. What was meant for the last run is void.
                     session = report.Text("session");
-                    process = report.Number("pid");
+                    process = pid;
                     changed = true;
                     line = null;
                     commands.Clear();
@@ -294,7 +306,7 @@ namespace RenpyTools
                         if (report.Text(key) == "" || report.Text(key) == kept.Text(key)) continue;
                         kept[key] = report.Text(key);
                     }
-                    App.Log(Name + " connected: " + (IsUnity ? "" : "Ren'Py ") + report.Text("renpy") + ", game " + report.Text("game"));
+                    App.Log(Name + " connected: " + (IsRenpy ? "Ren'Py " : "") + report.Text("renpy") + ", game " + report.Text("game"));
                 }
                 if (report.Get("mine") is Dictionary<string, object>)
                 {
@@ -325,7 +337,7 @@ namespace RenpyTools
             }
         }
 
-        // The talk in a Unity game. A Ren'Py game sees to its own, with zz_voices.rpy. ---------------------
+        // The talk in a Unity or RPG Maker game. A Ren'Py game sees to its own, with zz_voices.rpy. ---------------------
 
         /// <summary>What someone is saying now, or null. "name" is who, "spoken" whether the game has a recording of it.</summary>
         public Dictionary<string, object> Line
@@ -421,6 +433,15 @@ namespace RenpyTools
         [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(int rights, bool inherit, int id);
         [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr process, int kind, StringBuilder name, ref int size);
+
+        /// <summary>The process with the window of this game, or 0. An old RPG Maker game does not know it, because its page has a process of its own.</summary>
+        int Shown()
+        {
+            Process[] all = ExesOf(Folder).SelectMany(i => System.Diagnostics.Process.GetProcessesByName(Path.GetFileNameWithoutExtension(i))).ToArray();
+            int found = all.Where(i => i.MainWindowHandle != IntPtr.Zero).Select(i => i.Id).FirstOrDefault();
+            foreach (Process one in all) one.Dispose();
+            return found;
+        }
 
         /// <summary>The program of this game that is open now, no matter who started it, or 0.</summary>
         public int Open()

@@ -62,6 +62,8 @@ The same file, with paths that begin in another way: `["static", "Namespace.Clas
 | `["()", "name", argument, ...]` | Calls a method with arguments. An argument can be a path. |
 | `["new", "Namespace.Class", [argument, ...]]` at the start | Makes a new thing of that class. |
 | `["type", "Namespace.Class"]` | The class itself, to pass on. |
+| `["sum", a, b]` at the start | Two numbers added. Each can be a path. |
+| `["last", [path of a list], position, "Namespace.Class", ...]` at the start | Where the closest thing of such a class is in that list, from that position upwards. |
 
 A **step** is one of these: `[path of a method, argument, ...]`, `["set", path, value]`, `["if", path, [steps], [other steps]]`, `["unless", path, [steps]]` and `["each", [path of a list], [steps]]`, where the thing is the next free `$`: `$1`, or `$0` when there was nothing before. A path counts as true when it leads to something that is on, more than nothing, or there at all. Instead of a path, a question can be `["is", a, "<", b]` (also `>`, `=` and `!`), `["not", question]`, `["all", question, ...]` or `["any", question, ...]`.
 
@@ -75,6 +77,10 @@ Two more parts of a line make the buttons **BACK** and **AUTO** work:
 
 - `"back": {"if": path, "same": path, "spot": [paths], "do": [steps]}`. `spot` is remembered with each line, and `$0`, `$1`... in the steps are its values (`<0`, `<1`... those of the line before). `if` says whether a talk is going on: one path, or a list of paths of which one is enough. `same` leads to something that only stays the same within one talk. Without it, a talk counts as over when `if` was false for two seconds, and nobody can go back into it. For a game that can only step back line by line, write `"one by one": true`.
 - `"next": {"if": path, "unless": path, "do": [steps]}` goes on. Make `unless` true at a choice, so that AUTO never answers for the player.
+
+### For an RPG Maker MV or MZ game, on Windows
+
+The same again, with short paths for what the engine keeps: `["gold"]`, `["variable", 5]`, `["switch", 5]`, `["item", 5]`, `["weapon", 5]`, `["armor", 5]` and `["actor", 1, "level"]` (also `hp`, `mp`, `tp`, `exp`, `mhp`, `mmp`, `atk`, `def`, `mat`, `mdf`, `agi`, `luk`). Any other path begins with a name of the engine: `["$gamePlayer", "_moveSpeed"]`. Steps, `keep`, `buttons`, `with`, `also`, `empty` and conditions work like above; `rows`, `find`, `world` and `"#Class"` do not. While a `keep` with `["set", ["switch", 5], true]` is on, the events of the game cannot change that switch. `voices` needs only `cast` and `others`, because our plugin knows where the lines are. An example is [`ntr-hunter`](ntr-hunter/editor.json).
 
 To add a file, tap **Import an editor from a file** on the game's page. On a phone you can also open the file with Renpy Tools.
 

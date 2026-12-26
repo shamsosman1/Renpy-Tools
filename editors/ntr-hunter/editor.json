@@ -1,0 +1,271 @@
+{
+ "renpytools": 1,
+ "name": "NTR Hunter",
+ "package": "pc.ntrhunterhisakossecret",
+ "game": "NTR Hunter",
+ "made_for": "1.4.0",
+ "voices": {
+  "lines": [],
+  "cast": {
+   "Hisako": [
+    28,
+    1,
+    1
+   ],
+   "Kurumi": [
+    45,
+    1,
+    1
+   ],
+   "NTR Spirit": [
+    3,
+    1,
+    1
+   ],
+   "Norihito": [
+    17,
+    1,
+    1
+   ],
+   "Boss": [
+    22,
+    1,
+    1
+   ],
+   "Izakaya Owner": [
+    19,
+    1,
+    1
+   ],
+   "Nerd": [
+    15,
+    1,
+    1
+   ],
+   "Guard": [
+    19,
+    1,
+    1
+   ]
+  },
+  "others": "men"
+ },
+ "pages": [
+  {
+   "title": "Story",
+   "values": [
+    {
+     "label": "Money",
+     "path": [
+      "gold"
+     ],
+     "about": "Credits for the shops and the club",
+     "low": 0,
+     "high": 9999999,
+     "add": [
+      100,
+      1000
+     ]
+    },
+    {
+     "label": "Day",
+     "path": [
+      "variable",
+      10
+     ],
+     "about": "It goes up when you sleep",
+     "low": 0,
+     "high": 999,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Hisako's heart",
+     "path": [
+      "variable",
+      14
+     ],
+     "about": "-35 is all for Norihito, 35 is all for somebody else. The status page shows it.",
+     "low": -35,
+     "high": 35,
+     "add": [
+      -5,
+      5
+     ]
+    },
+    {
+     "label": "Desire",
+     "path": [
+      "variable",
+      30
+     ],
+     "about": "The status page shows it",
+     "low": 0,
+     "high": 100,
+     "add": [
+      -10,
+      10
+     ]
+    },
+    {
+     "label": "Points for a good ending",
+     "path": [
+      "variable",
+      2
+     ],
+     "about": "The game counts them in the last nights",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "Points for a bad ending",
+     "path": [
+      "variable",
+      32
+     ],
+     "about": "With 2 or more the story can take a bad turn",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Things",
+   "values": [
+    {
+     "label": "Coffee",
+     "path": [
+      "item",
+      1
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ]
+    },
+    {
+     "label": "Level 1 Soul Stone",
+     "path": [
+      "item",
+      41
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ]
+    },
+    {
+     "label": "Level 2 Soul Stone",
+     "path": [
+      "item",
+      42
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ]
+    },
+    {
+     "label": "Level 3 Soul Stone",
+     "path": [
+      "item",
+      43
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ]
+    },
+    {
+     "label": "Pills",
+     "path": [
+      "item",
+      44
+     ],
+     "about": "",
+     "low": 0,
+     "high": 99,
+     "add": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Help",
+   "values": [
+    {
+     "label": "Fights always go well",
+     "about": "Press any arrows. A fight counts as won.",
+     "keep": [
+      [
+       "set",
+       [
+        "switch",
+        35
+       ],
+       true
+      ]
+     ]
+    },
+    {
+     "label": "Every fish bites",
+     "about": "You catch one each time",
+     "keep": [
+      [
+       "set",
+       [
+        "switch",
+        52
+       ],
+       true
+      ]
+     ]
+    },
+    {
+     "label": "Fish as often as you like",
+     "about": "The game stops you after 5 a day",
+     "keep": [
+      [
+       "if",
+       [
+        "variable",
+        15
+       ],
+       [
+        [
+         "set",
+         [
+          "variable",
+          15
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -17,7 +17,7 @@ namespace RenpyTools
         /// <summary>The highest version of the file format that this app understands.</summary>
         const int Format = 1;
         /// <summary>The same for the list of official editors. 2 is an editor for a Unity game: a list of values and buttons.</summary>
-        const int Newest = 4;
+        const int Newest = 5;
         public const string NoAccess = "Windows does not let this app write into the game's folder. Move the game to a folder of your own, such as Documents.";
 
         // The connector ------------------------------------------------------------------
@@ -28,6 +28,11 @@ namespace RenpyTools
             if (game.IsUnity)
             {
                 UnityGames.AddTo(game);
+                return;
+            }
+            if (game.IsMaker)
+            {
+                MakerGames.AddTo(game);
                 return;
             }
             Put(game, Link, App.Asset(Link));
@@ -42,6 +47,7 @@ namespace RenpyTools
         public static bool Outdated(Game game)
         {
             if (game.IsUnity) return UnityGames.Outdated(game);
+            if (game.IsMaker) return MakerGames.Outdated(game);
             if (!Same(game, Link) || !Same(game, Tools) || Voices.Outdated(game)) return true;
             Dictionary<string, object> official = Official(game), now = Now(game);
             return official != null && now.Yes("official") && now.Number("version") < official.Number("version");
@@ -87,9 +93,10 @@ namespace RenpyTools
 
         public static void RemoveFrom(Game game)
         {
-            if (game.IsUnity)
+            if (!game.IsRenpy)
             {
-                UnityGames.RemoveFrom(game);
+                if (game.IsMaker) MakerGames.RemoveFrom(game);
+                else UnityGames.RemoveFrom(game);
                 game.Forget();
                 return;
             }
@@ -153,10 +160,10 @@ namespace RenpyTools
                 i.List("pc").Contains(id) && (i.Get("format") == null || i.Number("format") <= Newest));
         }
 
-        /// <summary>The official editor for a Unity game, or null. It stays in this app, and the game gets it over the connection.</summary>
-        public static Dictionary<string, object> ForUnity(Game game)
+        /// <summary>The official editor for a game that is not made with Ren'Py, or null. It stays in this app, and the game gets it over the connection.</summary>
+        public static Dictionary<string, object> ToSend(Game game)
         {
-            Dictionary<string, object> official = game.IsUnity ? Official(game) : null;
+            Dictionary<string, object> official = game.IsRenpy ? null : Official(game);
             return official == null ? null : Json.Parse(official.Text("code") != "" ? official.Text("code") : Encoding.UTF8.GetString(App.Asset(official.Text("file"))));
         }
 
@@ -288,7 +295,7 @@ namespace RenpyTools
         public static void Allow(Game game, Dictionary<string, object> editor)
         {
             if (!editor.ContainsKey("code")) return;
-            if (game.IsUnity) throw new Exception("This editor contains program code for a Ren'Py game, and this is a Unity game.");
+            if (!game.IsRenpy) throw new Exception("This editor contains program code for a Ren'Py game, and this game is not made with Ren'Py.");
             Dictionary<string, object> official = Official(game);
             if (official != null && official.Yes("only_lists")) throw new Exception("There are pupils of a school in this game. So the app takes only its official editor and lists of values for it, and no editors with program code.");
         }

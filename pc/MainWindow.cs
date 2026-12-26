@@ -287,15 +287,15 @@ namespace RenpyTools
             list.Children.Add(noneFound);
             Find();
             Card("Add a game");
-            Text("Choose the program (.exe) of a Ren'Py or Unity game. Other games in the same place then show up by themselves.");
+            Text("Choose the program (.exe) of a Ren'Py, Unity or RPG Maker game. Other games in the same place then show up by themselves.");
             Button("Choose a game", games.Count == 0, () =>
             {
-                string file = Pick("Choose the program of a game", "Ren'Py, Unity|*.exe");
+                string file = Pick("Choose the program of a game", "Ren'Py, Unity, RPG Maker|*.exe");
                 if (file == null) return;
                 string folder = Path.GetDirectoryName(file);
                 if (!Game.IsGame(folder))
                 {
-                    Say((UnityGames.Is(file) ? UnityGames.Problem(file) : null) ?? "This is not a Ren'Py or Unity game: " + Path.GetFileName(file), true);
+                    Say((UnityGames.Is(file) ? UnityGames.Problem(file) : null) ?? "This is not a Ren'Py, Unity or RPG Maker game: " + Path.GetFileName(file), true);
                     return;
                 }
                 Game game = Game.At(folder);
@@ -354,7 +354,7 @@ namespace RenpyTools
             }
             var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             words.Children.Add(Ui.Words(game.Name, 16, Ui.Text, true));
-            words.Children.Add(Ui.Words(!added ? "Not added yet" : newer ? "New official editor available" : old ? "Needs an update: tap here" : Editors.Now(game).Count > 0 || game.IsUnity && Editors.Official(game) != null ? "Ready" : "Ready, with the basic editor", 13, !added ? Ui.Dim : old ? Ui.Warn : Ui.LightGreen));
+            words.Children.Add(Ui.Words(!added ? "Not added yet" : newer ? "New official editor available" : old ? "Needs an update: tap here" : Editors.Now(game).Count > 0 || !game.IsRenpy && Editors.Official(game) != null ? "Ready" : "Ready, with the basic editor", 13, !added ? Ui.Dim : old ? Ui.Warn : Ui.LightGreen));
             if (grid)
             {
                 words.VerticalAlignment = VerticalAlignment.Top;
@@ -484,7 +484,7 @@ namespace RenpyTools
             if (!game.Added)
             {
                 Card("Add Renpy Tools to this game");
-                Text(game.IsUnity ? "This puts a few small files into the game's folder. No file of the game is replaced. Your saves are not changed, and you can take it out again."
+                Text(!game.IsRenpy ? "This puts a few small files into the game's folder. No file of the game is replaced. Your saves are not changed, and you can take it out again."
                     : "This puts one small file into the game's folder. The game itself and your saves are not changed, and you can take it out again.");
                 Button("Add", true, () => Job("Adding…", () =>
                 {
@@ -506,10 +506,10 @@ namespace RenpyTools
             if (game.Exe32 != null) Button("Play the 32-bit version", false, () => Play(game, true));
             Text("Load a save, then tap the green EDIT button that floats over the game.");
             Text("The F8 key does the same, also when the game holds on to the mouse.");
-            Text(game.IsUnity ? "If you do not see the button, press Alt and Enter in the game to leave full screen." : "If you do not see the button, press F in the game to leave full screen.");
-            if (game.IsUnity)
+            Text(game.IsUnity ? "If you do not see the button, press Alt and Enter in the game to leave full screen." : game.IsMaker ? "If you do not see the button, press F4 in the game to leave full screen." : "If you do not see the button, press F in the game to leave full screen.");
+            if (!game.IsRenpy)
             {
-                Text("Save in the game before you change something. A wrong value can make a Unity game close.");
+                Text("Save in the game before you change something. A wrong value can make a game close.");
             }
             if (Editors.Outdated(game))
             {
@@ -524,7 +524,7 @@ namespace RenpyTools
             Request(game);
             if (Voices.Can(game)) VoicesOf(game);
             SavesOf(game);
-            if (!game.IsUnity) ModsOf(game);
+            if (game.IsRenpy) ModsOf(game);
 
             Card("Remove");
             Text("Takes our files out of the game. Backups of your saves stay in this app.");
@@ -564,7 +564,7 @@ namespace RenpyTools
                     return "Turned off. The game notices the next time it starts.";
                 }));
             }
-            if (official != null && !game.IsUnity && !now.Yes("official"))
+            if (official != null && game.IsRenpy && !now.Yes("official"))
             {
                 Text("There is an official editor for this game, made for version " + official.Text("made_for") + ".");
                 Button("Use the official editor", true, () => Job("Adding the editor…", () =>
@@ -573,8 +573,8 @@ namespace RenpyTools
                     return "Added. It starts the next time you open the game.";
                 }));
             }
-            if (game.IsUnity && official != null) Text("This game has an official editor, made for version " + official.Text("made_for") + ". It has its own pages when you open the editor, and you can still search for any other value.", Ui.Text);
-            else if (game.IsUnity) Text("This game uses the automatic basic editor. You can search for any value, change it, lock it and undo it. Values you save stay on the page \"My values\".", Ui.Text);
+            if (!game.IsRenpy && official != null) Text("This game has an official editor, made for version " + official.Text("made_for") + ". It has its own pages when you open the editor, and you can still search for any other value.", Ui.Text);
+            else if (!game.IsRenpy) Text("This game uses the automatic basic editor. You can search for any value, change it, lock it and undo it. Values you save stay on the page \"My values\".", Ui.Text);
             else if (official == null && now.Count == 0) Text("This game uses the automatic basic editor. Nobody has made a special editor with buttons for it yet. You can still search for any value, change it, lock it and undo it, and use the tools.", Ui.Text);
             foreach (string name in game.KeptList("editors").Select(i => (i as Dictionary<string, object>).Text("name")))
             {
@@ -671,12 +671,12 @@ namespace RenpyTools
             Text("Reads the story aloud, with a voice for each character. The speech is made by a computer, on this computer: nothing is sent anywhere.");
             if (Voices.On(game))
             {
-                Text(game.IsUnity ? "On. In this game the app does the speaking, so leave it open while you play." : "On. While someone talks, the game shows the buttons AUTO, VOICE and MORE. Under MORE you can choose another voice.", Ui.Text);
-                if (game.IsUnity && Speech.Problem != null) Text(Speech.Problem, Ui.Warn);
+                Text(!game.IsRenpy ? "On. In this game the app does the speaking, so leave it open while you play." : "On. While someone talks, the game shows the buttons AUTO, VOICE and MORE. Under MORE you can choose another voice.", Ui.Text);
+                if (!game.IsRenpy && Speech.Problem != null) Text(Speech.Problem, Ui.Warn);
                 Button("Turn off voices", false, () => Job("Turning off the voices…", () =>
                 {
                     Voices.TurnOff(game);
-                    return game.IsUnity ? "Turned off." : "Turned off. The game notices the next time it starts.";
+                    return !game.IsRenpy ? "Turned off." : "Turned off. The game notices the next time it starts.";
                 }));
             }
             if (!Voices.Here(game))
@@ -697,7 +697,7 @@ namespace RenpyTools
                 Button("Turn on voices", false, () => Job("Turning on the voices…", () =>
                 {
                     Voices.TurnOn(game);
-                    return game.IsUnity ? "Turned on." : "Turned on. It starts the next time you open the game.";
+                    return !game.IsRenpy ? "Turned on." : "Turned on. It starts the next time you open the game.";
                 }));
             }
         }
@@ -734,7 +734,7 @@ namespace RenpyTools
             Card("Saves");
             Text("Backups stay on this computer, inside this app.");
             if (game.IsUnity) Text("Some Unity games keep a part of their progress in the settings of Windows instead of in files. That part is not in a backup.");
-            Button("Back up now", false, () => Job("Backing up…", () => "Backed up: " + Saves.In(game, Saves.BackUp(game, "")).Count + (game.IsUnity ? " files." : " saves.")));
+            Button("Back up now", false, () => Job("Backing up…", () => "Backed up: " + Saves.In(game, Saves.BackUp(game, "")).Count + (!game.IsRenpy ? " files." : " saves.")));
             List<string> backups = Saves.Backups(game);
             foreach (string backup in backups.Take(10))
             {
@@ -746,7 +746,7 @@ namespace RenpyTools
                 int n = Ui.Ask(this, "Older backups", "", backups.Skip(10).Select(NameOf), true);
                 if (n >= 0) Choose(game, backups[10 + n]);
             });
-            if (!game.IsUnity) Button("Move saves to or from the phone", false, () => Phone(game));
+            if (game.IsRenpy) Button("Move saves to or from the phone", false, () => Phone(game));
             Button("Add a backup from a file", false, () =>
             {
                 string file = Pick("Add a backup from a file", "Zip|*.zip");

@@ -12,7 +12,7 @@ namespace RenpyTools
     {
         /// <summary>
         /// On a computer, Ren'Py keeps every save twice: next to the game, and in the user's own
-        /// folder. It loads the newer one, so a restored save has to go into both. A Unity game has
+        /// folder. It loads the newer one, so a restored save has to go into both. Another game has
         /// one folder, with files and folders of its own choice.
         /// </summary>
         static List<string> Places(Game game)
@@ -24,12 +24,12 @@ namespace RenpyTools
         public static Dictionary<string, FileInfo> Files(Game game)
         {
             var found = new Dictionary<string, FileInfo>(StringComparer.OrdinalIgnoreCase);
-            bool unity = game.IsUnity;
+            bool own = !game.IsRenpy;
             foreach (DirectoryInfo place in Places(game).Select(i => new DirectoryInfo(i)))
-                foreach (FileInfo file in place.GetFiles("*", unity ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly))
+                foreach (FileInfo file in place.GetFiles("*", own ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly))
                 {
                     string name = file.FullName.Substring(place.FullName.TrimEnd('\\').Length + 1).Replace('\\', '/');
-                    if (file.Extension == ".tmp" || file.Extension == ".new" || unity && Regex.IsMatch(name, @"\.log$|^(Unity|Crashes|com\.unity\.addressables)/")) continue;
+                    if (file.Extension == ".tmp" || file.Extension == ".new" || own && Regex.IsMatch(name, @"\.log$|^(Unity|Crashes|com\.unity\.addressables)/")) continue;
                     FileInfo other;
                     if (!found.TryGetValue(name, out other) || file.LastWriteTimeUtc > other.LastWriteTimeUtc) found[name] = file;
                 }
@@ -80,7 +80,7 @@ namespace RenpyTools
         public static List<string> In(Game game, string backup)
         {
             using (ZipArchive zip = ZipFile.OpenRead(backup))
-                return zip.Entries.Select(i => i.FullName).Where(i => game.IsUnity ? Regex.IsMatch(i, @"^[^/\\:]+(/[^/\\:]+)*$") && !i.Split('/').Contains("..") : Regex.IsMatch(i, @"^[^/\\:]+\.save$"))
+                return zip.Entries.Select(i => i.FullName).Where(i => !game.IsRenpy ? Regex.IsMatch(i, @"^[^/\\:]+(/[^/\\:]+)*$") && !i.Split('/').Contains("..") : Regex.IsMatch(i, @"^[^/\\:]+\.save$"))
                     .OrderBy(i => i, StringComparer.Ordinal).ToList();
         }
 
@@ -101,8 +101,8 @@ namespace RenpyTools
         {
             List<string> places = Places(game);
             if (places.Count == 0) throw new Exception("Start the game once with Renpy Tools, so that this app learns where its saves are.");
-            // A Unity game does not look at its saves again while it is open, and would write over them.
-            if (game.IsUnity && game.Open() != 0) throw new Exception("Close the game first.");
+            // Such a game does not look at its saves again while it is open, and would write over them.
+            if (!game.IsRenpy && game.Open() != 0) throw new Exception("Close the game first.");
             if (Files(game).Count > 0) BackUp(game, " (before a restore)");
             using (ZipArchive zip = ZipFile.OpenRead(backup))
             {

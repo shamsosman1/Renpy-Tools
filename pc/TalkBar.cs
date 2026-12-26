@@ -12,7 +12,7 @@ using System.Windows.Media;
 namespace RenpyTools
 {
     /// <summary>
-    /// The buttons while someone talks in a Unity game: BACK, AUTO, VOICE and MORE. In a Ren'Py game, the
+    /// The buttons while someone talks in a Unity or RPG Maker game: BACK, AUTO, VOICE and MORE. In a Ren'Py game, the
     /// scripts in the game show the same ones themselves.
     /// </summary>
     sealed class TalkBar : Window
@@ -48,7 +48,7 @@ namespace RenpyTools
         /// <summary>False when there is nothing to show for this game now.</summary>
         public bool Look(Game playing)
         {
-            Dictionary<string, object> now = playing == null || !playing.IsUnity ? null : playing.Line;
+            Dictionary<string, object> now = playing == null || playing.IsRenpy ? null : playing.Line;
             if (now == null) return false;
             game = playing;
             line = now;

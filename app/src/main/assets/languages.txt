@@ -4303,16 +4303,6 @@ pt Escolher um jogo
 ru Выбрать игру
 zh 选择游戏
 
-= Choose the program (.exe) of a Ren'Py or Unity game. Other games in the same place then show up by themselves.
-ar اختر برنامج (.exe) لعبة Ren'Py أو Unity. بعد ذلك تظهر الألعاب الأخرى في المكان نفسه تلقائيًا.
-de Wähle das Programm (.exe) eines Ren'Py- oder Unity-Spiels. Andere Spiele am selben Ort erscheinen danach von selbst.
-es Elige el programa (.exe) de un juego de Ren'Py o Unity. Los demás juegos del mismo lugar aparecerán solos.
-fr Choisissez le programme (.exe) d'un jeu Ren'Py ou Unity. Les autres jeux du même endroit apparaîtront ensuite tout seuls.
-id Pilih program (.exe) dari sebuah game Ren'Py atau Unity. Game lain di tempat yang sama lalu muncul sendiri.
-pt Escolha o programa (.exe) de um jogo Ren'Py ou Unity. Os outros jogos do mesmo lugar aparecem sozinhos depois.
-ru Выберите программу (.exe) игры на Ren'Py или Unity. Другие игры в том же месте появятся сами.
-zh 选择一个 Ren'Py 或 Unity 游戏的程序（.exe）。同一位置的其他游戏随后会自动出现。
-
 = Choose the program of a game
 ar اختر برنامج اللعبة
 de Programm eines Spiels auswählen
@@ -4322,16 +4312,6 @@ id Pilih program sebuah game
 pt Escolha o programa de um jogo
 ru Выберите программу игры
 zh 选择游戏的程序
-
-= This is not a Ren'Py or Unity game: %s
-ar هذه ليست لعبة Ren'Py أو Unity: %s
-de Das ist kein Ren'Py- oder Unity-Spiel: %s
-es Esto no es un juego de Ren'Py ni de Unity: %s
-fr Ce n'est pas un jeu Ren'Py ou Unity : %s
-id Ini bukan game Ren'Py atau Unity: %s
-pt Isto não é um jogo Ren'Py nem Unity: %s
-ru Это не игра на Ren'Py или Unity: %s
-zh 这不是 Ren'Py 或 Unity 游戏：%s
 
 = The folder of this game is gone: %s
 ar مجلد هذه اللعبة لم يعد موجودًا: %s
@@ -7423,16 +7403,6 @@ pt Feche o jogo primeiro.
 ru Сначала закройте игру.
 zh 请先关闭游戏。
 
-= This editor contains program code for a Ren'Py game, and this is a Unity game.
-ar يحتوي هذا المحرر على شيفرة برمجية للعبة Ren'Py، وهذه لعبة Unity.
-de Dieser Editor enthält Programmcode für ein Ren'Py-Spiel, und das hier ist ein Unity-Spiel.
-es Este editor contiene código para un juego de Ren'Py, y este es un juego de Unity.
-fr Cet éditeur contient du code pour un jeu Ren'Py, et ceci est un jeu Unity.
-id Editor ini berisi kode program untuk game Ren'Py, sedangkan ini game Unity.
-pt Este editor contém código para um jogo Ren'Py, e este é um jogo Unity.
-ru Этот редактор содержит программный код для игры на Ren'Py, а это игра на Unity.
-zh 此编辑器包含用于 Ren'Py 游戏的程序代码，而这是 Unity 游戏。
-
 = If you do not see the button, press Alt and Enter in the game to leave full screen.
 ar إذا لم ترَ الزر، فاضغط Alt وEnter داخل اللعبة للخروج من ملء الشاشة.
 de Wenn du den Knopf nicht siehst, drücke im Spiel Alt und Enter, um das Vollbild zu verlassen.
@@ -7492,16 +7462,6 @@ id Game tidak bisa menampung angka sebesar ini.
 pt O jogo não consegue guardar um número deste tamanho.
 ru Игра не может хранить число такого размера.
 zh 游戏无法保存这么大的数字。
-
-= Save in the game before you change something. A wrong value can make a Unity game close.
-ar احفظ في اللعبة قبل أن تغيّر شيئًا. قد تؤدي قيمة خاطئة إلى إغلاق لعبة Unity.
-de Speichere im Spiel, bevor du etwas änderst. Ein falscher Wert kann ein Unity-Spiel beenden.
-es Guarda en el juego antes de cambiar algo. Un valor incorrecto puede cerrar un juego de Unity.
-fr Sauvegardez dans le jeu avant de changer quelque chose. Une mauvaise valeur peut fermer un jeu Unity.
-id Simpan di dalam game sebelum mengubah sesuatu. Nilai yang salah bisa membuat game Unity tertutup.
-pt Salve no jogo antes de mudar algo. Um valor errado pode fechar um jogo Unity.
-ru Сохранитесь в игре, прежде чем что-то менять. Неверное значение может закрыть игру на Unity.
-zh 更改之前请先在游戏中存档。错误的数值可能会让 Unity 游戏关闭。
 
 = This puts a few small files into the game's folder. No file of the game is replaced. Your saves are not changed, and you can take it out again.
 ar يضع هذا بضعة ملفات صغيرة في مجلد اللعبة. لا يُستبدل أي ملف من ملفات اللعبة. لا تتغير ملفات الحفظ، ويمكنك إزالته لاحقًا.
@@ -11562,3 +11522,1023 @@ id Dia hanya ada di babak 3.
 pt Ela só está lá no ato 3.
 ru Она есть только в акте 3.
 zh 她只在第三幕出现。
+
+= Most HP
+ar أقصى HP
+de Höchste HP
+es HP máximos
+fr PV max.
+id HP maksimum
+pt HP máximo
+ru Макс. HP
+zh 最大 HP
+
+= Most MP
+ar أقصى MP
+de Höchste MP
+es MP máximos
+fr PM max.
+id MP maksimum
+pt MP máximo
+ru Макс. MP
+zh 最大 MP
+
+= Attack
+ar الهجوم
+de Angriff
+es Ataque
+fr Attaque
+id Serangan
+pt Ataque
+ru Атака
+zh 攻击力
+
+= Magic attack
+ar هجوم السحر
+de Magieangriff
+es Ataque mágico
+fr Attaque magique
+id Serangan sihir
+pt Ataque mágico
+ru Магическая атака
+zh 魔法攻击
+
+= Magic defense
+ar دفاع السحر
+de Magieabwehr
+es Defensa mágica
+fr Défense magique
+id Pertahanan sihir
+pt Defesa mágica
+ru Магическая защита
+zh 魔法防御
+
+= Agility
+ar الرشاقة
+de Beweglichkeit
+es Agilidad
+fr Agilité
+id Kelincahan
+pt Agilidade
+ru Ловкость
+zh 敏捷
+
+= Luck
+ar الحظ
+de Glück
+es Suerte
+fr Chance
+id Keberuntungan
+pt Sorte
+ru Удача
+zh 幸运
+
+= There is no battle right now.
+ar لا توجد معركة الآن.
+de Gerade gibt es keinen Kampf.
+es Ahora no hay ningún combate.
+fr Il n'y a pas de combat en ce moment.
+id Saat ini tidak ada pertarungan.
+pt Não há batalha agora.
+ru Сейчас нет боя.
+zh 现在没有战斗。
+
+= The battle is won
+ar ربحت المعركة
+de Der Kampf ist gewonnen
+es El combate está ganado
+fr Le combat est gagné
+id Pertarungan dimenangkan
+pt A batalha foi ganha
+ru Бой выигран
+zh 战斗胜利
+
+= Only while you walk around. Close the menu or finish the battle first.
+ar فقط أثناء تجولك. أغلق القائمة أو أنهِ المعركة أولًا.
+de Nur während du herumläufst. Schließe erst das Menü oder beende den Kampf.
+es Solo mientras caminas. Cierra antes el menú o termina el combate.
+fr Seulement quand vous vous promenez. Fermez d'abord le menu ou finissez le combat.
+id Hanya saat kamu berjalan-jalan. Tutup menu atau selesaikan pertarungan dulu.
+pt Só enquanto você anda por aí. Feche o menu ou termine a batalha primeiro.
+ru Только когда вы ходите по карте. Сначала закройте меню или закончите бой.
+zh 只能在走动时使用。请先关闭菜单或结束战斗。
+
+= Somebody is talking right now. Saving in the middle of a scene can break it.
+ar هناك من يتحدث الآن. الحفظ في منتصف المشهد قد يفسده.
+de Gerade spricht jemand. Speichern mitten in einer Szene kann sie kaputt machen.
+es Alguien está hablando. Guardar en medio de una escena puede estropearla.
+fr Quelqu'un parle en ce moment. Sauvegarder au milieu d'une scène peut la casser.
+id Seseorang sedang berbicara. Menyimpan di tengah adegan bisa merusaknya.
+pt Alguém está falando agora. Salvar no meio de uma cena pode quebrá-la.
+ru Сейчас кто-то говорит. Сохранение посреди сцены может её сломать.
+zh 现在有人在说话。在场景中途保存可能会出错。
+
+= The game shows its page for saving
+ar تعرض اللعبة صفحة الحفظ
+de Das Spiel zeigt seine Speicherseite
+es El juego muestra su página para guardar
+fr Le jeu affiche sa page de sauvegarde
+id Game menampilkan halaman simpan
+pt O jogo mostra a página de salvar
+ru Игра показывает страницу сохранения
+zh 游戏显示保存页面
+
+= Remembered, until you close the game
+ar تم حفظ المكان حتى تغلق اللعبة
+de Gemerkt, bis du das Spiel schließt
+es Recordado hasta que cierres el juego
+fr Retenu jusqu'à la fermeture du jeu
+id Diingat sampai kamu menutup game
+pt Lembrado até você fechar o jogo
+ru Запомнено, пока игра открыта
+zh 已记住，直到你关闭游戏
+
+= Remember a place first.
+ar احفظ مكانًا أولًا.
+de Merke dir zuerst einen Ort.
+es Recuerda antes un lugar.
+fr Retenez d'abord un lieu.
+id Ingat sebuah tempat dulu.
+pt Lembre um lugar primeiro.
+ru Сначала запомните место.
+zh 请先记住一个地点。
+
+= Somebody is talking right now. Wait until it is over.
+ar هناك من يتحدث الآن. انتظر حتى ينتهي.
+de Gerade spricht jemand. Warte, bis es vorbei ist.
+es Alguien está hablando. Espera a que termine.
+fr Quelqu'un parle en ce moment. Attendez la fin.
+id Seseorang sedang berbicara. Tunggu sampai selesai.
+pt Alguém está falando agora. Espere terminar.
+ru Сейчас кто-то говорит. Подождите, пока закончит.
+zh 现在有人在说话。请等到结束。
+
+= Back at the place you remembered
+ar عدت إلى المكان المحفوظ
+de Zurück an dem gemerkten Ort
+es De vuelta en el lugar recordado
+fr De retour au lieu retenu
+id Kembali di tempat yang diingat
+pt De volta ao lugar lembrado
+ru Вы снова в запомненном месте
+zh 回到了记住的地点
+
+= Speed of the game: %s
+ar سرعة اللعبة: %s
+de Geschwindigkeit des Spiels: %s
+es Velocidad del juego: %s
+fr Vitesse du jeu : %s
+id Kecepatan game: %s
+pt Velocidade do jogo: %s
+ru Скорость игры: %s
+zh 游戏速度：%s
+
+= Speed of the game
+ar سرعة اللعبة
+de Geschwindigkeit des Spiels
+es Velocidad del juego
+fr Vitesse du jeu
+id Kecepatan game
+pt Velocidade do jogo
+ru Скорость игры
+zh 游戏速度
+
+= Also makes scenes and battles faster
+ar يسرّع المشاهد والمعارك أيضًا
+de Macht auch Szenen und Kämpfe schneller
+es También acelera las escenas y los combates
+fr Accélère aussi les scènes et les combats
+id Juga mempercepat adegan dan pertarungan
+pt Também acelera cenas e batalhas
+ru Ускоряет также сцены и бои
+zh 也会加快场景和战斗
+
+= 1 is normal
+ar 1 هو المعتاد
+de 1 ist normal
+es 1 es lo normal
+fr 1 est normal
+id 1 adalah normal
+pt 1 é o normal
+ru 1 — обычная
+zh 1 为正常
+
+= Normal is 40
+ar المعتاد 40
+de Normal ist 40
+es Lo normal es 40
+fr La normale est 40
+id Normalnya 40
+pt O normal é 40
+ru Обычно 40
+zh 正常为 40
+
+= Speed of the texts
+ar سرعة النصوص
+de Geschwindigkeit der Texte
+es Velocidad de los textos
+fr Vitesse des textes
+id Kecepatan teks
+pt Velocidade dos textos
+ru Скорость текста
+zh 文字速度
+
+= Party
+ar الفريق
+de Gruppe
+es Grupo
+fr Équipe
+id Kelompok
+pt Grupo
+ru Отряд
+zh 队伍
+
+= HP and MP full, and nothing bad left
+ar HP وMP كاملان ولا آثار سيئة
+de HP und MP voll, und nichts Schlechtes bleibt
+es HP y MP llenos y sin efectos malos
+fr PV et PM au maximum, plus aucun mauvais effet
+id HP dan MP penuh, tanpa efek buruk
+pt HP e MP cheios e nenhum efeito ruim
+ru HP и MP полны, плохих эффектов нет
+zh HP 和 MP 全满，清除不良状态
+
+= Heal everybody
+ar عالج الجميع
+de Alle heilen
+es Curar a todos
+fr Soigner tout le monde
+id Sembuhkan semua
+pt Curar todos
+ru Вылечить всех
+zh 治疗全体
+
+= Everybody is well again
+ar الجميع بخير الآن
+de Allen geht es wieder gut
+es Todos están bien otra vez
+fr Tout le monde va bien de nouveau
+id Semua sudah pulih
+pt Todos estão bem de novo
+ru Все снова здоровы
+zh 全员恢复
+
+= Weapons
+ar الأسلحة
+de Waffen
+es Armas
+fr Armes
+id Senjata
+pt Armas
+ru Оружие
+zh 武器
+
+= Armor
+ar الدروع
+de Rüstung
+es Armaduras
+fr Armures
+id Zirah
+pt Armaduras
+ru Броня
+zh 防具
+
+= Walk through walls
+ar المشي عبر الجدران
+de Durch Wände gehen
+es Atravesar paredes
+fr Traverser les murs
+id Menembus dinding
+pt Atravessar paredes
+ru Проходить сквозь стены
+zh 穿墙
+
+= Do not save inside a wall
+ar لا تحفظ داخل جدار
+de Speichere nicht in einer Wand
+es No guardes dentro de una pared
+fr Ne sauvegardez pas dans un mur
+id Jangan menyimpan di dalam dinding
+pt Não salve dentro de uma parede
+ru Не сохраняйтесь внутри стены
+zh 不要在墙里保存
+
+= No surprise battles
+ar لا معارك مفاجئة
+de Keine überraschenden Kämpfe
+es Sin combates por sorpresa
+fr Pas de combats surprises
+id Tanpa pertarungan mendadak
+pt Sem batalhas surpresa
+ru Без случайных боёв
+zh 没有随机战斗
+
+= Battles that belong to the story still come
+ar معارك القصة تبقى
+de Kämpfe der Geschichte kommen trotzdem
+es Los combates de la historia siguen
+fr Les combats de l'histoire restent
+id Pertarungan cerita tetap ada
+pt As batalhas da história continuam
+ru Сюжетные бои остаются
+zh 剧情战斗仍会出现
+
+= Show texts at once
+ar إظهار النصوص فورًا
+de Texte sofort zeigen
+es Mostrar los textos de golpe
+fr Afficher les textes d'un coup
+id Tampilkan teks sekaligus
+pt Mostrar os textos de uma vez
+ru Показывать текст сразу
+zh 立即显示文字
+
+= Without writing them letter by letter
+ar بدون كتابتها حرفًا حرفًا
+de Ohne sie Buchstabe für Buchstabe zu schreiben
+es Sin escribirlos letra por letra
+fr Sans les écrire lettre par lettre
+id Tanpa menulisnya huruf demi huruf
+pt Sem escrever letra por letra
+ru Без печати по буквам
+zh 不逐字显示
+
+= Skip talks
+ar تخطي الحوارات
+de Gespräche überspringen
+es Saltar conversaciones
+fr Passer les dialogues
+id Lewati percakapan
+pt Pular conversas
+ru Пропускать разговоры
+zh 跳过对话
+
+= Until the next choice
+ar حتى الاختيار التالي
+de Bis zur nächsten Auswahl
+es Hasta la próxima elección
+fr Jusqu'au prochain choix
+id Sampai pilihan berikutnya
+pt Até a próxima escolha
+ru До следующего выбора
+zh 直到下一个选项
+
+= The menu and saving always work
+ar القائمة والحفظ يعملان دائمًا
+de Menü und Speichern gehen immer
+es El menú y guardar siempre funcionan
+fr Le menu et la sauvegarde marchent toujours
+id Menu dan simpan selalu bisa
+pt O menu e salvar sempre funcionam
+ru Меню и сохранение всегда доступны
+zh 菜单和保存始终可用
+
+= Also where the game has turned them off. Do not save in the middle of a scene.
+ar حتى حيث أوقفتهما اللعبة. لا تحفظ في منتصف مشهد.
+de Auch wo das Spiel sie abgeschaltet hat. Speichere nicht mitten in einer Szene.
+es También donde el juego los ha desactivado. No guardes en medio de una escena.
+fr Même là où le jeu les a désactivés. Ne sauvegardez pas au milieu d'une scène.
+id Juga saat game mematikannya. Jangan menyimpan di tengah adegan.
+pt Também onde o jogo os desligou. Não salve no meio de uma cena.
+ru Даже там, где игра их отключила. Не сохраняйтесь посреди сцены.
+zh 即使游戏已禁用它们。不要在场景中途保存。
+
+= Place
+ar المكان
+de Ort
+es Lugar
+fr Lieu
+id Tempat
+pt Lugar
+ru Место
+zh 地点
+
+= One is remembered
+ar هناك مكان محفوظ
+de Einer ist gemerkt
+es Hay uno recordado
+fr Un lieu est retenu
+id Satu tempat diingat
+pt Um está lembrado
+ru Одно место запомнено
+zh 已记住一个
+
+= Remember where you are now, and come back later
+ar احفظ مكانك الآن وعُد إليه لاحقًا
+de Merke dir, wo du jetzt bist, und komm später zurück
+es Recuerda dónde estás y vuelve luego
+fr Retenez où vous êtes et revenez plus tard
+id Ingat posisimu sekarang dan kembali nanti
+pt Lembre onde você está e volte depois
+ru Запомните, где вы, и вернитесь позже
+zh 记住现在的位置，之后再回来
+
+= Remember
+ar احفظ المكان
+de Merken
+es Recordar
+fr Retenir
+id Ingat
+pt Lembrar
+ru Запомнить
+zh 记住
+
+= Go back there
+ar عُد إلى هناك
+de Dorthin zurück
+es Volver allí
+fr Y retourner
+id Kembali ke sana
+pt Voltar para lá
+ru Вернуться туда
+zh 回到那里
+
+= Battle
+ar المعركة
+de Kampf
+es Combate
+fr Combat
+id Pertarungan
+pt Batalha
+ru Бой
+zh 战斗
+
+= Most enemies are beaten at once. A few of the story may refuse.
+ar يُهزم معظم الأعداء فورًا. قد يرفض بعض أعداء القصة.
+de Die meisten Gegner sind sofort besiegt. Einige der Geschichte weigern sich vielleicht.
+es La mayoría de los enemigos caen al instante. Algunos de la historia pueden resistirse.
+fr La plupart des ennemis sont battus d'un coup. Certains de l'histoire peuvent résister.
+id Kebanyakan musuh langsung kalah. Beberapa musuh cerita mungkin menolak.
+pt A maioria dos inimigos é vencida na hora. Alguns da história podem resistir.
+ru Большинство врагов побеждены сразу. Некоторые сюжетные могут устоять.
+zh 多数敌人会立即被击败。少数剧情敌人可能不会。
+
+= Win this battle
+ar اربح هذه المعركة
+de Diesen Kampf gewinnen
+es Ganar este combate
+fr Gagner ce combat
+id Menangkan pertarungan ini
+pt Vencer esta batalha
+ru Выиграть этот бой
+zh 赢得这场战斗
+
+= Nobody of you loses HP
+ar لا أحد منكم يفقد HP
+de Niemand von euch verliert HP
+es Ninguno de vosotros pierde HP
+fr Personne chez vous ne perd de PV
+id Tak ada dari kalian kehilangan HP
+pt Ninguém do grupo perde HP
+ru Никто из ваших не теряет HP
+zh 我方不会失去 HP
+
+= Nor MP
+ar ولا MP
+de Auch keine MP
+es Ni MP
+fr Ni de PM
+id MP juga tidak
+pt Nem MP
+ru И MP тоже
+zh 也不会失去 MP
+
+= Values
+ar القيم
+de Werte
+es Valores
+fr Valeurs
+id Nilai
+pt Valores
+ru Значения
+zh 数值
+
+= Switches
+ar المفاتيح
+de Schalter
+es Interruptores
+fr Interrupteurs
+id Sakelar
+pt Interruptores
+ru Переключатели
+zh 开关
+
+= The game is still loading
+ar ما زالت اللعبة تُحمَّل
+de Das Spiel lädt noch
+es El juego aún está cargando
+fr Le jeu se charge encore
+id Game masih dimuat
+pt O jogo ainda está carregando
+ru Игра ещё загружается
+zh 游戏仍在加载
+
+= There is no line to go back to in this talk.
+ar لا يوجد سطر للرجوع إليه في هذا الحوار.
+de In diesem Gespräch gibt es keine Zeile, zu der man zurück kann.
+es No hay ninguna línea a la que volver en esta conversación.
+fr Il n'y a pas de réplique où revenir dans ce dialogue.
+id Tak ada baris untuk kembali dalam percakapan ini.
+pt Não há fala para voltar nesta conversa.
+ru В этом разговоре некуда вернуться.
+zh 这段对话中没有可以返回的台词。
+
+= Day
+ar اليوم
+de Tag
+es Día
+fr Jour
+id Hari
+pt Dia
+ru День
+zh 天数
+
+= It goes up when you sleep
+ar يزيد عندما تنام
+de Er steigt, wenn du schläfst
+es Sube cuando duermes
+fr Il augmente quand vous dormez
+id Naik saat kamu tidur
+pt Aumenta quando você dorme
+ru Растёт, когда вы спите
+zh 睡觉后会增加
+
+= Yui: closer to you
+ar Yui: أقرب إليك
+de Yui: näher bei dir
+es Yui: más cerca de ti
+fr Yui : plus proche de vous
+id Yui: lebih dekat denganmu
+pt Yui: mais perto de você
+ru Yui: ближе к вам
+zh Yui：与你更亲近
+
+= Yui: away from you
+ar Yui: أبعد عنك
+de Yui: weiter weg von dir
+es Yui: más lejos de ti
+fr Yui : plus loin de vous
+id Yui: menjauh darimu
+pt Yui: mais longe de você
+ru Yui: дальше от вас
+zh Yui：与你更疏远
+
+= Shiho: away from you
+ar Shiho: أبعد عنك
+de Shiho: weiter weg von dir
+es Shiho: más lejos de ti
+fr Shiho : plus loin de vous
+id Shiho: menjauh darimu
+pt Shiho: mais longe de você
+ru Shiho: дальше от вас
+zh Shiho：与你更疏远
+
+= How far the story with her has come. The game looks at it when a day begins.
+ar إلى أين وصلت القصة معها. تنظر اللعبة إليه عند بداية اليوم.
+de Wie weit die Geschichte mit ihr ist. Das Spiel schaut darauf, wenn ein Tag beginnt.
+es Hasta dónde ha llegado la historia con ella. El juego lo mira al empezar un día.
+fr Où en est l'histoire avec elle. Le jeu le regarde au début d'une journée.
+id Sejauh mana cerita dengannya. Game melihatnya saat hari dimulai.
+pt Até onde a história com ela chegou. O jogo olha isso quando um dia começa.
+ru Как далеко зашла история с ней. Игра смотрит на это в начале дня.
+zh 与她的故事进展。游戏在新一天开始时查看。
+
+= The same for the other way. The game goes up to 8.
+ar الشيء نفسه للطريق الآخر. تصل اللعبة إلى 8.
+de Dasselbe für den anderen Weg. Das Spiel geht bis 8.
+es Lo mismo para el otro camino. El juego llega hasta 8.
+fr La même chose pour l'autre voie. Le jeu va jusqu'à 8.
+id Sama untuk jalan yang lain. Game sampai 8.
+pt O mesmo para o outro caminho. O jogo vai até 8.
+ru То же для другого пути. В игре до 8.
+zh 另一条路线同理。游戏最高到 8。
+
+= The game goes up to 5
+ar تصل اللعبة إلى 5
+de Das Spiel geht bis 5
+es El juego llega hasta 5
+fr Le jeu va jusqu'à 5
+id Game sampai 5
+pt O jogo vai até 5
+ru В игре до 5
+zh 游戏最高到 5
+
+= Evidence
+ar الأدلة
+de Beweise
+es Pruebas
+fr Preuves
+id Bukti
+pt Provas
+ru Улики
+zh 证据
+
+= The true ending needs 3
+ar النهاية الحقيقية تحتاج 3
+de Das wahre Ende braucht 3
+es El final verdadero necesita 3
+fr La vraie fin en demande 3
+id Akhir sejati butuh 3
+pt O final verdadeiro precisa de 3
+ru Для истинной концовки нужно 3
+zh 真结局需要 3
+
+= You may always leave the office
+ar يمكنك مغادرة المكتب دائمًا
+de Du darfst das Büro immer verlassen
+es Siempre puedes salir de la oficina
+fr Vous pouvez toujours quitter le bureau
+id Kamu selalu boleh keluar dari kantor
+pt Você sempre pode sair do escritório
+ru Из офиса всегда можно уйти
+zh 随时可以离开办公室
+
+= The game no longer says that you have to do something first
+ar لا تقول اللعبة بعد الآن إن عليك فعل شيء أولًا
+de Das Spiel sagt nicht mehr, dass du erst etwas tun musst
+es El juego ya no dice que antes debas hacer algo
+fr Le jeu ne dit plus que vous devez d'abord faire quelque chose
+id Game tak lagi bilang kamu harus melakukan sesuatu dulu
+pt O jogo não diz mais que você precisa fazer algo antes
+ru Игра больше не говорит, что сначала надо что-то сделать
+zh 游戏不再要求你先做别的事
+
+= You may always go to sleep
+ar يمكنك النوم دائمًا
+de Du darfst immer schlafen gehen
+es Siempre puedes irte a dormir
+fr Vous pouvez toujours aller dormir
+id Kamu selalu boleh tidur
+pt Você sempre pode ir dormir
+ru Всегда можно лечь спать
+zh 随时可以睡觉
+
+= You can end the day before everything is done. What you skip is missing later.
+ar يمكنك إنهاء اليوم قبل إتمام كل شيء. ما تتخطاه سينقصك لاحقًا.
+de Du kannst den Tag beenden, bevor alles getan ist. Was du auslässt, fehlt später.
+es Puedes acabar el día antes de hacerlo todo. Lo que te saltes faltará luego.
+fr Vous pouvez finir la journée avant d'avoir tout fait. Ce que vous sautez manquera plus tard.
+id Kamu bisa mengakhiri hari sebelum semua selesai. Yang kamu lewati akan hilang nanti.
+pt Você pode terminar o dia antes de fazer tudo. O que pular fará falta depois.
+ru Можно закончить день раньше. Пропущенного потом не будет.
+zh 可以在做完一切之前结束这一天。跳过的内容之后会缺失。
+
+= Places
+ar الأماكن
+de Orte
+es Lugares
+fr Lieux
+id Tempat
+pt Lugares
+ru Места
+zh 地点
+
+= Main office
+ar المكتب الرئيسي
+de Hauptbüro
+es Oficina principal
+fr Bureau principal
+id Kantor utama
+pt Escritório principal
+ru Главный офис
+zh 主办公室
+
+= Shopping street
+ar شارع التسوق
+de Einkaufsstraße
+es Calle comercial
+fr Rue commerçante
+id Jalan pertokoan
+pt Rua comercial
+ru Торговая улица
+zh 商业街
+
+= Home of Yui and Shiho
+ar منزل Yui وShiho
+de Zuhause von Yui und Shiho
+es Casa de Yui y Shiho
+fr Maison de Yui et Shiho
+id Rumah Yui dan Shiho
+pt Casa de Yui e Shiho
+ru Дом Yui и Shiho
+zh Yui 和 Shiho 的家
+
+= Whether the way there is open
+ar هل الطريق إلى هناك مفتوح
+de Ob der Weg dorthin offen ist
+es Si el camino está abierto
+fr Si le chemin est ouvert
+id Apakah jalan ke sana terbuka
+pt Se o caminho está aberto
+ru Открыт ли путь туда
+zh 通往那里的路是否开放
+
+= Gallery and memories
+ar المعرض والذكريات
+de Galerie und Erinnerungen
+es Galería y recuerdos
+fr Galerie et souvenirs
+id Galeri dan kenangan
+pt Galeria e memórias
+ru Галерея и воспоминания
+zh 画廊与回忆
+
+= In the game's main menu
+ar في القائمة الرئيسية للعبة
+de Im Hauptmenü des Spiels
+es En el menú principal del juego
+fr Dans le menu principal du jeu
+id Di menu utama game
+pt No menu principal do jogo
+ru В главном меню игры
+zh 在游戏主菜单中
+
+= Open everything? You also see what the story has not shown you yet, and it stays open.
+ar هل تفتح كل شيء؟ سترى أيضًا ما لم تعرضه القصة بعد، وسيبقى مفتوحًا.
+de Alles öffnen? Du siehst dann auch, was die Geschichte noch nicht gezeigt hat, und es bleibt offen.
+es ¿Abrir todo? También verás lo que la historia aún no ha mostrado, y se queda abierto.
+fr Tout ouvrir ? Vous verrez aussi ce que l'histoire n'a pas encore montré, et cela reste ouvert.
+id Buka semua? Kamu juga melihat yang belum ditampilkan cerita, dan itu tetap terbuka.
+pt Abrir tudo? Você também verá o que a história ainda não mostrou, e fica aberto.
+ru Открыть всё? Вы увидите и то, чего история ещё не показала, и это останется открытым.
+zh 全部开启？你还会看到剧情尚未展示的内容，并且会一直保持开启。
+
+= Credits for the shops and the club
+ar رصيد للمتاجر والنادي
+de Guthaben für die Läden und den Klub
+es Créditos para las tiendas y el club
+fr Crédits pour les boutiques et le club
+id Kredit untuk toko dan klub
+pt Créditos para as lojas e o clube
+ru Деньги для магазинов и клуба
+zh 用于商店和俱乐部的钱
+
+= Hisako's heart
+ar قلب Hisako
+de Hisakos Herz
+es El corazón de Hisako
+fr Le cœur de Hisako
+id Hati Hisako
+pt O coração de Hisako
+ru Сердце Hisako
+zh Hisako 的心
+
+= -35 is all for Norihito, 35 is all for somebody else. The status page shows it.
+ar -35 كله لـ Norihito، و35 كله لشخص آخر. تعرضه صفحة الحالة.
+de -35 ist ganz für Norihito, 35 ganz für jemand anderen. Die Statusseite zeigt es.
+es -35 es todo para Norihito, 35 es todo para otra persona. La página de estado lo muestra.
+fr -35 : tout pour Norihito, 35 : tout pour quelqu'un d'autre. La page de statut le montre.
+id -35 sepenuhnya untuk Norihito, 35 sepenuhnya untuk orang lain. Halaman status menampilkannya.
+pt -35 é tudo para Norihito, 35 é tudo para outra pessoa. A página de status mostra.
+ru -35 — целиком к Norihito, 35 — целиком к другому. Видно на странице статуса.
+zh -35 表示完全属于 Norihito，35 表示完全属于别人。状态页会显示。
+
+= Desire
+ar الرغبة
+de Verlangen
+es Deseo
+fr Désir
+id Hasrat
+pt Desejo
+ru Желание
+zh 欲望
+
+= The status page shows it
+ar تعرضه صفحة الحالة
+de Die Statusseite zeigt es
+es La página de estado lo muestra
+fr La page de statut le montre
+id Halaman status menampilkannya
+pt A página de status mostra
+ru Видно на странице статуса
+zh 状态页会显示
+
+= Points for a good ending
+ar نقاط لنهاية جيدة
+de Punkte für ein gutes Ende
+es Puntos para un buen final
+fr Points pour une bonne fin
+id Poin untuk akhir baik
+pt Pontos para um final bom
+ru Очки хорошей концовки
+zh 好结局点数
+
+= The game counts them in the last nights
+ar تعدّها اللعبة في الليالي الأخيرة
+de Das Spiel zählt sie in den letzten Nächten
+es El juego los cuenta en las últimas noches
+fr Le jeu les compte les dernières nuits
+id Game menghitungnya di malam-malam terakhir
+pt O jogo os conta nas últimas noites
+ru Игра считает их в последние ночи
+zh 游戏在最后几晚统计
+
+= Points for a bad ending
+ar نقاط لنهاية سيئة
+de Punkte für ein schlechtes Ende
+es Puntos para un mal final
+fr Points pour une mauvaise fin
+id Poin untuk akhir buruk
+pt Pontos para um final ruim
+ru Очки плохой концовки
+zh 坏结局点数
+
+= With 2 or more the story can take a bad turn
+ar مع 2 أو أكثر قد تسوء القصة
+de Ab 2 kann die Geschichte schlecht ausgehen
+es Con 2 o más la historia puede acabar mal
+fr À partir de 2, l'histoire peut mal tourner
+id Dengan 2 atau lebih cerita bisa memburuk
+pt Com 2 ou mais a história pode acabar mal
+ru При 2 и больше история может кончиться плохо
+zh 达到 2 或更多时剧情可能变坏
+
+= Things
+ar الأشياء
+de Dinge
+es Cosas
+fr Objets
+id Barang
+pt Coisas
+ru Вещи
+zh 物品
+
+= Coffee
+ar قهوة
+de Kaffee
+es Café
+fr Café
+id Kopi
+pt Café
+ru Кофе
+zh 咖啡
+
+= Level 1 Soul Stone
+ar حجر الروح مستوى 1
+de Seelenstein Stufe 1
+es Piedra del alma nivel 1
+fr Pierre d'âme niveau 1
+id Batu Jiwa level 1
+pt Pedra da alma nível 1
+ru Камень души 1 уровня
+zh 1 级魂石
+
+= Level 2 Soul Stone
+ar حجر الروح مستوى 2
+de Seelenstein Stufe 2
+es Piedra del alma nivel 2
+fr Pierre d'âme niveau 2
+id Batu Jiwa level 2
+pt Pedra da alma nível 2
+ru Камень души 2 уровня
+zh 2 级魂石
+
+= Level 3 Soul Stone
+ar حجر الروح مستوى 3
+de Seelenstein Stufe 3
+es Piedra del alma nivel 3
+fr Pierre d'âme niveau 3
+id Batu Jiwa level 3
+pt Pedra da alma nível 3
+ru Камень души 3 уровня
+zh 3 级魂石
+
+= Pills
+ar حبوب
+de Pillen
+es Pastillas
+fr Pilules
+id Pil
+pt Pílulas
+ru Таблетки
+zh 药片
+
+= Help
+ar مساعدة
+de Hilfe
+es Ayuda
+fr Aide
+id Bantuan
+pt Ajuda
+ru Помощь
+zh 帮助
+
+= Fights always go well
+ar القتال ينجح دائمًا
+de Kämpfe gehen immer gut aus
+es Las peleas siempre salen bien
+fr Les bagarres finissent toujours bien
+id Perkelahian selalu berhasil
+pt As lutas sempre dão certo
+ru Драки всегда удачны
+zh 打斗总是成功
+
+= Press any arrows. A fight counts as won.
+ar اضغط أي أسهم. يُحسب القتال فوزًا.
+de Drücke irgendwelche Pfeile. Ein Kampf zählt als gewonnen.
+es Pulsa cualquier flecha. La pelea cuenta como ganada.
+fr Appuyez sur n'importe quelles flèches. La bagarre compte comme gagnée.
+id Tekan panah apa saja. Perkelahian dihitung menang.
+pt Aperte qualquer seta. A luta conta como vencida.
+ru Жмите любые стрелки. Драка считается выигранной.
+zh 随便按方向键。打斗算作胜利。
+
+= Every fish bites
+ar كل سمكة تعضّ
+de Jeder Fisch beißt an
+es Todos los peces pican
+fr Chaque poisson mord
+id Semua ikan menggigit
+pt Todo peixe morde a isca
+ru Каждая рыба клюёт
+zh 每条鱼都会上钩
+
+= You catch one each time
+ar تصطاد واحدة كل مرة
+de Du fängst jedes Mal einen
+es Pescas uno cada vez
+fr Vous en prenez un à chaque fois
+id Kamu menangkap satu setiap kali
+pt Você pega um toda vez
+ru Вы ловите одну каждый раз
+zh 每次都能钓到一条
+
+= Fish as often as you like
+ar اصطد السمك متى شئت
+de Angle so oft du willst
+es Pesca cuanto quieras
+fr Pêchez autant que vous voulez
+id Memancing sesukamu
+pt Pesque quantas vezes quiser
+ru Рыбачьте сколько угодно
+zh 想钓多少次都行
+
+= The game stops you after 5 a day
+ar توقفك اللعبة بعد 5 في اليوم
+de Das Spiel stoppt dich nach 5 am Tag
+es El juego te para tras 5 al día
+fr Le jeu vous arrête après 5 par jour
+id Game menghentikanmu setelah 5 sehari
+pt O jogo para você depois de 5 por dia
+ru Игра останавливает после 5 в день
+zh 游戏每天限制 5 次
+
+= Choose the program (.exe) of a Ren'Py, Unity or RPG Maker game. Other games in the same place then show up by themselves.
+ar اختر برنامج (.exe) لعبة Ren'Py أو Unity أو RPG Maker. بعد ذلك تظهر الألعاب الأخرى في المكان نفسه تلقائيًا.
+de Wähle das Programm (.exe) eines Ren'Py-, Unity- oder RPG-Maker-Spiels. Andere Spiele am selben Ort erscheinen danach von selbst.
+es Elige el programa (.exe) de un juego de Ren'Py, Unity o RPG Maker. Los demás juegos del mismo lugar aparecerán solos.
+fr Choisissez le programme (.exe) d'un jeu Ren'Py, Unity ou RPG Maker. Les autres jeux du même endroit apparaîtront ensuite tout seuls.
+id Pilih program (.exe) dari sebuah game Ren'Py, Unity, atau RPG Maker. Game lain di tempat yang sama lalu muncul sendiri.
+pt Escolha o programa (.exe) de um jogo Ren'Py, Unity ou RPG Maker. Os outros jogos do mesmo lugar aparecem sozinhos depois.
+ru Выберите программу (.exe) игры на Ren'Py, Unity или RPG Maker. Другие игры в том же месте появятся сами.
+zh 选择一个 Ren'Py、Unity 或 RPG Maker 游戏的程序（.exe）。同一位置的其他游戏随后会自动出现。
+
+= This is not a Ren'Py, Unity or RPG Maker game: %s
+ar هذه ليست لعبة Ren'Py أو Unity أو RPG Maker: %s
+de Das ist kein Ren'Py-, Unity- oder RPG-Maker-Spiel: %s
+es Esto no es un juego de Ren'Py, Unity ni RPG Maker: %s
+fr Ce n'est pas un jeu Ren'Py, Unity ou RPG Maker : %s
+id Ini bukan game Ren'Py, Unity, atau RPG Maker: %s
+pt Isto não é um jogo Ren'Py, Unity ou RPG Maker: %s
+ru Это не игра на Ren'Py, Unity или RPG Maker: %s
+zh 这不是 Ren'Py、Unity 或 RPG Maker 游戏：%s
+
+= If you do not see the button, press F4 in the game to leave full screen.
+ar إذا لم تر الزر، فاضغط F4 في اللعبة للخروج من ملء الشاشة.
+de Wenn du den Knopf nicht siehst, drücke im Spiel F4, um den Vollbildmodus zu verlassen.
+es Si no ves el botón, pulsa F4 en el juego para salir de la pantalla completa.
+fr Si vous ne voyez pas le bouton, appuyez sur F4 dans le jeu pour quitter le plein écran.
+id Jika tombolnya tidak terlihat, tekan F4 di game untuk keluar dari layar penuh.
+pt Se você não vê o botão, aperte F4 no jogo para sair da tela cheia.
+ru Если кнопки не видно, нажмите F4 в игре, чтобы выйти из полного экрана.
+zh 如果看不到按钮，请在游戏中按 F4 退出全屏。
+
+= Save in the game before you change something. A wrong value can make a game close.
+ar احفظ في اللعبة قبل أن تغير شيئًا. قد تُغلق قيمة خاطئة اللعبة.
+de Speichere im Spiel, bevor du etwas änderst. Ein falscher Wert kann ein Spiel abstürzen lassen.
+es Guarda en el juego antes de cambiar algo. Un valor erróneo puede cerrar el juego.
+fr Sauvegardez dans le jeu avant de changer quelque chose. Une mauvaise valeur peut fermer le jeu.
+id Simpan di game sebelum mengubah sesuatu. Nilai yang salah bisa membuat game tertutup.
+pt Salve no jogo antes de mudar algo. Um valor errado pode fechar o jogo.
+ru Сохранитесь в игре, прежде чем что-то менять. Неверное значение может закрыть игру.
+zh 更改之前请先在游戏中保存。错误的数值可能导致游戏关闭。
+
+= This editor contains program code for a Ren'Py game, and this game is not made with Ren'Py.
+ar يحتوي هذا المحرر على شيفرة للعبة Ren'Py، وهذه اللعبة ليست مصنوعة بـ Ren'Py.
+de Dieser Editor enthält Programmcode für ein Ren'Py-Spiel, und dieses Spiel ist nicht mit Ren'Py gemacht.
+es Este editor contiene código para un juego de Ren'Py, y este juego no está hecho con Ren'Py.
+fr Cet éditeur contient du code pour un jeu Ren'Py, et ce jeu n'est pas fait avec Ren'Py.
+id Editor ini berisi kode untuk game Ren'Py, dan game ini tidak dibuat dengan Ren'Py.
+pt Este editor contém código para um jogo Ren'Py, e este jogo não foi feito com Ren'Py.
+ru Этот редактор содержит код для игры на Ren'Py, а эта игра сделана не на Ren'Py.
+zh 此编辑器包含 Ren'Py 游戏的程序代码，而这个游戏不是用 Ren'Py 制作的。
+
+= The list of plugins of this game looks different from what this app knows.
+ar تبدو قائمة إضافات هذه اللعبة مختلفة عما يعرفه هذا التطبيق.
+de Die Plugin-Liste dieses Spiels sieht anders aus, als diese App sie kennt.
+es La lista de complementos de este juego es distinta de la que conoce esta app.
+fr La liste des plugins de ce jeu est différente de ce que cette appli connaît.
+id Daftar plugin game ini berbeda dari yang dikenal aplikasi ini.
+pt A lista de plugins deste jogo é diferente do que este app conhece.
+ru Список плагинов этой игры выглядит не так, как знает приложение.
+zh 此游戏的插件列表与本应用所知的不同。

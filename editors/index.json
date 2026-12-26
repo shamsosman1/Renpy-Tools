@@ -186,6 +186,32 @@
       "made_for": "2.1",
       "file": "lifeguard-holic/editor.json",
       "sha256": "923fb7d96d904510d37072d79fddc689afac962d67914430ca3bbe0f09f65592"
+    },
+    {
+      "name": "NTR Office",
+      "package": "pc.ntroffice",
+      "pc": [
+        "ntroffice"
+      ],
+      "format": 5,
+      "version": 1,
+      "made_for": "0.1",
+      "file": "ntr-office/editor.json",
+      "sha256": "521b55b0a4360979312545386b8360aa5b4e582eb39afe3b12316c89a0fa04ca"
+    },
+    {
+      "name": "NTR Hunter",
+      "package": "pc.ntrhunterhisakossecret",
+      "pc": [
+        "ntrhunterhisakossecret",
+        "ntr猎人久子的秘密",
+        "ntr獵人久子的秘密"
+      ],
+      "format": 5,
+      "version": 1,
+      "made_for": "1.4.0",
+      "file": "ntr-hunter/editor.json",
+      "sha256": "185385d38a635c68938d6c9528a2836f523d0453b52a01025159134f333e47af"
     }
   ]
 }

@@ -267,7 +267,7 @@ namespace RenpyTools
         /// <summary>True when a game of this kind finds an engine it can load.</summary>
         public static bool Here(Game game)
         {
-            if (game.IsUnity) return File.Exists(Path.Combine(Speech.Folder, "ready-1"));
+            if (!game.IsRenpy) return File.Exists(Path.Combine(Speech.Folder, "ready-1"));
             string lib = Path.Combine(game.Folder, "lib");
             bool wide = Directory.Exists(lib) && Directory.GetDirectories(lib, "*windows-x86_64").Length > 0;
             return File.Exists(Path.Combine(Home, wide ? "windows-x64" : "windows-x86", "ready-1")) || File.Exists(Path.Combine(Home, "live_voices_pc.dat"));
@@ -321,17 +321,24 @@ namespace RenpyTools
 
         // In a game ----------------------------------------------------------------------------
 
-        /// <summary>For a Unity game, this app does the speaking itself. Its official editor says where the lines are, if they have no voices yet.</summary>
+        /// <summary>For a game that is not made with Ren'Py, this app does the speaking itself.</summary>
         public static bool Can(Game game)
         {
-            if (!game.IsUnity) return true;
-            Dictionary<string, object> official = Editors.ForUnity(game);
-            return official != null && official.Get("voices") != null;
+            return game.IsRenpy || Talk(game, Editors.ToSend(game)).Count > 0;
+        }
+
+        /// <summary>Where the lines are in a game that is not made with Ren'Py, and who has which voice. Empty when nobody has said it.</summary>
+        public static Dictionary<string, object> Talk(Game game, Dictionary<string, object> editor)
+        {
+            Dictionary<string, object> talk = editor.Object("voices");
+            // RPG Maker always does it in the same way, and our plugin there knows it.
+            if (game.IsMaker) talk["lines"] = new object[] { new Dictionary<string, object> { { "back", true }, { "next", true } } };
+            return talk;
         }
 
         public static bool On(Game game)
         {
-            return game.IsUnity ? game.KeptText("voices") != "" : File.Exists(game.InGame(Editors.Folder + Script));
+            return !game.IsRenpy ? game.KeptText("voices") != "" : File.Exists(game.InGame(Editors.Folder + Script));
         }
 
         public static bool Outdated(Game game)
@@ -342,13 +349,13 @@ namespace RenpyTools
         /// <summary>The same script, put into the game by hand before this app was there.</summary>
         public static bool Older(Game game)
         {
-            return !game.IsUnity && (File.Exists(game.InGame(Script)) || File.Exists(game.InGame(Script + "c")));
+            return game.IsRenpy && (File.Exists(game.InGame(Script)) || File.Exists(game.InGame(Script + "c")));
         }
 
         /// <summary>Also brings an older script up to date.</summary>
         public static void TurnOn(Game game)
         {
-            if (game.IsUnity)
+            if (!game.IsRenpy)
             {
                 game.Keep("voices", "on");
                 return;
@@ -365,7 +372,7 @@ namespace RenpyTools
 
         public static void TurnOff(Game game)
         {
-            if (game.IsUnity) game.Keep("voices", null);
+            if (!game.IsRenpy) game.Keep("voices", null);
             else Editors.Remove(game, Script);
         }
     }

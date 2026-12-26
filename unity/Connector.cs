@@ -19,7 +19,7 @@ namespace RenpyTools
     /// <summary>What the panel shows and does. Everything here runs on the game's main thread.</summary>
     public static partial class UnityLink
     {
-        const int Version = 7;
+        const int Version = 8;
 
         // Talking to the app. The lock is for what both threads touch.
         static readonly object Lock = new object();
@@ -1150,7 +1150,7 @@ namespace RenpyTools
                     object now = Read(path, Json.Get((Dictionary<string, object>)does[3], "empty"));
                     Change(path, Like(now, Convert.ToDecimal(now) + Convert.ToDecimal(does[2])), (Dictionary<string, object>)does[3]);
                     break;
-                case "flip": Change(path, !(bool)Read(path), (Dictionary<string, object>)does[2]); break;
+                case "flip": Change(path, !(bool)Read(path, Json.Get((Dictionary<string, object>)does[2], "empty")), (Dictionary<string, object>)does[2]); break;
                 case "lock":
                     string key = Json.Write(path);
                     if (locks.Remove(key)) note = does[2] + " is unlocked";
@@ -1315,6 +1315,7 @@ namespace RenpyTools
     /// the names, keys or positions that lead to the value; "#" and a class is the one of that class in a list.
     /// "new", a class and a list of what to pass is a new thing of that class.
     /// "type" and a class is that class itself, to pass on.
+    /// "sum" and two numbers or paths adds them, and "last" finds a thing of some class in a list, see LastOf.
     /// "prefs", a kind and a name is one of Unity's settings. ["()", a method, what to pass...] in a path is what it gives back.
     /// How a game holds its things depends on its kind: see Reach in Mono.cs and Il2Cpp.cs.
     /// </summary>
@@ -1456,11 +1457,26 @@ namespace RenpyTools
         public static object Get(List<object> path)
         {
             if ("prefs".Equals(path[0])) return Setting(path, "Get", null);
+            if ("sum".Equals(path[0])) return Convert.ToDecimal(Worth(path[1])) + Convert.ToDecimal(Worth(path[2]));
+            if ("last".Equals(path[0])) return LastOf(path);
             object more;
             if (UnityLink.More(path, out more)) return more;
             object now = Root(path);
             for (int i = Start(path); i < path.Count; i++) now = path[i] is List<object> ? Step(now, (List<object>)path[i]) : Inner(now, path[i]);
             return now;
+        }
+
+        static object Worth(object part)
+        {
+            return part is List<object> ? Get((List<object>)part) : part;
+        }
+
+        /// <summary>["last", a list, a position, classes...]: where the closest thing of such a class is, from that position upwards.</summary>
+        static object LastOf(List<object> path)
+        {
+            object list = Get((List<object>)path[1]);
+            for (int i = Convert.ToInt32(Worth(path[2])); i >= 0; i--) if (path.IndexOf(Reach.Kind(Reach.Inner(list, i)), 3) > 0) return i;
+            throw new Exception("not there: " + path[3]);
         }
 
         /// <summary>["()", method, ...] has the thing do something and goes on with what comes back. Any other list is a path to the name or position.</summary>

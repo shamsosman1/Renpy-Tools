@@ -93,6 +93,7 @@ namespace TheGame
     {
         public static List<Good> goods = new List<Good>(Enumerable.Range(0, 130).Select(i => new Good("good" + i, i) { parts = new[] { new Good("screw", i), new Good("nail", 2) } }));
         public static List<Good> bag = new List<Good>();
+        public static Dictionary<string, bool> doors = new Dictionary<string, bool>();
         public static void Put(Good one, int times) { for (int i = 0; i < times; i++) bag.Add(one); }
     }
     public class Payment { public string what; public int amount; public bool income; }
@@ -459,6 +460,20 @@ namespace TheGame
             Check("a switch for each", Store.goods.All(i => i.worth == 0));
             Press(Row(Panel(), "Free"), "On");
             Check("puts back what was there", Store.goods[5].worth == 5 && Store.goods[129].worth == 129);
+
+            // Numbers that belong together, the last thing of a kind, and a switch that the game has not made yet
+            page = Panel("tab", "i:0:0");
+            Ask("setup", new object[] { only(new object[] {
+                new Dictionary<string, object> { { "label", "Both" }, { "value", new object[] { "sum", new object[] { "static", "TheGame.Bank", "money" }, 11 } } },
+                new Dictionary<string, object> { { "label", "Before" }, { "value", new object[] { "last", new object[] { "static", "TheGame.Services", "all" }, 1, "TheGame.Service" } } },
+                new Dictionary<string, object> { { "label", "Door" }, { "path", new object[] { "static", "TheGame.Store", "doors", "lab" } }, { "empty", false } } }) }, mine);
+            page = Panel("tab", "i:0:0");
+            Check("a sum", (string)Row(page, "Both")["value"] == (Bank.money + 11).ToString());
+            Check("the last of a kind", (string)Row(page, "Before")["value"] == "0");
+            Press(Row(page, "Door"), "Off");
+            Check("a switch that was not there", Store.doors["lab"]);
+            Panel("undo");
+            Check("and undone", !Store.doors["lab"]);
 
             // Repairs also work without the app, and stay off when the user turned them off
             string notes = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Library), "repairs.json");
