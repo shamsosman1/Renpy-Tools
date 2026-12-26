@@ -224,7 +224,13 @@ namespace RenpyTools
                 InstallButton();
                 Button("What is new", false, () => Go(Options));
             }
-            List<Game> games = Game.All();
+            List<Game> games = Game.All(), old = games.Where(i => i.Added && Editors.Outdated(i)).ToList();
+            if (old.Count > 0)
+            {
+                Card(null);
+                Text("Games that need an update: " + string.Join(", ", old.Select(i => i.Name)), Ui.Warn);
+                Button("Update all", true, () => Job("Updating…", () => Editors.UpdateAll(old)));
+            }
             foreach (Game game in games) Row(game);
             Card("Add a game");
             Text("Choose the program (.exe) of a Ren'Py or Unity game. Other games in the same place then show up by themselves.");

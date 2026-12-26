@@ -23,7 +23,7 @@ namespace RenpyTools
 {
     static class App
     {
-        public const string Version = "0.8";
+        public const string Version = "0.8.1";
 
         /// <summary>What the app keeps: its settings, a log, and backups of saves.</summary>
         public static readonly string Home = Path.Combine(Environment.GetEnvironmentVariable("APPDATA"), "RenpyTools");

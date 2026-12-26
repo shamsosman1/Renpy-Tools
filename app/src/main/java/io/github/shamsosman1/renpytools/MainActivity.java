@@ -14,7 +14,9 @@ import android.widget.LinearLayout;
 import org.json.JSONObject;
 
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import rikka.shizuku.Shizuku;
 
@@ -106,6 +108,14 @@ public final class MainActivity extends Page {
         if (games.isEmpty()) {
             card("No Ren'Py games found");
             text("Install a Ren'Py game on this phone, then open this app again.");
+        }
+        List<Game> old = new ArrayList<>();
+        for (Game game : games) if (game.added() && Editors.outdated(game)) old.add(game);
+        if (!old.isEmpty()) {
+            card(null);
+            text("Games that need an update: " + old.stream().map(i -> i.name).collect(Collectors.joining(", ")), Ui.WARN);
+            if (GameFiles.state(this) != GameFiles.State.READY) text("Each game opens for a moment while it is updated.");
+            button("Update all", true, () -> job("Updating…", () -> Editors.updateAll(old)));
         }
         for (Game game : games) game(game);
 

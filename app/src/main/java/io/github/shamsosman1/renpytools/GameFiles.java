@@ -68,6 +68,8 @@ final class GameFiles {
     /** Connects when needed, until {@link #close}. */
     private static IFiles files(Game game) throws Exception {
         synchronized (LOCK) {
+            // A game only reaches its own folder, so the next one in the same job needs its own way in.
+            if (own instanceof ThroughGame other && !other.game.id.equals(game.id)) own = null;
             if (own != null) return own;
             Exception why = null;
             if (Adb.ready()) {

@@ -8,7 +8,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 /** The connector and the editors, and putting them into games. Mostly not for the UI thread. */
 final class Editors {
@@ -49,6 +51,24 @@ final class Editors {
         } catch (Exception e) {
             return true;
         }
+    }
+
+    /** Updates these games and says what became of each. One that cannot be updated now does not stop the others. */
+    static String updateAll(List<Game> games) throws Exception {
+        List<String> done = new ArrayList<>(), said = new ArrayList<>();
+        for (Game game : games) {
+            try {
+                addTo(game);
+                done.add(game.name);
+            } catch (Exception e) {
+                App.log("update of " + game.name + ": " + e);
+                said.add(Lang.t("Not updated: " + game.name + ": " + (e.getMessage() == null ? e.toString() : e.getMessage())));
+            }
+        }
+        boolean wrong = !said.isEmpty();
+        if (!done.isEmpty()) said.add(0, Lang.t("Updated: " + String.join(", ", done) + ". If one of them is open, close it fully and open it again."));
+        if (wrong) throw new Exception(String.join("\n", said));
+        return String.join("\n", said);
     }
 
     static void removeFrom(Game game) throws Exception {

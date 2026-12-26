@@ -46,6 +46,30 @@ namespace RenpyTools
             return official != null && now.Yes("official") && now.Number("version") < official.Number("version");
         }
 
+        /// <summary>Updates these games and says what became of each. One that cannot be updated now does not stop the others.</summary>
+        public static string UpdateAll(List<Game> games)
+        {
+            var done = new List<string>();
+            var said = new List<string>();
+            foreach (Game game in games)
+            {
+                try
+                {
+                    AddTo(game);
+                    done.Add(game.Name);
+                }
+                catch (Exception e)
+                {
+                    App.Log(e.ToString());
+                    said.Add(Lang.T("Not updated: " + game.Name + ": " + e.Message));
+                }
+            }
+            bool wrong = said.Count > 0;
+            if (done.Count > 0) said.Insert(0, Lang.T("Updated: " + string.Join(", ", done) + ". If one of them is open, close it fully and open it again."));
+            if (wrong) throw new Exception(string.Join("\n", said));
+            return string.Join("\n", said);
+        }
+
         public static void RemoveFrom(Game game)
         {
             if (game.IsUnity)

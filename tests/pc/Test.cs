@@ -143,6 +143,14 @@ namespace RenpyTools
             Check("an old connector is noticed", Editors.Outdated(game));
             Editors.AddTo(game);
             Check("and updated, without its compiled copy", !Editors.Outdated(game) && !File.Exists(game.InGame(Editors.Folder + Editors.Link + "c")));
+            Action spoil = () => File.AppendAllText(game.InGame(Editors.Folder + Editors.Link), "#");
+            spoil();
+            string all = Editors.UpdateAll(new List<Game> { game });
+            Check("all updated at once", !Editors.Outdated(game) && all == "Updated: " + game.Name + ". If one of them is open, close it fully and open it again.");
+            spoil();
+            Game gone = Game.At(folder + " gone");
+            all = Fails(() => Editors.UpdateAll(new List<Game> { gone, game }));
+            Check("one that fails does not stop the others", !Editors.Outdated(game) && all.StartsWith("Updated: " + game.Name + ".") && all.Contains("\nNot updated: " + gone.Name + ": The folder of this game is gone"));
             File.WriteAllText(game.InGame("zz_voices.rpy"), "mine");
             Voices.TurnOn(game);
             Check("an older voices file is put aside", Voices.On(game) && !Voices.Older(game) && File.ReadAllText(game.InGame("zz_voices.rpy.old")) == "mine");

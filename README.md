@@ -23,6 +23,7 @@ This is an early version. On Android it was tested on one phone (Samsung, Androi
 - **Moves saves between your phone and your PC** over your own Wi-Fi, encrypted, with a code that you type once.
 - **Turns mods on and off,** and shows which one was in the last error of a game.
 - **Backs up your saves** and brings them back, one at a time or all together.
+- **Update all:** when the app brings newer files or editors, one button puts them into all your games.
 - **Presets:** set several values with one tap.
 - **Share editors** as small files, and add the ones others made.
 - **Voices** (you choose): reads the story aloud in any of your games, with a voice for each character. The speech is made by a computer, on your own phone or PC. There are 64 voices: women and men, younger and older adults. English only. Among Unity games, Janitor of Love, Dragn Wash and Tropical Monster Girls have them. There the app itself speaks, so leave it open.

@@ -8562,3 +8562,53 @@ id Pergi ke
 pt Ir para
 ru Перейти к
 zh 跳到
+
+= Games that need an update: %s
+ar ألعاب تحتاج إلى تحديث: %s
+de Spiele, die ein Update brauchen: %s
+es Juegos que necesitan una actualización: %s
+fr Jeux à mettre à jour : %s
+id Game yang perlu diperbarui: %s
+pt Jogos que precisam de atualização: %s
+ru Игры, которым нужно обновление: %s
+zh 需要更新的游戏：%s
+
+= Update all
+ar تحديث الكل
+de Alle aktualisieren
+es Actualizar todo
+fr Tout mettre à jour
+id Perbarui semua
+pt Atualizar tudo
+ru Обновить все
+zh 全部更新
+
+= Updated: %s. If one of them is open, close it fully and open it again.
+ar تم تحديث: %s. إذا كانت إحداها مفتوحة، فأغلقها تمامًا ثم افتحها من جديد.
+de Aktualisiert: %s. Wenn eines davon offen ist, schließe es ganz und öffne es neu.
+es Actualizado: %s. Si alguno está abierto, ciérralo del todo y vuelve a abrirlo.
+fr Mis à jour : %s. Si l'un d'eux est ouvert, fermez-le complètement et rouvrez-le.
+id Diperbarui: %s. Jika salah satunya terbuka, tutup sepenuhnya lalu buka lagi.
+pt Atualizado: %s. Se algum estiver aberto, feche-o por completo e abra de novo.
+ru Обновлено: %s. Если какая-то из них открыта, полностью закройте её и откройте снова.
+zh 已更新：%s。如果其中有正在运行的，请完全关闭后重新打开。
+
+= Not updated: %s: %s
+ar لم يُحدَّث: %s: %s
+de Nicht aktualisiert: %s: %s
+es No actualizado: %s: %s
+fr Pas mis à jour : %s : %s
+id Tidak diperbarui: %s: %s
+pt Não atualizado: %s: %s
+ru Не обновлено: %s: %s
+zh 未更新：%s：%s
+
+= Each game opens for a moment while it is updated.
+ar تُفتح كل لعبة للحظة أثناء تحديثها.
+de Jedes Spiel öffnet sich kurz, während es aktualisiert wird.
+es Cada juego se abre un momento mientras se actualiza.
+fr Chaque jeu s'ouvre un instant pendant sa mise à jour.
+id Setiap game terbuka sebentar saat diperbarui.
+pt Cada jogo abre por um momento enquanto é atualizado.
+ru Каждая игра ненадолго открывается, пока обновляется.
+zh 更新时每个游戏会短暂打开。
