@@ -37,6 +37,8 @@ namespace UnityEngine
         public static string version { get { return "0.1"; } }
         public static bool runInBackground { get; set; }
     }
+    public enum FullScreenMode { ExclusiveFullScreen, FullScreenWindow, MaximizedWindow, Windowed }
+    public static class Screen { public static FullScreenMode fullScreenMode { get; set; } }
     public static class PlayerPrefs
     {
         public static readonly Dictionary<string, int> kept = new Dictionary<string, int> { { "XP", 10 } };
@@ -46,6 +48,7 @@ namespace UnityEngine
     }
 }
 
+namespace UnityEngine.UI { public class Text : MonoBehaviour { public string text { get; set; } public bool isActiveAndEnabled { get { return !gone; } } } }
 namespace Unity.Jobs { public interface IJob { } }
 namespace Unity.Collections { public struct NativeArray { public int length; } }
 
@@ -105,6 +108,8 @@ namespace TheGame
         public static float dark = 1;
         public static float Light() { return 1 - dark; }
         public static string Plain(string text) { return text.Split('&')[0]; }
+        public static bool choice;
+        public static void Go() { at++; }
     }
     public static class Sleeper { public static bool awake; }
     public static class Careful { public static int secret = 903; static Careful() { Sleeper.awake = true; } }
@@ -172,6 +177,8 @@ namespace TheGame
             pipe.Write(BitConverter.GetBytes(answer.Length).Concat(answer).ToArray(), 0, answer.Length + 4);
         }
 
+        static object answered;
+
         static Dictionary<string, object> Ask(string op, params object[] args)
         {
             string id = (++next).ToString();
@@ -180,7 +187,12 @@ namespace TheGame
             {
                 Exchange();
                 foreach (Dictionary<string, object> one in (object[])report["results"])
-                    if ((string)one["id"] == id) return (bool)one["ok"] ? one["value"] as Dictionary<string, object> : new Dictionary<string, object> { { "note", one["value"] } };
+                {
+                    if ((string)one["id"] != id) continue;
+                    answered = one["value"];
+                    if (op == "setup" && !(bool)one["ok"]) Check("setup: " + answered, false);
+                    return (bool)one["ok"] ? answered as Dictionary<string, object> : new Dictionary<string, object> { { "note", answered } };
+                }
             }
             throw new Exception("no answer");
         }
@@ -216,7 +228,7 @@ namespace TheGame
             Ask("setup", new object[] { new Dictionary<string, object> { { "name", "E" }, { "pages", new object[] { new Dictionary<string, object> { { "title", "Hero" }, { "values", new object[] {
                 new Dictionary<string, object> { { "label", "Gold" }, { "path", path }, { "low", 0 }, { "high", 500 }, { "add", new object[] { 100 } } } } } } } } } }, new Dictionary<string, object>());
             Dictionary<string, object> page = Panel();
-            Check("an editor file has a page", ((object[])page["tabs"]).Length == 3 && (string)Row(page, "Gold")["value"] == "120");
+            Check("an editor file has a page", ((object[])page["tabs"]).Length == 4 && (string)Row(page, "Gold")["value"] == "120");
             Press(Row(page, "Gold"), "+100");
             Check("a step", hero.gold == 220);
             Type(Row(page, "Gold"), "9,999");
@@ -333,23 +345,88 @@ namespace TheGame
             Press(Row(page, "Gift"), "Call");
             Check("a button that calls the right one of two", Ledger.money == 1008 && Ledger.Honest);
 
-            // What is said, for the voices
-            Check("nothing is said without voices", Heard() == "");
-            object[] now = { "static", "TheGame.Talk", "story", new object[] { "static", "TheGame.Talk", "at" } };
-            Ask("setup", new object[0], mine, new object[] {
-                new Dictionary<string, object> { { "text", now.Concat(new[] { "text" }).ToArray() }, { "who", new object[] { new object[] { "static", "TheGame.Nobody", "name" }, now.Concat(new[] { "who" }).ToArray() } },
-                    { "shown", new object[] { "static", "TheGame.Talk", "Light()" } }, { "with", new object[] { new object[] { "static", "TheGame.Talk", "Plain" }, "$" } } } });
+            // What is said, for the voices and for going back
+            Check("nothing is said without an editor", Heard() == "");
+            Func<string, object[]> talk = i => new object[] { "static", "TheGame.Talk", i };
+            object[] now = { "static", "TheGame.Talk", "story", talk("at") }, at = talk("at");
+            var editor = new Dictionary<string, object> {
+                { "name", "Talk" }, { "pages", new object[] { new Dictionary<string, object> { { "title", "Rules" }, { "values", new object[] {
+                    new Dictionary<string, object> { { "label", "Stay rich" }, { "keep", new object[] { new object[] { "set", new object[] { "static", "TheGame.Bank", "money" }, 900 } } } },
+                    new Dictionary<string, object> { { "label", "Everyone wins" }, { "on", true }, { "all", "TheGame.Player" }, { "keep", new object[] { new object[] { "unless", new object[] { "$0", "told" }, new object[] { new object[] { new object[] { "$0", "set_Exp" }, 99 } } } } } },
+                } } } } },
+                { "voices", new Dictionary<string, object> { { "lines", new object[] { new Dictionary<string, object> {
+                    { "text", now.Concat(new[] { "text" }).ToArray() }, { "who", new object[] { new object[] { "static", "TheGame.Nobody", "name" }, now.Concat(new[] { "who" }).ToArray() } },
+                    { "shown", talk("Light()") }, { "with", new object[] { talk("Plain"), "$" } },
+                    { "back", new Dictionary<string, object> { { "same", talk("story") }, { "spot", new object[] { at } }, { "do", new object[] { new object[] { "set", at, "$0" } } } } },
+                    { "next", new Dictionary<string, object> { { "unless", talk("choice") }, { "do", new object[] { new object[] { talk("Go") } } } } } } } } } } };
+            hero.told = 0;
+            Ask("setup", new object[] { editor }, mine);
             Check("a hidden line is not said", Heard() == "");
+            Check("a repair that is on from the start, for everyone who needs it", hero.Exp == 99 && hero.told == 1 && hero.friend.Exp == 99);
             Talk.dark = 0;
             Check("a line and who says it", Heard() == "Ann:Hi. How are you?");
             Check("only once", Heard() == "");
-            Talk.at = 1;
-            Check("the next one", Heard() == "Bob:Fine.");
+            Ask("next");
+            Check("the next one", Heard() == "Bob:Fine." && Talk.at == 1);
+            Talk.choice = true;
+            Check("not past a choice", Ask("next") == null && false.Equals(answered) && Talk.at == 1);
+            page = Panel("tab", "back");
+            Check("what was said, newest first, and only the older ones to go back to", (string)Row(page, "Bob")["sub"] == "Fine." && ((object[])Row(page, "Bob")["buttons"]).Length == 0 && ((object[])Row(page, "Ann")["buttons"]).Length == 1);
+            Press(Row(page, "Go back"), "5 lines");
+            Check("back as far as it goes", Talk.at == 0 && Heard() == "Ann:Hi. How are you?");
+            Check("no further", ((string)Press(Row(Panel(), "Go back"), "1 line")["note"]).Contains("cannot go back"));
             Talk.at = 2;
             Check("the end of the talk", Heard() == ":");
+            Ask("back", 1);
+            Check("back to the last line when nobody speaks", Talk.at == 0 && Heard() == "Ann:Hi. How are you?");
+            Talk.at = 1;
+            Heard();
+            Talk.story = new List<Talk.Said>(Talk.story);
+            Check("not into another talk", ((string)Press(Row(Panel(), "Go back"), "1 line")["note"]).Contains("cannot go back") && ((object[])Row(Panel(), "Ann")["buttons"]).Length == 0);
+            var back = (Dictionary<string, object>)((Dictionary<string, object>)((object[])((Dictionary<string, object>)editor["voices"])["lines"])[0])["back"];
+            back.Remove("same");
+            back["if"] = new object[] { new object[] { "static", "TheGame.Nobody", "name" }, talk("choice") };
+            Talk.choice = true;
+            Talk.at = 0;
+            Ask("setup", new object[] { editor }, mine);
+            Heard();
+            Talk.at = 1;
+            Heard();
+            Ask("back", 1);
+            Check("one of two places is enough to tell that they still talk", Talk.at == 0);
+            Heard();
+            Talk.at = 1;
+            Heard();
+            Talk.choice = false;
+            for (DateTime end = DateTime.UtcNow.AddSeconds(2.2); DateTime.UtcNow < end;) Heard();
+            Talk.choice = true;
+            Check("not into a talk that is over", ((string)Press(Row(Panel(), "Go back"), "1 line")["note"]).Contains("cannot go back") && Talk.at == 1);
+            Ask("setup", new object[] { editor }, mine, new object[] { 1 });
+            speech.Clear();
+            Press(Row(Panel(), "Ann"), "Hear");
+            Check("heard again", speech.Contains("Ann:Hi. How are you?"));
+            Bank.money = 5;
+            Press(Row(Panel("tab", "i:0:0"), "Stay rich"), "Off");
+            Heard();
+            Check("kept as it is", Bank.money == 900 && (string)((Dictionary<string, object>)((object[])Row(Panel(), "Stay rich")["buttons"])[0])["label"] == "On");
+            Press(Row(Panel(), "Stay rich"), "On");
+            Bank.money = 5;
+            Heard();
+            Check("until it is turned off", Bank.money == 5);
+            Bank.money = 900;
             Ask("setup", new object[0], mine);
             Talk.at = 0;
             Check("and off again", Heard() == "");
+
+            // Texts on the screen of a game without an editor
+            var sign = new UnityEngine.UI.Text { text = "One two three four 5", body = hero.body };
+            Press(Row(Panel("tab", "back"), "Remember the texts on the screen"), "Off");
+            for (DateTime end = DateTime.UtcNow.AddSeconds(5); DateTime.UtcNow < end && !((object[])Panel()["rows"]).Any(i => (string)((Dictionary<string, object>)i)["label"] == sign.text);) Heard();
+            sign.text = "One two three four 6";
+            Heard(); Heard();
+            Check("a long text on the screen, but not again for another number", ((object[])Panel()["rows"]).Count(i => ((string)((Dictionary<string, object>)i)["label"]).StartsWith("One two")) == 1 && (bool)mine["watch"]);
+            sign.gone = true;
+            Check("not alone on the whole screen any more", UnityEngine.Screen.fullScreenMode == UnityEngine.FullScreenMode.FullScreenWindow);
 
             Panel("tab", "mine");
             hero.gone = true;

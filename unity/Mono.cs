@@ -344,6 +344,31 @@ namespace RenpyTools
             Write(Find("UnityEngine.AudioListener"), "volume", 0f);
         }
 
+        /// <summary>From having the whole screen for itself to a window as large as the screen, where the app's button can be above it.</summary>
+        public static void Share()
+        {
+            PropertyInfo mode = Find("UnityEngine.Screen").GetProperty("fullScreenMode", Any);
+            if (mode != null && Convert.ToInt32(mode.GetValue(null, null)) == 0) mode.SetValue(null, Enum.ToObject(mode.PropertyType, 1), null);
+        }
+
+        /// <summary>Here nothing has to be done to keep a thing. See Il2Cpp.cs.</summary>
+        public static object Hold(object thing)
+        {
+            return thing;
+        }
+
+        /// <summary>Everything that shows text.</summary>
+        public static IEnumerable<object> Texts()
+        {
+            foreach (string kind in new[] { "TMPro.TMP_Text", "UnityEngine.UI.Text" }) foreach (object one in Every(kind)) yield return one;
+        }
+
+        /// <summary>Everything of a class in the open scenes.</summary>
+        public static IEnumerable<object> Every(string kind)
+        {
+            if (Find(kind) != null) foreach (object one in (IEnumerable)all.Invoke(null, new object[] { Find(kind) })) if (InScene(one)) yield return one;
+        }
+
         /// <summary>From now on this runs once in every picture of the game.</summary>
         public static void Each(Action tick)
         {
@@ -369,11 +394,15 @@ namespace RenpyTools
             return (string)name.GetValue(thing, null);
         }
 
+        static bool InScene(object script)
+        {
+            return (bool)valid.Invoke(scene.GetValue(body.GetValue(script, null), null), null);
+        }
+
         /// <summary>The scripts in the open scenes, without the patterns that new things are made from, and data files.</summary>
         public static IEnumerable<object> Things()
         {
-            foreach (object thing in (IEnumerable)all.Invoke(null, new object[] { Find("UnityEngine.MonoBehaviour") }))
-                if ((bool)valid.Invoke(scene.GetValue(body.GetValue(thing, null), null), null)) yield return thing;
+            foreach (object thing in Every("UnityEngine.MonoBehaviour")) yield return thing;
             foreach (object thing in (IEnumerable)all.Invoke(null, new object[] { Find("UnityEngine.ScriptableObject") })) yield return thing;
         }
     }

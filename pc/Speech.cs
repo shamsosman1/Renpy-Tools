@@ -28,6 +28,7 @@ namespace RenpyTools
         static readonly Queue<Piece> wanted = new Queue<Piece>();
         static Thread worker;
         static int line;
+        static bool making;
         static DateTime needed, free;
         static IntPtr playing;
 
@@ -51,10 +52,16 @@ namespace RenpyTools
             }
         }
 
-        /// <summary>Another line is on the screen. An empty one only ends the last.</summary>
-        public static void Say(Dictionary<string, object> voices, string who, string text)
+        /// <summary>Whether everything has been said.</summary>
+        public static bool Done
         {
-            Piece[] all = Pieces(Speakable(text)).Select(i => { Piece piece = VoiceOf(voices, who); piece.Text = i; return piece; }).ToArray();
+            get { lock (gate) return wanted.Count == 0 && !making && DateTime.UtcNow >= free; }
+        }
+
+        /// <summary>Another line is on the screen. An empty one only ends the last.</summary>
+        public static void Say(double[] how, string text)
+        {
+            Piece[] all = Pieces(Speakable(text)).Select(i => new Piece { Voice = (int)how[0], Pitch = (float)how[1], Speed = (float)how[2], Text = i }).ToArray();
             lock (gate)
             {
                 line++;
@@ -90,11 +97,13 @@ namespace RenpyTools
                             continue;
                         }
                         piece = wanted.Dequeue();
+                        making = true;
                     }
                     byte[] wave = Make(engine, piece);
                     lock (gate)
                     {
                         for (TimeSpan left; piece.Line == line && (left = free - DateTime.UtcNow) > TimeSpan.Zero;) Monitor.Wait(gate, left);
+                        making = false;
                         if (piece.Line != line || wave == null) continue;
                         if (Instead != null) Instead(wave);
                         else Play(wave);
@@ -113,6 +122,7 @@ namespace RenpyTools
                 lock (gate)
                 {
                     Play(null);
+                    making = false;
                     worker = null;
                 }
             }
@@ -137,19 +147,43 @@ namespace RenpyTools
 
         // Who speaks -------------------------------------------------------------------------------
 
-        // The younger women and men in the table of zz_voices.rpy.
-        static readonly int[] women = Enumerable.Range(28, 8).Concat(Enumerable.Range(44, 10)).ToArray(), men = Enumerable.Range(36, 8).Concat(Enumerable.Range(54, 10)).ToArray();
+        // The groups of zz_voices.rpy: older women and men, then the younger women and men of its table.
+        static readonly int[][] groups = { Enumerable.Range(0, 14).ToArray(), Enumerable.Range(14, 14).ToArray(),
+            Enumerable.Range(28, 8).Concat(Enumerable.Range(44, 10)).ToArray(), Enumerable.Range(36, 8).Concat(Enumerable.Range(54, 10)).ToArray() };
 
-        /// <summary>The editor of the game names the voices of its people. Everyone else always gets the same one of the others.</summary>
-        static Piece VoiceOf(Dictionary<string, object> voices, string who)
+        /// <summary>Voice, pitch and speed. The user chooses first, then the editor of the game. Everyone else always gets the same one of the others.</summary>
+        public static double[] VoiceOf(Dictionary<string, object> voices, Dictionary<string, object> chosen, string who)
         {
-            foreach (KeyValuePair<string, object> one in voices.Object("cast"))
+            object how = chosen.Get(who) ?? voices.Object("cast").Where(i => who.IndexOf(i.Key, StringComparison.OrdinalIgnoreCase) >= 0).Select(i => i.Value).FirstOrDefault();
+            if (how is object[]) return ((object[])how).Select(i => Convert.ToDouble(i, CultureInfo.InvariantCulture)).ToArray();
+            int[] others = groups[voices.Text("others") == "men" ? 3 : 2];
+            return new double[] { others[who.Sum(i => i) % others.Length], 1, 1 };
+        }
+
+        /// <summary>Whether a voice is a man's, whether it is younger, its place among the voices like it, and how many those are.</summary>
+        public static int[] About(double voice)
+        {
+            int group = Array.FindIndex(groups, i => i.Contains((int)voice));
+            return new[] { group % 2, group / 2, Array.IndexOf(groups[group], (int)voice), groups[group].Length };
+        }
+
+        /// <summary>The same steps and limits as "adjust" in zz_voices.rpy.</summary>
+        public static double[] Adjust(double[] how, string part, int by)
+        {
+            int[] now = About(how[0]);
+            var next = (double[])how.Clone();
+            if (part == "man" || part == "younger")
             {
-                var how = (object[])one.Value;
-                if (who.IndexOf(one.Key, StringComparison.OrdinalIgnoreCase) >= 0) return new Piece { Voice = Convert.ToInt32(how[0]), Pitch = Convert.ToSingle(how[1]), Speed = Convert.ToSingle(how[2]) };
+                int[] group = groups[part == "man" ? by + 2 * now[1] : now[0] + 2 * by];
+                next[0] = group[now[2] % group.Length];
             }
-            int[] others = voices.Text("others") == "men" ? men : women;
-            return new Piece { Voice = others[who.Sum(i => i) % others.Length], Pitch = 1, Speed = 1 };
+            else if (part == "voice") next[0] = groups[now[0] + 2 * now[1]][(now[2] + by + now[3]) % now[3]];
+            else if (part == "pitch") next[1] = Math.Round(Math.Max(0.75, how[1] + 0.03 * by), 2);
+            else next[2] = Math.Round(Math.Max(0.75, how[2] + 0.05 * by), 2);
+            // Any higher, and a younger voice would no longer sound like an adult.
+            next[1] = Math.Min(next[1], About(next[0])[1] == 1 ? 1.05 : 1.15);
+            next[2] = Math.Min(next[2], 1.3);
+            return next;
         }
 
         // Text to speech text ----------------------------------------------------------------------

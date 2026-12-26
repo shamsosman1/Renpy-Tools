@@ -8,8 +8,11 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.view.Gravity;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import org.json.JSONObject;
 
@@ -117,7 +120,26 @@ public final class MainActivity extends Page {
             if (GameFiles.state(this) != GameFiles.State.READY) text("Each game opens for a moment while it is updated.");
             button("Update all", true, () -> job("Updating…", () -> Editors.updateAll(old)));
         }
-        for (Game game : games) game(game);
+        boolean grid = Lang.kept().getBoolean("grid", false);
+        if (!games.isEmpty()) ways(grid);
+        // As many next to each other as the screen has room for.
+        int across = Math.max(2, getResources().getConfiguration().screenWidthDp / 165);
+        LinearLayout row = null;
+        for (int i = 0; i < games.size(); i++) {
+            if (!grid) {
+                game(games.get(i));
+                continue;
+            }
+            if (i % across == 0) {
+                row = new LinearLayout(this);
+                row.setBaselineAligned(false);
+                row.setPaddingRelative(0, 0, 0, Ui.dp(this, 12));
+                list.addView(row);
+            }
+            put(tile(games.get(i)), row);
+            // Empty places, so that a lonely tile is as wide as the others.
+            if (i == games.size() - 1) while (row.getChildCount() < across) put(new View(this), row);
+        }
 
         if (Voices.here()) {
             card("Voices");
@@ -193,10 +215,68 @@ public final class MainActivity extends Page {
         go(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).putExtra(":settings:fragment_args_key", "toggle_adb_wireless"));
     }
 
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration now) {
+        super.onConfigurationChanged(now);
+        refresh();
+    }
+
+    /** List or grid. */
+    private void ways(boolean grid) {
+        LinearLayout line = new LinearLayout(this);
+        line.setGravity(Gravity.END);
+        line.setPadding(0, 0, 0, Ui.dp(this, 12));
+        for (boolean tiles : new boolean[]{false, true}) {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            params.setMarginStart(Ui.dp(this, 8));
+            line.addView(Ui.button(this, tiles ? "Grid" : "List", tiles == grid ? Ui.GREEN : Ui.KEY, () -> {
+                Lang.kept().edit().putBoolean("grid", tiles).apply();
+                refresh();
+            }), params);
+        }
+        list.addView(line);
+    }
+
+    private TextView state(Game game) {
+        boolean old = game.added() && Editors.outdated(game);
+        return Ui.text(this, !game.added() ? "Not added yet" : old ? "Needs an update: tap here" : game.keptObject("editor").length() > 0 ? "Ready" : "Ready, with the basic editor", 14,
+                !game.added() ? Ui.DIM : old ? Ui.WARN : Ui.LIGHT_GREEN);
+    }
+
+    private void put(View tile, LinearLayout row) {
+        LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1);
+        if (row.getChildCount() > 0) place.setMarginStart(Ui.dp(this, 12));
+        row.addView(tile, place);
+    }
+
+    private View tile(Game game) {
+        LinearLayout tile = new LinearLayout(this);
+        tile.setOrientation(LinearLayout.VERTICAL);
+        tile.setGravity(Gravity.CENTER_HORIZONTAL);
+        int pad = Ui.dp(this, 12), size = Ui.dp(this, 60);
+        tile.setPadding(pad, pad, pad, pad);
+        ImageView icon = new ImageView(this);
+        icon.setImageDrawable(icon(game));
+        tile.addView(icon, new LinearLayout.LayoutParams(size, size));
+        TextView name = Ui.bold(Ui.text(this, game.name, 16, Ui.TEXT)), state = state(game);
+        for (TextView one : new TextView[]{name, state}) one.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        name.setPadding(0, Ui.dp(this, 8), 0, 0);
+        tile.addView(name);
+        tile.addView(state, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, 0, 1));
+        if (game.added()) {
+            LinearLayout.LayoutParams wide = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            wide.topMargin = Ui.dp(this, 10);
+            tile.addView(Ui.button(this, "Play", Ui.GREEN, () -> play(this, game)), wide);
+        }
+        Ui.press(tile, Ui.CARD, () -> startActivity(GameActivity.of(this, game)));
+        tile.setContentDescription(game.name);
+        return tile;
+    }
+
     private void game(Game game) {
         LinearLayout card = card(null);
         LinearLayout line = new LinearLayout(this);
-        line.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        line.setGravity(Gravity.CENTER_VERTICAL);
         ImageView icon = new ImageView(this);
         icon.setImageDrawable(icon(game));
         int size = Ui.dp(this, 52);
@@ -205,9 +285,7 @@ public final class MainActivity extends Page {
         words.setOrientation(LinearLayout.VERTICAL);
         words.setPaddingRelative(Ui.dp(this, 14), 0, 0, 0);
         words.addView(Ui.bold(Ui.text(this, game.name, 18, Ui.TEXT)));
-        words.addView(Ui.text(this, !game.added() ? "Not added yet" : Editors.outdated(game) ? "Needs an update: tap here"
-                : game.keptObject("editor").length() > 0 ? "Ready" : "Ready, with the basic editor", 14,
-                !game.added() ? Ui.DIM : Editors.outdated(game) ? Ui.WARN : Ui.LIGHT_GREEN));
+        words.addView(state(game));
         line.addView(words, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         if (game.added()) {
             line.addView(Ui.button(this, "Play", Ui.GREEN, () -> play(this, game)));

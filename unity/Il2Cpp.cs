@@ -605,7 +605,7 @@ namespace RenpyTools
                     IntPtr type = Api.il2cpp_method_get_param(method, i);
                     if (args[i] == null) real[i] = IntPtr.Zero;
                     else if (args[i] is IntPtr) real[i] = (IntPtr)args[i];
-                    else if (args[i] is Thing) real[i] = ((Thing)args[i]).At;
+                    else if (args[i] is Thing) real[i] = Api.Plus(((Thing)args[i]).At, Api.il2cpp_class_is_valuetype(((Thing)args[i]).Class) ? Head : 0);
                     else if (text != null && Sort(type) == 14) real[i] = Api.il2cpp_string_new_utf16(text, text.Length);
                     else
                     {
@@ -691,6 +691,65 @@ namespace RenpyTools
             if (volume != null) volume(0);
         }
 
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int GetNumber();
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate void SetNumber(int value);
+        static GetNumber mode;
+        static SetNumber setMode;
+
+        /// <summary>From having the whole screen for itself to a window as large as the screen, where the app's button can be above it.</summary>
+        public static void Share()
+        {
+            if (mode == null)
+            {
+                IntPtr get = Api.il2cpp_resolve_icall("UnityEngine.Screen::get_fullScreenMode"), set = Api.il2cpp_resolve_icall("UnityEngine.Screen::set_fullScreenMode");
+                mode = get == IntPtr.Zero || set == IntPtr.Zero ? () => 1 : (GetNumber)Marshal.GetDelegateForFunctionPointer(get, typeof(GetNumber));
+                if (set != IntPtr.Zero) setMode = (SetNumber)Marshal.GetDelegateForFunctionPointer(set, typeof(SetNumber));
+            }
+            if (mode() == 0) setMode(1);
+        }
+
+        /// <summary>Keeps a thing from being tidied away while only this file knows it. shortcut: for as long as the game runs, which is a few thousand lines at most.</summary>
+        public static object Hold(object thing)
+        {
+            if (thing is Thing) Api.il2cpp_gchandle_new(((Thing)thing).At, false);
+            return thing;
+        }
+
+        static readonly List<IntPtr> shown = new List<IntPtr>();
+
+        /// <summary>Everything that shows text.</summary>
+        public static IEnumerable<object> Texts()
+        {
+            return All(shown, "TMPro.TMP_Text", "UnityEngine.UI.Text");
+        }
+
+        static readonly Dictionary<string, List<IntPtr>> every = new Dictionary<string, List<IntPtr>>();
+
+        /// <summary>Everything of a class in the open scenes.</summary>
+        public static IEnumerable<object> Every(string kind)
+        {
+            if (!every.ContainsKey(kind)) every[kind] = new List<IntPtr>();
+            return All(every[kind], kind);
+        }
+
+        /// <summary>Everything of these kinds, held because it is used again in later pictures. What was held before is let go.</summary>
+        static IEnumerable<object> All(List<IntPtr> held, params string[] kinds)
+        {
+            foreach (IntPtr handle in held) Api.il2cpp_gchandle_free(handle);
+            held.Clear();
+            foreach (string kind in kinds)
+            {
+                if (Reach.Find(kind) == IntPtr.Zero) continue;
+                IntPtr type = Api.il2cpp_type_get_object(Api.il2cpp_class_get_type(Reach.Find(kind)));
+                foreach (Thing thing in Reach.Array(Ask("UnityEngine.Resources", "FindObjectsOfTypeAll", new Thing { At = type, Class = Api.il2cpp_object_get_class(type) })))
+                {
+                    if (Reach.Kind(thing) == null || !Alive(thing) || kind != "UnityEngine.ScriptableObject" && !InScene(thing)) continue;
+                    held.Add(Api.il2cpp_gchandle_new(thing.At, false));
+                    yield return thing;
+                }
+            }
+        }
+
         public static void Each(Action tick)
         {
             each = tick;
@@ -763,20 +822,7 @@ namespace RenpyTools
         /// <summary>The scripts in the open scenes, without the patterns that new things are made from, and data files.</summary>
         public static IEnumerable<object> Things()
         {
-            foreach (IntPtr handle in handles) Api.il2cpp_gchandle_free(handle);
-            handles.Clear();
-            foreach (string kind in new[] { "UnityEngine.MonoBehaviour", "UnityEngine.ScriptableObject" })
-            {
-                IntPtr type = Api.il2cpp_type_get_object(Api.il2cpp_class_get_type(Reach.Find(kind)));
-                object all = Ask("UnityEngine.Resources", "FindObjectsOfTypeAll", new Thing { At = type, Class = Api.il2cpp_object_get_class(type) });
-                foreach (Thing thing in Reach.Array(all))
-                {
-                    if (Reach.Kind(thing) == null || !Alive(thing) || kind == "UnityEngine.MonoBehaviour" && !InScene(thing)) continue;
-                    // Held, because it is used again in later pictures.
-                    handles.Add(Api.il2cpp_gchandle_new(thing.At, false));
-                    yield return thing;
-                }
-            }
+            return All(handles, "UnityEngine.MonoBehaviour", "UnityEngine.ScriptableObject");
         }
     }
 }

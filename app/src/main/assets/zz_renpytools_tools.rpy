@@ -1,5 +1,5 @@
-# Tools for any Ren'Py game, for the Renpy Tools app. The page "Tools" in its panel:
-# what choices do, scenes not seen yet, galleries, a time machine, easier reading,
+# Tools for any Ren'Py game, for the Renpy Tools app. The page "Back" in its panel, with
+# a button for it in the game, and the page "Tools": what choices do, scenes not seen yet, galleries, a time machine, easier reading,
 # less work for a slow phone, translations, and pictures without the text box.
 #
 # Needs zz_renpytools_link.rpy next to it, and runs in Ren'Py 7 and 8 like it.
@@ -37,7 +37,7 @@ init 1001 python in renpytools_tools:
         story=None, reading=None, share=0.0,  # which scenes lead where
         due=0.0, want=False, spare=None, busy=False, thumbs=new(),  # the time machine
         applied=False, dark=(),  # what was set for reading and speed
-        line=None, pictures=(), then=None,  # for the app, and what waits for a save
+        said=new(), line=None, pictures=(), then=None,  # for the app, and what waits for a save
     )
 
     def engine():
@@ -89,6 +89,87 @@ init 1001 python in renpytools_tools:
         text = re.sub(r"\{(?:w|p|nw|fast)[^}]*\}", " ", u"%s" % (text,))
         text = re.sub(r"\{rt\}.*?\{/rt\}|\{#[^}]*\}|(?<!\{)\{[^{}]*\}", "", text)
         return re.sub(r"\s+", " ", text.replace("{{", "{").replace("[[", "[")).strip()
+
+    # Back -------------------------------------------------------------------------------
+
+    def ahead(node):
+        """The line or choice that comes from here on, or None when it cannot be told."""
+        ast, find = engine().ast, engine().game.script.namemap.get
+        for _ in range(40):
+            if isinstance(node, ast.Say):
+                return new(who=name_of(node.who) if node.who else "", what=plain(node.what), choices=())
+            if isinstance(node, ast.Menu):
+                return new(who="", what="", choices=one(plain(i[0]) for i in node.items if i[2] is not None))
+            if node is None or isinstance(node, (ast.If, ast.While, ast.UserStatement)):
+                return None
+            if isinstance(node, ast.Translate):
+                node = (node.block or (node.next,))[0]
+            elif isinstance(node, (ast.Jump, ast.Call)):
+                node = None if node.expression else find(node.target if isinstance(node, ast.Jump) else node.label)
+            else:
+                node = node.next
+
+    def remember(line):
+        """What is on the screen belongs to the newest step."""
+        log = engine().game.log
+        if line and log.current is not None:
+            T["said"][builtins.id(log.current)] = line
+            if len(T["said"]) > 500:
+                there = builtins.set(builtins.id(i) for i in log.log)
+                for i in many(T["said"]):
+                    if i not in there:
+                        del T["said"][i]
+
+    def places():
+        """(steps, what was there) for each place the game can go back to, newest first.
+        Only these, because Ren'Py stops with an error when it is sent back too far."""
+        eng, n = engine(), 0
+        for step in reversed(eng.game.log.log):
+            if step.hard_checkpoint:
+                n += 1
+                if eng.game.script.has_label(step.context.current):
+                    yield n, T["said"].get(builtins.id(step)) or ahead(eng.game.script.lookup(step.context.current)) or new(who="", what="", choices=())
+
+    def back(count=1, choice=False, close=True):
+        """Goes back that many lines, or to the last choice."""
+        eng = engine()
+        if len(eng.game.contexts) > 1:
+            return note("Close the game's own menu first")
+        found = [i[0] for i in places() if not choice or i[1]["choices"]]
+        if not found:
+            return note("There is nothing to go back to yet")
+        # Forced, because many games turn it off.
+        link.later(lambda: renpy.rollback(force=True, checkpoints=found[min(count, len(found)) - 1]), close=close)
+
+    def talking():
+        """Whether the BACK button is of use now."""
+        eng = engine()
+        if setting("no back") or not link.running() or len(eng.game.contexts) > 1:
+            return False
+        node = eng.game.script.namemap.get(eng.game.context().current)
+        return isinstance(node, (eng.ast.Say, eng.ast.Menu)) or builtins.any(renpy.get_screen(i) for i in ("say", "nvl", "choice"))
+
+    def name_of(who):
+        try:
+            who = engine().ast.eval_who(who)
+        except Exception:
+            pass
+        who = getattr(who, "name", who)
+        return plain(who)[:60] if isinstance(who, link.TEXT) else ""
+
+    def view_back():
+        rows = [
+            row("Go back", "Undoes everything since then, as if you had not played it", buttons=(
+                button("1 line", ("t:rewind", 1)), button("5 lines", ("t:rewind", 5)), button("20 lines", ("t:rewind", 20)), button("Last choice", ("t:rewind", 1, True)))),
+            row("BACK button in the game", "At the top left while somebody talks", buttons=(button("Off" if setting("no back") else "On", ("t:switch", "no back"), on=not setting("no back")),)),
+        ]
+        for n, (steps, said) in enumerate(places()):
+            if n == 40:
+                break
+            who, what = ("Choice", " / ".join(said["choices"])) if said["choices"] else (said["who"], said["what"] or "Something you clicked")
+            rows.append(row(who or what[:300], what[:300] if who else "", buttons=(button("Go back here", ("t:rewind", n + 1)),)))
+        rows.append(row("It also works in games that do not let you go back. Pictures and endings you have unlocked stay unlocked.", kind="dim"))
+        return rows
 
     # Choices ----------------------------------------------------------------------------
 
@@ -632,9 +713,11 @@ init 1001 python in renpytools_tools:
 
     def flip(name):
         switch(name)
+        if name == "no back":
+            note("Off" if setting(name) else "On, in every save, until you turn it off")
         if name in ("dark", "smooth", "fast"):
             new(dark=set_dark, smooth=set_smooth, fast=set_fast)[name](setting(name))
-        if name in ("dark", "gallery", "hints"):
+        if name in ("dark", "gallery", "hints", "no back"):
             renpy.restart_interaction()
 
     # Translations ---------------------------------------------------------------------------
@@ -663,15 +746,8 @@ init 1001 python in renpytools_tools:
         if menu is not None:
             said["choices"] = one(plain(i[0]) for i in menu.items if i[2] is not None and open_now(i[1]))[:12]
         if renpy.get_screen("say") or renpy.get_screen("nvl"):
-            who, what = store._last_say_who, store._last_say_what
-            if what:
-                said["what"] = plain(what)[:1000]
-                try:
-                    who = engine().ast.eval_who(who)
-                except Exception:
-                    pass
-                who = getattr(who, "name", who)
-                said["who"] = plain(who)[:60] if isinstance(who, link.TEXT) else ""
+            if store._last_say_what:
+                said["what"], said["who"] = plain(store._last_say_what)[:1000], name_of(store._last_say_who)
         return said if said["what"] or said["choices"] else None
 
     # Pictures -------------------------------------------------------------------------------
@@ -695,7 +771,7 @@ init 1001 python in renpytools_tools:
 
             def stays(entry):
                 name = getattr(entry.displayable, "screen_name", None)
-                return name is None or not (name[0] in hidden or name[0].startswith("live_voices"))
+                return name is None or not (name[0] in hidden or name[0].startswith(("live_voices", "renpytools_")))
 
             kept = new((layer, lists.layers[layer]) for layer in lists.layers)
             try:
@@ -755,7 +831,7 @@ init 1001 python in renpytools_tools:
 
     ACTIONS = new(
         page=set_page, switch=flip, file=open_file, more=turn_page, watch=watch, stop=stop_watching, doors=open_doors,
-        every=set_every, moment=moment, back=go_back, size=set_size, free=free, translate=set_translate, picture=picture,
+        rewind=back, every=set_every, moment=moment, back=go_back, size=set_size, free=free, translate=set_translate, picture=picture,
         font=lambda name: prefer("font transform", name), lines=lambda value: prefer("font line spacing", value),
         contrast=lambda: prefer("high contrast text", "disable" if prefs().high_contrast else "enable"),
         unread=lambda: setattr(prefs(), "skip_unseen", not prefs().skip_unseen),
@@ -779,7 +855,9 @@ init 1001 python in renpytools_tools:
                 T["due"] = time.time() + 60 * setting("time")
             elif may_save():
                 save_moment()
-        T["line"] = current_line() if setting("translate") and link.running() else None
+        line = current_line() if link.running() else None
+        remember(line)
+        T["line"] = line if setting("translate") else None
 
     def report():
         """What the app has to know apart from the panel."""
@@ -790,8 +868,33 @@ init 1001 python in renpytools_tools:
             said["pictures"] = T["pictures"]
         return said
 
-    link.S["tools"] = new(view=view, actions=ACTIONS, tick=tick, report=report)
+    link.S["tools"] = new(view=view, back=view_back, actions=ACTIONS, tick=tick, report=report)
     link.COMMANDS["picture_taken"] = picture_taken
     wrap(engine().exports, "show_screen", with_hints)
     for name in ("seen_label", "seen_image", "seen_audio"):
         wrap(engine().exports, name, always_true)
+
+    def z(size):
+        """Sizes are for a screen 600 high; games are drawn at many sizes."""
+        return builtins.int(round(size * max(0.8, config.screen_height / 600.0)))
+
+    # Made here, because some games put off what style statements say until after this.
+    for name, looks in (
+        ("renpytools_back", new(background="#1b2430cc", hover_background="#2f4058e6", xpadding=z(14), ypadding=z(9))),
+        ("renpytools_back_text", new(font="DejaVuSans.ttf", color="#ffffff", outlines=[], size=z(17))),
+    ):
+        setattr(store.style, name, store.Style("default"))
+        for key, value in looks.items():
+            setattr(getattr(store.style, name), key, value)
+    config.overlay_screens.append("renpytools_back")
+
+# Names renpytools_tools directly: what a screen is given goes into saves, which would then need this file.
+# It is right above the buttons of the voices.
+screen renpytools_back():
+    zorder 1000
+    if renpytools_tools.talking():
+        button:
+            style "renpytools_back"
+            anchor (0.0, 1.0) pos (0.01, 0.12) yoffset -renpytools_tools.z(8)
+            action Function(renpytools_tools.back)
+            text "BACK" style "renpytools_back_text"

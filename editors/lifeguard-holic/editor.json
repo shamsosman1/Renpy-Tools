@@ -4,6 +4,266 @@
  "package": "pc.lifeguardholic",
  "game": "Lifeguard Holic",
  "made_for": "2.1",
+ "voices": {
+  "lines": [
+   {
+    "text": [
+     "static",
+     "Naninovel.Engine",
+     "services",
+     "#Naninovel.TextPrinterManager",
+     "ManagedActors",
+     [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Naninovel.TextPrinterManager",
+      "get_DefaultPrinterId()"
+     ],
+     "get_PrinterPanel()",
+     "revealableText",
+     "get_Text()"
+    ],
+    "who": [
+     [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Naninovel.TextPrinterManager",
+      "ManagedActors",
+      [
+       "static",
+       "Naninovel.Engine",
+       "services",
+       "#Naninovel.TextPrinterManager",
+       "get_DefaultPrinterId()"
+      ],
+      "get_PrinterPanel()",
+      "get_Author()",
+      "id"
+     ]
+    ],
+    "shown": [
+     "static",
+     "Naninovel.Engine",
+     "services",
+     "#Naninovel.TextPrinterManager",
+     "ManagedActors",
+     [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Naninovel.TextPrinterManager",
+      "get_DefaultPrinterId()"
+     ],
+     "get_Visible()"
+    ],
+    "name": [
+     "static",
+     "Naninovel.Engine",
+     "services",
+     "#Naninovel.TextPrinterManager",
+     "ManagedActors",
+     [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Naninovel.TextPrinterManager",
+      "get_DefaultPrinterId()"
+     ],
+     "get_PrinterPanel()",
+     "authorNamePanel",
+     "get_Text()"
+    ],
+    "spoken": [
+     "static",
+     "Naninovel.Engine",
+     "services",
+     "#Naninovel.AudioManager",
+     "GetPlayedVoice()"
+    ],
+    "back": {
+     "if": [
+      [
+       "static",
+       "Naninovel.Engine",
+       "services",
+       "#Naninovel.ScriptPlayer",
+       "get_Playing()"
+      ],
+      [
+       "static",
+       "Naninovel.Engine",
+       "services",
+       "#Naninovel.ChoiceHandlerManager",
+       "ManagedActors",
+       [
+        "static",
+        "Naninovel.Engine",
+        "services",
+        "#Naninovel.ChoiceHandlerManager",
+        "get_Configuration()",
+        "DefaultHandlerId"
+       ],
+       "get_Visible()"
+      ]
+     ],
+     "spot": [
+      [
+       "static",
+       "Naninovel.Engine",
+       "services",
+       "#Naninovel.ScriptPlayer",
+       "get_PlayedScript()",
+       "get_Path()"
+      ],
+      [
+       "static",
+       "Naninovel.Engine",
+       "services",
+       "#Naninovel.ScriptPlayer",
+       "get_PlayedIndex()"
+      ]
+     ],
+     "do": [
+      [
+       "if",
+       [
+        "static",
+        "Naninovel.Engine",
+        "services",
+        "#Naninovel.ChoiceHandlerManager",
+        "ManagedActors",
+        "get_Count()"
+       ],
+       [
+        [
+         [
+          "static",
+          "Naninovel.Engine",
+          "services",
+          "#Naninovel.ChoiceHandlerManager",
+          "ResetService"
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "static",
+        "Naninovel.Engine",
+        "services",
+        "#Naninovel.ScriptPlayer",
+        "Play"
+       ],
+       "$0",
+       "$1"
+      ]
+     ]
+    },
+    "next": {
+     "if": [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Naninovel.ScriptPlayer",
+      "get_WaitingForInput()"
+     ],
+     "unless": [
+      "static",
+      "Naninovel.Engine",
+      "services",
+      "#Naninovel.AudioManager",
+      "GetPlayedVoice()"
+     ],
+     "do": [
+      [
+       [
+        "static",
+        "Naninovel.Engine",
+        "services",
+        "#Naninovel.ScriptPlayer",
+        "DisableWaitingForInput"
+       ]
+      ]
+     ]
+    }
+   }
+  ],
+  "cast": {
+   "Aoi": [
+    28,
+    1,
+    1
+   ],
+   "Minami": [
+    31,
+    1,
+    1
+   ],
+   "Kagura": [
+    45,
+    1,
+    1
+   ],
+   "Erika": [
+    33,
+    1,
+    1
+   ],
+   "Lily": [
+    29,
+    1,
+    1
+   ],
+   "Natasha": [
+    44,
+    1,
+    1
+   ],
+   "Mia": [
+    47,
+    1,
+    1
+   ],
+   "Kayla": [
+    49,
+    1,
+    1
+   ],
+   "Sara": [
+    51,
+    1,
+    1
+   ],
+   "Female-Owner": [
+    3,
+    1,
+    1
+   ],
+   "GIRL": [
+    34,
+    1,
+    1
+   ],
+   "Ryouma": [
+    17,
+    1,
+    1
+   ],
+   "Kaito": [
+    22,
+    1,
+    1
+   ],
+   "Announcer": [
+    15,
+    1,
+    1
+   ]
+  },
+  "others": "men"
+ },
  "pages": [
   {
    "title": "Resort",
@@ -73,25 +333,41 @@
      ]
     },
     {
-     "label": "Daily limits",
-     "about": "What can only be done so many times a day can be done again",
-     "buttons": [
-      {
-       "label": "Start over",
-       "call": [
+     "label": "No daily limits",
+     "about": "What can only be done so many times a day can be done again at once",
+     "keep": [
+      [
+       "if",
+       [
+        "static",
+        "Naninovel.Engine",
+        "services",
+        "#UsageLimitService",
+        "_usageToday",
+        "get_Count()"
+       ],
+       [
         [
          [
           "static",
           "Naninovel.Engine",
           "services",
           "#UsageLimitService",
-          "_usageToday",
-          "Clear"
-         ]
+          "ResetUsageForNewDayInternal"
+         ],
+         [
+          "static",
+          "Naninovel.Engine",
+          "services",
+          "#UsageLimitService",
+          "_lastDay"
+         ],
+         true
         ]
        ]
-      }
-     ]
+      ]
+     ],
+     "every": 0.5
     },
     {
      "label": "Popularity",

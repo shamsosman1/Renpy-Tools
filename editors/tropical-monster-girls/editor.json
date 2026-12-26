@@ -32,7 +32,78 @@
      "Registered",
      "#CakeLib.UIS_Dialogue",
      "IsOpen()"
-    ]
+    ],
+    "name": [
+     "static",
+     "CakeLib.UIScreen",
+     "Registered",
+     "#CakeLib.UIS_Dialogue",
+     "text_name",
+     "get_text()"
+    ],
+    "back": {
+     "same": [
+      "static",
+      "CakeLib.UIScreen",
+      "Registered",
+      "#CakeLib.UIS_Dialogue",
+      "_curNode",
+      "graph"
+     ],
+     "if": [
+      "static",
+      "CakeLib.UIScreen",
+      "Registered",
+      "#CakeLib.UIS_Dialogue",
+      "IsOpen()"
+     ],
+     "spot": [
+      [
+       "static",
+       "CakeLib.UIScreen",
+       "Registered",
+       "#CakeLib.UIS_Dialogue",
+       "_curNode"
+      ]
+     ],
+     "do": [
+      [
+       [
+        "static",
+        "CakeLib.UIScreen",
+        "Registered",
+        "#CakeLib.UIS_Dialogue",
+        "_curNode",
+        "graph",
+        "SetCurrent"
+       ],
+       "$0"
+      ]
+     ]
+    },
+    "next": {
+     "unless": [
+      "static",
+      "CakeLib.UIScreen",
+      "Registered",
+      "#CakeLib.UIS_Dialogue",
+      "_curNode",
+      "Options",
+      "get_Count()"
+     ],
+     "do": [
+      [
+       [
+        "static",
+        "CakeLib.UIScreen",
+        "Registered",
+        "#CakeLib.UIS_Dialogue",
+        "Continue"
+       ],
+       0
+      ]
+     ]
+    }
    }
   ],
   "cast": {
@@ -757,6 +828,166 @@
       "MithrilBuilding",
       "$"
      ]
+    }
+   ]
+  },
+  {
+   "title": "Repairs",
+   "values": [
+    {
+     "label": "Monsters stay on the ground",
+     "about": "A mistake in the game lets monsters sink into the ground, such as the goblin of the first fight. This puts them back on it.",
+     "keep": [
+      [
+       "if",
+       [
+        "$0",
+        "get_isActiveAndEnabled()"
+       ],
+       [
+        [
+         "unless",
+         [
+          "static",
+          "UnityEngine.Physics",
+          [
+           "()",
+           "Raycast",
+           [
+            "static",
+            "UnityEngine.Vector3",
+            [
+             "()",
+             "op_Addition",
+             [
+              "$0",
+              "get_transform()",
+              "get_position()"
+             ],
+             [
+              "static",
+              "UnityEngine.Vector3",
+              [
+               "()",
+               "op_Multiply",
+               [
+                "static",
+                "UnityEngine.Vector3",
+                "get_up()"
+               ],
+               0.7
+              ]
+             ]
+            ]
+           ],
+           [
+            "static",
+            "UnityEngine.Vector3",
+            "get_down()"
+           ],
+           3.0,
+           [
+            "static",
+            "CakeLib.ULayerMasks",
+            "PlayerGround",
+            "m_Mask"
+           ]
+          ]
+         ],
+         [
+          [
+           [
+            "$0",
+            "_agent",
+            "set_enableGravity"
+           ],
+           false
+          ]
+         ]
+        ],
+        [
+         "unless",
+         [
+          "$0",
+          "_agent",
+          "managedState",
+          "enableGravity"
+         ],
+         [
+          [
+           [
+            "$0",
+            "_agent",
+            "set_position"
+           ],
+           [
+            "static",
+            "UnityEngine.Physics",
+            [
+             "()",
+             "RaycastAll",
+             [
+              "static",
+              "UnityEngine.Vector3",
+              [
+               "()",
+               "op_Addition",
+               [
+                "static",
+                "AstarPath",
+                "active",
+                [
+                 "()",
+                 "GetNearest",
+                 [
+                  "$0",
+                  "get_transform()",
+                  "get_position()"
+                 ]
+                ],
+                "position"
+               ],
+               [
+                "static",
+                "UnityEngine.Vector3",
+                [
+                 "()",
+                 "op_Multiply",
+                 [
+                  "static",
+                  "UnityEngine.Vector3",
+                  "get_up()"
+                 ],
+                 1.0
+                ]
+               ]
+              ]
+             ],
+             [
+              "static",
+              "UnityEngine.Vector3",
+              "get_down()"
+             ],
+             2.0,
+             [
+              "static",
+              "CakeLib.ULayerMasks",
+              "PlayerGround",
+              "m_Mask"
+             ]
+            ],
+            0,
+            "get_point()"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "all": "LandMovement",
+     "every": 0.04,
+     "on": true
     }
    ]
   },

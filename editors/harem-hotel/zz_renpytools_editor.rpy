@@ -54,7 +54,11 @@ init 1000 python in renpytools_editor:
         ("money", "Money never runs out", "What you spend comes back"),
         ("wait", "No waiting between events", "The next event of every girl can start the same day"),
         ("drop", "Her values never drop", "Obedience, affection and the others only go up"),
+        ("daily", "No daily limits", "What the girls only do once a day can be asked again at once"),
     )
+    # What the game itself clears every morning. The morning visits are not here: they start by themselves, so they would never end.
+    DAILY = """lin_spank lin_pet lin_takeoff lin_skirtlift syl_spank syl_pet syl_takeoff bot_spank bot_pet bot_takeoff bot_skirtlift
+        ash_nudes_today kali_nudes_today fel_nudes_today em_nudes_today deliver_today cooked_meal_today""".split()
 
     # Plain Python containers, so that none of this ends up in a save.
     S = builtins.dict(who="lin", best=builtins.dict())
@@ -256,6 +260,10 @@ init 1000 python in renpytools_editor:
                 if i.current_delay > 0:
                     i.current_delay = 0
                     changed = True
+        for name in DAILY if rule("daily") else ():
+            if get(name):
+                setattr(store, name, False)
+                changed = True
         for name in (["money"] if rule("money") else []) + (KEPT if rule("drop") else []):
             now, best = get(name), S["best"].get(name)
             if now is None:
@@ -272,7 +280,7 @@ init 1000 python in renpytools_editor:
     VIEWS = builtins.dict(hotel=view_hotel, girls=view_girls, clothes=view_clothes, bar=view_bar, rules=view_rules)
 
     link.register(
-        "Harem Hotel", 2, TABS, lambda tab: VIEWS[tab](),
+        "Harem Hotel", 3, TABS, lambda tab: VIEWS[tab](),
         builtins.dict(who=set_who, time=set_time, now=end_waits, grow=grow, call=call_me, give=give, bar=set_bar, screens=add_screen, rule=toggle_rule),
         hold=hold, forget=lambda: S["best"].clear(),
     )

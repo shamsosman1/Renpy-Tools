@@ -18,7 +18,7 @@ namespace RenpyTools
     /// <summary>What the panel shows and does. Everything here runs on the game's main thread.</summary>
     public static class UnityLink
     {
-        const int Version = 4;
+        const int Version = 5;
 
         // Talking to the app. The lock is for what both threads touch.
         static readonly object Lock = new object();
@@ -27,7 +27,7 @@ namespace RenpyTools
         static object mine;  // "My values" as they have to be kept by the app, until it has them
         static List<object> commands = new List<object>(), results = new List<object>();
         static readonly Dictionary<string, object> about = new Dictionary<string, object>();
-        static DateTime ticked;
+        static DateTime ticked, answered;
         static int ticks, errors, pause = 250;
         static bool started, dirty, quitting, touched;
         static readonly bool silent = Environment.GetEnvironmentVariable("RENPYTOOLS_TEST") != null;
@@ -75,6 +75,10 @@ namespace RenpyTools
                 if (silent) Unity.Silence();
                 if (locks.Count > 0) Hold();
                 if (ticks % 6 == 0) Listen();
+                foreach (Dictionary<string, object> item in running.Values) Repeat(item);
+                if (ticks % 20 == 0 && watch) Watch();
+                // Nothing can be shown over a game that has the whole screen for itself.
+                if (ticks % 60 == 0 && (DateTime.UtcNow - answered).TotalSeconds < 5) Unity.Share();
                 if (touched || ticks % 60 == 0) Settle();
                 List<object> now;
                 lock (Lock)
@@ -95,7 +99,7 @@ namespace RenpyTools
                     report["ticks"] = ticks;
                     report["editor"] = null;
                     // A copy, because the other thread writes it down while the panel may change it.
-                    if (dirty) mine = Json.Parse(Json.Write(Json.Map("values", values, "presets", presets)));
+                    if (dirty) mine = Json.Parse(Json.Write(Json.Map("values", values, "presets", presets, "watch", watch)));
                     dirty = false;
                     if (mine != null) report["mine"] = mine;
                     results.AddRange(done);
@@ -122,9 +126,21 @@ namespace RenpyTools
                         var kept = (Dictionary<string, object>)args[1];
                         values = Json.List(kept, "values");
                         presets = Json.List(kept, "presets");
-                        sources = args.Count < 3 ? new List<object>() : (List<object>)args[2];
-                        lines = sources.ConvertAll(i => "");
+                        watch = true.Equals(Json.Get(kept, "watch"));
+                        hear = args.Count > 2 && ((List<object>)args[2]).Count > 0;
+                        sources = new List<object>();
+                        foreach (object editor in editors)
+                        {
+                            var talk = Json.Get((Dictionary<string, object>)editor, "voices") as Dictionary<string, object>;
+                            if (talk != null) sources.AddRange(Json.List(talk, "lines"));
+                            foreach (object page in Json.List((Dictionary<string, object>)editor, "pages"))
+                                foreach (object item in Json.List((Dictionary<string, object>)page, "values")) Begin((Dictionary<string, object>)item);
+                        }
+                        if (lines.Count != sources.Count) lines = sources.ConvertAll(i => "");
                         break;
+                    case "back": Back(Convert.ToInt32(args[0])); break;
+                    case "next": value = Next(); break;
+                    case "again": for (int i = 0; i < lines.Count; i++) lines[i] = ""; break;
                     case "closed": case "about": case "put_saves": break;
                     default: throw new Exception("Unknown: " + Json.Text(command, "op"));
                 }
@@ -137,37 +153,271 @@ namespace RenpyTools
             }
         }
 
-        // Voices -------------------------------------------------------------------------
+        // Talk ---------------------------------------------------------------------------
 
-        // Where the game keeps the line on the screen and who speaks. The app reads it aloud. Empty while the voices are off.
+        sealed class Said
+        {
+            public string Text, Who, Name;
+            public Dictionary<string, object> Source;  // null when it was only seen on the screen
+            public object Same;
+            public object[] Spot;
+            public bool Over;  // that talk has ended
+        }
+
+        // Where the game keeps the line on the screen and who speaks. The app reads it aloud.
         static List<object> sources = new List<object>(), speech = new List<object>();
         static List<string> lines = new List<string>();
+        static readonly List<Said> history = new List<Said>();
+        static bool hear, watch;
+        static int going;  // how many lines are still to go back, in a game that goes one by one
+        static DateTime rest, talked;
 
         static void Listen()
         {
+            if (going > 0 && DateTime.UtcNow > rest)
+            {
+                going--;
+                rest = DateTime.UtcNow.AddSeconds(0.4);
+                try
+                {
+                    Steps(Json.List((Dictionary<string, object>)((Dictionary<string, object>)sources[0])["back"], "do"), null, null);
+                }
+                catch (Exception e)
+                {
+                    Unity.Log(e.ToString());
+                    going = 0;
+                }
+            }
             for (int i = 0; i < sources.Count; i++)
             {
                 var source = (Dictionary<string, object>)sources[i];
-                string text = "", who = "";
+                string text = "", who = "", name = "";
                 try
                 {
-                    object shown = source.ContainsKey("shown") ? Values.Get(Json.List(source, "shown")) : true;
-                    if (shown is bool ? (bool)shown : Convert.ToDouble(shown) > 0)
+                    if (Yes(source, "shown", true))
                     {
                         object now = Values.Get(Json.List(source, "text"));
                         text = (source.ContainsKey("with") ? With(source, now) : now) as string ?? "";
                         // Several places can tell who speaks. The first that is not empty does.
                         foreach (List<object> path in Json.List(source, "who")) if (who == "") who = Convert.ToString(Read(path, true), CultureInfo.InvariantCulture);
+                        // The name the game shows, or the one the editor knows this person by.
+                        name = source.ContainsKey("name") ? Read(Json.List(source, "name")) as string ?? "" : Json.Get(Json.Get(source, "names") as Dictionary<string, object> ?? source, who) as string ?? who;
                     }
                 }
                 catch (Exception)
                 {
                     // Nobody is speaking.
                 }
+                var back = Json.Get(source, "back") as Dictionary<string, object>;
+                if (back != null && Yes(back, "if", true)) talked = DateTime.UtcNow;
+                // Text that writes itself letter by letter can get such marks in front once it is there.
+                text = text.Replace("<noparse></noparse>", "");
                 if (text == lines[i]) continue;
                 lines[i] = text;
-                lock (Lock) speech.Add(Json.Map("text", text, "who", who));
+                // What a game speaks itself is only for the list.
+                lock (Lock) speech.Add(Json.Map("text", text, "who", who, "name", name, "spoken", text != "" && Yes(source, "spoken", false)));
+                if (text == "" || going > 0) continue;
+                var line = new Said { Text = text, Who = who, Name = name, Source = source, Spot = new object[0] };
+                if (back != null)
+                {
+                    line.Same = Json.Get(back, "same") == null ? null : Unity.Hold(Read(Json.List(back, "same"), true));
+                    line.Spot = Json.List(back, "spot").ConvertAll(i2 => Unity.Hold(Read((List<object>)i2, true))).ToArray();
+                }
+                Remember(line);
             }
+            // Going back into a talk that is over would run that part of the game again.
+            if (DateTime.UtcNow > talked.AddSeconds(2)) foreach (Said line in history) line.Over = true;
+        }
+
+        static void Remember(Said line)
+        {
+            history.Add(line);
+            if (history.Count > 200) history.RemoveAt(0);
+        }
+
+        /// <summary>Whether what stands at this path is on, or more than nothing.</summary>
+        static bool Yes(Dictionary<string, object> how, string key, bool other)
+        {
+            if (!how.ContainsKey(key)) return other;
+            try
+            {
+                List<object> path = Json.List(how, key);
+                // Several places: one of them is enough.
+                if (path[0] is List<object>) return path.Exists(i => Yes(Json.Map(key, i), key, false));
+                object value = Values.Get(path);
+                return value is bool ? (bool)value : value is string ? (string)value != "" : Values.Number(value) ? Convert.ToDouble(value) > 0 : value != null;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// What an editor lets the game do, one after the other: [path, what to pass...] calls something, ["set", path, value] writes it,
+        /// and ["if", path, steps] or ["unless", path, steps] does more only when that is so.
+        /// </summary>
+        static void Steps(List<object> steps, object[] own, object[] before)
+        {
+            foreach (object one in steps)
+            {
+                var step = (List<object>)Fill(one, own, before);
+                if ("if".Equals(step[0]) || "unless".Equals(step[0]))
+                {
+                    if (Yes((Dictionary<string, object>)Json.Map("is", step[1]), "is", false) == "if".Equals(step[0])) Steps((List<object>)step[2], own, before);
+                    continue;
+                }
+                if (!"set".Equals(step[0]))
+                {
+                    Values.Call((List<object>)step[0], step.GetRange(1, step.Count - 1));
+                    continue;
+                }
+                object now = Values.Get((List<object>)step[1]);
+                Values.Set((List<object>)step[1], now is string || now is bool || Values.Number(now) ? Like(now, step[2]) : step[2]);
+            }
+        }
+
+        /// <summary>"$0" stands for the first thing that was remembered, and "&lt;0" for the same of the line before, or nothing.</summary>
+        static object Fill(object part, object[] own, object[] before)
+        {
+            var list = part as List<object>;
+            if (list != null) return list.ConvertAll(i => Fill(i, own, before));
+            var text = part as string;
+            if (text == null || text.Length != 2 || !char.IsDigit(text[1]) || text[0] != '$' && text[0] != '<') return part;
+            return text[0] == '$' ? own[text[1] - '0'] : before == null ? 0 : before[text[1] - '0'];
+        }
+
+        /// <summary>Whether the game can still go back to a line: the talk that it belongs to has to be there.</summary>
+        static bool Reachable(Said line)
+        {
+            var back = line.Source == null ? null : Json.Get(line.Source, "back") as Dictionary<string, object>;
+            if (back == null || !Yes(back, "if", true)) return false;
+            if (Json.Get(back, "same") == null) return !line.Over;
+            object now = Read(Json.List(back, "same"), true);
+            return now != null && line.Same != null && Reach.Same.Equals(now, line.Same);
+        }
+
+        /// <summary>Goes back that many lines, or as many as the game can.</summary>
+        static void Back(int count)
+        {
+            // Between two lines, for example at a choice, one line back is the last one.
+            int here = lines.Exists(i => i != "") ? history.Count - 1 : history.Count, to = Math.Max(0, here - count);
+            while (to < here && !Reachable(history[to])) to++;
+            if (to >= here) throw new Exception("The game cannot go back from here.");
+            Said line = history[to], before = to > 0 && Reachable(history[to - 1]) ? history[to - 1] : null;
+            var back = (Dictionary<string, object>)line.Source["back"];
+            history.RemoveRange(to, history.Count - to);
+            for (int i = 0; i < lines.Count; i++) lines[i] = "";
+            if (true.Equals(Json.Get(back, "one by one"))) going = here - to;
+            // Only a line from the same part of the story tells where that part had come to.
+            else Steps(Json.List(back, "do"), line.Spot, before != null && before.Spot.Length == line.Spot.Length && line.Spot.Length > 0 && Equals(before.Spot[0], line.Spot[0]) ? before.Spot : null);
+        }
+
+        /// <summary>Goes on to the next line, but never past a choice. False when that is not possible now.</summary>
+        static bool Next()
+        {
+            for (int i = 0; i < sources.Count; i++)
+            {
+                var next = Json.Get((Dictionary<string, object>)sources[i], "next") as Dictionary<string, object>;
+                if (lines[i] == "" || next == null || !Yes(next, "if", true) || Yes(next, "unless", false)) continue;
+                Steps(Json.List(next, "do"), null, null);
+                return true;
+            }
+            return false;
+        }
+
+        // Texts on the screen, for games whose talk nobody has looked at yet.
+        static List<object> texts = new List<object>();
+        static readonly Dictionary<object, string> seen = new Dictionary<object, string>(Reach.Same);
+        static DateTime gathered;
+
+        static void Watch()
+        {
+            if (sources.Count > 0) return;
+            if ((DateTime.UtcNow - gathered).TotalSeconds > 3)
+            {
+                gathered = DateTime.UtcNow;
+                texts = new List<object>(Unity.Texts());
+                seen.Clear();
+            }
+            foreach (object one in texts)
+            {
+                string text = null, old;
+                try
+                {
+                    if (Unity.Alive(one) && (bool)Reach.Call(one, "get_isActiveAndEnabled", new List<object>())) text = Reach.Call(one, "get_text", new List<object>()) as string;
+                }
+                catch (Exception)
+                {
+                    continue;
+                }
+                // Shorter ones are mostly names of buttons. One that is still being typed changes until it is all there.
+                if (text == null || text.Split(' ').Length < 4) continue;
+                bool stays = seen.TryGetValue(one, out old) && old == text;
+                seen[one] = text;
+                if (stays && !history.Exists(i => Letters(i.Text) == Letters(text))) Remember(new Said { Text = text, Who = "", Name = "" });
+            }
+        }
+
+        /// <summary>Without its numbers, so that a clock is not a new text every second.</summary>
+        static string Letters(string text)
+        {
+            var to = new StringBuilder();
+            foreach (char c in text) if (!char.IsDigit(c)) to.Append(c);
+            return to.ToString();
+        }
+
+        // Things that are done again and again ---------------------------------------------
+
+        static readonly Dictionary<string, Dictionary<string, object>> running = new Dictionary<string, Dictionary<string, object>>();
+        static readonly Dictionary<string, bool> begun = new Dictionary<string, bool>();
+        static readonly Dictionary<string, DateTime> due = new Dictionary<string, DateTime>();
+        static readonly Dictionary<string, List<object>> everyone = new Dictionary<string, List<object>>();
+
+        /// <summary>Some of them are on from the start, such as repairs of mistakes in a game.</summary>
+        static void Begin(Dictionary<string, object> item)
+        {
+            string label = Json.Text(item, "label");
+            if (!true.Equals(Json.Get(item, "on")) || begun.ContainsKey(label)) return;
+            begun[label] = true;
+            running[label] = item;
+        }
+
+        /// <summary>"each" is a list in the game and "all" a class of things in it; then it is done with every one of them, "$0".</summary>
+        static void Repeat(Dictionary<string, object> item)
+        {
+            string label = Json.Text(item, "label"), all = Json.Text(item, "all");
+            DateTime last;
+            due.TryGetValue(label, out last);
+            if (DateTime.UtcNow < last) return;
+            due[label] = DateTime.UtcNow.AddSeconds(Convert.ToDouble(Json.Get(item, "every") ?? 0.2, CultureInfo.InvariantCulture));
+            var each = new List<object>();
+            try
+            {
+                if (all != "")
+                {
+                    // Looking for them takes longer than doing something with them.
+                    due.TryGetValue("all " + all, out last);
+                    if (DateTime.UtcNow >= last) everyone[all] = new List<object>(Unity.Every(all));
+                    if (DateTime.UtcNow >= last) due["all " + all] = DateTime.UtcNow.AddSeconds(0.5);
+                    each = everyone[all];
+                }
+                else if (Json.Get(item, "each") == null) each.Add(null);
+                else foreach (KeyValuePair<object, object> one in Reach.Children(Values.Get(Json.List(item, "each")))) if (one.Value != null) each.Add(one.Value);
+            }
+            catch (Exception)
+            {
+                // Not in the menu of the game.
+            }
+            foreach (object one in each)
+                try
+                {
+                    Steps(Json.List(item, "keep"), new[] { one }, null);
+                }
+                catch (Exception)
+                {
+                    // This one has no such part.
+                }
         }
 
         // Values -------------------------------------------------------------------------
@@ -473,6 +723,26 @@ namespace RenpyTools
             return rows;
         }
 
+        static List<object> ViewBack()
+        {
+            var rows = new List<object>();
+            bool can = sources.Exists(i => ((Dictionary<string, object>)i).ContainsKey("back")), on = lines.Exists(i => i != "");
+            if (can) rows.Add(Row("Go back", "The game shows the lines again. What they have already changed can stay changed.", "", new[] { Button("1 line", new object[] { "back", 1 }), Button("5 lines", new object[] { "back", 5 }), Button("20 lines", new object[] { "back", 20 }) }));
+            else if (sources.Count > 0) rows.Add(Row("You can read the lines again here. This game cannot go back to them.", kind: "dim"));
+            else rows.Add(Row("Remember the texts on the screen", "This game cannot go back, but you can read here what you have missed. Turn it off if the game gets slow.", "", new[] { Button(watch ? "On" : "Off", new object[] { "watch" }, watch) }));
+            int here = on ? history.Count - 1 : history.Count;
+            for (int i = history.Count - 1; i >= 0 && i > history.Count - 60; i--)
+            {
+                Said line = history[i];
+                var buttons = new List<object>();
+                if (i < here && Reachable(line)) buttons.Add(Button("Go back here", new object[] { "back", here - i }));
+                if (hear && line.Source != null) buttons.Add(Button("Hear", new object[] { "hear", line.Text, line.Who }));
+                rows.Add(Row(line.Name == "" ? line.Text : line.Name, line.Name == "" ? "" : line.Text, "", buttons.ToArray()));
+            }
+            if (history.Count == 0) rows.Add(Row("Nothing has been said yet", kind: "dim"));
+            return rows;
+        }
+
         static string Preview(Dictionary<string, object> preset)
         {
             var parts = new List<string>();
@@ -496,6 +766,13 @@ namespace RenpyTools
             foreach (object one in Json.List((Dictionary<string, object>)Json.List(editor, "pages")[page], "values"))
             {
                 var item = (Dictionary<string, object>)one;
+                if (Json.Get(item, "keep") != null)
+                {
+                    string label = Json.Text(item, "label");
+                    bool on = running.ContainsKey(label);
+                    rows.Add(Row(label, Json.Text(item, "about"), "", new[] { Button(on ? "On" : "Off", new object[] { "keep", item }, on) }));
+                    continue;
+                }
                 if (Json.Get(item, "path") != null)
                 {
                     rows.Add(ValueRow(Json.Text(item, "label"), (List<object>)item["path"], Json.Text(item, "about"), item));
@@ -535,12 +812,13 @@ namespace RenpyTools
             }
             names.Add(new[] { "search", "Search" });
             names.Add(new[] { "mine", "My values" });
+            names.Add(new[] { "back", "Back" });
             if (!names.Exists(i => i[0] == tab)) tab = names[0][0];
             List<object> rows;
             try
             {
                 string[] parts = tab.Split(':');
-                rows = tab == "search" ? ViewSearch() : tab == "mine" ? ViewMine() : ViewImported((Dictionary<string, object>)editors[int.Parse(parts[1])], int.Parse(parts[2]));
+                rows = tab == "search" ? ViewSearch() : tab == "mine" ? ViewMine() : tab == "back" ? ViewBack() : ViewImported((Dictionary<string, object>)editors[int.Parse(parts[1])], int.Parse(parts[2]));
             }
             catch (Exception e)
             {
@@ -558,6 +836,22 @@ namespace RenpyTools
             switch (name)
             {
                 case "tab": tab = (string)does[1]; break;
+                case "back": Back(Convert.ToInt32(does[1])); break;
+                case "hear": lock (Lock) speech.Add(Json.Map("text", does[1], "who", does[2], "name", "", "again", true)); break;
+                case "watch":
+                    watch = !watch;
+                    dirty = true;
+                    break;
+                case "keep":
+                    var item = (Dictionary<string, object>)does[1];
+                    string named = Json.Text(item, "label");
+                    if (running.Remove(named)) note = named + ": off";
+                    else
+                    {
+                        running[named] = item;
+                        note = named + ": on, until you turn it off or close the game";
+                    }
+                    break;
                 case "search": Search((string)does[1], false); break;
                 case "within": Search((string)does[1], true); break;
                 case "set": Change(path, Like(Read(path, Json.Get((Dictionary<string, object>)does[2], "empty")), does[3]), (Dictionary<string, object>)does[2]); break;
@@ -691,6 +985,7 @@ namespace RenpyTools
                 text = Json.Write(all);
             }
             var answer = (Dictionary<string, object>)Json.Parse(Pipe.Ask(text));
+            answered = DateTime.UtcNow;
             lock (Lock)
             {
                 results.RemoveRange(0, sent);
@@ -706,7 +1001,7 @@ namespace RenpyTools
     /// Finds, reads and writes the game's values. A path is a list. It begins with "static" and a class,
     /// or with "object", a class, the name of the thing ("*" for any) and which one of that name. Then come
     /// the names, keys or positions that lead to the value; "#" and a class is the one of that class in a list.
-    /// "prefs", a kind and a name is one of Unity's settings.
+    /// "prefs", a kind and a name is one of Unity's settings. ["()", a method, what to pass...] in a path is what it gives back.
     /// How a game holds its things depends on its kind: see Reach in Mono.cs and Il2Cpp.cs.
     /// </summary>
     static class Values
@@ -759,7 +1054,7 @@ namespace RenpyTools
 
         static int Start(List<object> path)
         {
-            return (string)path[0] == "object" ? 4 : 2;
+            return !(path[0] is string) ? 1 : (string)path[0] == "object" ? 4 : 2;
         }
 
         public static string Last(List<object> path)
@@ -782,6 +1077,7 @@ namespace RenpyTools
 
         static object Root(List<object> path)
         {
+            if (!(path[0] is string)) return path[0];
             string name = (string)path[1];
             if ((string)path[0] == "static")
             {
@@ -825,10 +1121,21 @@ namespace RenpyTools
 
         public static object Get(List<object> path)
         {
-            if ((string)path[0] == "prefs") return Setting(path, "Get", null);
+            if ("prefs".Equals(path[0])) return Setting(path, "Get", null);
             object now = Root(path);
-            for (int i = Start(path); i < path.Count; i++) now = Inner(now, path[i] is List<object> ? Get((List<object>)path[i]) : path[i]);
+            for (int i = Start(path); i < path.Count; i++) now = path[i] is List<object> ? Step(now, (List<object>)path[i]) : Inner(now, path[i]);
             return now;
+        }
+
+        /// <summary>["()", method, ...] has the thing do something and goes on with what comes back. Any other list is a path to the name or position.</summary>
+        static object Step(object owner, List<object> how)
+        {
+            return "()".Equals(how[0]) ? Call(There(owner), (string)how[1], how.GetRange(2, how.Count - 2)) : Inner(owner, Get(how));
+        }
+
+        static object Call(object owner, string name, List<object> args)
+        {
+            return Reach.Call(owner, name, args.ConvertAll(i => i is List<object> ? Get((List<object>)i) : i));
         }
 
         static object There(object thing)
@@ -849,7 +1156,7 @@ namespace RenpyTools
 
         public static void Set(List<object> path, object value)
         {
-            if ((string)path[0] == "prefs") Setting(path, "Set", value);
+            if ("prefs".Equals(path[0])) Setting(path, "Set", value);
             else Set(Root(path), path, Start(path), value);
         }
 
@@ -879,10 +1186,10 @@ namespace RenpyTools
             Reach.Add(Get(path.GetRange(0, path.Count - 1)), path[path.Count - 1], value);
         }
 
-        /// <summary>Has the game do something of its own. The last part of the path is the name of it.</summary>
+        /// <summary>Has the game do something of its own. The last part of the path is the name of it. What is passed may be a path too.</summary>
         public static object Call(List<object> path, List<object> args)
         {
-            return Reach.Call(There(Get(path.GetRange(0, path.Count - 1))), (string)path[path.Count - 1], args);
+            return Call(There(Get(path.GetRange(0, path.Count - 1))), (string)path[path.Count - 1], args);
         }
 
         /// <summary>Every simple value of the game with its path, those closest to the surface first.</summary>

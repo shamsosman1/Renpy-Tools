@@ -32,7 +32,9 @@ namespace RenpyTools
         int process;
         DateTime seen, asked;
         int nextId;
-        Dictionary<string, object> voices;  // of a Unity game, while they are on
+        Dictionary<string, object> talk = new Dictionary<string, object>();  // what the editor of a Unity game says about its talk
+        Dictionary<string, object> line;  // what someone is saying there now
+        DateTime since, tried;
 
         Game(string folder, Dictionary<string, object> kept)
         {
@@ -196,14 +198,14 @@ namespace RenpyTools
             }
         }
 
-        /// <summary>Null removes it. The game hears about it at once when it is open.</summary>
-        public void Keep(string key, object value)
+        /// <summary>Null removes it. The game hears about it at once when it is open, unless only the app has to know.</summary>
+        public void Keep(string key, object value, bool tell = true)
         {
             lock (this)
             {
                 if (value == null) kept.Remove(key);
                 else kept[key] = value;
-                commands.Add(SetUp());
+                if (tell) commands.Add(SetUp());
                 Store();
             }
         }
@@ -254,8 +256,8 @@ namespace RenpyTools
         {
             if (!IsUnity) return Command("setup", kept.List("editors"), kept.Object("mine"));
             Dictionary<string, object> official = Editors.ForUnity(this);
-            voices = official == null || !Voices.On(this) ? null : official.Get("voices") as Dictionary<string, object>;
-            return Command("setup", official == null ? kept.List("editors") : new object[] { official }.Concat(kept.List("editors")).ToArray(), kept.Object("mine"), voices.List("lines"));
+            talk = official.Object("voices");
+            return Command("setup", official == null ? kept.List("editors") : new object[] { official }.Concat(kept.List("editors")).ToArray(), kept.Object("mine"), Voices.On(this) ? talk.List("lines") : new object[0]);
         }
 
         Dictionary<string, object> About()
@@ -283,6 +285,7 @@ namespace RenpyTools
                     session = report.Text("session");
                     process = report.Number("pid");
                     changed = true;
+                    line = null;
                     commands.Clear();
                     commands.Add(SetUp());
                     commands.Add(About());
@@ -303,10 +306,13 @@ namespace RenpyTools
                     Store();
                     Changed();
                 }
-                if (voices != null)
+                if (Speaks) Speech.Need();
+                foreach (Dictionary<string, object> said in report.List("speech").OfType<Dictionary<string, object>>()) Hear(said);
+                if (Auto && line != null && Told() && DateTime.UtcNow > tried)
                 {
-                    Speech.Need();
-                    foreach (Dictionary<string, object> said in report.List("speech").OfType<Dictionary<string, object>>()) Speech.Say(voices, said.Text("who"), said.Text("text"));
+                    // Again, because the first time can only finish the writing of the line.
+                    tried = DateTime.UtcNow.AddSeconds(1.5);
+                    commands.Add(Command("next"));
                 }
                 foreach (Dictionary<string, object> result in report.List("results").OfType<Dictionary<string, object>>()) results[result.Text("id")] = result;
                 Monitor.PulseAll(this);
@@ -317,6 +323,75 @@ namespace RenpyTools
                 commands.Clear();
                 return answer;
             }
+        }
+
+        // The talk in a Unity game. A Ren'Py game sees to its own, with zz_voices.rpy. ---------------------
+
+        /// <summary>What someone is saying now, or null. "name" is who, "spoken" whether the game has a recording of it.</summary>
+        public Dictionary<string, object> Line
+        {
+            get { lock (this) return Connected ? line : null; }
+        }
+
+        /// <summary>Whether the editor of this game knows how to do that with a line: "back" or "next".</summary>
+        public bool Knows(string what)
+        {
+            lock (this) return talk.List("lines").OfType<Dictionary<string, object>>().Any(i => i.Get(what) != null);
+        }
+
+        public bool Speaks
+        {
+            get { return talk.Count > 0 && Voices.On(this) && KeptText("quiet") == ""; }
+        }
+
+        public bool Auto
+        {
+            get { return KeptText("auto") != ""; }
+        }
+
+        void Hear(Dictionary<string, object> said)
+        {
+            if (!said.Yes("again"))
+            {
+                line = said.Text("text") == "" ? null : said;
+                since = DateTime.UtcNow;
+            }
+            if (Voices.On(this) && (Speaks || said.Yes("again"))) Say(said);
+        }
+
+        void Say(Dictionary<string, object> said)
+        {
+            bool silent = said.Yes("spoken") || said.Text("who") == "" && KeptText("narrator") != "";
+            Speech.Say(VoiceOf(said.Text("who")), silent ? "" : said.Text("text"));
+        }
+
+        /// <summary>Whether there was time enough for this line: until it was said, or else to read it.</summary>
+        bool Told()
+        {
+            double seconds = (DateTime.UtcNow - since).TotalSeconds;
+            bool aloud = Speaks && Speech.Problem == null && !line.Yes("spoken") && Speech.Speakable(line.Text("text")) != "" && (line.Text("who") != "" || KeptText("narrator") == "");
+            return aloud ? seconds > 0.6 && Speech.Done : seconds > 1.5 + 0.055 * line.Text("text").Length;
+        }
+
+        public double[] VoiceOf(string who)
+        {
+            lock (this) return Speech.VoiceOf(talk, kept.Object("people"), who);
+        }
+
+        /// <summary>Says the line on the screen once more, with the voice as it is now.</summary>
+        public void SayAgain()
+        {
+            lock (this) if (line != null) Say(line);
+        }
+
+        /// <summary>Null is the voice from the game's editor again.</summary>
+        public void Choose(string who, double[] how)
+        {
+            Dictionary<string, object> people = KeptObject("people");
+            if (how == null) people.Remove(who);
+            else people[who] = how.Cast<object>().ToArray();
+            Keep("people", people, false);
+            SayAgain();
         }
 
         /// <summary>Has the game do something and waits for its answer. Not for the UI thread.</summary>

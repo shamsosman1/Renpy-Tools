@@ -36,11 +36,16 @@ namespace RenpyTools
         [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
         [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
         [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window, int how);
+        [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr window, int id, int with, int key);
+        [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr window, int id);
         const uint NoSize = 1, NoMove = 2, NoActivate = 0x10;
         static readonly IntPtr Topmost = new IntPtr(-1), Top = IntPtr.Zero;
 
         readonly Window main;
         readonly Window bubble;
+        readonly TalkBar talk = new TalkBar();
+        readonly TextBlock key = new TextBlock { Text = "F8", FontSize = 10, Foreground = Ui.Text, HorizontalAlignment = HorizontalAlignment.Center, Visibility = Visibility.Collapsed };
+        bool keyed;
         readonly DispatcherTimer watch = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
         EditorPanel panel;
         IntPtr game;
@@ -51,10 +56,13 @@ namespace RenpyTools
         public Overlay(Window main)
         {
             this.main = main;
+            var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+            words.Children.Add(new TextBlock { Text = "EDIT", FontSize = 14, FontWeight = FontWeights.Bold, Foreground = Ui.Text, HorizontalAlignment = HorizontalAlignment.Center });
+            words.Children.Add(key);
             var circle = new Border
             {
                 CornerRadius = new CornerRadius(28), Background = Ui.Green, Opacity = 0.9, BorderBrush = Brushes.White, BorderThickness = new Thickness(1), Cursor = Cursors.Hand,
-                Child = new TextBlock { Text = "EDIT", FontSize = 14, FontWeight = FontWeights.Bold, Foreground = Ui.Text, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+                Child = words,
             };
             bubble = new Window
             {
@@ -63,6 +71,7 @@ namespace RenpyTools
             };
             AutomationProperties.SetName(bubble, "EDIT");
             bubble.MouseLeftButtonDown += Press;
+            HwndSource.FromHwnd(Handle(bubble)).AddHook(Hear);
             // The button lives as long as a game does, also when the user closes the app's window.
             main.Closing += (s, e) =>
             {
@@ -93,6 +102,31 @@ namespace RenpyTools
             watch.Start();
         }
 
+        /// <summary>
+        /// F8 opens and closes the editor, for games that hold on to the mouse: Windows takes it away from them
+        /// as soon as another window is in front. The key is only ours while a game or its editor is there.
+        /// </summary>
+        void Key(bool on)
+        {
+            if (on == keyed) return;
+            if (on) keyed = RegisterHotKey(Handle(bubble), 1, 0x4000, 0x77);
+            else
+            {
+                UnregisterHotKey(Handle(bubble), 1);
+                keyed = false;
+            }
+            key.Visibility = keyed ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        IntPtr Hear(IntPtr window, int message, IntPtr what, IntPtr more, ref bool handled)
+        {
+            if (message != 0x312) return IntPtr.Zero;
+            handled = true;
+            if (panel != null) panel.Close();
+            else Open();
+            return IntPtr.Zero;
+        }
+
         /// <summary>The button is only there while a game is in front, not over other programs.</summary>
         void Look()
         {
@@ -108,20 +142,32 @@ namespace RenpyTools
             if (playing != null) Expected = DateTime.MinValue;
             if (panel != null)
             {
+                talk.Hide();
+                Key(playing != null && (Front() == playing.Process || panel.IsActive));
                 if (playing == null) panel.Close();
                 // A click on a game in full screen puts it above the panel, which would be lost there.
                 else if (Front() == playing.Process) Raise(panel);
                 return;
             }
-            Rect at;
+            Rect at = new Rect();
             bool show = game != IntPtr.Zero && InFront() == game && !IsIconic(game) && GetWindowRect(game, out at);
+            Key(show);
             if (!show)
             {
                 bubble.Hide();
+                talk.Hide();
                 return;
             }
             bubble.Show();
             Put();
+            if (talk.Look(playing))
+            {
+                talk.Show();
+                // Where the voices' buttons are in Ren'Py games.
+                SetWindowPos(Handle(talk), Topmost, at.Left + at.Width / 100, at.Top + at.Height * 12 / 100, 0, 0, NoSize | NoActivate);
+                Raise(talk);
+            }
+            else talk.Hide();
             if (Test) Open();
         }
 

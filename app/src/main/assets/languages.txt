@@ -7493,16 +7493,6 @@ pt O jogo não consegue guardar um número deste tamanho.
 ru Игра не может хранить число такого размера.
 zh 游戏无法保存这么大的数字。
 
-= If the game holds on to the mouse, open the game's menu first.
-ar إذا كانت اللعبة تتحكم بالفأرة، فافتح قائمة اللعبة أولًا.
-de Wenn das Spiel die Maus festhält, öffne zuerst das Menü des Spiels.
-es Si el juego retiene el ratón, abre primero el menú del juego.
-fr Si le jeu garde la souris pour lui, ouvrez d'abord le menu du jeu.
-id Jika game menahan mouse, buka menu game dulu.
-pt Se o jogo prender o mouse, abra primeiro o menu do jogo.
-ru Если игра удерживает мышь, сначала откройте меню игры.
-zh 如果游戏占用了鼠标，请先打开游戏菜单。
-
 = Save in the game before you change something. A wrong value can make a Unity game close.
 ar احفظ في اللعبة قبل أن تغيّر شيئًا. قد تؤدي قيمة خاطئة إلى إغلاق لعبة Unity.
 de Speichere im Spiel, bevor du etwas änderst. Ein falscher Wert kann ein Unity-Spiel beenden.
@@ -8612,3 +8602,403 @@ id Setiap game terbuka sebentar saat diperbarui.
 pt Cada jogo abre por um momento enquanto é atualizado.
 ru Каждая игра ненадолго открывается, пока обновляется.
 zh 更新时每个游戏会短暂打开。
+
+= Undoes everything since then, as if you had not played it
+ar يلغي كل ما حدث منذ ذلك الحين، كأنك لم تلعبه
+de Macht alles seitdem rückgängig, als hättest du es nicht gespielt
+es Deshace todo lo ocurrido desde entonces, como si no lo hubieras jugado
+fr Annule tout depuis ce moment, comme si vous ne l'aviez pas joué
+id Membatalkan semua sejak saat itu, seolah belum kamu mainkan
+pt Desfaz tudo desde então, como se você não tivesse jogado
+ru Отменяет всё, что было с того момента, как будто вы этого не играли
+zh 撤销那之后的一切，就像没有玩过一样
+
+= 1 line
+ar سطر واحد
+de 1 Zeile
+es 1 línea
+fr 1 réplique
+id 1 baris
+pt 1 fala
+ru 1 реплика
+zh 1 句
+
+= 5 lines
+ar 5 أسطر
+de 5 Zeilen
+es 5 líneas
+fr 5 répliques
+id 5 baris
+pt 5 falas
+ru 5 реплик
+zh 5 句
+
+= 20 lines
+ar 20 سطرًا
+de 20 Zeilen
+es 20 líneas
+fr 20 répliques
+id 20 baris
+pt 20 falas
+ru 20 реплик
+zh 20 句
+
+= Last choice
+ar آخر اختيار
+de Letzte Auswahl
+es Última elección
+fr Dernier choix
+id Pilihan terakhir
+pt Última escolha
+ru Последний выбор
+zh 上一个选择
+
+= BACK button in the game
+ar زر BACK داخل اللعبة
+de BACK-Knopf im Spiel
+es Botón BACK en el juego
+fr Bouton BACK dans le jeu
+id Tombol BACK di dalam game
+pt Botão BACK no jogo
+ru Кнопка BACK в игре
+zh 游戏中的 BACK 按钮
+
+= At the top left while somebody talks
+ar في أعلى اليسار أثناء الكلام
+de Oben links, während jemand spricht
+es Arriba a la izquierda mientras alguien habla
+fr En haut à gauche pendant que quelqu'un parle
+id Di kiri atas saat seseorang berbicara
+pt No canto superior esquerdo enquanto alguém fala
+ru Слева вверху, пока кто-то говорит
+zh 有人说话时显示在左上角
+
+= Go back here
+ar الرجوع إلى هنا
+de Hierher zurück
+es Volver aquí
+fr Revenir ici
+id Kembali ke sini
+pt Voltar para cá
+ru Вернуться сюда
+zh 回到这里
+
+= Choice
+ar اختيار
+de Auswahl
+es Elección
+fr Choix
+id Pilihan
+pt Escolha
+ru Выбор
+zh 选择
+
+= Something you clicked
+ar شيء ضغطت عليه
+de Etwas, das du angeklickt hast
+es Algo en lo que hiciste clic
+fr Quelque chose sur quoi vous avez cliqué
+id Sesuatu yang kamu klik
+pt Algo em que você clicou
+ru То, на что вы нажали
+zh 你点击的东西
+
+= It also works in games that do not let you go back. Pictures and endings you have unlocked stay unlocked.
+ar يعمل أيضًا في الألعاب التي لا تسمح بالرجوع. الصور والنهايات التي فتحتها تبقى مفتوحة.
+de Das geht auch in Spielen, in denen man nicht zurück kann. Freigeschaltete Bilder und Enden bleiben freigeschaltet.
+es También funciona en juegos que no dejan volver atrás. Las imágenes y los finales desbloqueados siguen desbloqueados.
+fr Fonctionne aussi dans les jeux qui ne permettent pas de revenir en arrière. Les images et les fins débloquées le restent.
+id Juga berfungsi di game yang tidak mengizinkan kembali. Gambar dan akhir cerita yang sudah terbuka tetap terbuka.
+pt Também funciona em jogos que não deixam voltar. Imagens e finais desbloqueados continuam desbloqueados.
+ru Работает и в играх, где нельзя вернуться назад. Открытые картинки и концовки остаются открытыми.
+zh 在不允许回退的游戏里也能用。已解锁的图片和结局会保持解锁。
+
+= Close the game's own menu first
+ar أغلق قائمة اللعبة نفسها أولًا
+de Schließe zuerst das Menü des Spiels
+es Cierra primero el menú del juego
+fr Fermez d'abord le menu du jeu
+id Tutup dulu menu game
+pt Feche primeiro o menu do jogo
+ru Сначала закройте меню самой игры
+zh 请先关闭游戏自己的菜单
+
+= There is nothing to go back to yet
+ar لا يوجد شيء للرجوع إليه بعد
+de Es gibt noch nichts, wohin man zurück kann
+es Aún no hay nada a lo que volver
+fr Il n'y a encore rien vers quoi revenir
+id Belum ada yang bisa dituju untuk kembali
+pt Ainda não há nada para onde voltar
+ru Возвращаться пока некуда
+zh 目前还没有可以回退的内容
+
+= The game shows the lines again. What they have already changed can stay changed.
+ar تعرض اللعبة الأسطر مرة أخرى. ما غيّرته من قبل قد يبقى متغيرًا.
+de Das Spiel zeigt die Zeilen noch einmal. Was sie schon verändert haben, kann verändert bleiben.
+es El juego vuelve a mostrar las líneas. Lo que ya cambiaron puede quedar cambiado.
+fr Le jeu affiche de nouveau les répliques. Ce qu'elles ont déjà changé peut le rester.
+id Game menampilkan barisnya lagi. Yang sudah diubahnya bisa tetap berubah.
+pt O jogo mostra as falas de novo. O que elas já mudaram pode continuar mudado.
+ru Игра покажет реплики ещё раз. То, что они уже изменили, может остаться изменённым.
+zh 游戏会再次显示这些台词。它们已经改变的内容可能保持不变。
+
+= You can read the lines again here. This game cannot go back to them.
+ar يمكنك قراءة الأسطر مرة أخرى هنا. لا تستطيع هذه اللعبة الرجوع إليها.
+de Hier kannst du die Zeilen noch einmal lesen. Dieses Spiel kann nicht zu ihnen zurück.
+es Aquí puedes volver a leer las líneas. Este juego no puede volver a ellas.
+fr Vous pouvez relire les répliques ici. Ce jeu ne peut pas y revenir.
+id Kamu bisa membaca lagi barisnya di sini. Game ini tidak bisa kembali ke sana.
+pt Você pode reler as falas aqui. Este jogo não consegue voltar a elas.
+ru Здесь можно перечитать реплики. Вернуться к ним эта игра не может.
+zh 你可以在这里重新阅读台词。这个游戏无法回到那里。
+
+= Remember the texts on the screen
+ar تذكّر النصوص الظاهرة على الشاشة
+de Texte auf dem Bildschirm merken
+es Recordar los textos de la pantalla
+fr Retenir les textes à l'écran
+id Ingat teks di layar
+pt Lembrar os textos da tela
+ru Запоминать тексты на экране
+zh 记住屏幕上的文字
+
+= This game cannot go back, but you can read here what you have missed. Turn it off if the game gets slow.
+ar لا تستطيع هذه اللعبة الرجوع، لكن يمكنك أن تقرأ هنا ما فاتك. أوقفه إذا أصبحت اللعبة بطيئة.
+de Dieses Spiel kann nicht zurück, aber hier kannst du lesen, was du verpasst hast. Schalte es aus, wenn das Spiel langsam wird.
+es Este juego no puede volver atrás, pero aquí puedes leer lo que te perdiste. Apágalo si el juego va lento.
+fr Ce jeu ne peut pas revenir en arrière, mais vous pouvez lire ici ce que vous avez manqué. Désactivez-le si le jeu devient lent.
+id Game ini tidak bisa kembali, tetapi kamu bisa membaca yang terlewat di sini. Matikan jika game menjadi lambat.
+pt Este jogo não consegue voltar, mas aqui você pode ler o que perdeu. Desligue se o jogo ficar lento.
+ru Эта игра не умеет возвращаться, но здесь можно прочитать то, что вы пропустили. Выключите, если игра станет медленной.
+zh 这个游戏无法回退，但你可以在这里阅读错过的内容。如果游戏变慢，请关闭。
+
+= Hear
+ar استماع
+de Anhören
+es Oír
+fr Écouter
+id Dengar
+pt Ouvir
+ru Слушать
+zh 听
+
+= Nothing has been said yet
+ar لم يُقل شيء بعد
+de Es wurde noch nichts gesagt
+es Aún no se ha dicho nada
+fr Rien n'a encore été dit
+id Belum ada yang dikatakan
+pt Ainda não foi dito nada
+ru Пока никто ничего не сказал
+zh 还没有人说话
+
+= The game cannot go back from here.
+ar لا تستطيع اللعبة الرجوع من هنا.
+de Von hier kann das Spiel nicht zurück.
+es El juego no puede volver atrás desde aquí.
+fr Le jeu ne peut pas revenir en arrière d'ici.
+id Game tidak bisa kembali dari sini.
+pt O jogo não consegue voltar daqui.
+ru Отсюда игра не может вернуться назад.
+zh 游戏无法从这里回退。
+
+= %s: off
+ar %s: متوقف
+de %s: aus
+es %s: desactivado
+fr %s : désactivé
+id %s: mati
+pt %s: desligado
+ru %s: выключено
+zh %s：已关闭
+
+= %s: on, until you turn it off or close the game
+ar %s: يعمل حتى توقفه أو تغلق اللعبة
+de %s: an, bis du es ausschaltest oder das Spiel schließt
+es %s: activado hasta que lo desactives o cierres el juego
+fr %s : activé jusqu'à ce que vous le désactiviez ou fermiez le jeu
+id %s: aktif sampai kamu mematikannya atau menutup game
+pt %s: ligado até você desligar ou fechar o jogo
+ru %s: включено, пока вы не выключите или не закроете игру
+zh %s：已开启，直到你关闭它或退出游戏
+
+= Repairs
+ar إصلاحات
+de Reparaturen
+es Arreglos
+fr Réparations
+id Perbaikan
+pt Consertos
+ru Исправления
+zh 修复
+
+= Monsters stay on the ground
+ar تبقى الوحوش على الأرض
+de Monster bleiben auf dem Boden
+es Los monstruos se quedan en el suelo
+fr Les monstres restent au sol
+id Monster tetap di tanah
+pt Os monstros ficam no chão
+ru Монстры остаются на земле
+zh 怪物留在地面上
+
+= A mistake in the game lets monsters sink into the ground, such as the goblin of the first fight. This puts them back on it.
+ar خطأ في اللعبة يجعل الوحوش تغوص في الأرض، مثل عفريت القتال الأول. هذا يعيدها فوقها.
+de Durch einen Fehler im Spiel versinken Monster im Boden, etwa der Goblin im ersten Kampf. Das hier setzt sie wieder darauf.
+es Un error del juego hace que los monstruos se hundan en el suelo, como el goblin del primer combate. Esto los vuelve a poner encima.
+fr Une erreur du jeu fait s'enfoncer les monstres dans le sol, comme le gobelin du premier combat. Ceci les remet dessus.
+id Kesalahan di game membuat monster tenggelam ke tanah, seperti goblin di pertarungan pertama. Ini mengembalikannya ke atas.
+pt Um erro do jogo faz os monstros afundarem no chão, como o goblin da primeira luta. Isto os coloca de volta em cima dele.
+ru Из-за ошибки в игре монстры проваливаются под землю, например гоблин в первом бою. Это возвращает их на поверхность.
+zh 游戏的一个错误会让怪物沉入地下，比如第一场战斗的哥布林。此项会把它们放回地面。
+
+= What the girls only do once a day can be asked again at once
+ar ما تفعله الفتيات مرة واحدة في اليوم يمكن طلبه مجددًا فورًا
+de Was die Frauen nur einmal am Tag tun, kann sofort wieder verlangt werden
+es Lo que las chicas solo hacen una vez al día se puede volver a pedir enseguida
+fr Ce que les filles ne font qu'une fois par jour peut être redemandé aussitôt
+id Yang dilakukan para gadis hanya sekali sehari bisa langsung diminta lagi
+pt O que as garotas só fazem uma vez por dia pode ser pedido de novo na hora
+ru То, что девушки делают раз в день, можно сразу попросить ещё раз
+zh 女孩们每天只做一次的事可以马上再次要求
+
+= What can only be done so many times a day can be done again at once
+ar ما يمكن فعله عددًا محدودًا من المرات في اليوم يمكن فعله مجددًا فورًا
+de Was am Tag nur so oft geht, geht sofort wieder
+es Lo que solo se puede hacer unas veces al día se puede repetir enseguida
+fr Ce qui est limité par jour peut être refait aussitôt
+id Yang hanya bisa dilakukan beberapa kali sehari bisa langsung dilakukan lagi
+pt O que só pode ser feito algumas vezes por dia pode ser repetido na hora
+ru То, что можно делать лишь несколько раз в день, можно сразу повторить
+zh 每天有次数限制的事可以马上再做
+
+= The F8 key does the same, also when the game holds on to the mouse.
+ar يفعل مفتاح F8 الشيء نفسه، حتى عندما تحتجز اللعبة الفأرة.
+de Die Taste F8 macht dasselbe, auch wenn das Spiel die Maus festhält.
+es La tecla F8 hace lo mismo, también cuando el juego retiene el ratón.
+fr La touche F8 fait la même chose, même quand le jeu garde la souris.
+id Tombol F8 melakukan hal yang sama, juga saat game menahan mouse.
+pt A tecla F8 faz o mesmo, também quando o jogo prende o mouse.
+ru Клавиша F8 делает то же самое, даже когда игра удерживает мышь.
+zh F8 键也有同样的作用，游戏锁定鼠标时也可以用。
+
+= Female
+ar أنثى
+de Weiblich
+es Femenina
+fr Féminine
+id Perempuan
+pt Feminina
+ru Женский
+zh 女声
+
+= Male
+ar ذكر
+de Männlich
+es Masculina
+fr Masculine
+id Laki-laki
+pt Masculina
+ru Мужской
+zh 男声
+
+= Younger
+ar أصغر سنًا
+de Jünger
+es Más joven
+fr Plus jeune
+id Lebih muda
+pt Mais jovem
+ru Моложе
+zh 更年轻
+
+= Older
+ar أكبر سنًا
+de Älter
+es Mayor
+fr Plus âgée
+id Lebih tua
+pt Mais velha
+ru Старше
+zh 更年长
+
+= Voice
+ar الصوت
+de Stimme
+es Voz
+fr Voix
+id Suara
+pt Voz
+ru Голос
+zh 声音
+
+= Pitch
+ar طبقة الصوت
+de Tonhöhe
+es Tono
+fr Hauteur
+id Nada
+pt Tom
+ru Высота
+zh 音高
+
+= Hear again
+ar استماع مرة أخرى
+de Noch einmal hören
+es Oír otra vez
+fr Réécouter
+id Dengar lagi
+pt Ouvir de novo
+ru Послушать ещё раз
+zh 再听一次
+
+= Reset
+ar إعادة الضبط
+de Zurücksetzen
+es Restablecer
+fr Réinitialiser
+id Atur ulang
+pt Redefinir
+ru Сбросить
+zh 重置
+
+= Narrator
+ar الراوي
+de Erzähler
+es Narrador
+fr Narrateur
+id Narator
+pt Narrador
+ru Рассказчик
+zh 旁白
+
+= The game speaks this line itself.
+ar تنطق اللعبة هذا السطر بنفسها.
+de Diese Zeile spricht das Spiel selbst.
+es El propio juego dice esta línea.
+fr Le jeu dit lui-même cette réplique.
+id Game mengucapkan baris ini sendiri.
+pt O próprio jogo fala esta linha.
+ru Эту реплику озвучивает сама игра.
+zh 这句台词由游戏自己配音。
+
+= List
+ar قائمة
+de Liste
+es Lista
+fr Liste
+id Daftar
+pt Lista
+ru Список
+zh 列表
+
+= Grid
+ar شبكة
+de Raster
+es Cuadrícula
+fr Grille
+id Kisi
+pt Grade
+ru Сетка
+zh 网格

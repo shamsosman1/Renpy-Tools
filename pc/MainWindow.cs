@@ -8,6 +8,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -87,6 +88,7 @@ namespace RenpyTools
         {
             FlowDirection = Lang.Direction;
             list.Children.Clear();
+            list.MaxWidth = 640;
             card = list;
             page();
             ShowLine();
@@ -231,7 +233,34 @@ namespace RenpyTools
                 Text("Games that need an update: " + string.Join(", ", old.Select(i => i.Name)), Ui.Warn);
                 Button("Update all", true, () => Job("Updating…", () => Editors.UpdateAll(old)));
             }
-            foreach (Game game in games) Row(game);
+            bool grid = Settings.Get("grid") != null;
+            Panel place = list;
+            if (games.Count > 0)
+            {
+                var ways = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 0, 0, 10) };
+                foreach (bool one in new[] { false, true })
+                {
+                    bool tiles = one;
+                    Button way = Ui.Button(tiles ? "Grid" : "List", tiles == grid ? Ui.Green : Ui.Key, () =>
+                    {
+                        Settings.Set("grid", tiles ? (object)true : null);
+                        Refresh();
+                    });
+                    way.Margin = new Thickness(6, 0, 0, 0);
+                    ways.Children.Add(way);
+                }
+                list.Children.Add(ways);
+            }
+            if (grid)
+            {
+                // As many next to each other as the window has room for.
+                var tiles = new UniformGrid { Margin = new Thickness(0, 0, -10, 0) };
+                tiles.SizeChanged += (s, e) => tiles.Columns = Math.Max(2, (int)(e.NewSize.Width / 165));
+                list.Children.Add(tiles);
+                list.MaxWidth = 1400;
+                place = tiles;
+            }
+            foreach (Game game in games) place.Children.Add(Row(game, grid));
             Card("Add a game");
             Text("Choose the program (.exe) of a Ren'Py or Unity game. Other games in the same place then show up by themselves.");
             Button("Choose a game", games.Count == 0, () =>
@@ -269,28 +298,36 @@ namespace RenpyTools
             Ask("tool", null, "Request a tool", "What should the tool do?");
         }
 
-        void Row(Game game)
+        Button Row(Game game, bool grid)
         {
             bool added = game.Added, old = added && Editors.Outdated(game);
             var row = new DockPanel();
-            var icon = new Image { Width = 44, Height = 44, Margin = new Thickness(0, 0, 12, 0), Source = Picture(game) };
+            var icon = new Image { Width = 44, Height = 44, Margin = grid ? new Thickness(0, 4, 0, 8) : new Thickness(0, 0, 12, 0), Source = Picture(game) };
+            if (grid) DockPanel.SetDock(icon, Dock.Top);
             row.Children.Add(icon);
             if (added)
             {
                 Button play = Ui.Button("Play", Ui.Green, () => Play(game), game.Name + ": Play");
-                DockPanel.SetDock(play, Dock.Right);
+                DockPanel.SetDock(play, grid ? Dock.Bottom : Dock.Right);
+                if (grid) play.Margin = new Thickness(0, 10, 0, 0);
                 row.Children.Add(play);
             }
             var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             words.Children.Add(Ui.Words(game.Name, 16, Ui.Text, true));
             words.Children.Add(Ui.Words(!added ? "Not added yet" : old ? "Needs an update: tap here" : Editors.Now(game).Count > 0 || game.IsUnity && Editors.Official(game) != null ? "Ready" : "Ready, with the basic editor", 13, !added ? Ui.Dim : old ? Ui.Warn : Ui.LightGreen));
+            if (grid)
+            {
+                words.VerticalAlignment = VerticalAlignment.Top;
+                foreach (TextBlock one in words.Children) one.TextAlignment = TextAlignment.Center;
+            }
             row.Children.Add(words);
             Button all = Ui.Button("", Ui.Card, () => Go(() => One(game)), game.Name);
             all.Content = row;
             all.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+            if (grid) all.VerticalContentAlignment = VerticalAlignment.Stretch;
             all.Padding = new Thickness(12);
-            all.Margin = new Thickness(0, 0, 0, 10);
-            list.Children.Add(all);
+            all.Margin = new Thickness(0, 0, grid ? 10 : 0, 10);
+            return all;
         }
 
         void Play(Game game, bool narrow = false)
@@ -427,10 +464,10 @@ namespace RenpyTools
             Button("Play", true, () => Play(game));
             if (game.Exe32 != null) Button("Play the 32-bit version", false, () => Play(game, true));
             Text("Load a save, then tap the green EDIT button that floats over the game.");
+            Text("The F8 key does the same, also when the game holds on to the mouse.");
             Text(game.IsUnity ? "If you do not see the button, press Alt and Enter in the game to leave full screen." : "If you do not see the button, press F in the game to leave full screen.");
             if (game.IsUnity)
             {
-                Text("If the game holds on to the mouse, open the game's menu first.");
                 Text("Save in the game before you change something. A wrong value can make a Unity game close.");
             }
             if (Editors.Outdated(game))

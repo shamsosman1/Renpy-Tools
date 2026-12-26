@@ -42,7 +42,7 @@ abstract class Page extends Activity {
     }
 
     final Handler handler = new Handler(Looper.getMainLooper());
-    private LinearLayout list;
+    LinearLayout list;
     private LinearLayout card;
     private TextView status;
     private FileJob waiting;

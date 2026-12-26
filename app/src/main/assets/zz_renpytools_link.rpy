@@ -346,6 +346,7 @@ init 999 python in renpytools_link:
         found.append(("search", "Search", view_search))
         found.append(("mine", "My values", view_mine))
         if S["tools"]:
+            found.append(("back", "Back", S["tools"]["back"]))
             found.append(("tools", "Tools", S["tools"]["view"]))
         return found
 

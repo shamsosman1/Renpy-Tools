@@ -79,7 +79,148 @@
       "FormatearTexto"
      ],
      "$"
-    ]
+    ],
+    "back": {
+     "if": [
+      "static",
+      "ControladorJuego",
+      "Instancia",
+      "diálogos",
+      "diálogoActual"
+     ],
+     "spot": [
+      [
+       "static",
+       "ControladorJuego",
+       "Instancia",
+       "diálogos",
+       "diálogoActual"
+      ],
+      [
+       "static",
+       "ControladorJuego",
+       "Instancia",
+       "diálogos",
+       "textoActual"
+      ],
+      [
+       "static",
+       "ControladorJuego",
+       "Instancia",
+       "diálogos",
+       "enFin"
+      ]
+     ],
+     "do": [
+      [
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogos",
+        "StopAllCoroutines"
+       ]
+      ],
+      [
+       "set",
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogos",
+        "mostrandoOpciones"
+       ],
+       false
+      ],
+      [
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogos",
+        "panelOpciones",
+        "SetActive"
+       ],
+       false
+      ],
+      [
+       "set",
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogos",
+        "diálogoActual"
+       ],
+       "$0"
+      ],
+      [
+       "set",
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogos",
+        "textoActual"
+       ],
+       "$1"
+      ],
+      [
+       "set",
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogos",
+        "enFin"
+       ],
+       "$2"
+      ],
+      [
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogos",
+        "IniciarTexto"
+       ]
+      ]
+     ]
+    },
+    "names": {
+     "sadodere": "Mio",
+     "otaku": "Vivi",
+     "genki": "Hana",
+     "tsundere": "Juno",
+     "utsudere": "Saya",
+     "idol": "Lili",
+     "fantasma": "Luna",
+     "doble": "Diana",
+     "fuerte": "Aila",
+     "conserje": "You",
+     "cartero": "Mailman",
+     "repartidor": "Deliverer"
+    },
+    "next": {
+     "unless": [
+      "static",
+      "ControladorJuego",
+      "Instancia",
+      "diálogos",
+      "mostrandoOpciones"
+     ],
+     "do": [
+      [
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogos",
+        "EnClic"
+       ]
+      ]
+     ]
+    }
    },
    {
     "text": [
@@ -123,7 +264,148 @@
       "FormatearTexto"
      ],
      "$"
-    ]
+    ],
+    "back": {
+     "if": [
+      "static",
+      "ControladorJuego",
+      "Instancia",
+      "diálogosConserje",
+      "diálogoActual"
+     ],
+     "spot": [
+      [
+       "static",
+       "ControladorJuego",
+       "Instancia",
+       "diálogosConserje",
+       "diálogoActual"
+      ],
+      [
+       "static",
+       "ControladorJuego",
+       "Instancia",
+       "diálogosConserje",
+       "textoActual"
+      ],
+      [
+       "static",
+       "ControladorJuego",
+       "Instancia",
+       "diálogosConserje",
+       "enFin"
+      ]
+     ],
+     "do": [
+      [
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogosConserje",
+        "StopAllCoroutines"
+       ]
+      ],
+      [
+       "set",
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogosConserje",
+        "mostrandoOpciones"
+       ],
+       false
+      ],
+      [
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogosConserje",
+        "panelOpciones",
+        "SetActive"
+       ],
+       false
+      ],
+      [
+       "set",
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogosConserje",
+        "diálogoActual"
+       ],
+       "$0"
+      ],
+      [
+       "set",
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogosConserje",
+        "textoActual"
+       ],
+       "$1"
+      ],
+      [
+       "set",
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogosConserje",
+        "enFin"
+       ],
+       "$2"
+      ],
+      [
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogosConserje",
+        "IniciarTexto"
+       ]
+      ]
+     ]
+    },
+    "names": {
+     "sadodere": "Mio",
+     "otaku": "Vivi",
+     "genki": "Hana",
+     "tsundere": "Juno",
+     "utsudere": "Saya",
+     "idol": "Lili",
+     "fantasma": "Luna",
+     "doble": "Diana",
+     "fuerte": "Aila",
+     "conserje": "You",
+     "cartero": "Mailman",
+     "repartidor": "Deliverer"
+    },
+    "next": {
+     "unless": [
+      "static",
+      "ControladorJuego",
+      "Instancia",
+      "diálogosConserje",
+      "mostrandoOpciones"
+     ],
+     "do": [
+      [
+       [
+        "static",
+        "ControladorJuego",
+        "Instancia",
+        "diálogosConserje",
+        "EnClic"
+       ]
+      ]
+     ]
+    }
    }
   ],
   "cast": {

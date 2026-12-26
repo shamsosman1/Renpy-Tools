@@ -295,6 +295,31 @@ namespace RenpyTools
             Check("without the download it says so", Speech.Problem == "The voices did not start. Download them again.");
             Voices.TurnOff(talks);
             Check("and off again", !Voices.On(talks));
+
+            // The buttons while someone talks
+            Func<string, List<object>> tell = speech => Json.Parse(talks.Exchange(Json.Parse("{\"session\":\"2\",\"results\":[],\"speech\":[" + speech + "]}"))).List("commands").Select(i => (object)((Dictionary<string, object>)i).Text("op")).ToList();
+            tell("{\"who\":\"Ryan\",\"name\":\"Ryan\",\"text\":\"Hi.\"}");
+            Check("the line that is being said", talks.Line.Text("text") == "Hi." && talks.Knows("back") && talks.Knows("next"));
+            talks.Keep("auto", "on", false);
+            Check("AUTO leaves time to read it", !tell("").Contains("next"));
+            Thread.Sleep(1800);
+            Check("and then goes on", tell("").Contains("next") && !tell("").Contains("next"));
+            tell("{\"who\":\"\",\"text\":\"\"}");
+            Thread.Sleep(1600);
+            Check("not when nobody speaks", talks.Line == null && !tell("").Contains("next"));
+            talks.Keep("auto", null, false);
+            double[] cast = talks.VoiceOf("Ryan"), other = Speech.Adjust(cast, "man", 0);
+            Check("a woman's voice, and back to the editor's", Speech.About(cast[0])[0] == 1 && Speech.About(other[0])[0] == 0);
+            talks.Choose("Ryan", other);
+            Check("what the user chose comes first", talks.VoiceOf("Ryan").SequenceEqual(other));
+            talks.Choose("Ryan", null);
+            Check("until it is reset", talks.VoiceOf("Ryan").SequenceEqual(cast));
+            double[] high = Speech.Adjust(cast, "younger", 1);
+            for (int i = 0; i < 30; i++) high = Speech.Adjust(Speech.Adjust(high, "pitch", 1), "speed", 1);
+            Check("a younger voice stays an adult's", Speech.About(high[0])[1] == 1 && high[1] == 1.05 && high[2] == 1.3);
+            double[] round = cast;
+            for (int i = 0; i < Speech.About(cast[0])[3]; i++) round = Speech.Adjust(round, "voice", 1);
+            Check("all voices of a kind, one after the other", round.SequenceEqual(cast) && Speech.Adjust(cast, "voice", 1)[0] != cast[0]);
             foreach (string[] said in new[] { new[] { "<b>W-what?!</b> I can't... *sighs* do <color=#ff0>that</color>\u2026", "W, what?! I can't... <sigh> do that..." }, new[] { "GO AWAY, he said *really* loud", "go away, he said really loud" },
                 new[] { "*door opens*", "" }, new[] { "...", "" }, new[] { "NO", "no" }, new[] { "FBI? No!!!", "FBI? No!" }, new[] { "{shake}Hey{/shake} \u2014 you", "Hey, you" }, new[] { "<noparse></noparse>You're real lucky.", "You're real lucky." } })
                 Check("read aloud: " + said[0], Speech.Speakable(said[0]) == said[1]);

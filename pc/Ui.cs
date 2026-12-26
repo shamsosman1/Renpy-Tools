@@ -23,7 +23,7 @@ namespace RenpyTools
             <Setter Property='Cursor' Value='Hand'/>
             <Setter Property='Template'><Setter.Value><ControlTemplate TargetType='Button'>
               <Border x:Name='box' Background='{TemplateBinding Background}' CornerRadius='8' BorderThickness='2' BorderBrush='Transparent' Padding='{TemplateBinding Padding}'>
-                <ContentPresenter HorizontalAlignment='{TemplateBinding HorizontalContentAlignment}' VerticalAlignment='Center'/>
+                <ContentPresenter HorizontalAlignment='{TemplateBinding HorizontalContentAlignment}' VerticalAlignment='{TemplateBinding VerticalContentAlignment}'/>
               </Border>
               <ControlTemplate.Triggers>
                 <Trigger Property='IsMouseOver' Value='True'><Setter TargetName='box' Property='BorderBrush' Value='#50FFFFFF'/></Trigger>

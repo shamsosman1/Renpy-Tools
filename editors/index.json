@@ -54,7 +54,7 @@
       "version": 2,
       "made_for": "0.19.1",
       "file": "harem-hotel/zz_renpytools_editor.rpy",
-      "sha256": "ba5d54097ccbbc80f810db640afa300a9a922efcf0c375fc610ee6bb8f2eaf5a"
+      "sha256": "9c6dd9d64557474b0cca96e974e5bc18c23fab70c9b9cc3c819b4614a92d0b8e"
     },
     {
       "name": "Lust Hunter",
@@ -111,7 +111,7 @@
       "version": 1,
       "made_for": "0.16",
       "file": "janitor-of-love/editor.json",
-      "sha256": "f7e05223c0283a133168b8e8b7fe4a00389520ce9800dfb128ace8cb2c3f61d8"
+      "sha256": "f2f33760ff679bfcf40933af66363b3ccdc3c4fa0e0adcc3fe7073071e995fde"
     },
     {
       "name": "Dragn Wash",
@@ -123,7 +123,7 @@
       "version": 1,
       "made_for": "9/9/2026",
       "file": "dragn-wash/editor.json",
-      "sha256": "0b0aee442fba218c32a3522f45c3b8947fb941b8aeaf5c76faa07756e52dabef"
+      "sha256": "4fbba2e86e26c18695543d1ea3971c5924207be2405dae34ce3c41b8eb94983b"
     },
     {
       "name": "FAP Nights at Frenni's",
@@ -147,7 +147,7 @@
       "version": 1,
       "made_for": "1.6.0",
       "file": "tropical-monster-girls/editor.json",
-      "sha256": "b62bf248134f27af293a34ace267df558f8e7d0b51bf30c221b92a6af82a400b"
+      "sha256": "375cba434e466e5c21420823c2eb035f36e6005f59ed9320efaf9a30679d2f86"
     },
     {
       "name": "Roshutsu",
@@ -171,7 +171,7 @@
       "version": 1,
       "made_for": "2.1",
       "file": "lifeguard-holic/editor.json",
-      "sha256": "3fbebdf4e087b345e149e9f6b94821b4acd4e6197de791afe3047de5081a06e2"
+      "sha256": "923fb7d96d904510d37072d79fddc689afac962d67914430ca3bbe0f09f65592"
     }
   ]
 }

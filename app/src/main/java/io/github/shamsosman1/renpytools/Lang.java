@@ -39,7 +39,7 @@ final class Lang {
     private static Map<String, String> words;
     private static List<Sentence> sentences;
 
-    private static SharedPreferences kept() {
+    static SharedPreferences kept() {
         return App.context.getSharedPreferences("settings", Context.MODE_PRIVATE);
     }
 
