@@ -4,7 +4,7 @@ This page holds what an AI assistant needs to make anything that was made in thi
 
 **If you are a person:** give this page, or the link to it, to your AI assistant and say what you want. For example: "Read this guide and make an editor for the game in this folder." The guide for people is [Make your own tool](MAKE-YOUR-OWN-TOOL.md).
 
-**If you are the AI:** read parts 1 to 3 always, then the parts that your task needs. Everything here describes version 0.7.2. The code is the truth: when it and this page differ, the code is right. Whatever was not tested says so.
+**If you are the AI:** read parts 1 to 3 always, then the parts that your task needs. Everything here describes version 0.8. The code is the truth: when it and this page differ, the code is right. Whatever was not tested says so.
 
 | Part | What is in it |
 | --- | --- |
