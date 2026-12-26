@@ -271,16 +271,17 @@ init 1000 python in renpytools_editor:
 
     # The game's wardrobe asks these two whether someone's level is high enough.
     # Nobody's level changes, so nothing else in the game opens.
-    level_enough, outfit_enough = store.wardrobe.wardrobe_check_equip, store.wardrobe.wardrobe_check_equip_outfit
-
-    def covered(outfit):
-        """For the others, the game's own check stays."""
-        worn = builtins.set(i.type for i in outfit.group)
-        gone = builtins.set(t for i in outfit.group for t in i.blacklist)
-        return bool(worn & {"top", "robe", "bra"}) and bool(worn & {"bottom", "robe", "panties"} or "top" in worn and "bottom" in gone)
+        level_enough = store.wardrobe.wardrobe_check_equip
+    unequip_enough = store.wardrobe.wardrobe_check_unequip
+    outfit_enough = store.wardrobe.wardrobe_check_equip_outfit
+    blacklist_enough = store.wardrobe.wardrobe_check_blacklist
+    fallback_needed = store.wardrobe.wardrobe_fallback_required
 
     store.wardrobe.wardrobe_check_equip = lambda item: rule("clothes") or level_enough(item)
-    store.wardrobe.wardrobe_check_equip_outfit = lambda outfit: rule("clothes") and covered(outfit) or outfit_enough(outfit)
+    store.wardrobe.wardrobe_check_unequip = lambda item: rule("clothes") or unequip_enough(item)
+    store.wardrobe.wardrobe_check_equip_outfit = lambda outfit: rule("clothes") or outfit_enough(outfit)
+    store.wardrobe.wardrobe_check_blacklist = lambda item: rule("clothes") or blacklist_enough(item)
+    store.wardrobe.wardrobe_fallback_required = lambda item: False if rule("clothes") else fallback_needed(item)
 
     def doll():
         return getattr(store, S["doll"])
@@ -307,7 +308,7 @@ init 1000 python in renpytools_editor:
         for outfit in sorted(outfits(), key=lambda i: str(i.name)):
             needs = level_of(outfit)
             rows.append(link.row(str(outfit.name), "Needs level %d in the game" % needs if needs else "", buttons=(
-                link.button("Wear", ("e:wear", outfit._hash), off=not covered(outfit)),
+                link.button("Wear", ("e:wear", outfit._hash)),
                 link.button("Have it" if outfit.unlocked else "Get", ("e:own", outfit._hash), on=outfit.unlocked, off=outfit.unlocked))))
         return rows
 
