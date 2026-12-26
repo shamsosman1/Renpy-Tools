@@ -80,7 +80,7 @@ To add a file, tap **Import an editor from a file** on the game's page. On a pho
 
 ## 2. An editor with code
 
-The official editors for Ren'Py games are of this kind. They are Ren'Py files that run in the game, so they can do anything the game can, and can break it too. A shared file can hold one in a field named `code`. The app warns people before it adds such a file, and makes a backup of their saves first.
+The official editors for Ren'Py games are of this kind. They are Ren'Py files that run in the game, so they can do anything the game can, and can break it too. You can share the `.rpy` file as it is, or put its text in a field named `code` of a `.json` file, which also says for which game it is and who made it. The app warns people before it adds such a file, and makes a backup of their saves first. It does not take code for games with pupils of a school in them (`only_lists` in `index.json`).
 
 The file describes rows, and the app draws them:
 
@@ -115,6 +115,6 @@ The connector, `app/src/main/assets/zz_renpytools_link.rpy`, explains each of th
 
 ## Official editors
 
-`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. Unity editors have `"format": 2`, so that versions of the app from before 0.8 pass over them, those with `rows` or `do` have `"format": 3` (from 0.9.1), and those with `world` or questions have `"format": 4` (from 0.10). After a change, raise `version` in it and in the file, and run `python tools/update-index.py`. The apps look for new versions by themselves when they open.
+`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. Unity editors have `"format": 2`, so that versions of the app from before 0.8 pass over them, those with `rows` or `do` have `"format": 3` (from 0.9.1), and those with `world` or questions have `"format": 4` (from 0.10). `"only_lists": true` marks a game with pupils of a school in it: the app then takes no code from others for it. After a change, raise `version` in it and in the file, and run `python tools/update-index.py`. The apps look for new versions by themselves when they open.
 
 Not accepted here: game files, art or scripts, and anything that makes characters minors or relatives in sexual content.

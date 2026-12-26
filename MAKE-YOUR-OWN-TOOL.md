@@ -32,7 +32,7 @@ Every game already has the page **Tools**, with choices, scenes, the gallery, a 
 
 To try it out:
 
-1. Put the text of your `.rpy` file in the `code` field of an editor file. Open that file with Renpy Tools on the phone, or add it on the game's page with **Import an editor from a file**. The app warns you and backs up the saves first.
+1. Add your `.rpy` file on the game's page with **Import an editor from a file**. The app warns you and backs up the saves first. (To say in the file for which game it is, put its text in the `code` field of a `.json` editor file instead. The app takes no code for games with pupils of a school in them.)
 2. Start the game, load a save, and tap **EDIT**.
 3. If a page does not work, it says so in the panel. Longer messages are in `log.txt` and `traceback.txt` in the game's folder.
 

@@ -9,7 +9,8 @@ This is an early version. On Android it was tested on one phone (Samsung, Androi
 - **Finds your Ren'Py games** and adds a small connector file to the ones you choose. It can take that file out again.
 - **Works in every game, with an automatic basic editor.** Search for a name such as `money`, or for the number you see on the screen. Change it, lock it, undo it, or save it for next time.
 - **Unity games, on Windows** (new in 0.8): search, change, lock and undo values, keep them for next time, and back up your saves. Both kinds of Unity games work, Mono and IL2CPP. Very old ones do not, and neither do games that their makers locked against tools. Online games are refused, because changed values are unfair there and can get you banned.
-- **Special editors for nine games:** Summertime Saga (21.0.0-wip.8648), Witch Trainer Silver (1.50.0), The Headmaster (0.17.3.7), Midnight Shifts with Femboy (the Android demo and the PC version), and for the PC versions of Harem Hotel (0.19.1), Lust Hunter (0.132.2), Indecent Wife Hana (0.6.32), NTR'd By Clumsiness (1.0.0) and ProjectERP (0.21.0, only the practice against the computer).
+- **Special editors for ten Ren'Py games:** Summertime Saga (21.0.0-wip.8648), Witch Trainer Silver (1.50.0), The Headmaster (0.17.3.7), Midnight Shifts with Femboy (the Android demo and the PC version), and for the PC versions of Harem Hotel (0.19.1), Lust Hunter (0.132.2), Indecent Wife Hana (0.6.32), NTR'd By Clumsiness (1.0.0) and ProjectERP (0.21.0, only the practice against the computer).
+- **Doki Doki Literature Club! (1.1.1) has the biggest one,** for the PC version: go to any day of any act, write poems for the one you like and see who likes which word, read every poem, saves that the story cannot delete, a softer way through the hardest scenes, weather and effects, and a stage for scenes of your own.
 - **Special editors for six Unity games on Windows:** Janitor of Love (0.16), Dragn Wash (9/9/2026), FAP Nights at Frenni's (0.2.2), Tropical Monster Girls (1.6.0, with every craftable item, building and boss, and repairs of the game's own mistakes), Roshutsu (alpha 7.1) and Lifeguard Holic (2.1).
 - **Outfits without the stats:** in Witch Trainer Silver, Harem Hotel and Lust Hunter, change what a character wears. No level or value changes, so nothing else in the story unlocks.
 - **A BACK button in every game:** shows the last lines again, also in games that do not let you go back. The *Back* page lists what was said, with a way back to each line. A Ren'Py game also undoes what happened since then. Among Unity games, Janitor of Love, Dragn Wash, Tropical Monster Girls and Lifeguard Holic can go back. In the others you can read the texts again.
@@ -26,8 +27,8 @@ This is an early version. On Android it was tested on one phone (Samsung, Androi
 - **Backs up your saves** and brings them back, one at a time or all together.
 - **Update all:** when the app brings newer files or editors, one button puts them into all your games.
 - **Presets:** set several values with one tap.
-- **List or grid:** the games on the first page below each other or side by side, as many as the screen has room for.
-- **Share editors** as small files, and add the ones others made.
+- **List or grid, and a search:** the games on the first page below each other or side by side, as many as the screen has room for. Type a part of a name to find one.
+- **Share editors** as small files, and [add the ones others made](#add-an-editor-that-somebody-else-made). The app never replaces them by itself.
 - **Voices** (you choose): reads the story aloud in any of your games, with a voice for each character. The speech is made by a computer, on your own phone or PC. There are 64 voices: women and men, younger and older adults. English only. Among Unity games, Janitor of Love, Dragn Wash, Tropical Monster Girls and Lifeguard Holic (only the lines without a recording) have them. There the app itself speaks, so leave it open. **AUTO** goes on by itself after each line, **VOICE** turns the sound off and on, and **MORE** changes how a character sounds.
 - **Nine languages:** English, Arabic, Chinese, French, German, Indonesian, Portuguese, Russian and Spanish, for the app and the panel over the game. The app follows your phone or Windows, or choose one under Settings.
 - **Ask for something:** a game without an editor has a button to request one, a game with an editor has a button to request a feature, and the first page has one to request a tool. The requests appear under [Issues](https://github.com/shamsosman1/Renpy-Tools/issues).
@@ -58,6 +59,23 @@ You need Windows 10 or 11. The app is one small file. There is nothing to instal
 4. Load a save and click the green button. If you do not see it, press **F** in the game to leave full screen. In a Unity game that is **Alt+Enter**. The **F8** key does the same as the button, also when a game holds on to the mouse.
 
 To remove the app, first take it out of your games with the button on each game's page. Then delete the file, and the folder `%APPDATA%\RenpyTools`, which holds your settings and the backups of your saves.
+
+## Add an editor that somebody else made
+
+1. Open the game's page in the app. If the game is not added yet, tap **Add** first.
+2. Tap **Import an editor from a file** and choose the file. The app takes two kinds:
+   - a `.json` file. Most are only a list of values, which is safe. Some hold program code, and the app says so.
+   - a `.rpy` file, for Ren'Py games. That is always program code. Such a file does not say for which game it is, so make sure that you are on the right page.
+3. For program code, the app warns you and backs up your saves first. Then close the game fully and open it again.
+
+What happens then:
+
+- An editor with code takes the place of the official one. **Update all** leaves that game alone, so your editor stays.
+- When a newer official editor comes out, the game shows **New official editor available**. Nothing changes until you tap **Use the official editor** on its page. Import your file again to go back.
+- If the game does not start any more, open its page and tap **Turn off**.
+- Three games have pupils of a school in them: Witch Trainer Silver, The Headmaster and Doki Doki Literature Club. For these, the app takes lists of values, but no editors with code.
+
+How to make one: [editors/README.md](editors/README.md).
 
 ## Good to know
 
