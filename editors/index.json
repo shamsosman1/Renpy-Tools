@@ -212,6 +212,18 @@
       "made_for": "1.4.0",
       "file": "ntr-hunter/editor.json",
       "sha256": "185385d38a635c68938d6c9528a2836f523d0453b52a01025159134f333e47af"
+    },
+    {
+      "name": "Cloud Meadow",
+      "package": "pc.cloudmeadow",
+      "pc": [
+        "cloudmeadow"
+      ],
+      "format": 5,
+      "version": 1,
+      "made_for": "0.2.6.0c",
+      "file": "cloud-meadow/editor.json",
+      "sha256": "357e09c943051937fe20be57a81bfec544273b8a676a78a6cb9481d1148d2484"
     }
   ]
 }

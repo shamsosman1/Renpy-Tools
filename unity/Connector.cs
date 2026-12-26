@@ -16,6 +16,9 @@ using System.Threading;
 
 namespace RenpyTools
 {
+    /// <summary>The oldest .NET that a Unity game can have keeps its own one of these outside mscorlib.</summary>
+    delegate void Act();
+
     /// <summary>What the panel shows and does. Everything here runs on the game's main thread.</summary>
     public static partial class UnityLink
     {
@@ -35,7 +38,7 @@ namespace RenpyTools
 
         // The panel
         static string tab = "", note = "", query = "";
-        static readonly List<KeyValuePair<Action, string>> undo = new List<KeyValuePair<Action, string>>();
+        static readonly List<KeyValuePair<Act, string>> undo = new List<KeyValuePair<Act, string>>();
         static readonly Dictionary<string, KeyValuePair<List<object>, object>> locks = new Dictionary<string, KeyValuePair<List<object>, object>>();
         static List<List<object>> found = new List<List<object>>();
         static List<object> editors = new List<object>(), values = new List<object>(), presets = new List<object>();
@@ -681,9 +684,9 @@ namespace RenpyTools
             if (locks.ContainsKey(key)) locks[key] = new KeyValuePair<List<object>, object>(path, value);
         }
 
-        static void Remember(Action back, string text)
+        static void Remember(Act back, string text)
         {
-            undo.Add(new KeyValuePair<Action, string>(back, text));
+            undo.Add(new KeyValuePair<Act, string>(back, text));
             if (undo.Count > 50) undo.RemoveAt(0);
         }
 
@@ -749,14 +752,14 @@ namespace RenpyTools
             foreach (object one in editors)
             {
                 var editor = (Dictionary<string, object>)one;
-                var steps = new List<Action>();
+                var steps = new List<Act>();
                 if (Json.Get(editor, "statement") != null) steps.Add(() => Balance((Dictionary<string, object>)editor["statement"]));
                 if (touched) foreach (object call in Json.List(editor, "after"))
                 {
                     var path = (List<object>)call;
                     steps.Add(() => Values.Call(path, new List<object>()));
                 }
-                foreach (Action step in steps)
+                foreach (Act step in steps)
                     try
                     {
                         step();
@@ -1163,7 +1166,7 @@ namespace RenpyTools
                     break;
                 case "undo":
                     if (undo.Count == 0) break;
-                    KeyValuePair<Action, string> last = undo[undo.Count - 1];
+                    KeyValuePair<Act, string> last = undo[undo.Count - 1];
                     undo.RemoveAt(undo.Count - 1);
                     last.Key();
                     note = last.Value;

@@ -53,7 +53,7 @@ namespace RenpyTools
 
         static readonly Dictionary<string, int> failed = new Dictionary<string, int>();
 
-        static void Alone(Action part)
+        static void Alone(Act part)
         {
             long from = Clock();
             try

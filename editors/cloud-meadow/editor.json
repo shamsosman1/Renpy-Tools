@@ -1,0 +1,905 @@
+{
+ "renpytools": 1,
+ "name": "Cloud Meadow",
+ "package": "pc.cloudmeadow",
+ "game": "Cloud Meadow",
+ "made_for": "0.2.6.0c",
+ "voices": {
+  "lines": [
+   {
+    "text": [
+     "object",
+     "TeamNimbus.CloudMeadow.Dialogue.DialogWindow",
+     "*",
+     0,
+     "_historyManager",
+     "_historyEntries",
+     [
+      "sum",
+      [
+       "object",
+       "TeamNimbus.CloudMeadow.Dialogue.DialogWindow",
+       "*",
+       0,
+       "_historyManager",
+       "_nextEntryIndex"
+      ],
+      -1
+     ],
+     "_dialogText",
+     "get_text()"
+    ],
+    "who": [
+     [
+      "object",
+      "TeamNimbus.CloudMeadow.Dialogue.DialogWindow",
+      "*",
+      0,
+      "_nameplateText",
+      "get_text()"
+     ]
+    ],
+    "shown": [
+     "object",
+     "TeamNimbus.CloudMeadow.Dialogue.DialogWindow",
+     "*",
+     0,
+     "_nameplateRectTransform",
+     "get_gameObject()",
+     "get_activeInHierarchy()"
+    ]
+   }
+  ],
+  "cast": {
+   "Jubelle": [
+    33,
+    1,
+    1
+   ],
+   "Edeline": [
+    45,
+    1,
+    1
+   ],
+   "Camellia": [
+    31,
+    1,
+    1
+   ],
+   "Fio": [
+    34,
+    1,
+    1
+   ],
+   "Goldra": [
+    28,
+    1,
+    1
+   ],
+   "Kaleida": [
+    32,
+    1,
+    1
+   ],
+   "Kreyton": [
+    30,
+    1,
+    1
+   ],
+   "Lucia": [
+    28,
+    1,
+    1
+   ],
+   "Garst": [
+    15,
+    1,
+    1
+   ],
+   "Yonten": [
+    17,
+    1,
+    1
+   ],
+   "Brontide": [
+    22,
+    1,
+    1
+   ],
+   "Jaero": [
+    19,
+    1,
+    1
+   ],
+   "Kiram": [
+    17,
+    1,
+    1
+   ],
+   "Sieger": [
+    22,
+    1,
+    1
+   ],
+   "Simon": [
+    15,
+    1,
+    1
+   ],
+   "Gehman": [
+    19,
+    1,
+    1
+   ]
+  },
+  "others": "women"
+ },
+ "pages": [
+  {
+   "title": "Farm",
+   "values": [
+    {
+     "label": "Korona",
+     "path": [
+      "static",
+      "TeamNimbus.CloudMeadow.Managers.GameManager",
+      "Instance",
+      "gameStatus",
+      "korona"
+     ],
+     "about": "Money for the shops",
+     "low": 0,
+     "high": 2000000000,
+     "add": [
+      100,
+      1000
+     ]
+    },
+    {
+     "label": "Ley crystals",
+     "path": [
+      "static",
+      "TeamNimbus.CloudMeadow.Managers.GameManager",
+      "Instance",
+      "gameStatus",
+      "upgradeShards"
+     ],
+     "about": "For a bigger farm",
+     "low": 0,
+     "high": 9999,
+     "add": [
+      1,
+      10
+     ]
+    },
+    {
+     "label": "Water",
+     "path": [
+      "static",
+      "TeamNimbus.CloudMeadow.Managers.GameManager",
+      "Instance",
+      "gameStatus",
+      "FarmStatus",
+      "CurrentWater"
+     ],
+     "about": "How often you can still water. The can holds 10.",
+     "low": 0,
+     "high": 10,
+     "add": [
+      1
+     ]
+    },
+    {
+     "label": "The can is always full",
+     "about": "",
+     "keep": [
+      [
+       "if",
+       [
+        "is",
+        [
+         "static",
+         "TeamNimbus.CloudMeadow.Managers.GameManager",
+         "Instance",
+         "gameStatus",
+         "FarmStatus",
+         "CurrentWater"
+        ],
+        "<",
+        10
+       ],
+       [
+        [
+         "set",
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "gameStatus",
+          "FarmStatus",
+          "CurrentWater"
+         ],
+         10
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "Water all fields",
+     "about": "Every plant that needs it",
+     "buttons": [
+      {
+       "label": "Do it",
+       "do": [
+        [
+         "each",
+         [
+          "$0",
+          "Plants"
+         ],
+         [
+          [
+           "if",
+           [
+            "all",
+            [
+             "is",
+             [
+              "$1",
+              "Status",
+              "value__"
+             ],
+             ">",
+             1
+            ],
+            [
+             "is",
+             [
+              "$1",
+              "Status",
+              "value__"
+             ],
+             "<",
+             5
+            ],
+            [
+             "not",
+             [
+              "$1",
+              "Watered"
+             ]
+            ]
+           ],
+           [
+            [
+             [
+              "$1",
+              "Water"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       "each": [
+        "static",
+        "TeamNimbus.CloudMeadow.Managers.GameManager",
+        "Instance",
+        "gameStatus",
+        "FarmStatus",
+        "Plots"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Everything is ripe",
+     "about": "Every plant in the ground can be harvested at once",
+     "buttons": [
+      {
+       "label": "Do it",
+       "do": [
+        [
+         "each",
+         [
+          "$0",
+          "Plants"
+         ],
+         [
+          [
+           "if",
+           [
+            "all",
+            [
+             "is",
+             [
+              "$1",
+              "Status",
+              "value__"
+             ],
+             ">",
+             1
+            ],
+            [
+             "is",
+             [
+              "$1",
+              "Status",
+              "value__"
+             ],
+             "<",
+             5
+            ]
+           ],
+           [
+            [
+             [
+              "$1",
+              "ForceCropChange"
+             ],
+             [
+              "$1",
+              "PlantSpecies"
+             ],
+             5
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       "each": [
+        "static",
+        "TeamNimbus.CloudMeadow.Managers.GameManager",
+        "Instance",
+        "gameStatus",
+        "FarmStatus",
+        "Plots"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Time",
+   "values": [
+    {
+     "label": "Now",
+     "about": "",
+     "buttons": [],
+     "value": [
+      "static",
+      "TeamNimbus.CloudMeadow.Managers.GameManager",
+      "Instance",
+      "gameStatus",
+      "currentDate",
+      "dateTime",
+      "ToString()"
+     ]
+    },
+    {
+     "label": "The clock nearly stands still",
+     "about": "Long days. Sleeping and travelling work as always.",
+     "keep": [
+      [
+       "if",
+       [
+        "all",
+        [
+         "is",
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "_secondsPerCalendarMinute"
+         ],
+         ">",
+         0
+        ],
+        [
+         "is",
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "_secondsPerCalendarMinute"
+         ],
+         "<",
+         1000
+        ]
+       ],
+       [
+        [
+         "set",
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "_secondsPerCalendarMinute"
+         ],
+         1000
+        ]
+       ]
+      ]
+     ],
+     "undo": true
+    },
+    {
+     "label": "Next day",
+     "about": "The rest of today is over at once",
+     "buttons": [
+      {
+       "label": "Go on",
+       "do": [
+        [
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "gameStatus",
+          "currentDate",
+          "CHEAT_AdvanceTimeToEndOfDay"
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Weather",
+     "about": "Until the next morning",
+     "buttons": [
+      {
+       "label": "Clear",
+       "do": [
+        [
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "gameStatus",
+          "CHEAT_ForceWeatherChange"
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "label": "Rain",
+       "do": [
+        [
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "gameStatus",
+          "CHEAT_ForceWeatherChange"
+         ],
+         1
+        ]
+       ]
+      },
+      {
+       "label": "Storm",
+       "do": [
+        [
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "gameStatus",
+          "CHEAT_ForceWeatherChange"
+         ],
+         2
+        ]
+       ]
+      },
+      {
+       "label": "Heat",
+       "do": [
+        [
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "gameStatus",
+          "CHEAT_ForceWeatherChange"
+         ],
+         3
+        ]
+       ]
+      },
+      {
+       "label": "Snow",
+       "do": [
+        [
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "gameStatus",
+          "CHEAT_ForceWeatherChange"
+         ],
+         4
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Speed of the game",
+     "path": [
+      "static",
+      "UnityEngine.Time",
+      "get_timeScale()"
+     ],
+     "about": "1 is normal",
+     "low": 0.1,
+     "high": 5,
+     "add": [
+      1
+     ],
+     "with": [
+      [
+       "static",
+       "UnityEngine.Time",
+       "set_timeScale"
+      ],
+      "$"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "You and your friends",
+   "values": [
+    {
+     "label": "Level",
+     "about": "You and everybody in your party, one level more",
+     "buttons": [
+      {
+       "label": "Level up",
+       "do": [
+        [
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "gameStatus",
+          "protagonistStats",
+          "CHEAT_ForceLevelUp"
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Your free points for strengths",
+     "path": [
+      "static",
+      "TeamNimbus.CloudMeadow.Managers.GameManager",
+      "Instance",
+      "gameStatus",
+      "protagonistStats",
+      "statPoints"
+     ],
+     "about": "Spend them on your page in the game",
+     "low": 0,
+     "high": 300,
+     "add": [
+      3,
+      10
+     ]
+    },
+    {
+     "label": "Your free points for skills",
+     "path": [
+      "static",
+      "TeamNimbus.CloudMeadow.Managers.GameManager",
+      "Instance",
+      "gameStatus",
+      "protagonistStats",
+      "abilityPoints"
+     ],
+     "about": "",
+     "low": 0,
+     "high": 60,
+     "add": [
+      1,
+      5
+     ]
+    },
+    {
+     "label": "Health",
+     "about": "You and all friends",
+     "buttons": [
+      {
+       "label": "Heal everybody",
+       "do": [
+        [
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "gameStatus",
+          "protagonistStats",
+          "ResetToMaxHealth"
+         ]
+        ],
+        [
+         "each",
+         [
+          "static",
+          "TeamNimbus.CloudMeadow.Managers.GameManager",
+          "Instance",
+          "gameStatus",
+          "companions"
+         ],
+         [
+          [
+           [
+            "$0",
+            "ResetToMaxHealth"
+           ]
+          ]
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "rows": [
+      "static",
+      "TeamNimbus.CloudMeadow.Managers.GameManager",
+      "Instance",
+      "gameStatus",
+      "companions"
+     ],
+     "id": [
+      "$0",
+      "hasBeenRecruited",
+      "ToString()"
+     ],
+     "only": [
+      "True"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "get_Name()"
+      ],
+      "value": [
+       "$0",
+       "affectionForPlayer"
+      ],
+      "about": [
+       "text",
+       "Friendship, up to 100. Free points for strengths: ",
+       [
+        "$0",
+        "statPoints"
+       ]
+      ],
+      "buttons": [
+       {
+        "label": "Friendship +10",
+        "do": [
+         [
+          [
+           "$0",
+           "ChangeAffection"
+          ],
+          10
+         ]
+        ]
+       },
+       {
+        "label": "Points +3",
+        "do": [
+         [
+          "set",
+          [
+           "$0",
+           "statPoints"
+          ],
+          [
+           "sum",
+           [
+            "$0",
+            "statPoints"
+           ],
+           3
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Fights",
+   "values": [
+    {
+     "label": "Nothing can hurt your party",
+     "about": "The game has this itself, for its makers",
+     "keep": [
+      [
+       "set",
+       [
+        "static",
+        "TeamNimbus.CloudMeadow.Managers.GameManager",
+        "Instance",
+        "gameStatus",
+        "GodMode"
+       ],
+       true
+      ]
+     ],
+     "undo": true
+    },
+    {
+     "label": "Win this fight",
+     "about": "All enemies fall at once",
+     "buttons": [
+      {
+       "label": "Win",
+       "do": [
+        [
+         "if",
+         [
+          "all",
+          [
+           "$0",
+           "get_IsEnemy()"
+          ],
+          [
+           "not",
+           [
+            "$0",
+            "get_IsDefeated()"
+           ]
+          ]
+         ],
+         [
+          [
+           [
+            "$0",
+            "ForceKill"
+           ],
+           false
+          ]
+         ]
+        ]
+       ],
+       "all": "TeamNimbus.CloudMeadow.Combat.CombatUnit"
+      }
+     ]
+    },
+    {
+     "label": "Speed of fights",
+     "path": [
+      "static",
+      "TeamNimbus.CloudMeadow.Managers.GameManager",
+      "Instance",
+      "gameStatus",
+      "combatTimeScale"
+     ],
+     "about": "1 is normal, 3 is the most",
+     "low": 1,
+     "high": 3,
+     "add": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Things",
+   "find": true,
+   "values": [
+    {
+     "rows": [
+      "static",
+      "TeamNimbus.CloudMeadow.Managers.GameManager",
+      "Instance",
+      "itemLibrary",
+      "allItems"
+     ],
+     "id": [
+      "$0",
+      "get_Category()",
+      "ToString()"
+     ],
+     "only": [
+      "Ingredient",
+      "Crop",
+      "Cooked",
+      "Seed",
+      "Essence",
+      "Resource",
+      "OtherFood",
+      "OtherConsumable",
+      "Byproduct"
+     ],
+     "row": {
+      "label": [
+       "$0",
+       "displayName"
+      ],
+      "about": [
+       "$0",
+       "description"
+      ],
+      "buttons": [
+       {
+        "label": "Get 1",
+        "do": [
+         [
+          [
+           "static",
+           "TeamNimbus.CloudMeadow.Managers.GameManager",
+           "Instance",
+           "gameStatus",
+           "Inventory",
+           "AddItemEntry"
+          ],
+          [
+           "new",
+           "TeamNimbus.CloudMeadow.Inventory.StandardItemEntry",
+           [
+            [
+             "$0"
+            ],
+            [
+             "$0",
+             "ResolveMinQuality()"
+            ],
+            1
+           ]
+          ]
+         ]
+        ]
+       },
+       {
+        "label": "Get 10",
+        "do": [
+         [
+          [
+           "static",
+           "TeamNimbus.CloudMeadow.Managers.GameManager",
+           "Instance",
+           "gameStatus",
+           "Inventory",
+           "AddItemEntry"
+          ],
+          [
+           "new",
+           "TeamNimbus.CloudMeadow.Inventory.StandardItemEntry",
+           [
+            [
+             "$0"
+            ],
+            [
+             "$0",
+             "ResolveMinQuality()"
+            ],
+            10
+           ]
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

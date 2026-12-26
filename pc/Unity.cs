@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -41,6 +42,12 @@ namespace RenpyTools
             return !File.Exists(Beside(exe, "GameAssembly.dll")) && Directory.Exists(Path.Combine(Data(exe), "Managed")) && new[] { Names, Starts }.All(i => File.Exists(Path.Combine(Data(exe), i)));
         }
 
+        /// <summary>Unity 2017 with the first Mono. Those before it have nothing that gives us a turn on the main thread.</summary>
+        static bool Old(string exe)
+        {
+            return Directory.Exists(Path.Combine(Data(exe), "Mono")) && FileVersionInfo.GetVersionInfo(exe).FileMajorPart >= 2017;
+        }
+
         /// <summary>Why this app cannot work with a Unity game, or null when it can.</summary>
         public static string Problem(string exe)
         {
@@ -51,7 +58,7 @@ namespace RenpyTools
             if (parts.Any(i => Regex.IsMatch(i, @"^(EasyAntiCheat|BattlEye|BEService|Photon|Fusion\.|Mirror\.|Mirror$|FishNet|Unity\.Netcode|com\.unity\.multiplayer)", RegexOptions.IgnoreCase)))
                 return "This is an online game. Renpy Tools stays out of those: changed values are unfair to other players and can get you banned.";
             if (Lists(exe)) return null;
-            if (File.Exists(code) ? !Offers(code, "il2cpp_domain_get") : !new[] { folder, Data(exe) }.Any(i => Directory.Exists(Path.Combine(i, "MonoBleedingEdge"))))
+            if (File.Exists(code) ? !Offers(code, "il2cpp_domain_get") : !new[] { folder, Data(exe) }.Any(i => Directory.Exists(Path.Combine(i, "MonoBleedingEdge"))) && !Old(exe))
                 return File.Exists(code) ? "The makers of this game have locked it against tools like this one. Renpy Tools does not break such locks." : "This Unity game is too old for this app.";
             return File.Exists(Beside(exe, Door)) && !Ours(exe) ? "This game already has a file named winmm.dll from another tool. Take that tool out first." : null;
         }

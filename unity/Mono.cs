@@ -397,13 +397,27 @@ namespace RenpyTools
         }
 
         /// <summary>From now on this runs once in every picture of the game.</summary>
-        public static void Each(Action tick)
+        public static void Each(Act tick)
         {
             SynchronizationContext main = SynchronizationContext.Current;
             if (main == null) throw new Exception("no main thread");
+            PropertyInfo count = Find("UnityEngine.Time").GetProperty("frameCount", Any);
             SendOrPostCallback again = null;
+            object picture = null;
             again = nothing =>
             {
+                object now = count.GetValue(null, null);
+                if (now.Equals(picture))
+                {
+                    // Unity 2017 goes on until nothing is waiting any more, so asking again at once would stop the game here.
+                    ThreadPool.QueueUserWorkItem(wait =>
+                    {
+                        Thread.Sleep(5);
+                        main.Post(again, null);
+                    });
+                    return;
+                }
+                picture = now;
                 main.Post(again, null);
                 tick();
             };

@@ -13,6 +13,7 @@ using System.Web.Script.Serialization;
 
 namespace UnityEngine
 {
+    public static class Time { public static int frameCount { get; set; } }
     public class Object
     {
         public static readonly List<Object> All = new List<Object>();
@@ -130,12 +131,17 @@ namespace TheGame
         public override void Post(SendOrPostCallback d, object state) { lock (todo) todo.Enqueue(new KeyValuePair<SendOrPostCallback, object>(d, state)); }
         public void Picture()
         {
-            int n;
-            lock (todo) n = todo.Count;
-            for (; n > 0; n--)
+            // Unity 2017 goes on until nothing is left, also with what is added meanwhile. Newer ones do only what was there before.
+            UnityEngine.Time.frameCount++;
+            for (int i = 0; ; i++)
             {
                 KeyValuePair<SendOrPostCallback, object> one;
-                lock (todo) one = todo.Dequeue();
+                lock (todo)
+                {
+                    if (todo.Count == 0) return;
+                    one = todo.Dequeue();
+                }
+                if (i == 1000) throw new Exception("the picture never ends");
                 one.Key(one.Value);
             }
         }

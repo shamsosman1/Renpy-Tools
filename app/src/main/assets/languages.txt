@@ -12542,3 +12542,353 @@ id Daftar plugin game ini berbeda dari yang dikenal aplikasi ini.
 pt A lista de plugins deste jogo é diferente do que este app conhece.
 ru Список плагинов этой игры выглядит не так, как знает приложение.
 zh 此游戏的插件列表与本应用所知的不同。
+
+= Farm
+ar المزرعة
+de Hof
+es Granja
+fr Ferme
+id Pertanian
+pt Fazenda
+ru Ферма
+zh 农场
+
+= Korona
+ar كورونا (مال)
+de Korona
+es Korona
+fr Korona
+id Korona
+pt Korona
+ru Корона
+zh 科罗纳
+
+= Money for the shops
+ar مال للمتاجر
+de Geld für die Läden
+es Dinero para las tiendas
+fr Argent pour les magasins
+id Uang untuk toko
+pt Dinheiro para as lojas
+ru Деньги для магазинов
+zh 商店用的钱
+
+= Ley crystals
+ar بلورات لي
+de Ley-Kristalle
+es Cristales Ley
+fr Cristaux Ley
+id Kristal Ley
+pt Cristais Ley
+ru Кристаллы Лей
+zh 地脉水晶
+
+= For a bigger farm
+ar لمزرعة أكبر
+de Für einen größeren Hof
+es Para una granja más grande
+fr Pour une ferme plus grande
+id Untuk pertanian yang lebih besar
+pt Para uma fazenda maior
+ru Для большей фермы
+zh 用来扩大农场
+
+= Water
+ar الماء
+de Wasser
+es Agua
+fr Eau
+id Air
+pt Água
+ru Вода
+zh 水
+
+= How often you can still water. The can holds 10.
+ar كم مرة يمكنك السقي بعد. الإبريق يتسع لـ 10.
+de Wie oft du noch gießen kannst. In die Kanne passt Wasser für 10-mal.
+es Cuántas veces puedes regar todavía. En la regadera caben 10.
+fr Combien de fois tu peux encore arroser. L'arrosoir en contient 10.
+id Berapa kali lagi kamu bisa menyiram. Penyiramnya muat 10.
+pt Quantas vezes você ainda pode regar. No regador cabem 10.
+ru Сколько раз ещё можно полить. В лейку помещается 10.
+zh 还能浇几次水。水壶最多装 10 次。
+
+= The can is always full
+ar الإبريق ممتلئ دائمًا
+de Die Kanne ist immer voll
+es La regadera siempre está llena
+fr L'arrosoir est toujours plein
+id Penyiram selalu penuh
+pt O regador está sempre cheio
+ru Лейка всегда полная
+zh 水壶总是满的
+
+= Water all fields
+ar اسقِ كل الحقول
+de Alle Felder gießen
+es Regar todos los campos
+fr Arroser tous les champs
+id Siram semua ladang
+pt Regar todos os campos
+ru Полить все поля
+zh 给所有田浇水
+
+= Every plant that needs it
+ar كل نبتة تحتاج إليه
+de Jede Pflanze, die es braucht
+es Cada planta que lo necesite
+fr Chaque plante qui en a besoin
+id Setiap tanaman yang membutuhkannya
+pt Cada planta que precisar
+ru Каждое растение, которому это нужно
+zh 每株需要浇水的植物
+
+= Everything is ripe
+ar كل شيء ناضج
+de Alles ist reif
+es Todo está maduro
+fr Tout est mûr
+id Semua sudah matang
+pt Tudo está maduro
+ru Всё созрело
+zh 全部成熟
+
+= Every plant in the ground can be harvested at once
+ar يمكن حصاد كل نبتة في الأرض فورًا
+de Jede Pflanze im Boden kann sofort geerntet werden
+es Cada planta en la tierra se puede cosechar de inmediato
+fr Chaque plante en terre peut être récoltée tout de suite
+id Setiap tanaman di tanah bisa langsung dipanen
+pt Cada planta na terra pode ser colhida na hora
+ru Каждое посаженное растение можно сразу собрать
+zh 地里的每株植物都能马上收获
+
+= Now
+ar الآن
+de Jetzt
+es Ahora
+fr Maintenant
+id Sekarang
+pt Agora
+ru Сейчас
+zh 现在
+
+= The clock nearly stands still
+ar الساعة شبه متوقفة
+de Die Uhr steht fast still
+es El reloj casi se detiene
+fr L'horloge s'arrête presque
+id Jam hampir berhenti
+pt O relógio quase para
+ru Часы почти стоят
+zh 时钟几乎停住
+
+= Long days. Sleeping and travelling work as always.
+ar أيام طويلة. النوم والسفر يعملان كالمعتاد.
+de Lange Tage. Schlafen und Reisen gehen wie immer.
+es Días largos. Dormir y viajar funcionan como siempre.
+fr De longues journées. Dormir et voyager marchent comme d'habitude.
+id Hari yang panjang. Tidur dan bepergian tetap seperti biasa.
+pt Dias longos. Dormir e viajar funcionam como sempre.
+ru Долгие дни. Сон и поездки работают как обычно.
+zh 白天变长。睡觉和旅行照常。
+
+= Next day
+ar اليوم التالي
+de Nächster Tag
+es Día siguiente
+fr Jour suivant
+id Hari berikutnya
+pt Próximo dia
+ru Следующий день
+zh 下一天
+
+= The rest of today is over at once
+ar ينتهي ما بقي من اليوم فورًا
+de Der Rest von heute ist sofort vorbei
+es El resto de hoy termina de inmediato
+fr Le reste de la journée se termine aussitôt
+id Sisa hari ini langsung selesai
+pt O resto de hoje acaba na hora
+ru Остаток дня сразу заканчивается
+zh 今天剩下的时间马上过去
+
+= Until the next morning
+ar حتى الصباح التالي
+de Bis zum nächsten Morgen
+es Hasta la mañana siguiente
+fr Jusqu'au lendemain matin
+id Sampai besok pagi
+pt Até a manhã seguinte
+ru До следующего утра
+zh 到第二天早上为止
+
+= Storm
+ar عاصفة
+de Sturm
+es Tormenta
+fr Tempête
+id Badai
+pt Tempestade
+ru Гроза
+zh 暴风雨
+
+= Heat
+ar حر شديد
+de Hitze
+es Calor
+fr Canicule
+id Panas terik
+pt Calor
+ru Жара
+zh 酷热
+
+= You and your friends
+ar أنت وأصدقاؤك
+de Du und deine Freunde
+es Tú y tus amigos
+fr Toi et tes amis
+id Kamu dan teman-temanmu
+pt Você e seus amigos
+ru Ты и твои друзья
+zh 你和你的朋友
+
+= Your free points for strengths
+ar نقاطك الحرة للقدرات
+de Deine freien Punkte für Stärken
+es Tus puntos libres para atributos
+fr Tes points libres pour les forces
+id Poin bebasmu untuk kekuatan
+pt Seus pontos livres para atributos
+ru Твои свободные очки характеристик
+zh 你的可用属性点
+
+= Spend them on your page in the game
+ar أنفقها في صفحتك داخل اللعبة
+de Du vergibst sie auf deiner Seite im Spiel
+es Gástalos en tu página dentro del juego
+fr Dépense-les sur ta page dans le jeu
+id Pakai di halamanmu di dalam game
+pt Gaste-os na sua página dentro do jogo
+ru Потрать их на своей странице в игре
+zh 在游戏里你的角色页面使用
+
+= Your free points for skills
+ar نقاطك الحرة للمهارات
+de Deine freien Punkte für Fähigkeiten
+es Tus puntos libres para habilidades
+fr Tes points libres pour les compétences
+id Poin bebasmu untuk keahlian
+pt Seus pontos livres para habilidades
+ru Твои свободные очки навыков
+zh 你的可用技能点
+
+= You and all friends
+ar أنت وكل الأصدقاء
+de Du und alle Freunde
+es Tú y todos los amigos
+fr Toi et tous les amis
+id Kamu dan semua teman
+pt Você e todos os amigos
+ru Ты и все друзья
+zh 你和所有朋友
+
+= Friendship +10
+ar الصداقة +10
+de Freundschaft +10
+es Amistad +10
+fr Amitié +10
+id Persahabatan +10
+pt Amizade +10
+ru Дружба +10
+zh 友情 +10
+
+= Points +3
+ar النقاط +3
+de Punkte +3
+es Puntos +3
+fr Points +3
+id Poin +3
+pt Pontos +3
+ru Очки +3
+zh 点数 +3
+
+= Fights
+ar المعارك
+de Kämpfe
+es Combates
+fr Combats
+id Pertarungan
+pt Lutas
+ru Бои
+zh 战斗
+
+= Nothing can hurt your party
+ar لا شيء يؤذي فريقك
+de Nichts kann deiner Gruppe schaden
+es Nada puede herir a tu grupo
+fr Rien ne peut blesser ton groupe
+id Tidak ada yang bisa melukai kelompokmu
+pt Nada pode ferir seu grupo
+ru Твою группу ничто не ранит
+zh 什么都伤不到你的队伍
+
+= The game has this itself, for its makers
+ar موجود في اللعبة نفسها لصانعيها
+de Das Spiel hat das selbst, für seine Macher
+es El juego lo trae, para sus creadores
+fr Le jeu l'a déjà, pour ses créateurs
+id Game ini sudah punya, untuk pembuatnya
+pt O próprio jogo tem isso, para os criadores
+ru Это есть в самой игре, для её создателей
+zh 游戏自带的功能，供制作者使用
+
+= Win this fight
+ar اربح هذه المعركة
+de Diesen Kampf gewinnen
+es Ganar este combate
+fr Gagner ce combat
+id Menangkan pertarungan ini
+pt Vencer esta luta
+ru Выиграть этот бой
+zh 赢得这场战斗
+
+= All enemies fall at once
+ar يسقط كل الأعداء فورًا
+de Alle Gegner fallen sofort
+es Todos los enemigos caen a la vez
+fr Tous les ennemis tombent d'un coup
+id Semua musuh langsung tumbang
+pt Todos os inimigos caem de uma vez
+ru Все враги падают сразу
+zh 所有敌人立刻倒下
+
+= Win
+ar اربح
+de Gewinnen
+es Ganar
+fr Gagner
+id Menang
+pt Vencer
+ru Победить
+zh 获胜
+
+= Speed of fights
+ar سرعة المعارك
+de Tempo der Kämpfe
+es Velocidad de los combates
+fr Vitesse des combats
+id Kecepatan pertarungan
+pt Velocidade das lutas
+ru Скорость боёв
+zh 战斗速度
+
+= 1 is normal, 3 is the most
+ar 1 هو العادي، و3 هو الأقصى
+de 1 ist normal, 3 ist das Höchste
+es 1 es lo normal, 3 es el máximo
+fr 1 est normal, 3 est le maximum
+id 1 itu normal, 3 paling tinggi
+pt 1 é o normal, 3 é o máximo
+ru 1 — обычная, 3 — самая большая
+zh 1 是正常，3 是最大

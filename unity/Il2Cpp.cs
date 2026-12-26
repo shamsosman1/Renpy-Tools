@@ -708,7 +708,7 @@ namespace RenpyTools
     {
         public static readonly IntPtr Object = Reach.Find("UnityEngine.Object"), Delegate = Reach.Find("System.Delegate");
         static readonly List<IntPtr> handles = new List<IntPtr>();
-        static Action each;
+        static Act each;
 
         static object Ask(string type, string method, params object[] args)
         {
@@ -824,7 +824,7 @@ namespace RenpyTools
             }
         }
 
-        public static void Each(Action tick)
+        public static void Each(Act tick)
         {
             each = tick;
         }
