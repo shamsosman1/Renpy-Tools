@@ -67,7 +67,7 @@ init 1000 python in renpytools_editor:
         sets, seen = builtins.dict(), builtins.set()
         for i in store.worldmap.cloth_list:
             # Copying needs the charm that every real piece has.
-            if i.getType() != "clothing" or me().gender not in i.gender or i.relict is None or i.icon_name.startswith("schl") or (i.icon_name, i.name) in seen:
+            if i.getType() != "clothing" or me().gender not in i.gender or i.relict is None or (i.icon_name, i.name) in seen:
                 continue
             # The list has some of them twice.
             seen.add((i.icon_name, i.name))
