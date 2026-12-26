@@ -102,6 +102,17 @@
       "sha256": "284ef44461d024aa7cc15b74df325f4ebf898cdd718758c915ab2a990cbc86de"
     },
     {
+      "name": "Doki Doki Literature Club!",
+      "package": "pc.ddlc",
+      "pc": [
+        "ddlc"
+      ],
+      "version": 1,
+      "made_for": "1.1.1",
+      "file": "doki-doki-literature-club/zz_renpytools_editor.rpy",
+      "sha256": "403f0731f14ecf7002a06c86e0516d8bf1d127587042f9abd766ecc89dbae305"
+    },
+    {
       "name": "Janitor of Love",
       "package": "pc.janitoroflove",
       "pc": [

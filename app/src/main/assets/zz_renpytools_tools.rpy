@@ -2,12 +2,11 @@
 # a button for it in the game, and the page "Tools": what choices do, scenes not seen yet, galleries, a time machine, easier reading,
 # less work for a slow phone, translations, and pictures without the text box.
 #
-# Needs zz_renpytools_link.rpy next to it, and runs in Ren'Py 7 and 8 like it.
+# Needs zz_renpytools_link.rpy next to it, and runs in Ren'Py 6.99 to 8 like it.
 
 init 1001 python in renpytools_tools:
 
     import base64
-    import builtins
     import io
     import os
     import re
@@ -19,6 +18,7 @@ init 1001 python in renpytools_tools:
 
     import store
     from store import config, persistent, renpy, renpytools_link as link
+    from store.renpytools_link import builtins  # has another name in Python 2
 
     new, many, one = builtins.dict, builtins.list, builtins.tuple
     button, row = link.button, link.row

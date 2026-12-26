@@ -801,3 +801,15 @@ init 999 python in renpytools_link:
         except Exception:
             # A broken connector must never stop the game from starting.
             traceback.print_exc()
+
+# Ren'Py 6 cannot open a save that knows a store which is gone later. So saves there must
+# not know ours, or removing these files would close the saves that were made with them.
+init 1002 python in renpytools_link:
+    def forget_stores():
+        import renpy as engine
+        for name in many(engine.python.store_dicts):
+            if name.startswith(("store.renpytools_", "store.live_editor")):
+                del engine.python.store_dicts[name]
+
+    if renpy.version_tuple[0] < 7:
+        forget_stores()

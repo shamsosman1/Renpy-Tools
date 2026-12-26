@@ -1311,3 +1311,15 @@ screen live_voices_row(title, value, part, by):
             style "live_voices_button"
             action Function(live_voices.adjust, part, by)
             text "+" style "live_voices_text"
+
+# Ren'Py 6 cannot open a save that knows a store which is gone later. So saves there must
+# not know ours, or removing this file would close the saves that were made with it.
+init 1002 python in live_voices:
+    def forget_stores():
+        import renpy as engine
+        for name in builtins.list(engine.python.store_dicts):
+            if name.startswith("store.live_voices"):
+                del engine.python.store_dicts[name]
+
+    if renpy.version_tuple[0] < 7:
+        forget_stores()
