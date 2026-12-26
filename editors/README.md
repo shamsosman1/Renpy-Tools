@@ -61,8 +61,13 @@ The same file, with paths that begin in another way: `["static", "Namespace.Clas
 | a path in the path | Its value is the next step, for example the number of the open save. |
 | `["()", "name", argument, ...]` | Calls a method with arguments. An argument can be a path. |
 | `["new", "Namespace.Class", [argument, ...]]` at the start | Makes a new thing of that class. |
+| `["type", "Namespace.Class"]` | The class itself, to pass on. |
 
-A **step** is one of these: `[path of a method, argument, ...]`, `["set", path, value]`, `["if", path, [steps]]`, `["unless", path, [steps]]` and `["each", [path of a list], [steps]]`, where the thing is `$1`. A path counts as true when it leads to something that is on, more than nothing, or there at all.
+A **step** is one of these: `[path of a method, argument, ...]`, `["set", path, value]`, `["if", path, [steps], [other steps]]`, `["unless", path, [steps]]` and `["each", [path of a list], [steps]]`, where the thing is the next free `$`: `$1`, or `$0` when there was nothing before. A path counts as true when it leads to something that is on, more than nothing, or there at all. Instead of a path, a question can be `["is", a, "<", b]` (also `>`, `=` and `!`), `["not", question]`, `["all", question, ...]` or `["any", question, ...]`.
+
+`"world"` next to `pages` is for a repair that has to look at the game all the time. A value `{"label": "...", "world": "ground", "on": true}` is the switch for such a part. There is one, explained where it is defined in `unity/Rules.cs`, and [`tropical-monster-girls`](tropical-monster-girls/editor.json) uses it:
+
+`ground` is for a game whose walkers fall through the ground. `lists` and `all` say who walks, `agent` is what moves them, `floor` the height that its path knows (`way` asks whether it has one, `else` is used without), and `hits` a ray that finds what lies there: the highest thing counts that is not more than a step above. Only the height is changed. Somebody who is lost goes back to the last good place; those in the list `friends` who were lost from the start go to `home`.
 
 `"voices"` next to `pages` says where the game keeps the line on the screen (`text`), who says it (`who`, a list of paths: the first that is not empty counts) and whether it is on the screen at all (`shown`). `cast` gives a name, or a part of one, its voice (a number from the list in the app, the pitch and the speed), and `others` is `women` or `men` for everybody else. The Windows app then reads the lines aloud. More for each entry in `lines`: `name` is a path to the name on the screen (or `names` a list of names for what `who` gives), and `spoken` leads to something that is there while the game plays a recording of its own.
 
@@ -110,6 +115,6 @@ The connector, `app/src/main/assets/zz_renpytools_link.rpy`, explains each of th
 
 ## Official editors
 
-`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. Unity editors have `"format": 2`, so that versions of the app from before 0.8 pass over them, and those with `rows` or `do` have `"format": 3` (from 0.9.1). After a change, raise `version` in it and in the file, and run `python tools/update-index.py`. The apps look for new versions by themselves when they open.
+`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. Unity editors have `"format": 2`, so that versions of the app from before 0.8 pass over them, those with `rows` or `do` have `"format": 3` (from 0.9.1), and those with `world` or questions have `"format": 4` (from 0.10). After a change, raise `version` in it and in the file, and run `python tools/update-index.py`. The apps look for new versions by themselves when they open.
 
 Not accepted here: game files, art or scripts, and anything that makes characters minors or relatives in sexual content.

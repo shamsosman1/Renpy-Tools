@@ -143,11 +143,11 @@
       "pc": [
         "tropical"
       ],
-      "format": 3,
-      "version": 2,
+      "format": 4,
+      "version": 3,
       "made_for": "1.6.0",
       "file": "tropical-monster-girls/editor.json",
-      "sha256": "a3c1ff01d15352e5510971ffcc220c1d093237ceb7d6f832e91f0783e3c850e3"
+      "sha256": "421ccc15220a62136471443f31004519709b6c5ac34b75972fd1f9de89df5298"
     },
     {
       "name": "Roshutsu",

@@ -479,6 +479,31 @@ namespace TheGame
             Ask("setup", new object[0], mine);
             Check("without its editor it is over", Bank.money == 900 && !System.IO.File.Exists(notes));
 
+            // Rules that ask first, and a switch that is off until somebody turns it on
+            object[] count = { "static", "TheGame.Store", "goods", "get_Count()" }, coins = { "static", "TheGame.Bank", "money" };
+            var rule = new Dictionary<string, object> { { "label", "Later" }, { "on", false }, { "every", 0 }, { "keep", new object[] {
+                new object[] { "if", new object[] { "all", new object[] { "is", count, "=", 130 }, new object[] { "any", new object[] { "is", coins, "<", 0 }, new object[] { "not", new object[] { "is", coins, ">", 950 } } } },
+                    new object[] { new object[] { "set", coins, 950 } }, new object[] { new object[] { "set", coins, 1 } } },
+                new object[] { "if", new object[] { "is", count, "!", 130 }, new object[] { new object[] { "set", coins, 2 } } } } } };
+            Ask("setup", new object[] { only(new object[] { rule }) }, mine);
+            Func<string> turned = () => (string)((Dictionary<string, object>)((object[])Row(Panel("tab", "i:0:0"), "Later")["buttons"])[0])["label"];
+            Heard();
+            Check("a switch that is off at first", turned() == "Off" && Bank.money == 900 && !System.IO.File.ReadAllText(notes).Contains("\"Later\"]"));
+            Press(Row(Panel(), "Later"), "Off");
+            Heard();
+            Check("a rule that asks first", Bank.money == 950);
+            Bank.money = 960;
+            Heard();
+            Check("and does something else otherwise", Bank.money == 950 || Bank.money == 1);
+            again();
+            Check("stays on once it was turned on", turned() == "On" && System.IO.File.ReadAllText(notes).Contains("\"Later\"]"));
+            Dictionary<string, object> other = only(new object[] { new Dictionary<string, object> { { "label", "Later" }, { "on", false }, { "every", 0 }, { "keep", new object[] { new object[] { "set", coins, 77 } } } } });
+            Ask("setup", new object[] { only(new object[] { rule }), other }, mine);
+            Heard();
+            Check("the last of two with one name counts", Bank.money == 77);
+            Ask("setup", new object[0], mine);
+            Bank.money = 900;
+
             // Texts on the screen of a game without an editor
             var sign = new UnityEngine.UI.Text { text = "One two three four 5", body = hero.body };
             Press(Row(Panel("tab", "back"), "Remember the texts on the screen"), "Off");

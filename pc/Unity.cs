@@ -119,17 +119,24 @@ namespace RenpyTools
             return File.Exists(Path.Combine(Data(exe), "Managed", Dll)) || Ours(exe);
         }
 
+        /// <summary>A mod that was made with our connector brings its own, see MoreEditors in unity\Rules.cs. It works with this app as it is, and stays.</summary>
+        static bool Modded(Game game)
+        {
+            return Ours(game.Exe) && new[] { "mod.json", Part }.All(i => File.Exists(Beside(game.Exe, Editors.Folder + i)));
+        }
+
         /// <summary>Also true after an update of the game, which brings lists without our part.</summary>
         public static bool Outdated(Game game)
         {
-            return game.KeptText("unity") != App.Sha256(App.Asset(Source))
-                || (Lists(game.Exe) ? !new[] { Names, Starts }.All(i => Text(game, i).Contains("RenpyToolsUnity")) : !new[] { Dll, Part }.All(i => File.Exists(Beside(game.Exe, Editors.Folder + i))));
+            return !Modded(game) && (game.KeptText("unity") != App.Sha256(App.Asset(Source))
+                || (Lists(game.Exe) ? !new[] { Names, Starts }.All(i => Text(game, i).Contains("RenpyToolsUnity")) : !new[] { Dll, Part }.All(i => File.Exists(Beside(game.Exe, Editors.Folder + i)))));
         }
 
         public static void AddTo(Game game)
         {
             string problem = Problem(game.Exe);
             if (problem != null) throw new Exception(problem);
+            if (Modded(game)) return;
             Change(game, () =>
             {
                 TakeOut(game);  // so that it is never in there twice
@@ -152,6 +159,7 @@ namespace RenpyTools
 
         public static void RemoveFrom(Game game)
         {
+            if (Modded(game)) throw new Exception("A mod brought this along and needs it. The mod says how to take it out.");
             Change(game, () =>
             {
                 // What the connector has written down for itself, see Repair in unity\Connector.cs. An update leaves it alone.

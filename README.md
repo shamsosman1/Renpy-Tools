@@ -71,6 +71,8 @@ To remove the app, first take it out of your games with the button on each game'
 - **Uninstalling a game** can delete its saves. Removing Renpy Tools does not.
 - This project has no connection with the makers of Ren'Py, Shizuku or any game. It contains no game files, art or scripts.
 
+**Not part of this project, only for those who want it:** [Better game for Tropical Monster Girls](https://github.com/shamsosman1/Renpy-Tools/releases/tag/extra-better-game-1), a fan's mod for that one game: a real map, goals, talks between companions, repairs, and Arabic as one more language in the game's own menu. It needs no app.
+
 ## Make your own
 
 [Make your own tool](MAKE-YOUR-OWN-TOOL.md) explains it step by step, from a list of values that needs no programming to an app of your own.

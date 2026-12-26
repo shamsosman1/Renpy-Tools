@@ -12,7 +12,7 @@ using System.Threading;
 namespace RenpyTools
 {
     /// <summary>How to look into the things of the game, and to change them.</summary>
-    static class Reach
+    static partial class Reach
     {
         const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
 
@@ -150,6 +150,12 @@ namespace RenpyTools
                 return way.Invoke(real);
             }
             throw new Exception("not there: " + name);
+        }
+
+        /// <summary>The class itself, for a method that asks for one.</summary>
+        public static object TypeOf(string name)
+        {
+            return Class(name);
         }
 
         /// <summary>A game can have several methods with one name.</summary>
@@ -374,6 +380,10 @@ namespace RenpyTools
             return thing;
         }
 
+        public static void Release(object thing)
+        {
+        }
+
         /// <summary>Everything that shows text.</summary>
         public static IEnumerable<object> Texts()
         {
@@ -414,6 +424,14 @@ namespace RenpyTools
         static bool InScene(object script)
         {
             return (bool)valid.Invoke(scene.GetValue(body.GetValue(script, null), null), null);
+        }
+
+        /// <summary>Those of exactly this class, also when it is one of data files.</summary>
+        public static IEnumerable<object> Things(string kind)
+        {
+            Type type = Find(kind);
+            bool script = type != null && Find("UnityEngine.MonoBehaviour").IsAssignableFrom(type);
+            if (type != null) foreach (object one in (IEnumerable)all.Invoke(null, new object[] { type })) if (one.GetType() == type && (!script || InScene(one))) yield return one;
         }
 
         /// <summary>The scripts in the open scenes, without the patterns that new things are made from, and data files.</summary>

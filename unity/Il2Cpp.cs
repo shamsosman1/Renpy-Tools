@@ -97,12 +97,24 @@ namespace RenpyTools
     sealed class Thing
     {
         /// <summary>Where it begins. Fields are counted from here, also for a struct, which has no such beginning of its own.</summary>
-        public IntPtr At, Class;
+        public IntPtr At, Class, Held;
         public bool Static;
+
+        // The same thing of the game is a new one of these each time that it is read.
+        public override bool Equals(object other)
+        {
+            var thing = other as Thing;
+            return thing != null && thing.At == At && thing.Class == Class && thing.Static == Static;
+        }
+
+        public override int GetHashCode()
+        {
+            return At.GetHashCode();
+        }
     }
 
     /// <summary>How to look into the things of the game, and to change them.</summary>
-    static class Reach
+    static partial class Reach
     {
         /// <summary>A place that holds a value, and what kind of value.</summary>
         struct Cell
@@ -246,7 +258,8 @@ namespace RenpyTools
                     if (Api.il2cpp_class_is_valuetype(klass)) return new Thing { At = Api.Plus(cell.At, -Head), Class = klass };
                     IntPtr at = Marshal.ReadIntPtr(cell.At);
                     return at == IntPtr.Zero ? null : new Thing { At = at, Class = Api.il2cpp_object_get_class(at) };
-                default: return null;  // characters, enums and pointers
+                case 0x100: return Read(new Cell { At = cell.At, Type = Api.il2cpp_class_enum_basetype(Api.il2cpp_class_from_type(cell.Type)) });
+                default: return null;  // characters and pointers
             }
         }
 
@@ -440,8 +453,21 @@ namespace RenpyTools
 
         static Cell In(Thing owner, object key)
         {
-            List<KeyValuePair<object, Cell>> items = Items(owner);
             string text = Convert.ToString(key, CultureInfo.InvariantCulture);
+            // A game asks a map of texts directly, and so do we: reading all of it first takes a thousand times as long.
+            if (key is string && !owner.Static && Known(owner) == "Dictionary`2")
+                foreach (IntPtr way in Named(owner, "FindEntry", 1))
+                {
+                    if (Sort(Api.il2cpp_method_get_param(way, 0)) != 14) break;
+                    int at = Convert.ToInt32(Invoke(way, owner, new List<object> { text }));
+                    if (at < 0) throw new Exception("not there: " + text);
+                    Thing all = Part(owner, "_entries", "entries");
+                    IntPtr klass = Api.il2cpp_class_get_element_class(all.Class);
+                    int align, size = Api.il2cpp_class_value_size(klass, out align);
+                    var entry = (Thing)Read(new Cell { At = Api.Plus(all.At, Api.il2cpp_array_object_header_size() + (long)at * size), Type = Api.il2cpp_class_get_type(klass) });
+                    return Place(entry, Field(entry.Class, "value"));
+                }
+            List<KeyValuePair<object, Cell>> items = Items(owner);
             if (items != null)
             {
                 foreach (KeyValuePair<object, Cell> one in items) if (Convert.ToString(one.Key, CultureInfo.InvariantCulture) == text) return one.Value;
@@ -583,13 +609,26 @@ namespace RenpyTools
             }
         }
 
+        static readonly Dictionary<string, List<IntPtr>> named = new Dictionary<string, List<IntPtr>>();
+
+        /// <summary>The methods with this name that take so many things. Comparing all names of a class takes longer than most calls, so they are kept.</summary>
+        static List<IntPtr> Named(Thing thing, string name, int count)
+        {
+            List<IntPtr> found;
+            string key = thing.Class + (thing.Static ? "s" : "o") + count + name;
+            if (named.TryGetValue(key, out found)) return found;
+            found = new List<IntPtr>();
+            int more;
+            foreach (IntPtr method in Methods(thing.Class))
+                if (Api.il2cpp_method_get_param_count(method) == count && Api.Text(Api.il2cpp_method_get_name(method)) == name && (Api.il2cpp_method_get_flags(method, out more) & 0x10) != 0 == thing.Static) found.Add(method);
+            return named[key] = found;
+        }
+
         public static object Call(object owner, string name, List<object> args)
         {
             var thing = (Thing)owner;
-            foreach (IntPtr method in Methods(thing.Class))
+            foreach (IntPtr method in Named(thing, name, args.Count))
             {
-                int more;
-                if (Api.il2cpp_method_get_param_count(method) != args.Count || Api.Text(Api.il2cpp_method_get_name(method)) != name || (Api.il2cpp_method_get_flags(method, out more) & 0x10) != 0 != thing.Static) continue;
                 bool fits = true;
                 for (int i = 0; i < args.Count; i++)
                 {
@@ -608,6 +647,13 @@ namespace RenpyTools
             var thing = new Thing { At = Api.il2cpp_object_new(klass), Class = klass };
             Call(thing, ".ctor", args);
             return thing;
+        }
+
+        /// <summary>The class itself, for a method that asks for one.</summary>
+        public static object TypeOf(string name)
+        {
+            IntPtr type = Find(name) == IntPtr.Zero ? IntPtr.Zero : Api.il2cpp_type_get_object(Api.il2cpp_class_get_type(Find(name)));
+            return type == IntPtr.Zero ? null : new Thing { At = type, Class = Api.il2cpp_object_get_class(type) };
         }
 
         /// <summary>Has the game run one of its methods. An error in there comes back as an exception.</summary>
@@ -726,11 +772,21 @@ namespace RenpyTools
             if (mode() == 0) setMode(1);
         }
 
-        /// <summary>Keeps a thing from being tidied away while only this file knows it. shortcut: for as long as the game runs, which is a few thousand lines at most.</summary>
+        /// <summary>Keeps a thing from being tidied away while only this file knows it. shortcut: only walkers are released again, the rest is a few thousand lines at most.</summary>
         public static object Hold(object thing)
         {
-            if (thing is Thing) Api.il2cpp_gchandle_new(((Thing)thing).At, false);
+            Release(thing);
+            if (thing is Thing) ((Thing)thing).Held = Api.il2cpp_gchandle_new(((Thing)thing).At, false);
             return thing;
+        }
+
+        /// <summary>The game may clear it away again.</summary>
+        public static void Release(object thing)
+        {
+            var held = thing as Thing;
+            if (held == null || held.Held == IntPtr.Zero) return;
+            Api.il2cpp_gchandle_free(held.Held);
+            held.Held = IntPtr.Zero;
         }
 
         static readonly List<IntPtr> shown = new List<IntPtr>();
@@ -835,6 +891,14 @@ namespace RenpyTools
             {
                 return true;  // this game does not have that part of Unity
             }
+        }
+
+        /// <summary>Those of exactly this class, also its data files. Kept apart from what Every holds.</summary>
+        public static IEnumerable<object> Things(string kind)
+        {
+            string key = "only " + kind;
+            if (!every.ContainsKey(key)) every[key] = new List<IntPtr>();
+            foreach (object thing in All(every[key], kind)) if (Reach.Kind(thing) == kind) yield return thing;
         }
 
         /// <summary>The scripts in the open scenes, without the patterns that new things are made from, and data files.</summary>

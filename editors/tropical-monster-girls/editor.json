@@ -3124,7 +3124,7 @@
     },
     {
      "label": "Orbs to spend",
-     "about": "They pay for skill runes",
+     "about": "They pay for the levels of your companions",
      "buttons": [
       {
        "label": "+1",
@@ -3427,158 +3427,9 @@
      "buttons": []
     },
     {
-     "label": "Monsters stay on the ground",
-     "about": "A mistake in the game lets monsters sink into the ground, such as the goblin of the first fight. This puts them back on it.",
-     "keep": [
-      [
-       "if",
-       [
-        "$0",
-        "get_isActiveAndEnabled()"
-       ],
-       [
-        [
-         "unless",
-         [
-          "static",
-          "UnityEngine.Physics",
-          [
-           "()",
-           "Raycast",
-           [
-            "static",
-            "UnityEngine.Vector3",
-            [
-             "()",
-             "op_Addition",
-             [
-              "$0",
-              "get_transform()",
-              "get_position()"
-             ],
-             [
-              "static",
-              "UnityEngine.Vector3",
-              [
-               "()",
-               "op_Multiply",
-               [
-                "static",
-                "UnityEngine.Vector3",
-                "get_up()"
-               ],
-               0.7
-              ]
-             ]
-            ]
-           ],
-           [
-            "static",
-            "UnityEngine.Vector3",
-            "get_down()"
-           ],
-           3.0,
-           [
-            "static",
-            "CakeLib.ULayerMasks",
-            "PlayerGround",
-            "m_Mask"
-           ]
-          ]
-         ],
-         [
-          [
-           [
-            "$0",
-            "_agent",
-            "set_enableGravity"
-           ],
-           false
-          ]
-         ]
-        ],
-        [
-         "unless",
-         [
-          "$0",
-          "_agent",
-          "managedState",
-          "enableGravity"
-         ],
-         [
-          [
-           [
-            "$0",
-            "_agent",
-            "set_position"
-           ],
-           [
-            "static",
-            "UnityEngine.Physics",
-            [
-             "()",
-             "RaycastAll",
-             [
-              "static",
-              "UnityEngine.Vector3",
-              [
-               "()",
-               "op_Addition",
-               [
-                "static",
-                "AstarPath",
-                "active",
-                [
-                 "()",
-                 "GetNearest",
-                 [
-                  "$0",
-                  "get_transform()",
-                  "get_position()"
-                 ]
-                ],
-                "position"
-               ],
-               [
-                "static",
-                "UnityEngine.Vector3",
-                [
-                 "()",
-                 "op_Multiply",
-                 [
-                  "static",
-                  "UnityEngine.Vector3",
-                  "get_up()"
-                 ],
-                 1.0
-                ]
-               ]
-              ]
-             ],
-             [
-              "static",
-              "UnityEngine.Vector3",
-              "get_down()"
-             ],
-             2.0,
-             [
-              "static",
-              "CakeLib.ULayerMasks",
-              "PlayerGround",
-              "m_Mask"
-             ]
-            ],
-            0,
-            "get_point()"
-           ]
-          ]
-         ]
-        ]
-       ]
-      ]
-     ],
-     "all": "LandMovement",
-     "every": 0.04,
+     "label": "Everyone stays on the ground",
+     "about": "A mistake in the game lets everyone who walks sink: monsters, animals and companions. This keeps them on the ground, on floors and on stairs.",
+     "world": "ground",
      "on": true
     },
     {
@@ -3817,5 +3668,8 @@
     }
    ]
   }
- ]
+ ],
+ "world": {
+  "ground": {"lists": [["static", "Enemy", "List"], ["static", "Companion2", "List"], ["static", "Animal", "List"]], "friends": ["static", "Companion2", "List"], "home": ["static", "Player", "Current", "get_transform()", "get_position()"], "all": "LandMovement", "agent": ["$0", "get_gameObject()", ["()", "GetComponent", ["type", "LandMovement"]], "_agent"], "if": ["all", ["$0", "get_isActiveAndEnabled()"], ["$0", "get_entityExists()"], ["not", ["$0", "get_isTraversingOffMeshLink()"]]], "do": [["if", ["$0", "managedState", "enableGravity"], [[["$0", "set_enableGravity"], false]]]], "way": ["$0", "managedState", "pathTracer", "get_hasPath()"], "floor": ["$0", "managedState", "pathTracer", "get_startPoint()", "y"], "else": ["static", "AstarPath", "active", ["()", "GetNearest", ["new", "UnityEngine.Vector3", ["$0", "$1", "$2"]]], "position", "y"], "near": 0.7, "hits": ["static", "UnityEngine.Physics", ["()", "RaycastAll", ["new", "UnityEngine.Vector3", ["$0", "$1", "$2"]], ["static", "UnityEngine.Vector3", "get_down()"], 1.4, ["static", "CakeLib.ULayerMasks", "PlayerGround", "m_Mask"]]]}
+ }
 }

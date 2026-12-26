@@ -273,6 +273,16 @@ namespace RenpyTools
                 Editors.RemoveFrom(dragon);
                 Check("and out again", !dragon.Added && !File.Exists(door) && !Directory.Exists(Path.Combine(unity, "renpytools")));
             }
+            Editors.AddTo(dragon);
+            string its = Path.Combine(unity, "renpytools", "RenpyToolsStart.dll");
+            File.WriteAllText(its, "mod");
+            File.WriteAllText(Path.Combine(unity, "renpytools", "mod.json"), "{}");
+            dragon.Keep("unity", "older");
+            Editors.AddTo(dragon);
+            Check("a mod with a connector of its own stays", dragon.Added && !Editors.Outdated(dragon) && File.ReadAllText(its) == "mod" && Fails(() => Editors.RemoveFrom(dragon)).Contains("mod") && File.Exists(door));
+            File.Delete(Path.Combine(unity, "renpytools", "mod.json"));
+            Check("and is ours again without its file", Editors.Outdated(dragon));
+            Editors.RemoveFrom(dragon);
             File.WriteAllText(names, "{\"names\":[\"A.dll\",\"FishNet.Runtime.dll\"],\"types\":[2,16]}");
             Check("an online game is known by its list alone", UnityGames.Problem(exe).Contains("online"));
             File.Delete(names);
