@@ -90,6 +90,8 @@ public final class GameActivity extends Page {
         JSONObject now = game.keptObject("editor"), official = Editors.official(game);
         if (now.length() > 0) {
             text((now.optBoolean("official") ? "Official editor: " : "Editor with code: ") + now.optString("name"), Ui.TEXT);
+            if (!now.optBoolean("official")) text("\"Update all\" does not touch this game, so that your own editor stays.");
+            if (Editors.newer(game)) text("New official editor available", Ui.WARN);
             button("Turn off " + now.optString("name"), false, () -> job("Turning off…", () -> {
                 Editors.stopEditor(game);
                 return "Turned off. The game notices the next time it starts.";
@@ -139,7 +141,9 @@ public final class GameActivity extends Page {
             try (InputStream in = getContentResolver().openInputStream(file)) {
                 editor = Editors.parse(App.all(in, 4 << 20));
             }
-            if (!editor.getString("package").equals(game.id)) throw new Exception("This editor is for another game: " + editor.getString("package"));
+            Editors.allow(game, editor);
+            String made = editor.getString("package");
+            if (!made.isEmpty() && !made.equals(game.id)) throw new Exception("This editor is for another game: " + made);
             handler.post(() -> confirm(editor));
             return null;
         });
@@ -147,7 +151,8 @@ public final class GameActivity extends Page {
 
     private void confirm(JSONObject editor) {
         String name = editor.optString("name"), author = editor.optString("author");
-        String about = (author.isEmpty() ? "" : "By " + author + ".\n\n") + (editor.has("code")
+        String about = (author.isEmpty() ? "" : "By " + author + ".\n\n")
+                + (editor.optString("package").isEmpty() ? "The file does not say for which game it is. Look first whether it belongs to this one.\n\n" : "") + (editor.has("code")
                 ? "Careful: this editor contains program code. It runs inside the game, can do anything the game can, and can damage your saves. Only use it if you trust the person who made it.\n\nYour saves are backed up first. For some games, the game opens for that."
                 : "This editor is a list of values, without program code.");
         ask("Add " + name + "?", about, editor.has("code") ? "I trust it, add it" : "Add", () -> job("Adding " + name + "…", () -> {

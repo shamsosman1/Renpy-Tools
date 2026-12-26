@@ -11,6 +11,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** The connector and the editors, and putting them into games. Mostly not for the UI thread. */
 final class Editors {
@@ -51,6 +53,18 @@ final class Editors {
         } catch (Exception e) {
             return true;
         }
+    }
+
+    /** True when the game runs an editor of somebody else instead of the official one. Only the user replaces it. */
+    static boolean own(Game game) {
+        JSONObject now = game.keptObject("editor");
+        return now.length() > 0 && !now.optBoolean("official");
+    }
+
+    /** True when an official editor came out after the user chose one of somebody else. */
+    static boolean newer(Game game) {
+        JSONObject official = official(game);
+        return official != null && own(game) && game.keptObject("editor").optInt("over") < official.optInt("version");
     }
 
     /** Updates these games and says what became of each. One that cannot be updated now does not stop the others. */
@@ -155,11 +169,20 @@ final class Editors {
 
     // Editors from files ---------------------------------------------------------------
 
+    /** An editor that is a Ren'Py script. It does not say for which game it is. */
+    private static JSONObject script(String code) throws JSONException {
+        Matcher name = Pattern.compile("\\.register\\(\\s*u?(?:\"([^\"\\n]+)\"|'([^'\\n]+)')").matcher(code);
+        return new JSONObject().put("renpytools", FORMAT).put("name", !name.find() ? "Editor" : name.group(1) != null ? name.group(1) : name.group(2))
+                .put("package", "").put("code", code);
+    }
+
     /** Reads an editor file and refuses anything that is not exactly what it should be. */
     static JSONObject parse(byte[] file) throws Exception {
         JSONObject in;
+        String text = new String(file, StandardCharsets.UTF_8).replaceFirst("^\uFEFF", "");
+        if (!text.trim().startsWith("{") && text.contains("renpytools_link")) return script(text);
         try {
-            in = new JSONObject(new String(file, StandardCharsets.UTF_8));
+            in = new JSONObject(text);
             if (!in.has("renpytools")) throw new JSONException("");
         } catch (JSONException e) {
             throw new Exception("This is not an editor file for Renpy Tools.");
@@ -219,13 +242,21 @@ final class Editors {
         return in;
     }
 
+    /** Program code can be anything, so it is not for every game. */
+    static void allow(Game game, JSONObject editor) throws Exception {
+        JSONObject official = official(game);
+        if (editor.has("code") && official != null && official.optBoolean("only_lists")) throw new Exception("There are pupils of a school in this game. So the app takes only its official editor and lists of values for it, and no editors with program code.");
+    }
+
     /** Uses an editor file. One with code goes into the game's folder; the others only stay in this app. */
     static String use(Context context, Game game, JSONObject editor) throws Exception {
         String name = editor.getString("name");
         if (editor.has("code")) {
+            allow(game, editor);
+            JSONObject official = official(game);
             if (GameFiles.list(game, "saves") != null) Saves.backUp(context, game, " (before " + name.replaceAll("[^\\w .-]", "") + ")");
             put(game, EDITOR, editor.getString("code").getBytes(StandardCharsets.UTF_8));
-            game.keep("editor", new JSONObject().put("name", name).put("version", 0).put("official", false));
+            game.keep("editor", new JSONObject().put("name", name).put("version", 0).put("official", false).put("over", official == null ? 0 : official.getInt("version")));
             return name + " is added. It starts the next time you open the game.";
         }
         dropImported(game, name);

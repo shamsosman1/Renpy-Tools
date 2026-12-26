@@ -8,8 +8,13 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -17,8 +22,10 @@ import android.widget.TextView;
 import org.json.JSONObject;
 
 import java.io.InputStream;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 import rikka.shizuku.Shizuku;
@@ -31,6 +38,11 @@ public final class MainActivity extends Page {
     private final Shizuku.OnRequestPermissionResultListener answered = (code, result) -> handler.post(this::refresh);
     private final Shizuku.OnBinderReceivedListener started = () -> handler.post(this::refresh);
     private final Shizuku.OnBinderDeadListener stopped = () -> handler.post(this::refresh);
+
+    /** It stays the same one when the page is drawn again, or what the user types would be lost. */
+    private EditText find;
+    private LinearLayout rows;
+    private Runnable show;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -89,6 +101,7 @@ public final class MainActivity extends Page {
             try (InputStream in = getContentResolver().openInputStream(file)) {
                 editor = Editors.parse(App.all(in, 4 << 20));
             }
+            if (editor.getString("package").isEmpty()) throw new Exception("The file does not say for which game it is. Tap the game in this list, then tap Import an editor from a file.");
             Game game = Game.of(this, editor.getString("package"));
             if (game == null) throw new Exception("This editor is for a game that is not on this phone: " + editor.getString("package"));
             handler.post(() -> startActivity(GameActivity.of(this, game).setData(file)));
@@ -113,7 +126,7 @@ public final class MainActivity extends Page {
             text("Install a Ren'Py game on this phone, then open this app again.");
         }
         List<Game> old = new ArrayList<>();
-        for (Game game : games) if (game.added() && Editors.outdated(game)) old.add(game);
+        for (Game game : games) if (game.added() && !Editors.own(game) && Editors.outdated(game)) old.add(game);
         if (!old.isEmpty()) {
             card(null);
             text("Games that need an update: " + old.stream().map(i -> i.name).collect(Collectors.joining(", ")), Ui.WARN);
@@ -122,6 +135,35 @@ public final class MainActivity extends Page {
         }
         boolean grid = Lang.kept().getBoolean("grid", false);
         if (!games.isEmpty()) ways(grid);
+        rows = new LinearLayout(this);
+        rows.setOrientation(LinearLayout.VERTICAL);
+        list.addView(rows);
+        show = () -> show(games, grid);
+        show.run();
+
+        if (Voices.here()) {
+            card("Voices");
+            text("The voices take 400 MB of storage, so that they need less memory. You can delete them and download them again later.");
+            button("Delete the voices", false, () -> ask("Delete the voices?", "Games then play without voices.", "Delete", () -> job("Deleting…", () -> {
+                Voices.delete();
+                return "Deleted.";
+            })));
+        }
+
+        card("Request a tool");
+        text("Is there something you would like this app to do for all games? Describe it, and it is sent to the app's page on GitHub.");
+        request("tool", null, "Request a tool", "What should the tool do?");
+    }
+
+    /** The games whose name has what the user typed. Spaces, signs and accents do not matter. */
+    private void show(List<Game> all, boolean grid) {
+        String text = find == null ? "" : plain(find.getText().toString());
+        List<Game> games = new ArrayList<>();
+        for (Game game : all) if (plain(game.name).contains(text)) games.add(game);
+        rows.removeAllViews();
+        // card() and the rows of tiles are put there for a moment, instead of on the page.
+        LinearLayout page = list;
+        list = rows;
         // As many next to each other as the screen has room for.
         int across = Math.max(2, getResources().getConfiguration().screenWidthDp / 165);
         LinearLayout row = null;
@@ -140,19 +182,23 @@ public final class MainActivity extends Page {
             // Empty places, so that a lonely tile is as wide as the others.
             if (i == games.size() - 1) while (row.getChildCount() < across) put(new View(this), row);
         }
-
-        if (Voices.here()) {
-            card("Voices");
-            text("The voices take 400 MB of storage, so that they need less memory. You can delete them and download them again later.");
-            button("Delete the voices", false, () -> ask("Delete the voices?", "Games then play without voices.", "Delete", () -> job("Deleting…", () -> {
-                Voices.delete();
-                return "Deleted.";
-            })));
+        list = page;
+        if (games.isEmpty() && !all.isEmpty()) {
+            TextView none = Ui.text(this, "No game has this name.", 15, Ui.DIM);
+            none.setPadding(0, 0, 0, Ui.dp(this, 12));
+            rows.addView(none);
         }
+    }
 
-        card("Request a tool");
-        text("Is there something you would like this app to do for all games? Describe it, and it is sent to the app's page on GitHub.");
-        request("tool", null, "Request a tool", "What should the tool do?");
+    private static String plain(String name) {
+        return Normalizer.normalize(name, Normalizer.Form.NFD).replaceAll("[^\\p{L}\\p{N}]+", "").toLowerCase(Locale.ROOT);
+    }
+
+    @Override
+    void refresh() {
+        boolean finding = find != null && find.hasFocus();
+        super.refresh();
+        if (finding) find.requestFocus();
     }
 
     /** One step at a time, and nothing once all is done. */
@@ -221,10 +267,36 @@ public final class MainActivity extends Page {
         refresh();
     }
 
-    /** List or grid. */
+    /** The search, and list or grid. */
     private void ways(boolean grid) {
         LinearLayout line = new LinearLayout(this);
-        line.setGravity(Gravity.END);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        if (find == null) {
+            find = new EditText(this);
+            find.setHint(Lang.t("Search by name"));
+            find.setSingleLine();
+            find.setTextSize(16);
+            find.setTextColor(Ui.TEXT);
+            find.setHintTextColor(Ui.DIM);
+            find.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+            find.setImeOptions(EditorInfo.IME_ACTION_DONE);
+            find.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence text, int start, int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence text, int start, int before, int count) {
+                }
+
+                @Override
+                public void afterTextChanged(Editable text) {
+                    if (show != null) show.run();
+                }
+            });
+        }
+        if (find.getParent() != null) ((LinearLayout) find.getParent()).removeView(find);
+        line.addView(find, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         line.setPadding(0, 0, 0, Ui.dp(this, 12));
         for (boolean tiles : new boolean[]{false, true}) {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -238,8 +310,8 @@ public final class MainActivity extends Page {
     }
 
     private TextView state(Game game) {
-        boolean old = game.added() && Editors.outdated(game);
-        return Ui.text(this, !game.added() ? "Not added yet" : old ? "Needs an update: tap here" : game.keptObject("editor").length() > 0 ? "Ready" : "Ready, with the basic editor", 14,
+        boolean newer = game.added() && Editors.newer(game), old = newer || game.added() && Editors.outdated(game);
+        return Ui.text(this, !game.added() ? "Not added yet" : newer ? "New official editor available" : old ? "Needs an update: tap here" : game.keptObject("editor").length() > 0 ? "Ready" : "Ready, with the basic editor", 14,
                 !game.added() ? Ui.DIM : old ? Ui.WARN : Ui.LIGHT_GREEN);
     }
 

@@ -21,6 +21,7 @@
       "version": 3,
       "made_for": "1.50.0",
       "file": "witch-trainer-silver/zz_renpytools_editor.rpy",
+      "only_lists": true,
       "sha256": "672711668ed1187d0c185941b62a5c8be52a64a1612d70817216c6c776400e80"
     },
     {
@@ -32,6 +33,7 @@
       "version": 2,
       "made_for": "0.17.3.7",
       "file": "the-headmaster/zz_renpytools_editor.rpy",
+      "only_lists": true,
       "sha256": "ef3bf0dacdfaee7b2e1535f883830e43562b07a5e979ea772403360c19838091"
     },
     {
@@ -110,6 +112,7 @@
       "version": 1,
       "made_for": "1.1.1",
       "file": "doki-doki-literature-club/zz_renpytools_editor.rpy",
+      "only_lists": true,
       "sha256": "403f0731f14ecf7002a06c86e0516d8bf1d127587042f9abd766ecc89dbae305"
     },
     {

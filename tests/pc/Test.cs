@@ -164,6 +164,26 @@ namespace RenpyTools
                 good.Replace("[10]", "['x']"), good.Replace("'name':'E'", "'name':' '"), good.Replace(",5]", ",[1]]"), "{'renpytools':1,'name':'E','package':'a.b'}" })
                 Check("refused: " + wrong.Substring(0, Math.Min(40, wrong.Length)), Fails(() => Editors.Parse(Bytes(wrong))) != "");
 
+            // An editor of somebody else, which is a script
+            string script = "\uFEFFinit 1000 python in renpytools_editor:\n    from store import renpytools_link as link\n    link.register(\n        \"Frenni's\", 1)\n";
+            Action<int> official = version => Settings.Set("editors", new Dictionary<string, object> { { "mygame", new Dictionary<string, object> { { "name", "O" }, { "version", version }, { "code", "official" } } } });
+            Func<string> inGame = () => File.ReadAllText(game.InGame(Editors.Folder + "zz_renpytools_editor.rpy"));
+            official(1);
+            Editors.AddTo(game);
+            Check("the official editor is used first", inGame() == "official" && !Editors.Own(game));
+            Check("a script becomes an editor", Editors.Use(game, Editors.Parse(Encoding.UTF8.GetBytes(script))).StartsWith("Frenni's is added") && inGame() == script.Substring(1) && Editors.Own(game) && !Editors.Newer(game));
+            official(2);
+            Editors.AddTo(game);
+            Check("a newer official one is offered, and does not replace it", Editors.Newer(game) && !Editors.Outdated(game) && inGame() == script.Substring(1));
+            Editors.UseOfficial(game, Editors.Official(game));
+            Check("until the user wants it", inGame() == "official" && !Editors.Own(game) && !Editors.Newer(game));
+            Check("another script is no editor", Fails(() => Editors.Parse(Bytes("label start:\n    return"))) != "");
+            Settings.Set("editors", new Dictionary<string, object> { { "mygame", new Dictionary<string, object> { { "name", "O" }, { "version", 3 }, { "code", "official" }, { "only_lists", true } } } });
+            Check("a game with pupils takes no code", Fails(() => Editors.Use(game, Editors.Parse(Encoding.UTF8.GetBytes(script)))).Contains("pupils") && inGame() == "official");
+            Editors.Use(game, Editors.Parse(Bytes(good)));
+            Settings.Set("editors", null);
+            Editors.StopEditor(game);
+
             // The pipe
             Link.Start();
             using (var pipe = new NamedPipeClientStream(".", "renpytools" + Environment.GetEnvironmentVariable("RENPYTOOLS_PIPE"), PipeDirection.InOut))

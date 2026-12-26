@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace RenpyTools
 {
@@ -44,6 +45,20 @@ namespace RenpyTools
             if (!Same(game, Link) || !Same(game, Tools) || Voices.Outdated(game)) return true;
             Dictionary<string, object> official = Official(game), now = Now(game);
             return official != null && now.Yes("official") && now.Number("version") < official.Number("version");
+        }
+
+        /// <summary>True when the game runs an editor of somebody else instead of the official one. Only the user replaces it.</summary>
+        public static bool Own(Game game)
+        {
+            Dictionary<string, object> now = Now(game);
+            return now.Count > 0 && !now.Yes("official");
+        }
+
+        /// <summary>True when an official editor came out after the user chose one of somebody else.</summary>
+        public static bool Newer(Game game)
+        {
+            Dictionary<string, object> official = Official(game);
+            return official != null && Own(game) && Now(game).Number("over") < official.Number("version");
         }
 
         /// <summary>Updates these games and says what became of each. One that cannot be updated now does not stop the others.</summary>
@@ -179,13 +194,24 @@ namespace RenpyTools
 
         // Editors from files -----------------------------------------------------------------
 
+        /// <summary>An editor that is a Ren'Py script. It does not say for which game it is.</summary>
+        static Dictionary<string, object> Script(string code)
+        {
+            Match name = Regex.Match(code, @"\.register\(\s*u?(?:""([^""\n]+)""|'([^'\n]+)')");
+            return new Dictionary<string, object> {
+                { "renpytools", Format }, { "name", name.Success ? name.Groups[1].Value + name.Groups[2].Value : "Editor" }, { "package", "" }, { "code", code },
+            };
+        }
+
         /// <summary>Reads an editor file and refuses anything that is not exactly what it should be.</summary>
         public static Dictionary<string, object> Parse(byte[] file)
         {
             Dictionary<string, object> from;
+            string text = Encoding.UTF8.GetString(file).TrimStart('\uFEFF');
+            if (!text.TrimStart().StartsWith("{") && text.Contains("renpytools_link")) return Script(text);
             try
             {
-                from = Json.Parse(Encoding.UTF8.GetString(file).TrimStart('\uFEFF'));
+                from = Json.Parse(text);
                 if (!from.ContainsKey("renpytools")) throw new Exception("");
             }
             catch (Exception)
@@ -258,16 +284,26 @@ namespace RenpyTools
             return path;
         }
 
+        /// <summary>Program code can be anything, so it is not for every game.</summary>
+        public static void Allow(Game game, Dictionary<string, object> editor)
+        {
+            if (!editor.ContainsKey("code")) return;
+            if (game.IsUnity) throw new Exception("This editor contains program code for a Ren'Py game, and this is a Unity game.");
+            Dictionary<string, object> official = Official(game);
+            if (official != null && official.Yes("only_lists")) throw new Exception("There are pupils of a school in this game. So the app takes only its official editor and lists of values for it, and no editors with program code.");
+        }
+
         /// <summary>Uses an editor file. One with code goes into the game's folder; the others only stay in this app.</summary>
         public static string Use(Game game, Dictionary<string, object> editor)
         {
             string name = editor.Text("name");
             if (editor.ContainsKey("code"))
             {
-                if (game.IsUnity) throw new Exception("This editor contains program code for a Ren'Py game, and this is a Unity game.");
+                Allow(game, editor);
+                Dictionary<string, object> official = Official(game);
                 if (Saves.Files(game).Count > 0) Saves.BackUp(game, " (before " + string.Concat(name.Where(i => char.IsLetterOrDigit(i) || " .-_".Contains(i))) + ")");
                 Put(game, Editor, Encoding.UTF8.GetBytes(editor.Text("code")));
-                game.Keep("editor", new Dictionary<string, object> { { "name", name }, { "version", 0 }, { "official", false } });
+                game.Keep("editor", new Dictionary<string, object> { { "name", name }, { "version", 0 }, { "official", false }, { "over", official == null ? 0 : official.Number("version") } });
                 return name + " is added. It starts the next time you open the game.";
             }
             DropImported(game, name);

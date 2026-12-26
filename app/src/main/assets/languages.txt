@@ -9842,3 +9842,1723 @@ id %s: aktif
 pt %s: ligado
 ru %s: вкл.
 zh %s：开
+
+= Search by name
+ar بحث بالاسم
+de Nach Namen suchen
+es Buscar por nombre
+fr Rechercher par nom
+id Cari dengan nama
+pt Buscar por nome
+ru Поиск по названию
+zh 按名称搜索
+
+= No game has this name.
+ar لا توجد لعبة بهذا الاسم.
+de Kein Spiel heißt so.
+es Ningún juego se llama así.
+fr Aucun jeu ne porte ce nom.
+id Tidak ada game dengan nama ini.
+pt Nenhum jogo tem esse nome.
+ru Нет игры с таким названием.
+zh 没有这个名字的游戏。
+
+= New official editor available
+ar يتوفر محرر رسمي جديد
+de Neuer offizieller Editor verfügbar
+es Hay un nuevo editor oficial
+fr Nouvel éditeur officiel disponible
+id Editor resmi baru tersedia
+pt Novo editor oficial disponível
+ru Доступен новый официальный редактор
+zh 有新的官方编辑器
+
+= "Update all" does not touch this game, so that your own editor stays.
+ar زر "تحديث الكل" لا يمس هذه اللعبة، ليبقى محررك الخاص.
+de „Alle aktualisieren“ lässt dieses Spiel in Ruhe, damit dein eigener Editor bleibt.
+es "Actualizar todo" no toca este juego, para que se quede tu propio editor.
+fr « Tout mettre à jour » ne touche pas à ce jeu, pour que votre propre éditeur reste.
+id "Perbarui semua" tidak menyentuh game ini, supaya editormu sendiri tetap ada.
+pt "Atualizar tudo" não mexe neste jogo, para que o seu próprio editor fique.
+ru «Обновить всё» не трогает эту игру, чтобы ваш редактор остался.
+zh “全部更新”不会改动这个游戏，这样你自己的编辑器会保留。
+
+= The file does not say for which game it is. Look first whether it belongs to this one.
+ar لا يذكر الملف لأي لعبة هو. تأكد أولًا أنه لهذه اللعبة.
+de In der Datei steht nicht, für welches Spiel sie ist. Sieh erst nach, ob sie zu diesem gehört.
+es El archivo no dice para qué juego es. Mira antes si es para este.
+fr Le fichier ne dit pas pour quel jeu il est. Vérifiez d'abord qu'il va avec celui-ci.
+id File ini tidak menyebut untuk game apa. Pastikan dulu bahwa ini untuk game ini.
+pt O arquivo não diz para qual jogo é. Veja antes se é para este.
+ru В файле не сказано, для какой он игры. Сначала проверьте, что он для этой.
+zh 文件没有说明它属于哪个游戏。请先确认它是给这个游戏用的。
+
+= The file does not say for which game it is. Tap the game in this list, then tap Import an editor from a file.
+ar لا يذكر الملف لأي لعبة هو. اضغط على اللعبة في هذه القائمة، ثم اضغط على استيراد محرر من ملف.
+de In der Datei steht nicht, für welches Spiel sie ist. Tippe auf das Spiel in dieser Liste und dann auf „Editor aus Datei importieren“.
+es El archivo no dice para qué juego es. Toca el juego en esta lista y luego toca Importar un editor desde un archivo.
+fr Le fichier ne dit pas pour quel jeu il est. Touchez le jeu dans cette liste, puis Importer un éditeur depuis un fichier.
+id File ini tidak menyebut untuk game apa. Ketuk game di daftar ini, lalu ketuk Impor editor dari file.
+pt O arquivo não diz para qual jogo é. Toque no jogo nesta lista e depois em Importar um editor de um arquivo.
+ru В файле не сказано, для какой он игры. Нажмите на игру в этом списке, затем «Импортировать редактор из файла».
+zh 文件没有说明它属于哪个游戏。请在列表中点按该游戏，然后点按“从文件导入编辑器”。
+
+= Your saves are backed up first. If the game does not start any more, come back here and turn the editor off.
+ar تُنسخ ملفات حفظك احتياطيًا أولًا. إذا لم تعد اللعبة تعمل، فارجع إلى هنا وأوقف المحرر.
+de Deine Spielstände werden zuerst gesichert. Wenn das Spiel nicht mehr startet, komm hierher zurück und schalte den Editor aus.
+es Antes se hace una copia de tus partidas. Si el juego ya no arranca, vuelve aquí y desactiva el editor.
+fr Vos sauvegardes sont d'abord copiées. Si le jeu ne démarre plus, revenez ici et désactivez l'éditeur.
+id Save-mu dicadangkan dulu. Jika game tidak bisa dibuka lagi, kembali ke sini dan matikan editornya.
+pt Primeiro é feita uma cópia dos seus saves. Se o jogo não abrir mais, volte aqui e desligue o editor.
+ru Сначала делается копия ваших сохранений. Если игра перестанет запускаться, вернитесь сюда и выключите редактор.
+zh 会先备份你的存档。如果游戏打不开了，请回到这里关闭编辑器。
+
+= There are pupils of a school in this game. So the app takes only its official editor and lists of values for it, and no editors with program code.
+ar في هذه اللعبة تلاميذ مدرسة. لذلك لا يقبل التطبيق لها إلا محررها الرسمي وقوائم القيم، ولا يقبل محررات فيها كود برمجي.
+de In diesem Spiel kommen Schüler vor. Deshalb nimmt die App dafür nur den offiziellen Editor und Listen von Werten an, keine Editoren mit Programmcode.
+es En este juego hay alumnos de un colegio. Por eso la app solo acepta su editor oficial y listas de valores, y ningún editor con código.
+fr Il y a des élèves dans ce jeu. L'application n'accepte donc que son éditeur officiel et des listes de valeurs, pas d'éditeurs contenant du code.
+id Ada murid sekolah di game ini. Jadi aplikasi hanya menerima editor resminya dan daftar nilai, bukan editor dengan kode program.
+pt Há alunos de uma escola neste jogo. Por isso o app só aceita o editor oficial e listas de valores, e nenhum editor com código.
+ru В этой игре есть школьники. Поэтому приложение принимает для неё только официальный редактор и списки значений, но не редакторы с программным кодом.
+zh 这个游戏里有在校学生，所以应用只接受它的官方编辑器和数值列表，不接受含有程序代码的编辑器。
+
+= Poems
+ar القصائد
+de Gedichte
+es Poemas
+fr Poèmes
+id Puisi
+pt Poemas
+ru Стихи
+zh 诗
+
+= Your saves stay safe
+ar ملفات حفظك تبقى آمنة
+de Deine Spielstände bleiben sicher
+es Tus partidas están a salvo
+fr Vos sauvegardes restent en sécurité
+id Save-mu tetap aman
+pt Seus saves ficam seguros
+ru Ваши сохранения в безопасности
+zh 你的存档保持安全
+
+= At some points the story deletes all saves, and refuses to open or make any. With this on, none is deleted, and each opens in the act where it was made.
+ar في بعض اللحظات تحذف القصة كل ملفات الحفظ وترفض فتحها أو إنشاءها. مع هذا الخيار لا يُحذف أي منها، ويُفتح كل ملف في الفصل الذي صُنع فيه.
+de An manchen Stellen löscht die Geschichte alle Spielstände und lässt keine mehr laden oder anlegen. Hiermit wird keiner gelöscht, und jeder öffnet sich in dem Akt, in dem er entstand.
+es En algunos momentos la historia borra todas las partidas y no deja cargar ni guardar. Con esto no se borra ninguna, y cada una se abre en el acto en que se hizo.
+fr À certains moments, l'histoire efface toutes les sauvegardes et refuse d'en ouvrir ou d'en créer. Avec ceci, aucune n'est effacée, et chacune s'ouvre dans l'acte où elle a été faite.
+id Di beberapa bagian, cerita menghapus semua save dan menolak membuka atau membuatnya. Dengan ini, tidak ada yang dihapus, dan tiap save terbuka di babak tempat ia dibuat.
+pt Em alguns pontos a história apaga todos os saves e não deixa abrir nem criar nenhum. Com isto ligado, nenhum é apagado, e cada um abre no ato em que foi feito.
+ru В некоторые моменты история удаляет все сохранения и не даёт их открывать и делать. С этим ничего не удаляется, и каждое открывается в том акте, где было сделано.
+zh 剧情会在某些时候删除所有存档，并拒绝读取或保存。开启后不会删除任何存档，每个存档都会在它所属的幕中打开。
+
+= Skipping always works
+ar التخطي يعمل دائمًا
+de Überspringen geht immer
+es Saltar siempre funciona
+fr Le défilement rapide marche toujours
+id Skip selalu berfungsi
+pt Pular sempre funciona
+ru Пропуск работает всегда
+zh 随时可以快进
+
+= Also where the game turns it off. Monika does not mind either.
+ar حتى حيث توقفه اللعبة. و Monika لا تمانع أيضًا.
+de Auch dort, wo das Spiel es abschaltet. Monika hat auch nichts dagegen.
+es También donde el juego lo desactiva. A Monika tampoco le importa.
+fr Même là où le jeu le désactive. Monika n'y voit rien à redire non plus.
+id Juga di tempat game mematikannya. Monika pun tidak keberatan.
+pt Também onde o jogo desliga isso. A Monika também não se importa.
+ru Даже там, где игра его отключает. Monika тоже не против.
+zh 即使在游戏关闭快进的地方也可以。Monika 也不会介意。
+
+= Click through every pause
+ar تجاوز كل توقف بنقرة
+de Jede Pause wegklicken
+es Pasar cada pausa con un clic
+fr Passer chaque pause d'un clic
+id Lewati setiap jeda dengan klik
+pt Passar cada pausa com um clique
+ru Пропускать каждую паузу щелчком
+zh 点击跳过每个停顿
+
+= Also the long ones where the game makes you wait
+ar حتى الطويلة التي تجعلك اللعبة تنتظر فيها
+de Auch die langen, bei denen das Spiel dich warten lässt
+es También las largas en las que el juego te hace esperar
+fr Même les longues où le jeu vous fait attendre
+id Juga yang panjang saat game membuatmu menunggu
+pt Também as longas em que o jogo faz você esperar
+ru Даже длинные, где игра заставляет ждать
+zh 包括游戏让你等待的长停顿
+
+= The buttons below the text are always there
+ar الأزرار أسفل النص موجودة دائمًا
+de Die Knöpfe unter dem Text sind immer da
+es Los botones bajo el texto están siempre
+fr Les boutons sous le texte sont toujours là
+id Tombol di bawah teks selalu ada
+pt Os botões abaixo do texto estão sempre lá
+ru Кнопки под текстом есть всегда
+zh 文字下方的按钮始终显示
+
+= The game hides them in some scenes
+ar تخفيها اللعبة في بعض المشاهد
+de Das Spiel versteckt sie in manchen Szenen
+es El juego los oculta en algunas escenas
+fr Le jeu les cache dans certaines scènes
+id Game menyembunyikannya di beberapa adegan
+pt O jogo os esconde em algumas cenas
+ru В некоторых сценах игра их скрывает
+zh 游戏会在某些场景隐藏它们
+
+= No scares by chance
+ar بلا مفاجآت مخيفة عشوائية
+de Keine zufälligen Schrecken
+es Sin sustos al azar
+fr Pas de frayeurs au hasard
+id Tanpa kejutan seram acak
+pt Sem sustos ao acaso
+ru Без случайных пугалок
+zh 没有随机惊吓
+
+= Some frights only come now and then. With this on, they never come.
+ar بعض المشاهد المخيفة تظهر أحيانًا فقط. مع هذا الخيار لا تظهر أبدًا.
+de Manche Schrecken kommen nur ab und zu. Hiermit kommen sie nie.
+es Algunos sustos solo salen de vez en cuando. Con esto no salen nunca.
+fr Certaines frayeurs n'arrivent que parfois. Avec ceci, elles n'arrivent jamais.
+id Beberapa kejutan hanya muncul sesekali. Dengan ini, tidak pernah muncul.
+pt Alguns sustos só aparecem de vez em quando. Com isto ligado, nunca aparecem.
+ru Некоторые пугающие моменты бывают лишь иногда. С этим их не будет.
+zh 有些惊吓只是偶尔出现。开启后它们不会出现。
+
+= The two hardest scenes are left out
+ar يُحذف أقسى مشهدين
+de Die zwei schlimmsten Szenen werden ausgelassen
+es Se omiten las dos escenas más duras
+fr Les deux scènes les plus dures sont laissées de côté
+id Dua adegan terberat dilewati
+pt As duas cenas mais pesadas ficam de fora
+ru Две самые тяжёлые сцены пропускаются
+zh 略过两个最沉重的场景
+
+= Act 1 and act 2 each end with one. A short line says that something was left out, and the story goes on.
+ar ينتهي كل من الفصلين 1 و2 بمشهد منهما. يقول سطر قصير إن شيئًا حُذف، ثم تستمر القصة.
+de Akt 1 und Akt 2 enden je mit einer. Eine kurze Zeile sagt, dass etwas ausgelassen wurde, und die Geschichte geht weiter.
+es El acto 1 y el acto 2 acaban cada uno con una. Una frase corta dice que se omitió algo, y la historia sigue.
+fr L'acte 1 et l'acte 2 finissent chacun par l'une d'elles. Une courte phrase dit que quelque chose a été laissé de côté, et l'histoire continue.
+id Babak 1 dan babak 2 masing-masing berakhir dengan satu. Satu baris singkat memberi tahu ada yang dilewati, lalu cerita berlanjut.
+pt O ato 1 e o ato 2 terminam cada um com uma. Uma linha curta diz que algo ficou de fora, e a história segue.
+ru Акт 1 и акт 2 заканчиваются такими сценами. Короткая строка говорит, что что-то пропущено, и история идёт дальше.
+zh 第一幕和第二幕各以一个这样的场景结束。会有一句短句说明略过了内容，然后剧情继续。
+
+= The game forgets who you are
+ar تنسى اللعبة من أنت
+de Das Spiel vergisst, wer du bist
+es El juego olvida quién eres
+fr Le jeu oublie qui vous êtes
+id Game melupakan siapa kamu
+pt O jogo esquece quem você é
+ru Игра забывает, кто вы
+zh 游戏会忘记你是谁
+
+= It reads the name of your Windows account and which programs run, and one scene in act 3 uses them. With this on, it forgets both right away.
+ar تقرأ اسم حسابك في ويندوز والبرامج التي تعمل، ويستخدمهما مشهد في الفصل 3. مع هذا الخيار تنسى الاثنين فورًا.
+de Es liest den Namen deines Windows-Kontos und welche Programme laufen, und eine Szene in Akt 3 benutzt das. Hiermit vergisst es beides sofort.
+es Lee el nombre de tu cuenta de Windows y qué programas están abiertos, y una escena del acto 3 los usa. Con esto olvida ambos enseguida.
+fr Il lit le nom de votre compte Windows et les programmes ouverts, et une scène de l'acte 3 s'en sert. Avec ceci, il oublie les deux aussitôt.
+id Game membaca nama akun Windows-mu dan program yang berjalan, dan satu adegan di babak 3 memakainya. Dengan ini, keduanya langsung dilupakan.
+pt Ele lê o nome da sua conta do Windows e quais programas estão abertos, e uma cena do ato 3 usa isso. Com isto ligado, ele esquece os dois na hora.
+ru Она читает имя вашей учётной записи Windows и список запущенных программ, и одна сцена в акте 3 их использует. С этим она сразу забывает и то и другое.
+zh 它会读取你的 Windows 账户名和正在运行的程序，第三幕有个场景会用到。开启后它会立刻忘记这两样。
+
+= An ordinary school day, and a club that needs a new member
+ar يوم دراسي عادي، ونادٍ يحتاج إلى عضو جديد
+de Ein ganz normaler Schultag, und ein Club, der ein neues Mitglied braucht
+es Un día de clase normal, y un club que necesita un miembro nuevo
+fr Un jour d'école ordinaire, et un club qui a besoin d'un nouveau membre
+id Hari sekolah biasa, dan klub yang butuh anggota baru
+pt Um dia de aula comum, e um clube que precisa de um novo membro
+ru Обычный школьный день и клуб, которому нужен новый участник
+zh 平常的上学日，以及一个需要新成员的社团
+
+= Your first poem
+ar قصيدتك الأولى
+de Dein erstes Gedicht
+es Tu primer poema
+fr Votre premier poème
+id Puisi pertamamu
+pt Seu primeiro poema
+ru Ваше первое стихотворение
+zh 你的第一首诗
+
+= Everyone shares a poem
+ar الجميع يشارك قصيدة
+de Alle zeigen ein Gedicht
+es Todos comparten un poema
+fr Chacun partage un poème
+id Semua berbagi puisi
+pt Todos mostram um poema
+ru Все делятся стихами
+zh 大家分享诗作
+
+= Your second poem
+ar قصيدتك الثانية
+de Dein zweites Gedicht
+es Tu segundo poema
+fr Votre deuxième poème
+id Puisi keduamu
+pt Seu segundo poema
+ru Ваше второе стихотворение
+zh 你的第二首诗
+
+= Getting to know each other
+ar تتعارفون أكثر
+de Ihr lernt euch kennen
+es Os vais conociendo
+fr Vous apprenez à vous connaître
+id Saling mengenal
+pt Vocês vão se conhecendo
+ru Вы узнаёте друг друга
+zh 互相了解
+
+= Your third poem
+ar قصيدتك الثالثة
+de Dein drittes Gedicht
+es Tu tercer poema
+fr Votre troisième poème
+id Puisi ketigamu
+pt Seu terceiro poema
+ru Ваше третье стихотворение
+zh 你的第三首诗
+
+= Plans for the festival
+ar خطط المهرجان
+de Pläne für das Fest
+es Planes para el festival
+fr Projets pour le festival
+id Rencana untuk festival
+pt Planos para o festival
+ru Планы на фестиваль
+zh 准备学园祭
+
+= Getting ready at home, with one of the girls
+ar التحضير في البيت مع إحدى الفتيات
+de Vorbereitungen zu Hause, mit einem der Mädchen
+es Preparativos en casa, con una de las chicas
+fr Préparatifs à la maison, avec l'une des filles
+id Bersiap di rumah, bersama salah satu gadis
+pt Preparativos em casa, com uma das garotas
+ru Подготовка дома с одной из девушек
+zh 在家和其中一位女孩一起准备
+
+= The day of the festival. A hard scene.
+ar يوم المهرجان. مشهد قاسٍ.
+de Der Tag des Fests. Eine schlimme Szene.
+es El día del festival. Una escena dura.
+fr Le jour du festival. Une scène dure.
+id Hari festival. Adegan yang berat.
+pt O dia do festival. Uma cena pesada.
+ru День фестиваля. Тяжёлая сцена.
+zh 学园祭当天。沉重的场景。
+
+= It begins again
+ar يبدأ الأمر من جديد
+de Es beginnt von vorn
+es Empieza otra vez
+fr Tout recommence
+id Dimulai lagi
+pt Começa de novo
+ru Всё начинается снова
+zh 重新开始
+
+= The first morning once more. Something is wrong with it.
+ar الصباح الأول مرة أخرى. هناك خطأ ما فيه.
+de Noch einmal der erste Morgen. Etwas stimmt damit nicht.
+es La primera mañana otra vez. Algo no va bien.
+fr Le premier matin, encore. Quelque chose cloche.
+id Pagi pertama sekali lagi. Ada yang aneh.
+pt A primeira manhã de novo. Algo está errado.
+ru Снова первое утро. С ним что-то не так.
+zh 又是第一个早晨。有些不对劲。
+
+= The same club, but not quite
+ar النادي نفسه، ولكن ليس تمامًا
+de Derselbe Club, aber nicht ganz
+es El mismo club, pero no del todo
+fr Le même club, mais pas tout à fait
+id Klub yang sama, tapi tidak persis
+pt O mesmo clube, mas não exatamente
+ru Тот же клуб, но не совсем
+zh 同一个社团，却又不太一样
+
+= A poem
+ar قصيدة
+de Ein Gedicht
+es Un poema
+fr Un poème
+id Sebuah puisi
+pt Um poema
+ru Стихотворение
+zh 一首诗
+
+= Sharing poems
+ar مشاركة القصائد
+de Gedichte zeigen
+es Compartir poemas
+fr Partage des poèmes
+id Berbagi puisi
+pt Mostrando os poemas
+ru Обмен стихами
+zh 分享诗作
+
+= The mood in the club gets worse
+ar يسوء الجو في النادي
+de Die Stimmung im Club wird schlechter
+es El ambiente en el club empeora
+fr L'ambiance au club se dégrade
+id Suasana klub memburuk
+pt O clima no clube piora
+ru Обстановка в клубе ухудшается
+zh 社团的气氛越来越糟
+
+= Getting ready for the festival. A hard scene.
+ar التحضير للمهرجان. مشهد قاسٍ.
+de Vorbereitungen für das Fest. Eine schlimme Szene.
+es Preparativos del festival. Una escena dura.
+fr Préparatifs du festival. Une scène dure.
+id Bersiap untuk festival. Adegan yang berat.
+pt Preparativos do festival. Uma cena pesada.
+ru Подготовка к фестивалю. Тяжёлая сцена.
+zh 准备学园祭。沉重的场景。
+
+= The room
+ar الغرفة
+de Der Raum
+es La sala
+fr La pièce
+id Ruangan itu
+pt A sala
+ru Комната
+zh 那个房间
+
+= Somebody has been waiting for you
+ar شخص ما كان في انتظارك
+de Jemand hat auf dich gewartet
+es Alguien te estaba esperando
+fr Quelqu'un vous attendait
+id Seseorang sudah menunggumu
+pt Alguém estava esperando por você
+ru Кто-то вас ждал
+zh 有人一直在等你
+
+= After the poem
+ar بعد القصيدة
+de Nach dem Gedicht
+es Después del poema
+fr Après le poème
+id Setelah puisi
+pt Depois do poema
+ru После стихотворения
+zh 读诗之后
+
+= She reads what you wrote for her
+ar تقرأ ما كتبته لها
+de Sie liest, was du für sie geschrieben hast
+es Lee lo que escribiste para ella
+fr Elle lit ce que vous avez écrit pour elle
+id Dia membaca yang kamu tulis untuknya
+pt Ela lê o que você escreveu para ela
+ru Она читает то, что вы для неё написали
+zh 她读你为她写的东西
+
+= Just talking
+ar مجرد حديث
+de Einfach reden
+es Solo hablar
+fr Juste parler
+id Sekadar mengobrol
+pt Só conversar
+ru Просто разговор
+zh 只是聊天
+
+= She talks for as long as you like. The page More has what about.
+ar تتحدث ما دمت تريد. في صفحة المزيد تجد المواضيع.
+de Sie redet, so lange du willst. Worüber, steht auf der Seite „Mehr“.
+es Habla todo lo que quieras. En la página Más están los temas.
+fr Elle parle aussi longtemps que vous voulez. Les sujets sont sur la page Plus.
+id Dia berbicara selama yang kamu mau. Topiknya ada di halaman Lainnya.
+pt Ela fala o quanto você quiser. Os assuntos estão na página Mais.
+ru Она говорит, сколько захотите. Темы на странице «Ещё».
+zh 她会一直聊到你满意。话题在“更多”页面。
+
+= Her file is gone
+ar ملفها اختفى
+de Ihre Datei ist weg
+es Su archivo ya no está
+fr Son fichier a disparu
+id File-nya hilang
+pt O arquivo dela sumiu
+ru Её файла нет
+zh 她的文件不见了
+
+= What happens when you delete monika.chr
+ar ما يحدث عندما تحذف monika.chr
+de Was passiert, wenn du monika.chr löschst
+es Lo que pasa cuando borras monika.chr
+fr Ce qui arrive quand vous supprimez monika.chr
+id Yang terjadi saat kamu menghapus monika.chr
+pt O que acontece quando você apaga monika.chr
+ru Что будет, если удалить monika.chr
+zh 删除 monika.chr 之后会发生什么
+
+= The last day
+ar اليوم الأخير
+de Der letzte Tag
+es El último día
+fr Le dernier jour
+id Hari terakhir
+pt O último dia
+ru Последний день
+zh 最后一天
+
+= The club once more. With all pictures seen, it ends in another way.
+ar النادي مرة أخرى. إذا رأيت كل الصور فإنه ينتهي بشكل آخر.
+de Noch einmal der Club. Wer alle Bilder gesehen hat, bekommt ein anderes Ende.
+es El club una vez más. Con todas las imágenes vistas, acaba de otra forma.
+fr Le club encore une fois. Si toutes les images ont été vues, la fin est autre.
+id Klub sekali lagi. Jika semua gambar sudah dilihat, akhirnya berbeda.
+pt O clube mais uma vez. Com todas as imagens vistas, termina de outro jeito.
+ru Снова клуб. Если увидеть все картинки, конец будет другим.
+zh 再次回到社团。看过全部图片后，结局会不同。
+
+= The credits
+ar شارة النهاية
+de Der Abspann
+es Los créditos
+fr Le générique
+id Kredit penutup
+pt Os créditos
+ru Титры
+zh 片尾名单
+
+= The song at the end
+ar الأغنية في النهاية
+de Das Lied am Ende
+es La canción del final
+fr La chanson de la fin
+id Lagu di akhir
+pt A música do final
+ru Песня в конце
+zh 结尾的歌
+
+= Between the acts
+ar بين الفصول
+de Zwischen den Akten
+es Entre los actos
+fr Entre les actes
+id Di antara babak
+pt Entre os atos
+ru Между актами
+zh 幕间
+
+= Act %s
+ar الفصل %s
+de Akt %s
+es Acto %s
+fr Acte %s
+id Babak %s
+pt Ato %s
+ru Акт %s
+zh 第 %s 幕
+
+= Club
+ar النادي
+de Club
+es Club
+fr Club
+id Klub
+pt Clube
+ru Клуб
+zh 社团
+
+= Classroom
+ar الصف
+de Klassenzimmer
+es Aula
+fr Salle de classe
+id Kelas
+pt Sala de aula
+ru Класс
+zh 教室
+
+= Corridor
+ar الممر
+de Flur
+es Pasillo
+fr Couloir
+id Koridor
+pt Corredor
+ru Коридор
+zh 走廊
+
+= Street
+ar الشارع
+de Straße
+es Calle
+fr Rue
+id Jalan
+pt Rua
+ru Улица
+zh 街道
+
+= House
+ar المنزل
+de Haus
+es Casa
+fr Maison
+id Rumah
+pt Casa
+ru Дом
+zh 房子
+
+= Kitchen
+ar المطبخ
+de Küche
+es Cocina
+fr Cuisine
+id Dapur
+pt Cozinha
+ru Кухня
+zh 厨房
+
+= Your room
+ar غرفتك
+de Dein Zimmer
+es Tu habitación
+fr Votre chambre
+id Kamarmu
+pt Seu quarto
+ru Ваша комната
+zh 你的房间
+
+= Notebook
+ar دفتر
+de Notizbuch
+es Cuaderno
+fr Carnet
+id Buku catatan
+pt Caderno
+ru Тетрадь
+zh 笔记本
+
+= Main menu
+ar القائمة الرئيسية
+de Hauptmenü
+es Menú principal
+fr Menu principal
+id Menu utama
+pt Menu principal
+ru Главное меню
+zh 主菜单
+
+= On the way to school
+ar في الطريق إلى المدرسة
+de Auf dem Schulweg
+es De camino a clase
+fr Sur le chemin de l'école
+id Dalam perjalanan ke sekolah
+pt A caminho da escola
+ru По дороге в школу
+zh 上学路上
+
+= In the club
+ar في النادي
+de Im Club
+es En el club
+fr Au club
+id Di klub
+pt No clube
+ru В клубе
+zh 在社团
+
+= Writing a poem
+ar كتابة قصيدة
+de Ein Gedicht schreiben
+es Escribir un poema
+fr Écrire un poème
+id Menulis puisi
+pt Escrevendo um poema
+ru Сочинение стихов
+zh 写诗
+
+= Together
+ar معًا
+de Zusammen
+es Juntos
+fr Ensemble
+id Bersama
+pt Juntos
+ru Вместе
+zh 在一起
+
+= Trouble
+ar مشكلة
+de Ärger
+es Problemas
+fr Ennuis
+id Masalah
+pt Problemas
+ru Неприятности
+zh 麻烦
+
+= Feelings
+ar مشاعر
+de Gefühle
+es Sentimientos
+fr Sentiments
+id Perasaan
+pt Sentimentos
+ru Чувства
+zh 情感
+
+= Sad
+ar حزين
+de Traurig
+es Triste
+fr Triste
+id Sedih
+pt Triste
+ru Грустно
+zh 悲伤
+
+= Petals
+ar بتلات
+de Blütenblätter
+es Pétalos
+fr Pétales
+id Kelopak bunga
+pt Pétalas
+ru Лепестки
+zh 花瓣
+
+= Snow
+ar ثلج
+de Schnee
+es Nieve
+fr Neige
+id Salju
+pt Neve
+ru Снег
+zh 雪
+
+= Fireflies
+ar يراعات
+de Glühwürmchen
+es Luciérnagas
+fr Lucioles
+id Kunang-kunang
+pt Vaga-lumes
+ru Светлячки
+zh 萤火虫
+
+= Sunset
+ar غروب
+de Sonnenuntergang
+es Atardecer
+fr Coucher de soleil
+id Matahari terbenam
+pt Pôr do sol
+ru Закат
+zh 夕阳
+
+= Old film
+ar فيلم قديم
+de Alter Film
+es Película antigua
+fr Vieux film
+id Film lama
+pt Filme antigo
+ru Старая плёнка
+zh 老电影
+
+= Dark edges
+ar حواف داكنة
+de Dunkle Ränder
+es Bordes oscuros
+fr Bords sombres
+id Tepi gelap
+pt Bordas escuras
+ru Тёмные края
+zh 暗角
+
+= Shake
+ar اهتزاز
+de Wackeln
+es Temblor
+fr Secousse
+id Guncangan
+pt Tremor
+ru Тряска
+zh 震动
+
+= Flash
+ar وميض
+de Blitz
+es Destello
+fr Éclair
+id Kilatan
+pt Clarão
+ru Вспышка
+zh 闪光
+
+= Torn screen
+ar شاشة ممزقة
+de Zerrissenes Bild
+es Pantalla rota
+fr Écran déchiré
+id Layar robek
+pt Tela rasgada
+ru Рваный экран
+zh 撕裂的画面
+
+= Wrong colors
+ar ألوان خاطئة
+de Falsche Farben
+es Colores cambiados
+fr Fausses couleurs
+id Warna terbalik
+pt Cores trocadas
+ru Неверные цвета
+zh 错乱的颜色
+
+= Sunday with %s
+ar الأحد مع %s
+de Sonntag mit %s
+es Domingo con %s
+fr Dimanche avec %s
+id Minggu bersama %s
+pt Domingo com %s
+ru Воскресенье с %s
+zh 与 %s 的星期天
+
+= This version of the game is built in another way.
+ar هذه النسخة من اللعبة مبنية بشكل مختلف.
+de Diese Version des Spiels ist anders aufgebaut.
+es Esta versión del juego está hecha de otra forma.
+fr Cette version du jeu est construite autrement.
+id Versi game ini dibuat dengan cara lain.
+pt Esta versão do jogo é feita de outro jeito.
+ru Эта версия игры устроена иначе.
+zh 这个版本的游戏结构不同。
+
+= Type your name first, at the top of this page.
+ar اكتب اسمك أولًا في أعلى هذه الصفحة.
+de Gib zuerst oben auf dieser Seite deinen Namen ein.
+es Escribe antes tu nombre, arriba en esta página.
+fr Écrivez d'abord votre nom, en haut de cette page.
+id Ketik namamu dulu di atas halaman ini.
+pt Digite antes o seu nome, no topo desta página.
+ru Сначала введите своё имя вверху этой страницы.
+zh 请先在本页顶部输入你的名字。
+
+= Close the game's own menu first.
+ar أغلق قائمة اللعبة نفسها أولًا.
+de Schließe zuerst das Menü des Spiels.
+es Cierra primero el menú del juego.
+fr Fermez d'abord le menu du jeu.
+id Tutup dulu menu game.
+pt Feche primeiro o menu do jogo.
+ru Сначала закройте меню самой игры.
+zh 请先关闭游戏自己的菜单。
+
+= A long weekend
+ar عطلة طويلة
+de Ein langes Wochenende
+es Un fin de semana largo
+fr Un long week-end
+id Akhir pekan yang panjang
+pt Um fim de semana longo
+ru Долгие выходные
+zh 漫长的周末
+
+= The game makes you click until it is over
+ar تجعلك اللعبة تنقر حتى تنتهي
+de Das Spiel lässt dich klicken, bis es vorbei ist
+es El juego te hace hacer clic hasta que acabe
+fr Le jeu vous fait cliquer jusqu'à la fin
+id Game membuatmu mengklik sampai selesai
+pt O jogo faz você clicar até acabar
+ru Игра заставляет щёлкать до самого конца
+zh 游戏让你一直点击到结束
+
+= Go to its end
+ar اذهب إلى نهايته
+de Zum Ende springen
+es Ir a su final
+fr Aller à la fin
+id Ke akhirnya
+pt Ir para o fim
+ru Перейти к концу
+zh 跳到结尾
+
+= The game always opens in this scene
+ar تفتح اللعبة دائمًا في هذا المشهد
+de Das Spiel öffnet sich immer in dieser Szene
+es El juego se abre siempre en esta escena
+fr Le jeu s'ouvre toujours sur cette scène
+id Game selalu terbuka di adegan ini
+pt O jogo sempre abre nesta cena
+ru Игра всегда открывается в этой сцене
+zh 游戏总是在这个场景打开
+
+= It has no main menu now
+ar لا توجد قائمة رئيسية الآن
+de Es hat jetzt kein Hauptmenü
+es Ahora no tiene menú principal
+fr Il n'a pas de menu principal pour l'instant
+id Sekarang tidak ada menu utama
+pt Agora não há menu principal
+ru Главного меню сейчас нет
+zh 现在没有主菜单
+
+= Leave it
+ar غادره
+de Verlassen
+es Salir de ella
+fr La quitter
+id Tinggalkan
+pt Sair dela
+ru Выйти
+zh 离开
+
+= Go to the main menu, and let the game open there from now on?
+ar الذهاب إلى القائمة الرئيسية، وجعل اللعبة تفتح هناك من الآن فصاعدًا؟
+de Zum Hauptmenü gehen, und das Spiel ab jetzt dort öffnen lassen?
+es ¿Ir al menú principal y que el juego se abra ahí desde ahora?
+fr Aller au menu principal, et laisser le jeu s'ouvrir là désormais ?
+id Ke menu utama, dan biarkan game terbuka di sana mulai sekarang?
+pt Ir para o menu principal e deixar o jogo abrir ali daqui em diante?
+ru Перейти в главное меню, и пусть игра теперь открывается там?
+zh 前往主菜单，并让游戏以后都从那里打开吗？
+
+= The girls call you this
+ar تناديك الفتيات بهذا الاسم
+de So nennen dich die Mädchen
+es Así te llaman las chicas
+fr Les filles vous appellent ainsi
+id Para gadis memanggilmu begini
+pt As garotas chamam você assim
+ru Так вас зовут девушки
+zh 女孩们这样称呼你
+
+= Who liked your poems
+ar من أعجبتها قصائدك
+de Wem deine Gedichte gefielen
+es A quién le gustaron tus poemas
+fr Qui a aimé vos poèmes
+id Siapa yang menyukai puisimu
+pt Quem gostou dos seus poemas
+ru Кому нравились ваши стихи
+zh 谁喜欢你的诗
+
+= For the days below. Later scenes depend on it.
+ar للأيام أدناه. تعتمد عليه مشاهد لاحقة.
+de Für die Tage unten. Spätere Szenen hängen davon ab.
+es Para los días de abajo. Las escenas posteriores dependen de ello.
+fr Pour les jours ci-dessous. Des scènes ultérieures en dépendent.
+id Untuk hari-hari di bawah. Adegan berikutnya bergantung padanya.
+pt Para os dias abaixo. Cenas posteriores dependem disso.
+ru Для дней ниже. От этого зависят следующие сцены.
+zh 用于下面的日子。之后的场景取决于它。
+
+= The rest is hidden
+ar الباقي مخفي
+de Der Rest ist versteckt
+es El resto está oculto
+fr Le reste est caché
+id Sisanya disembunyikan
+pt O resto está escondido
+ru Остальное скрыто
+zh 其余内容已隐藏
+
+= So that the story is not given away
+ar حتى لا تُكشف القصة
+de Damit nichts von der Geschichte verraten wird
+es Para no destripar la historia
+fr Pour ne pas dévoiler l'histoire
+id Supaya ceritanya tidak bocor
+pt Para não revelar a história
+ru Чтобы не раскрывать сюжет
+zh 以免剧透
+
+= Show the days of all acts? They give away how the story goes.
+ar إظهار أيام كل الفصول؟ إنها تكشف مجرى القصة.
+de Die Tage aller Akte zeigen? Sie verraten, wie die Geschichte weitergeht.
+es ¿Mostrar los días de todos los actos? Revelan cómo sigue la historia.
+fr Montrer les jours de tous les actes ? Ils dévoilent la suite de l'histoire.
+id Tampilkan hari dari semua babak? Itu membocorkan jalan cerita.
+pt Mostrar os dias de todos os atos? Eles revelam o rumo da história.
+ru Показать дни всех актов? Они раскрывают сюжет.
+zh 显示所有幕的日子吗？这会剧透。
+
+= Go to this day? You leave the scene you are in, so save first if you want to come back.
+ar الذهاب إلى هذا اليوم؟ ستغادر المشهد الحالي، فاحفظ أولًا إذا أردت العودة.
+de Zu diesem Tag gehen? Du verlässt die jetzige Szene, also speichere vorher, wenn du zurückkommen willst.
+es ¿Ir a este día? Dejas la escena en la que estás, así que guarda antes si quieres volver.
+fr Aller à ce jour ? Vous quittez la scène en cours, sauvegardez donc d'abord si vous voulez y revenir.
+id Pergi ke hari ini? Kamu meninggalkan adegan sekarang, jadi simpan dulu jika ingin kembali.
+pt Ir para este dia? Você sai da cena atual, então salve antes se quiser voltar.
+ru Перейти к этому дню? Вы покинете текущую сцену, поэтому сначала сохранитесь, если хотите вернуться.
+zh 前往这一天吗？你会离开当前场景，如果想回来请先存档。
+
+= Start all over
+ar ابدأ من جديد كليًا
+de Ganz von vorn anfangen
+es Empezar de cero
+fr Tout recommencer
+id Mulai dari nol
+pt Começar do zero
+ru Начать всё заново
+zh 从头开始
+
+= As if the game had never been played. Your saves and settings stay.
+ar كأن اللعبة لم تُلعب قط. تبقى ملفات حفظك وإعداداتك.
+de Als wäre das Spiel nie gespielt worden. Deine Spielstände und Einstellungen bleiben.
+es Como si nunca se hubiera jugado. Tus partidas y ajustes se quedan.
+fr Comme si le jeu n'avait jamais été joué. Vos sauvegardes et réglages restent.
+id Seolah game belum pernah dimainkan. Save dan pengaturanmu tetap ada.
+pt Como se o jogo nunca tivesse sido jogado. Seus saves e ajustes ficam.
+ru Будто в игру никогда не играли. Сохранения и настройки останутся.
+zh 就像从未玩过一样。你的存档和设置会保留。
+
+= Forget how far the story got, and start from the very beginning?
+ar نسيان ما وصلت إليه القصة والبدء من البداية تمامًا؟
+de Vergessen, wie weit die Geschichte war, und ganz von vorn beginnen?
+es ¿Olvidar hasta dónde llegó la historia y empezar desde el principio?
+fr Oublier où en était l'histoire et recommencer du tout début ?
+id Lupakan sejauh mana ceritanya dan mulai dari awal sekali?
+pt Esquecer até onde a história foi e começar do início?
+ru Забыть, как далеко зашла история, и начать с самого начала?
+zh 忘记剧情进度，从最开始重新来吗？
+
+= Type a name.
+ar اكتب اسمًا.
+de Gib einen Namen ein.
+es Escribe un nombre.
+fr Écrivez un nom.
+id Ketik sebuah nama.
+pt Digite um nome.
+ru Введите имя.
+zh 请输入名字。
+
+= %s, for the next day you go to
+ar %s، لليوم التالي الذي تذهب إليه
+de %s, für den nächsten Tag, zu dem du gehst
+es %s, para el próximo día al que vayas
+fr %s, pour le prochain jour où vous irez
+id %s, untuk hari berikutnya yang kamu tuju
+pt %s, para o próximo dia a que você for
+ru %s, для следующего дня, к которому вы перейдёте
+zh %s，用于你下次前往的日子
+
+= %s will like every poem you write best
+ar ستعجب %s بكل قصيدة تكتبها أكثر من غيرها
+de %s wird jedes deiner Gedichte am liebsten mögen
+es A %s le gustará más que a nadie cada poema que escribas
+fr %s aimera le plus chaque poème que vous écrirez
+id %s akan paling menyukai setiap puisi yang kamu tulis
+pt %s vai ser quem mais gosta de cada poema seu
+ru %s больше всех понравится каждое ваше стихотворение
+zh %s 会最喜欢你写的每一首诗
+
+= The words you pick decide
+ar الكلمات التي تختارها هي التي تقرر
+de Die Wörter, die du wählst, entscheiden
+es Deciden las palabras que elijas
+fr Les mots que vous choisissez décident
+id Kata yang kamu pilih yang menentukan
+pt As palavras que você escolhe decidem
+ru Решают выбранные вами слова
+zh 由你选择的词决定
+
+= Your own poems
+ar قصائدك أنت
+de Deine eigenen Gedichte
+es Tus propios poemas
+fr Vos propres poèmes
+id Puisimu sendiri
+pt Seus próprios poemas
+ru Ваши стихи
+zh 你自己的诗
+
+= Written for
+ar مكتوبة من أجل
+de Geschrieben für
+es Escritos para
+fr Écrits pour
+id Ditulis untuk
+pt Escritos para
+ru Написаны для
+zh 写给
+
+= She likes it best, whichever words you pick
+ar تعجبها أكثر من غيرها، أيًا كانت كلماتك
+de Ihr gefällt es am besten, egal welche Wörter du wählst
+es Es a quien más le gusta, elijas las palabras que elijas
+fr C'est elle qui l'aime le plus, quels que soient les mots choisis
+id Dia paling menyukainya, kata apa pun yang kamu pilih
+pt Ela gosta mais, sejam quais forem as palavras
+ru Ей понравится больше всех, какие бы слова вы ни выбрали
+zh 无论你选什么词，她都最喜欢
+
+= Everyone likes it
+ar تعجب الجميع
+de Allen gefällt es
+es A todas les gusta
+fr Tout le monde l'aime
+id Semua menyukainya
+pt Todos gostam
+ru Нравится всем
+zh 大家都喜欢
+
+= Nobody is disappointed when you share it
+ar لا يخيب أمل أحد عندما تشاركها
+de Niemand ist enttäuscht, wenn du es zeigst
+es Nadie se decepciona cuando lo compartes
+fr Personne n'est déçu quand vous le partagez
+id Tidak ada yang kecewa saat kamu membagikannya
+pt Ninguém fica decepcionado quando você mostra
+ru Никто не расстроится, когда вы его покажете
+zh 分享时没有人会失望
+
+= Show who likes a word
+ar أظهر من تعجبها الكلمة
+de Zeigen, wem ein Wort gefällt
+es Mostrar a quién le gusta una palabra
+fr Montrer qui aime un mot
+id Tampilkan siapa yang menyukai sebuah kata
+pt Mostrar quem gosta de uma palavra
+ru Показывать, кому нравится слово
+zh 显示谁喜欢某个词
+
+= Blue is Sayori, pink is Natsuki, purple is Yuri. In act 2 there is no blue.
+ar الأزرق Sayori، والوردي Natsuki، والبنفسجي Yuri. لا يوجد أزرق في الفصل 2.
+de Blau ist Sayori, Rosa ist Natsuki, Lila ist Yuri. In Akt 2 gibt es kein Blau.
+es Azul es Sayori, rosa es Natsuki, morado es Yuri. En el acto 2 no hay azul.
+fr Bleu pour Sayori, rose pour Natsuki, violet pour Yuri. Il n'y a pas de bleu dans l'acte 2.
+id Biru Sayori, merah muda Natsuki, ungu Yuri. Di babak 2 tidak ada biru.
+pt Azul é Sayori, rosa é Natsuki, roxo é Yuri. No ato 2 não há azul.
+ru Синий: Sayori, розовый: Natsuki, фиолетовый: Yuri. В акте 2 синего нет.
+zh 蓝色是 Sayori，粉色是 Natsuki，紫色是 Yuri。第二幕没有蓝色。
+
+= Write it for me
+ar اكتبها عني
+de Schreib es für mich
+es Escríbelo por mí
+fr L'écrire pour moi
+id Tuliskan untukku
+pt Escreva para mim
+ru Написать за меня
+zh 替我写
+
+= All 20 words are picked while you watch, for the one it is written for
+ar تُختار الكلمات العشرون أمامك، لمن كُتبت لها
+de Alle 20 Wörter werden vor deinen Augen gewählt, für die, für die es geschrieben ist
+es Las 20 palabras se eligen ante tus ojos, para la persona a la que va dirigido
+fr Les 20 mots sont choisis sous vos yeux, pour celle à qui il est destiné
+id Semua 20 kata dipilih di depan matamu, untuk orang yang dituju
+pt As 20 palavras são escolhidas enquanto você olha, para quem ele foi escrito
+ru Все 20 слов выбираются у вас на глазах, для той, кому пишется стихотворение
+zh 20 个词会在你眼前选好，献给你要写给的人
+
+= Read theirs
+ar اقرأ قصائدهن
+de Ihre lesen
+es Leer los suyos
+fr Lire les leurs
+id Baca puisi mereka
+pt Ler os delas
+ru Прочитать их стихи
+zh 阅读她们的诗
+
+= A click closes the poem again
+ar نقرة تغلق القصيدة مجددًا
+de Ein Klick schließt das Gedicht wieder
+es Un clic vuelve a cerrar el poema
+fr Un clic referme le poème
+id Satu klik menutup puisinya lagi
+pt Um clique fecha o poema de novo
+ru Щелчок закроет стихотворение
+zh 点击即可关闭这首诗
+
+= Without a title
+ar بلا عنوان
+de Ohne Titel
+es Sin título
+fr Sans titre
+id Tanpa judul
+pt Sem título
+ru Без названия
+zh 无题
+
+= The strange ones
+ar القصائد الغريبة
+de Die seltsamen
+es Los extraños
+fr Les étranges
+id Yang aneh
+pt Os estranhos
+ru Странные
+zh 奇怪的诗
+
+= The game picks 3 of these 11 when you first play it, and shows them in act 2. Some are dark.
+ar تختار اللعبة 3 من هذه الـ 11 عندما تلعبها أول مرة، وتعرضها في الفصل 2. بعضها مظلم.
+de Das Spiel wählt beim ersten Spielen 3 von diesen 11 aus und zeigt sie in Akt 2. Manche sind düster.
+es El juego elige 3 de estos 11 la primera vez que juegas, y los muestra en el acto 2. Algunos son oscuros.
+fr Le jeu en choisit 3 sur ces 11 à la première partie et les montre dans l'acte 2. Certains sont sombres.
+id Game memilih 3 dari 11 ini saat pertama kali dimainkan, dan menampilkannya di babak 2. Beberapa gelap.
+pt O jogo escolhe 3 destes 11 na primeira vez que você joga e os mostra no ato 2. Alguns são sombrios.
+ru При первой игре выбираются 3 из этих 11 и показываются в акте 2. Некоторые мрачные.
+zh 第一次游玩时，游戏会从这 11 首中选出 3 首，在第二幕展示。有些很黑暗。
+
+= Poem %s
+ar القصيدة %s
+de Gedicht %s
+es Poema %s
+fr Poème %s
+id Puisi %s
+pt Poema %s
+ru Стихотворение %s
+zh 诗 %s
+
+= In act 2
+ar في الفصل 2
+de In Akt 2
+es En el acto 2
+fr Dans l'acte 2
+id Di babak 2
+pt No ato 2
+ru В акте 2
+zh 在第二幕
+
+= Not in act 2
+ar ليست في الفصل 2
+de Nicht in Akt 2
+es No en el acto 2
+fr Pas dans l'acte 2
+id Tidak di babak 2
+pt Não no ato 2
+ru Не в акте 2
+zh 不在第二幕
+
+= There are always 3. Pick another one, and the first of them makes room.
+ar هناك 3 دائمًا. اختر أخرى، فتفسح الأولى مكانها.
+de Es sind immer 3. Wähle ein anderes, und das erste davon macht Platz.
+es Siempre hay 3. Elige otro y el primero deja su sitio.
+fr Il y en a toujours 3. Choisissez-en un autre, et le premier cède sa place.
+id Selalu ada 3. Pilih yang lain, dan yang pertama akan diganti.
+pt São sempre 3. Escolha outro, e o primeiro dá lugar.
+ru Их всегда 3. Выберите другое, и первое уступит место.
+zh 总是 3 首。选另一首，最早的那首就会让位。
+
+= Poem %s will be in act 2
+ar ستكون القصيدة %s في الفصل 2
+de Gedicht %s kommt in Akt 2 vor
+es El poema %s estará en el acto 2
+fr Le poème %s sera dans l'acte 2
+id Puisi %s akan ada di babak 2
+pt O poema %s estará no ato 2
+ru Стихотворение %s будет в акте 2
+zh 诗 %s 将出现在第二幕
+
+= Your poems
+ar قصائدك
+de Deine Gedichte
+es Tus poemas
+fr Vos poèmes
+id Puisimu
+pt Seus poemas
+ru Ваши стихи
+zh 你的诗
+
+= Who likes them most so far
+ar من تعجبها أكثر حتى الآن
+de Wem sie bisher am besten gefallen
+es A quién le gustan más hasta ahora
+fr Qui les aime le plus jusqu'ici
+id Siapa yang paling menyukainya sejauh ini
+pt Quem mais gosta deles até agora
+ru Кому они пока нравятся больше всех
+zh 目前谁最喜欢它们
+
+= The next scenes with somebody follow this
+ar تعتمد المشاهد التالية مع إحداهن على هذا
+de Danach richten sich die nächsten Szenen zu zweit
+es Las próximas escenas a dúo dependen de esto
+fr Les prochaines scènes à deux en dépendent
+id Adegan berdua berikutnya mengikuti ini
+pt As próximas cenas a dois seguem isto
+ru От этого зависят следующие сцены вдвоём
+zh 接下来与某人的场景取决于此
+
+= What you said
+ar ما قلته
+de Was du gesagt hast
+es Lo que dijiste
+fr Ce que vous avez dit
+id Yang kamu katakan
+pt O que você disse
+ru Что вы сказали
+zh 你说过的话
+
+= Whose side you took on day 2
+ar إلى جانب من وقفت في اليوم 2
+de Auf wessen Seite du an Tag 2 standest
+es De parte de quién te pusiste el día 2
+fr Le parti de qui vous avez pris le jour 2
+id Pihak siapa yang kamu bela di hari ke-2
+pt De que lado você ficou no dia 2
+ru Чью сторону вы приняли во 2-й день
+zh 第 2 天你站在谁那边
+
+= It counts for your second poem
+ar يُحسب لقصيدتك الثانية
+de Es zählt für dein zweites Gedicht
+es Cuenta para tu segundo poema
+fr Cela compte pour votre deuxième poème
+id Ini berpengaruh pada puisi keduamu
+pt Conta para o seu segundo poema
+ru Это влияет на ваше второе стихотворение
+zh 它会影响你的第二首诗
+
+= Who you spend Sunday with
+ar مع من تقضي يوم الأحد
+de Mit wem du den Sonntag verbringst
+es Con quién pasas el domingo
+fr Avec qui vous passez le dimanche
+id Dengan siapa kamu menghabiskan hari Minggu
+pt Com quem você passa o domingo
+ru С кем вы проводите воскресенье
+zh 你和谁一起过星期天
+
+= You told Sayori that you love her
+ar أخبرت Sayori أنك تحبها
+de Du hast Sayori gesagt, dass du sie liebst
+es Le dijiste a Sayori que la quieres
+fr Vous avez dit à Sayori que vous l'aimez
+id Kamu bilang ke Sayori bahwa kamu mencintainya
+pt Você disse a Sayori que a ama
+ru Вы сказали Sayori, что любите её
+zh 你告诉 Sayori 你爱她
+
+= Asked at the end of Sunday, and later scenes come back to it
+ar يُسأل عنه في نهاية الأحد، وتعود إليه مشاهد لاحقة
+de Wird am Ende des Sonntags gefragt, und spätere Szenen kommen darauf zurück
+es Se pregunta al final del domingo, y otras escenas vuelven a ello
+fr Demandé à la fin du dimanche, et des scènes ultérieures y reviennent
+id Ditanyakan di akhir hari Minggu, dan adegan berikutnya menyinggungnya
+pt Perguntado no fim do domingo, e cenas posteriores voltam a isso
+ru Спрашивают в конце воскресенья, и следующие сцены к этому возвращаются
+zh 星期天结束时会问到，之后的场景会再提起
+
+= As they stand next to what they say
+ar كما تظهر بجانب ما يقلنه
+de So stehen sie neben dem, was sie sagen
+es Tal como aparecen junto a lo que dicen
+fr Tels qu'affichés à côté de ce qu'elles disent
+id Seperti yang tertulis di samping ucapan mereka
+pt Como aparecem ao lado do que elas dizem
+ru Как они показаны рядом с репликами
+zh 显示在她们台词旁边的名字
+
+= Their files
+ar ملفاتهن
+de Ihre Dateien
+es Sus archivos
+fr Leurs fichiers
+id File mereka
+pt Os arquivos delas
+ru Их файлы
+zh 她们的文件
+
+= Each girl has a file in the folder characters. The story notices when one is missing, and tells that in its own way. A new start puts the right ones back.
+ar لكل فتاة ملف في المجلد characters. تلاحظ القصة عندما ينقص أحدها، وتقول ذلك بطريقتها. البداية الجديدة تعيد الملفات الصحيحة.
+de Jedes Mädchen hat eine Datei im Ordner characters. Die Geschichte merkt, wenn eine fehlt, und zeigt es auf ihre Art. Ein neuer Anfang legt die richtigen wieder hin.
+es Cada chica tiene un archivo en la carpeta characters. La historia nota cuando falta uno y lo cuenta a su manera. Al empezar de nuevo vuelven los que tocan.
+fr Chaque fille a un fichier dans le dossier characters. L'histoire remarque quand il en manque un et le dit à sa façon. Un nouveau départ remet les bons.
+id Setiap gadis punya file di folder characters. Cerita menyadari jika ada yang hilang dan menunjukkannya dengan caranya sendiri. Memulai ulang mengembalikan file yang benar.
+pt Cada garota tem um arquivo na pasta characters. A história percebe quando falta um e conta isso do jeito dela. Um novo começo põe os certos de volta.
+ru У каждой девушки есть файл в папке characters. История замечает, когда какого-то нет, и показывает это по-своему. Новое начало возвращает нужные.
+zh 每个女孩在 characters 文件夹里都有一个文件。少了哪个，剧情会察觉，并以自己的方式表现出来。重新开始会放回正确的文件。
+
+= Missing
+ar مفقود
+de Fehlt
+es Falta
+fr Absent
+id Hilang
+pt Faltando
+ru Нет
+zh 缺失
+
+= Delete %s.chr? The story reacts to that, and some of it is dark. You can put the file back here.
+ar حذف %s.chr؟ تتفاعل القصة مع ذلك، وبعضه مظلم. يمكنك إعادة الملف من هنا.
+de %s.chr löschen? Die Geschichte reagiert darauf, und manches ist düster. Du kannst die Datei hier zurücklegen.
+es ¿Borrar %s.chr? La historia reacciona a eso, y hay cosas oscuras. Puedes devolver el archivo aquí.
+fr Supprimer %s.chr ? L'histoire y réagit, et c'est parfois sombre. Vous pouvez remettre le fichier ici.
+id Hapus %s.chr? Cerita akan bereaksi, dan sebagian gelap. Kamu bisa mengembalikan filenya di sini.
+pt Apagar %s.chr? A história reage a isso, e parte é sombria. Você pode pôr o arquivo de volta aqui.
+ru Удалить %s.chr? История на это реагирует, и местами мрачно. Здесь файл можно вернуть.
+zh 删除 %s.chr 吗？剧情会作出反应，有些内容很黑暗。你可以在这里把文件放回去。
+
+= Put back
+ar إعادة
+de Zurücklegen
+es Devolver
+fr Remettre
+id Kembalikan
+pt Pôr de volta
+ru Вернуть
+zh 放回
+
+= This only counts in act 1 and act 2.
+ar هذا يُحسب فقط في الفصلين 1 و2.
+de Das zählt nur in Akt 1 und Akt 2.
+es Esto solo cuenta en el acto 1 y el acto 2.
+fr Cela ne compte que dans les actes 1 et 2.
+id Ini hanya berlaku di babak 1 dan babak 2.
+pt Isto só conta no ato 1 e no ato 2.
+ru Это важно только в актах 1 и 2.
+zh 这只在第一幕和第二幕有效。
+
+= You have not written a poem yet.
+ar لم تكتب قصيدة بعد.
+de Du hast noch kein Gedicht geschrieben.
+es Aún no has escrito ningún poema.
+fr Vous n'avez pas encore écrit de poème.
+id Kamu belum menulis puisi.
+pt Você ainda não escreveu um poema.
+ru Вы ещё не написали стихотворение.
+zh 你还没有写过诗。
+
+= She is not in this act.
+ar هي ليست في هذا الفصل.
+de Sie kommt in diesem Akt nicht vor.
+es Ella no está en este acto.
+fr Elle n'est pas dans cet acte.
+id Dia tidak ada di babak ini.
+pt Ela não está neste ato.
+ru В этом акте её нет.
+zh 她不在这一幕中。
+
+= Your poems are liked as before
+ar تُقيَّم قصائدك كما كانت من قبل
+de Deine Gedichte gefallen wieder wie vorher
+es Tus poemas gustan como antes
+fr Vos poèmes plaisent comme avant
+id Puisimu disukai seperti sebelumnya
+pt Seus poemas agradam como antes
+ru Ваши стихи нравятся как раньше
+zh 你的诗受欢迎程度恢复如前
+
+= %s likes your poems most
+ar قصائدك تعجب %s أكثر من غيرها
+de %s mag deine Gedichte am liebsten
+es A %s es a quien más le gustan tus poemas
+fr C'est %s qui aime le plus vos poèmes
+id %s paling menyukai puisimu
+pt %s é quem mais gosta dos seus poemas
+ru %s больше всех нравятся ваши стихи
+zh %s 最喜欢你的诗
+
+= %s again
+ar %s مرة أخرى
+de Wieder %s
+es %s otra vez
+fr %s à nouveau
+id %s lagi
+pt %s de novo
+ru Снова %s
+zh 又是 %s
+
+= %s it is
+ar ليكن %s إذن
+de Dann also %s
+es Pues %s
+fr Va pour %s
+id Baik, %s
+pt Então %s
+ru Значит, %s
+zh 那就 %s
+
+= %s.chr is back
+ar عاد %s.chr
+de %s.chr ist wieder da
+es %s.chr ha vuelto
+fr %s.chr est de retour
+id %s.chr sudah kembali
+pt %s.chr voltou
+ru %s.chr снова на месте
+zh %s.chr 回来了
+
+= %s.chr is gone
+ar اختفى %s.chr
+de %s.chr ist weg
+es %s.chr ya no está
+fr %s.chr a disparu
+id %s.chr hilang
+pt %s.chr sumiu
+ru %s.chr удалён
+zh %s.chr 不见了
+
+= Saves in the game
+ar ملفات الحفظ في اللعبة
+de Spielstände im Spiel
+es Partidas en el juego
+fr Sauvegardes dans le jeu
+id Save di dalam game
+pt Saves no jogo
+ru Сохранения в игре
+zh 游戏内的存档
+
+= How it opens a save of another act
+ar كيف تفتح حفظًا من فصل آخر
+de Wie es einen Spielstand aus einem anderen Akt öffnet
+es Cómo abre una partida de otro acto
+fr Comment il ouvre une sauvegarde d'un autre acte
+id Cara membuka save dari babak lain
+pt Como ele abre um save de outro ato
+ru Как открывается сохранение из другого акта
+zh 如何打开另一幕的存档
+
+= The game remembers one act for all saves, and calls it cheating when a save does not fit. So this puts back that act and its character files first.
+ar تتذكر اللعبة فصلًا واحدًا لكل ملفات الحفظ، وتعد الحفظ غير المطابق غشًا. لذلك يعيد هذا الخيار ذلك الفصل وملفات شخصياته أولًا.
+de Das Spiel merkt sich einen Akt für alle Spielstände und nennt es Schummeln, wenn einer nicht passt. Darum stellt das hier zuerst den Akt und seine Figurendateien wieder her.
+es El juego recuerda un solo acto para todas las partidas y lo llama trampa si una no encaja. Por eso esto restaura antes ese acto y sus archivos de personajes.
+fr Le jeu retient un seul acte pour toutes les sauvegardes et parle de triche quand l'une ne correspond pas. Ceci remet donc d'abord cet acte et ses fichiers de personnages.
+id Game mengingat satu babak untuk semua save, dan menyebutnya curang jika save tidak cocok. Jadi ini mengembalikan dulu babak itu dan file karakternya.
+pt O jogo lembra um só ato para todos os saves e chama de trapaça quando um não combina. Por isso isto restaura antes aquele ato e os arquivos dos personagens.
+ru Игра помнит один акт для всех сохранений и считает неподходящее жульничеством. Поэтому сначала возвращаются тот акт и его файлы персонажей.
+zh 游戏对所有存档只记住一个幕，存档不符时会说你作弊。所以这里会先恢复那一幕和它的角色文件。
+
+= Tools has a time machine that saves every few minutes. The app can also back up all saves.
+ar في صفحة الأدوات آلة زمن تحفظ كل بضع دقائق. ويمكن للتطبيق أيضًا نسخ كل ملفات الحفظ احتياطيًا.
+de Unter „Werkzeuge“ gibt es eine Zeitmaschine, die alle paar Minuten speichert. Die App kann auch alle Spielstände sichern.
+es En Herramientas hay una máquina del tiempo que guarda cada pocos minutos. La app también puede hacer copia de todas las partidas.
+fr Dans Outils, une machine à remonter le temps sauvegarde toutes les quelques minutes. L'application peut aussi copier toutes les sauvegardes.
+id Di Alat ada mesin waktu yang menyimpan setiap beberapa menit. Aplikasi juga bisa mencadangkan semua save.
+pt Em Ferramentas há uma máquina do tempo que salva a cada poucos minutos. O app também pode fazer cópia de todos os saves.
+ru В «Инструментах» есть машина времени, которая сохраняет каждые несколько минут. Приложение также может скопировать все сохранения.
+zh “工具”里有时光机，每隔几分钟保存一次。应用也可以备份所有存档。
+
+= This save is from %s
+ar هذا الحفظ من %s
+de Dieser Spielstand ist aus: %s
+es Esta partida es de: %s
+fr Cette sauvegarde vient de : %s
+id Save ini dari %s
+pt Este save é de: %s
+ru Это сохранение: %s
+zh 这个存档来自%s
+
+= Effects
+ar تأثيرات
+de Effekte
+es Efectos
+fr Effets
+id Efek
+pt Efeitos
+ru Эффекты
+zh 特效
+
+= They stay on in the game, until you turn them off or close it
+ar تبقى في اللعبة حتى توقفها أو تغلق اللعبة
+de Sie bleiben im Spiel an, bis du sie ausschaltest oder es schließt
+es Siguen en el juego hasta que los quites o lo cierres
+fr Ils restent dans le jeu jusqu'à ce que vous les retiriez ou le fermiez
+id Tetap aktif di game sampai kamu mematikannya atau menutup game
+pt Ficam no jogo até você desligar ou fechá-lo
+ru Остаются в игре, пока вы их не выключите или не закроете её
+zh 它们会一直留在游戏中，直到你关闭它们或退出游戏
+
+= For a moment
+ar للحظة
+de Für einen Moment
+es Por un momento
+fr Pour un instant
+id Untuk sesaat
+pt Por um momento
+ru На мгновение
+zh 一瞬间
+
+= Your own scene
+ar مشهدك الخاص
+de Deine eigene Szene
+es Tu propia escena
+fr Votre propre scène
+id Adeganmu sendiri
+pt Sua própria cena
+ru Ваша собственная сцена
+zh 你自己的场景
+
+= A stage of its own. The story waits, and goes on where it was.
+ar مسرح مستقل. تنتظر القصة ثم تكمل من حيث كانت.
+de Eine eigene Bühne. Die Geschichte wartet und geht dort weiter, wo sie war.
+es Un escenario aparte. La historia espera y sigue donde estaba.
+fr Une scène à part. L'histoire attend, puis reprend où elle en était.
+id Panggung tersendiri. Cerita menunggu, lalu berlanjut dari tempatnya.
+pt Um palco à parte. A história espera e continua de onde estava.
+ru Отдельная сцена. История ждёт и продолжится с того же места.
+zh 一个独立的舞台。剧情会等待，然后从原处继续。
+
+= The stage
+ar المسرح
+de Die Bühne
+es El escenario
+fr La scène
+id Panggung
+pt O palco
+ru Сцена
+zh 舞台
+
+= Stand
+ar الوقفة
+de Haltung
+es Postura
+fr Posture
+id Sikap
+pt Pose
+ru Поза
+zh 站姿
+
+= Who talks
+ar من تتكلم
+de Wer spricht
+es Quién habla
+fr Qui parle
+id Siapa yang berbicara
+pt Quem fala
+ru Кто говорит
+zh 谁在说话
+
+= What she says
+ar ما تقوله
+de Was sie sagt
+es Lo que dice
+fr Ce qu'elle dit
+id Yang dia katakan
+pt O que ela diz
+ru Что она говорит
+zh 她说的话
+
+= What is said
+ar ما يُقال
+de Was gesagt wird
+es Lo que se dice
+fr Ce qui est dit
+id Yang dikatakan
+pt O que é dito
+ru Что говорится
+zh 说出的话
+
+= Tap to type it
+ar اضغط لكتابته
+de Tippe, um es einzugeben
+es Toca para escribirlo
+fr Touchez pour l'écrire
+id Ketuk untuk mengetiknya
+pt Toque para digitar
+ru Нажмите, чтобы ввести
+zh 点按以输入
+
+= Silence
+ar صمت
+de Stille
+es Silencio
+fr Silence
+id Hening
+pt Silêncio
+ru Тишина
+zh 静音
+
+= With all ten, act 4 ends in the best way
+ar معها كلها ينتهي الفصل 4 بأفضل شكل
+de Mit allen zehn endet Akt 4 am schönsten
+es Con las diez, el acto 4 acaba de la mejor forma
+fr Avec les dix, l'acte 4 finit de la meilleure façon
+id Dengan semua sepuluh, babak 4 berakhir paling baik
+pt Com todas as dez, o ato 4 termina do melhor jeito
+ru Со всеми десятью акт 4 заканчивается лучше всего
+zh 集齐十张后，第四幕会以最好的方式结束
+
+= All of them
+ar كلها
+de Alle
+es Todas
+fr Toutes
+id Semuanya
+pt Todas
+ru Все
+zh 全部
+
+= Not seen
+ar لم تُشاهد
+de Nicht gesehen
+es No vista
+fr Pas vue
+id Belum dilihat
+pt Não vista
+ru Не видели
+zh 未看过
+
+= What Monika talks about
+ar ما تتحدث عنه Monika
+de Worüber Monika spricht
+es De qué habla Monika
+fr De quoi parle Monika
+id Yang dibicarakan Monika
+pt Sobre o que Monika fala
+ru О чём говорит Monika
+zh Monika 聊的话题
+
+= Pick what she says next
+ar اختر ما تقوله بعد ذلك
+de Wähle, was sie als Nächstes sagt
+es Elige lo próximo que dirá
+fr Choisissez ce qu'elle dira ensuite
+id Pilih yang dia katakan berikutnya
+pt Escolha o que ela diz a seguir
+ru Выберите, что она скажет дальше
+zh 选择她接下来说什么
+
+= Only in act 3. On the page Story, go to Just talking.
+ar في الفصل 3 فقط. في صفحة القصة اذهب إلى مجرد حديث.
+de Nur in Akt 3. Geh auf der Seite „Geschichte“ zu „Einfach reden“.
+es Solo en el acto 3. En la página Historia, ve a Solo hablar.
+fr Seulement dans l'acte 3. Sur la page Histoire, allez à Juste parler.
+id Hanya di babak 3. Di halaman Cerita, pilih Sekadar mengobrol.
+pt Só no ato 3. Na página História, vá em Só conversar.
+ru Только в акте 3. На странице «История» перейдите к «Просто разговор».
+zh 仅限第三幕。在“剧情”页面前往“只是聊天”。
+
+= Listen
+ar استمع
+de Zuhören
+es Escuchar
+fr Écouter
+id Dengarkan
+pt Ouvir
+ru Слушать
+zh 聆听
+
+= She is only there in act 3.
+ar هي موجودة في الفصل 3 فقط.
+de Sie ist nur in Akt 3 da.
+es Ella solo está en el acto 3.
+fr Elle n'est là que dans l'acte 3.
+id Dia hanya ada di babak 3.
+pt Ela só está lá no ato 3.
+ru Она есть только в акте 3.
+zh 她只在第三幕出现。

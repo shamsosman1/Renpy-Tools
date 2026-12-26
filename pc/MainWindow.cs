@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -33,6 +34,11 @@ namespace RenpyTools
         DateTime looked;
         /// <summary>Kept when sending fails, so that it does not have to be typed again.</summary>
         readonly Dictionary<string, string> notes = new Dictionary<string, string>();
+        /// <summary>It stays the same one when the page is drawn again, or what the user types would be lost.</summary>
+        readonly TextBox find = Ui.Field("", 60);
+        readonly TextBlock findHint = Ui.Words("", 14, Ui.Dim), noneFound = Ui.Words("", 14, Ui.Dim);
+        /// <summary>The games on the first page, each with its name as the tag.</summary>
+        Panel shownGames;
 
         /// <summary>For a dark title bar. Older versions of Windows 10 just say no.</summary>
         [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr window, int what, ref int value, int size);
@@ -54,6 +60,9 @@ namespace RenpyTools
             all.Children.Add(scroll);
             Content = all;
             AutomationProperties.SetLiveSetting(line, AutomationLiveSetting.Polite);
+            find.TextChanged += (s, e) => Find();
+            findHint.IsHitTestVisible = false;
+            findHint.Margin = new Thickness(12, 0, 0, 0);
             Go(Games);
             SourceInitialized += (s, e) =>
             {
@@ -87,10 +96,12 @@ namespace RenpyTools
         void Refresh()
         {
             FlowDirection = Lang.Direction;
+            bool finding = find.IsKeyboardFocusWithin;
             list.Children.Clear();
             list.MaxWidth = 640;
             card = list;
             page();
+            if (finding) find.Focus();
             ShowLine();
         }
 
@@ -226,7 +237,7 @@ namespace RenpyTools
                 InstallButton();
                 Button("What is new", false, () => Go(Options));
             }
-            List<Game> games = Game.All(), old = games.Where(i => i.Added && Editors.Outdated(i)).ToList();
+            List<Game> games = Game.All(), old = games.Where(i => i.Added && !Editors.Own(i) && Editors.Outdated(i)).ToList();
             if (old.Count > 0)
             {
                 Card(null);
@@ -234,10 +245,9 @@ namespace RenpyTools
                 Button("Update all", true, () => Job("Updating…", () => Editors.UpdateAll(old)));
             }
             bool grid = Settings.Get("grid") != null;
-            Panel place = list;
             if (games.Count > 0)
             {
-                var ways = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 0, 0, 10) };
+                var ways = new StackPanel { Orientation = Orientation.Horizontal };
                 foreach (bool one in new[] { false, true })
                 {
                     bool tiles = one;
@@ -249,18 +259,33 @@ namespace RenpyTools
                     way.Margin = new Thickness(6, 0, 0, 0);
                     ways.Children.Add(way);
                 }
-                list.Children.Add(ways);
+                var top = new DockPanel { Margin = new Thickness(0, 0, 0, 10) };
+                DockPanel.SetDock(ways, Dock.Right);
+                top.Children.Add(ways);
+                foreach (FrameworkElement one in new FrameworkElement[] { find, findHint }) if (one.Parent != null) ((Panel)one.Parent).Children.Remove(one);
+                findHint.Text = Lang.T("Search by name");
+                AutomationProperties.SetName(find, findHint.Text);
+                var search = new Grid();
+                search.Children.Add(find);
+                search.Children.Add(findHint);
+                top.Children.Add(search);
+                list.Children.Add(top);
             }
+            shownGames = new StackPanel();
             if (grid)
             {
                 // As many next to each other as the window has room for.
                 var tiles = new UniformGrid { Margin = new Thickness(0, 0, -10, 0) };
                 tiles.SizeChanged += (s, e) => tiles.Columns = Math.Max(2, (int)(e.NewSize.Width / 165));
-                list.Children.Add(tiles);
                 list.MaxWidth = 1400;
-                place = tiles;
+                shownGames = tiles;
             }
-            foreach (Game game in games) place.Children.Add(Row(game, grid));
+            foreach (Game game in games) shownGames.Children.Add(Row(game, grid));
+            list.Children.Add(shownGames);
+            noneFound.Text = Lang.T("No game has this name.");
+            noneFound.Margin = new Thickness(0, 0, 0, 12);
+            list.Children.Add(noneFound);
+            Find();
             Card("Add a game");
             Text("Choose the program (.exe) of a Ren'Py or Unity game. Other games in the same place then show up by themselves.");
             Button("Choose a game", games.Count == 0, () =>
@@ -298,9 +323,24 @@ namespace RenpyTools
             Ask("tool", null, "Request a tool", "What should the tool do?");
         }
 
+        /// <summary>Shows only the games whose name has what the user typed. Spaces, signs and accents do not matter.</summary>
+        void Find()
+        {
+            string text = find.Text.Trim();
+            findHint.Visibility = find.Text == "" ? Visibility.Visible : Visibility.Collapsed;
+            int found = 0;
+            foreach (FrameworkElement one in shownGames.Children)
+            {
+                bool fits = text == "" || CultureInfo.CurrentCulture.CompareInfo.IndexOf((string)one.Tag, text, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace | CompareOptions.IgnoreSymbols) >= 0;
+                one.Visibility = fits ? Visibility.Visible : Visibility.Collapsed;
+                if (fits) found++;
+            }
+            noneFound.Visibility = text != "" && found == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         Button Row(Game game, bool grid)
         {
-            bool added = game.Added, old = added && Editors.Outdated(game);
+            bool added = game.Added, newer = added && Editors.Newer(game), old = newer || added && Editors.Outdated(game);
             var row = new DockPanel();
             var icon = new Image { Width = 44, Height = 44, Margin = grid ? new Thickness(0, 4, 0, 8) : new Thickness(0, 0, 12, 0), Source = Picture(game) };
             if (grid) DockPanel.SetDock(icon, Dock.Top);
@@ -314,7 +354,7 @@ namespace RenpyTools
             }
             var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             words.Children.Add(Ui.Words(game.Name, 16, Ui.Text, true));
-            words.Children.Add(Ui.Words(!added ? "Not added yet" : old ? "Needs an update: tap here" : Editors.Now(game).Count > 0 || game.IsUnity && Editors.Official(game) != null ? "Ready" : "Ready, with the basic editor", 13, !added ? Ui.Dim : old ? Ui.Warn : Ui.LightGreen));
+            words.Children.Add(Ui.Words(!added ? "Not added yet" : newer ? "New official editor available" : old ? "Needs an update: tap here" : Editors.Now(game).Count > 0 || game.IsUnity && Editors.Official(game) != null ? "Ready" : "Ready, with the basic editor", 13, !added ? Ui.Dim : old ? Ui.Warn : Ui.LightGreen));
             if (grid)
             {
                 words.VerticalAlignment = VerticalAlignment.Top;
@@ -327,6 +367,7 @@ namespace RenpyTools
             if (grid) all.VerticalContentAlignment = VerticalAlignment.Stretch;
             all.Padding = new Thickness(12);
             all.Margin = new Thickness(0, 0, grid ? 10 : 0, 10);
+            all.Tag = game.Name;
             return all;
         }
 
@@ -515,6 +556,8 @@ namespace RenpyTools
             if (now.Count > 0)
             {
                 Text((now.Yes("official") ? "Official editor: " : "Editor with code: ") + now.Text("name"), Ui.Text);
+                if (!now.Yes("official")) Text("\"Update all\" does not touch this game, so that your own editor stays.");
+                if (Editors.Newer(game)) Text("New official editor available", Ui.Warn);
                 Button("Turn off " + now.Text("name"), false, () => Job("Turning off…", () =>
                 {
                     Editors.StopEditor(game);
@@ -558,18 +601,20 @@ namespace RenpyTools
 
         void Import(Game game)
         {
-            string file = Pick("Import an editor from a file", "Renpy Tools|*.json|*.*|*.*");
+            string file = Pick("Import an editor from a file", "Renpy Tools|*.json;*.rpy|*.*|*.*");
             if (file == null) return;
             Try(() =>
             {
                 if (new FileInfo(file).Length > 4 << 20) throw new Exception("The file is too big.");
                 Dictionary<string, object> editor = Editors.Parse(File.ReadAllBytes(file)), official = Editors.Official(game);
+                Editors.Allow(game, editor);
                 string name = editor.Text("name"), author = editor.Text("author"), made = editor.Text("package");
                 bool code = editor.ContainsKey("code"), same = made == "pc." + game.Id || official != null && made == official.Text("package");
                 // The phone's names say nothing about a game on a computer, so only the user knows whether they belong together.
                 string about = (author == "" ? "" : Lang.T("By " + author + ".") + "\n\n")
-                    + (same ? "" : Lang.T("Look first whether this is the same game. The editor was made for: " + (editor.Text("game") == "" ? made : editor.Text("game"))) + "\n\n")
-                    + (code ? Lang.T("Careful: this editor contains program code. It runs inside the game, can do anything the game can, and can damage your saves. Only use it if you trust the person who made it.")
+                    + (made == "" ? Lang.T("The file does not say for which game it is. Look first whether it belongs to this one.") + "\n\n" : same ? "" : Lang.T("Look first whether this is the same game. The editor was made for: " + (editor.Text("game") == "" ? made : editor.Text("game"))) + "\n\n")
+                    + (code ? Lang.T("Careful: this editor contains program code. It runs inside the game, can do anything the game can, and can damage your saves. Only use it if you trust the person who made it.") + "\n\n"
+                            + Lang.T("Your saves are backed up first. If the game does not start any more, come back here and turn the editor off.")
                         : Lang.T("This editor is a list of values, without program code."));
                 if (Ui.Sure(this, "Add " + name + "?", about, code ? "I trust it, add it" : "Add")) Job("Adding " + name + "…", () => Editors.Use(game, editor));
             });
