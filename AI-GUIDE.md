@@ -4,7 +4,7 @@ This page holds what an AI assistant needs to make anything that was made in thi
 
 **If you are a person:** give this page, or the link to it, to your AI assistant and say what you want. For example: "Read this guide and make an editor for the game in this folder." The guide for people is [Make your own tool](MAKE-YOUR-OWN-TOOL.md).
 
-**If you are the AI:** read parts 1 to 3 always, then the parts that your task needs. Everything here describes version 0.12. The code is the truth: when it and this page differ, the code is right. Whatever was not tested says so.
+**If you are the AI:** read parts 1 to 3 always, then the parts that your task needs. Everything here describes version 0.12. The code is the truth: when it and this page differ, the code is right. The limits are in [16.4](#164-limits).
 
 | Part | What is in it |
 | --- | --- |
@@ -23,7 +23,7 @@ This page holds what an AI assistant needs to make anything that was made in thi
 | [13](#13-testing) | Testing without disturbing the person |
 | [14](#14-building-and-publishing) | Building and publishing |
 | [15](#15-problem-cause-fix) | Problem, cause, fix |
-| [16](#16-other-engines-and-what-is-not-made-yet) | Games made with Unity, RPG Maker and Unreal, and what is not made yet |
+| [16](#16-other-engines) | Games made with Unity, RPG Maker and Unreal, and the limits |
 | [17](#17-before-you-say-it-is-done) | Checklist before you say it is done |
 
 ---
@@ -69,7 +69,7 @@ Many people who ask for this are not programmers. Do the work for them, use plai
 | Dialogue read aloud | `zz_voices.rpy` | [9](#9-voices) |
 | Something in the phone app or the PC app | Java or C# | 6, 10 or 11, 14 |
 | Their own app | Rename it first: see [Make your own tool, part 3](MAKE-YOUR-OWN-TOOL.md#3-your-own-version-of-the-app) | 10, 11, 14 |
-| A Unity, RPG Maker or Unreal game on Windows | The basic editor works in most games. An editor is a list of values and buttons | [16](#16-other-engines-and-what-is-not-made-yet) |
+| A Unity, RPG Maker or Unreal game on Windows | The basic editor works in most games. An editor is a list of values and buttons | [16](#16-other-engines) |
 
 **How the parts belong together**
 
@@ -98,7 +98,7 @@ The app does not know what a row or a button means. The connector describes them
 | `editors/<game>/zz_renpytools_editor.rpy`, `editors/index.json` | Official editors and their list |
 | `tools/` | Checks, voice packs, requests to issues |
 | `tests/` | `connector` in any engine, `pc`, `share`, and `hidden.cs` for tests nobody sees |
-| `test-app/` | The first small Android app: file into a game, one value, a button |
+| `test-app/` | A minimal Android app: file into a game, one value, a button |
 | `standalone/` | Older editors that work without the app |
 
 ---
@@ -114,7 +114,7 @@ The app does not know what a row or a button means. The connector describes them
 
 Find it out from the folder: `lib/py3-...` is Ren'Py 8, `lib/py2-...` or `lib/python2.7` is 7 or older. Inside a game, `renpy.version_tuple[:3]` tells it.
 
-**Ren'Py 6 (6.99) has two traps.** There is no `import builtins`: a file that only knows that name stops the whole game from starting. And it cannot open a save that knows a store which is gone later, so a mod with a store of its own (`init python in my_mod`) breaks saves once it is removed. The end of `zz_renpytools_link.rpy` shows the way out: once everything has started, it takes the names of our stores out of the engine's list (`store_dicts`), so they never get into a save.
+**Ren'Py 6 (6.99) has two traps.** There is no `import builtins`: a file that only knows that name stops the whole game from starting. And it cannot open a save that knows a store which is gone later, so a mod with a store of its own (`init python in my_mod`) breaks saves once it is removed. The end of `zz_renpytools_link.rpy` shows the way out: once everything has started, it takes the names of its stores out of the engine's list (`store_dicts`), so they never get into a save.
 
 One file has to run in both:
 
@@ -666,7 +666,7 @@ Both apps take a `.json` file, and for Ren'Py games a `.rpy` file that uses `ren
 | **Speed** | No transitions, 30 pictures a second, `less_updates`, a smaller picture cache. The old values are kept in `persistent` | - |
 | **Picture** | Draws the scene once more without the screens for dialogue and buttons, and takes that as a screenshot | - |
 | **Back** | Walks through Ren'Py's own rollback log and rolls back with `force`, so it also works where the makers turned that off. The Back page lists lines and choices from the log. The button is an overlay screen while somebody talks | Only as far as the log reaches. `persistent` stays as it is |
-| **Translate** | The page is ready, the translator is not | See [part 16](#16-other-engines-and-what-is-not-made-yet) |
+| **Translate** | The page exists, but no translator is included | The line reaches the app as `line` in the report |
 
 Rules for a new tool: it works in both Python versions, does its work in pieces, can be switched off without a trace, and shows a sentence instead of crashing when the game is different.
 
@@ -719,7 +719,7 @@ Plain Java 17, no UI library, `minSdk 26`, `targetSdk 36`.
 2. **[Shizuku](https://shizuku.rikka.app)**, if it runs. Needed on Android 8 to 10.
 3. **The game itself**, once the connector is in it. It needs no Wi-Fi and no pairing. The app opens the game, and the game updates its own files and hands over its saves.
 
-What we learned about pairing:
+Pairing:
 
 - Android's window with the 6-digit code closes when the person leaves the settings, but not when they pull down the notifications. So the code is typed into a notification with `RemoteInput`. Accept digits of other scripts, such as Arabic ones.
 - The ports change each time and are only called out by mDNS: `_adb-tls-pairing._tcp` and `_adb-tls-connect._tcp`. Connect to 127.0.0.1.
@@ -776,7 +776,7 @@ One `.exe`, WPF, built by the compiler that is part of Windows (`csc.exe` of .NE
 - **Only one app at a time:** a mutex. A second start only brings the first to the front.
 - **Finding games:** a folder with `game`, `renpy` and an `.exe` that has a `.py` of the same name. `-32.exe` is the 32-bit program of the same game. Games in the neighbouring folders show up by themselves. `pc/Game.cs` decides which kind a folder is: Ren'Py, Unity (`pc/Unity.cs`), RPG Maker (`pc/Maker.cs`) or Unreal (`pc/Unreal.cs`). Each of those has the same few functions: is it one, what is its id, add, remove, is it out of date.
 - **Search, list and grid** on the first page only filter and place what is there. The choice is kept in the settings.
-- **The button:** a topmost window that follows the game's window. A game in full screen is topmost too, so ours is lifted again each time. Positions in real pixels (`SetWindowPos`), because screens have different scales. It only shows while the game is in front.
+- **The button:** a topmost window that follows the game's window. A game in full screen is topmost too, so the panel is lifted again each time. Positions in real pixels (`SetWindowPos`), because screens have different scales. It only shows while the game is in front.
 - **F8** (`RegisterHotKey`) opens and closes the panel, only while a game or the panel is in front. Another window in front makes Windows and Unity let go of the mouse.
 - **The talk bar** (`TalkBar.cs`) with BACK, AUTO, VOICE and MORE is for Unity and RPG Maker games. It has `WS_EX_NOACTIVATE`, so a click does not take the keyboard away from the game. Settings per game: `quiet`, `auto`, `people`, `narrator`.
 - **Never open a game twice:** look for a running process from that folder with `QueryFullProcessImageName`. `Process.MainModule` fails from a 32-bit program into a 64-bit one. If two run anyway, the one the person looked at last gets the panel.
@@ -951,10 +951,10 @@ cat "D:/copy/result.txt" "D:/copy/traceback.txt"
 
 **The person's real phone:** ask first. Copy its saves before you open a game. After `am force-stop` of a game, open the app once, because the game has lost its access. Do not stop a game in its first seconds, it can lose its script cache.
 
-**Traps in tests that cost us hours**
+**Traps in tests**
 
 - A test that cannot fail proves nothing. Break the code once and see it fail.
-- The app was open while its checks ran, so they talked to the wrong program.
+- Close the app while its checks run, or they talk to the wrong program.
 - A slow PC looks like a bug. Repeat the test alone before you search.
 - With the PC's screen asleep, WPF windows stay white. Paint pages into files with `RenderTargetBitmap`.
 - `renpy.pause` returns at once in some versions while a test runs. Use a screen with a `timer`.
@@ -1022,7 +1022,7 @@ The voices are in a release of their own, `voices-1`, marked as a prerelease. So
 
 ---
 
-## 16. Other engines, and what is not made yet
+## 16. Other engines
 
 ### 16.1 Unity games on Windows
 
@@ -1030,7 +1030,7 @@ The voices are in a release of their own, `voices-1`, marked as a prerelease. So
 
 - **Two kinds of games.** `<Game>_Data/Managed/Assembly-CSharp.dll` means Mono: C# code that the game brings along. `GameAssembly.dll` next to the game means IL2CPP: the same code turned into machine code. Both work, 32 and 64 bits.
 - **The way in needs no mod loader.** There are two:
-  - *Newer Mono games* have two lists as JSON in `<Game>_Data`. `ScriptingAssemblies.json` names the code files (`names`, and in `types` a 16 for each one of the game). `RuntimeInitializeOnLoads.json` names static methods to start (`loadTypes` 1 is before the first scene). Our DLL goes into `Managed`, with one entry at the end of each list. Removing the entries leaves the lists byte for byte as they were. An update of the game brings new lists: the app notices, and offers to add it again. Games from before about 2020 do not have these lists.
+  - *Newer Mono games* have two lists as JSON in `<Game>_Data`. `ScriptingAssemblies.json` names the code files (`names`, and in `types` a 16 for each one of the game). `RuntimeInitializeOnLoads.json` names static methods to start (`loadTypes` 1 is before the first scene). The connector goes into `Managed`, with one entry at the end of each list. Removing the entries leaves the lists byte for byte as they were. An update of the game brings new lists: the app notices, and offers to add it again. Games from before about 2020 do not have these lists.
   - *Old Mono games* (Unity 2017 and later that still have a folder `Mono` in `<Game>_Data`) get the same `winmm.dll` as the others. Their code is .NET 3.5, so `unity/build.cmd` builds the connector against `mscorlib` 2.0: that one file then fits all. In Unity 2017 a callback that posts itself again runs forever within one picture, so give the turn back while `Time.frameCount` stays the same. Games from before 2017 give us no turn on the main thread and are refused.
   - *All others* get a file `winmm.dll` next to the game, made by `Door.cs`. Windows loads it because the game asks for a library of that name. It passes every call on to the real one, and starts `RenpyToolsStart.dll` (`Start.cs`) with the .NET Framework that is part of Windows. That one waits for the game's window and goes on from a timer on its thread, because that is where Unity lets itself be asked. In an IL2CPP game the connector then runs in this .NET Framework, outside the game's own code. In a Mono game it is loaded into the game's Mono.
 - **IL2CPP without generated files.** `GameAssembly.dll` offers functions named `il2cpp_...`: classes, fields, methods and arrays can be found by name, also after an update of the game. Rules: attach each thread first, hold objects with a handle, and remember that generic lists and maps are read through their own fields (`_items`, `_entries`). A game may build its own map on top of the usual one, so look at the parent classes too.
@@ -1042,15 +1042,15 @@ The voices are in a release of their own, `voices-1`, marked as a prerelease. So
 - **Paths:** `["static", "Namespace.Class", "field", ...]`, or `["object", "Namespace.Class", "Name of the thing", 0, "field", ...]`, where the number says which one of that name. An editor file ([7.1](#71-a-list-of-values)) with such paths works. The official Unity editors are such files too, with a few more abilities (`with`, `also`, `buttons`, `voices`, steps such as `"#Class"` and `"name()"`): see [editors/README.md](editors/README.md#for-a-unity-game-on-windows).
 - **Writing:** a struct is a copy, so it goes back into its owner afterwards. When a private field `_gold` has a property `Gold`, the property is set, so that the screen of the game notices. For anything bigger, call the game's own method (`with`): it also updates bars, shops and quests.
 - **Look for the game's own switches first.** Project Exhibitionist has a function for nearly every row of its editor: `Earn`, `GrantXp`, `DebugSetRank`, `DisableFinalDetection`. They also save and tell the rest of the game. That game has a score board on the internet, so each change also calls its own `DisqualifyLeaderboardRun`: a changed run cannot submit a score. Do the same wherever scores are compared with others.
-- **Try each row with a value that shows it.** "Never tired" at a full bar and "never breaks" on a new thing both looked fine and did nothing. Empty the bar first, then turn it on.
+- **Try each row with a value that shows it.** A rule like "never tired" looks right at a full bar even when it does nothing. Empty the bar first, then turn it on.
 - **A game can check itself.** Janitor of Love adds up its list of payments and compares the sum with your money. Only changing the money ends the game with "Cheater". So its editor adds the difference to that list as found money (`statement`), and does so again whenever the two differ. Look for words like `cheat`, `tramp`, `integrity` or a list of transactions before you write a money row.
 - **Studying a Unity game:** list classes, fields and methods from `Assembly-CSharp.dll` (Mono), or from `global-metadata.dat` together with `GameAssembly.dll` (IL2CPP). Then try every row in a copy: read, change, read, undo, read.
 - **Voices.** The connector only sends the line and the speaker when they change (`speech` in the report). The app speaks (`pc/Speech.cs`), because the engine cannot be loaded into every game. Lines with a recording of the game's own are marked (`spoken`) and stay silent.
 - **Voices without an editor** (since 0.12, `Watch`, `Look`, `Aloud` and `Speaker` in `unity/Connector.cs`, the part "Voices" in `unreal/main.lua`). The connector looks at all texts on the screen. A text is a talk when the names of its place say so (dialog, subtitle, speech, bubble...), when it is being typed, or after three different sentences in the same place, but never when a name says menu, button, item, hint and the like. The speaker is "Name:" in front of the line, or the nearest text whose place is called a name. The player corrects it on the page *Back* (kept in `mine.read`). An editor with only `cast` and `others` in `voices` gives such a game its voices; `lines` is for BACK and AUTO, or when the guess is not good enough.
-- **Looking for texts costs time.** Asking the engine for all texts takes 3 to 20 ms, so it happens only now and then: at once when a text is gone (a new scene), otherwise the less often the longer it takes. In between, a twelfth of them is looked at in each picture. Measure it with `cost`. One double loop over all texts had doubled the time in a big game.
+- **Looking for texts costs time.** Asking the engine for all texts takes 3 to 20 ms, so it happens only now and then: at once when a text is gone (a new scene), otherwise the less often the longer it takes. In between, a twelfth of them is looked at in each picture. Measure it with `cost`. Avoid double loops over all texts.
 - **Going back and going on** are described in the editor file (`back`, `next`), because every game keeps its talk in another way: set the node of a graph again, set the program counter of the Yarn machine, play the Naninovel script from an index. Look for what the screen writes a line from, and remember that with each line. At a choice, clear the old answers first, or they pile up. In a game without that, the connector can remember the texts on the screen.
 - **Exclusive full screen** hides every other window. The connector sets `Screen.fullScreenMode` to `FullScreenWindow` while the app is there.
-- **Mistakes of a game** can be repaired with a `keep` row. In Tropical Monster Girls, nobody who walks notices the ground, so they sink through it: monsters, animals and companions. The part `ground` turns their gravity off and looks after their height alone: the path of the walker says on which floor it is, a ray says how high that floor is (what lies on top counts, not what is nearest to the path: the path runs through carpets and planks). The first version of this repair moved them to the nearest point of the walking map instead. In a house that point lay under the floor, so companions were held down there and slid around. **Try a repair in every place where it will run, also in a house with stairs.** A pathfinder answers "infinitely far" where it knows no way: never write such a number into a position, because it stays there and may be saved. Measure first (height against the map, every second), and look at more than one monster. Rows with `"on": true` are also kept next to the connector, so a repair works while the app is closed, and `switches.txt` there turns them on and off by hand. `tools/make-mod.py` packs all of it into a mod for people without the app. Compare the game's own data before you call something a bug: its recipes, stations and texts are lists that can be read out. That showed that the "missing" workbench of Tropical Monster Girls is a building of the hammer's menu, and that two real recipes asked for the wrong item.
+- **Mistakes of a game** can be repaired with a `keep` row. In Tropical Monster Girls, nobody who walks notices the ground, so they sink through it: monsters, animals and companions. The part `ground` turns their gravity off and looks after their height alone: the path of the walker says on which floor it is, a ray says how high that floor is (what lies on top counts, not what is nearest to the path: the path runs through carpets and planks). Do not move them to the nearest point of the walking map: in a house, that point can lie under the floor. **Try a repair in every place where it will run, also in a house with stairs.** A pathfinder answers "infinitely far" where it knows no way: never write such a number into a position, because it stays there and may be saved. Measure first (height against the map, every second), and look at more than one monster. Rows with `"on": true` are also kept next to the connector, so a repair works while the app is closed, and `switches.txt` there turns them on and off by hand. Compare the game's own data before you call something a bug: its recipes, stations and texts are lists that can be read out.
 - **A mod of its own.** Something that goes further than an editor, for one game only, does not belong in this project. It can still use the connector: compile a file of its own together with `unity/Connector.cs`, `Rules.cs`, `Il2Cpp.cs` and `Start.cs`, and fill in the empty `More...` methods at the top of `Rules.cs`. With a file `mod.json` next to its connector, the app leaves that game's files alone and only talks to it.
 - **Long lists** (items, recipes, bosses): do not write them into the editor. A `rows` value makes them from the game's own list, with its names in the person's language, and `new` makes an item to put into the bag.
 - **A crash to know:** Unity's jobs with Burst end the whole game on an error. Locking the clock of a physics library did that ("Time difference is zero, cannot interpolate"). Structs that are jobs or hold `NativeArray` are left out of the search, but other clocks can still do it. Tell people to save first.
@@ -1068,37 +1068,31 @@ These games are a web page in a browser of their own (NW.js). `maker/RenpyTools.
 - **Every game's program is `Game.exe`.** So the title in `package.json` or `System.json` is its name and its id.
 - **Lines of a talk** come from `Window_Message`. That gives BACK, AUTO and the voices without anything in the editor file.
 - **The window stops when it is covered.** For a hidden test copy, start it with `--disable-backgrounding-occluded-windows --disable-features=CalculateNativeWinOcclusion`.
-- Tested with two games made with MZ. MV and "Win this battle" were never tried in a real game.
 
 ### 16.3 Unreal games on Windows
 
-`unreal/main.lua` is the connector, `pc/Unreal.cs` puts it into a game. It runs in [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) 4.0.0 (MIT), which finds the names of an Unreal game while it runs. The app downloads UE4SS once, after a click, checks its SHA-256, and puts it next to `...-Win64-Shipping.exe` without its own mods and without its own way in (`dwmapi.dll`). If the game already has UE4SS, only our folder in `ue4ss/Mods` is added, and only that is taken out again.
+`unreal/main.lua` is the connector, `pc/Unreal.cs` puts it into a game. It runs in [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) 4.0.0 (MIT), which finds the names of an Unreal game while it runs. The app downloads UE4SS once, after a click, checks its SHA-256, and puts it next to `...-Win64-Shipping.exe` without its own mods and without its own way in (`dwmapi.dll`). If the game already has UE4SS, only the app's folder in `ue4ss/Mods` is added, and only that is taken out again.
 
 - **Do everything in the game's thread**, also reading and writing the pipe: `LoopInGameThreadWithDelay(ms, fn)`. UE4SS has a second thread (`LoopAsync`). After an error in there, the lock between the two can stay closed for good, and the game stands still. For the same reason, every function that UE4SS calls has a `pcall` around it.
 - **Only read kinds that you know** (`KINDS`): numbers, texts, structures, lists, maps, objects. Asking for a delegate or a weak pointer ends in an error inside UE4SS.
 - **A missing name** gives an empty object with an object, and an error with a structure. Look with `pcall`, then go through the list of properties. Blueprint structures have names such as `Money_4_18C9...`; `clean` cuts off the end.
-- **Out-parameters** want an empty table `{}` in the call and are filled in by name. Never build a big structure from a Lua table: that closed the game at once. Call a function of the game that takes a table and a row instead.
+- **Out-parameters** want an empty table `{}` in the call and are filled in by name. Never build a big structure from a Lua table: that closes the game. Call a function of the game that takes a table and a row instead.
 - **Reading behind the end of a list makes it longer.** Look at `#list` first.
 - **Finding the player:** `PlayerController` with a `Player`, then its `Pawn`. Others in the list are left over from the menu.
 - **Studying a game:** its tables (`DataTable`) name all items with their texts. `ForEachFunction` and `ForEachProperty` on the classes of the player, the controller and their components show the rest. Dialogues lie in assets too: read them for the ages before you make anything.
-- **Starting UE4SS is a race.** It has to be there early: it checks one of its finds by waiting for a name that the engine only makes while it starts. Loaded after the window is there, it waits forever. Right after that check it looks for parts such as `Default__GameModeBase`, and gives up for good when one is not made yet ("Fatal Error" in `UE4SS.log`, 1 of 4 starts with a cold hard disk). So its own way in (`dwmapi.dll`) is left out, and our door does it, `Unreal` in `unity/Start.cs`: load `UE4SS.dll` at once, stop its thread when the log says "Waiting for object construction" (only while it sleeps), and let it go on when the game's window has answered ten empty messages in a row. The window alone is no sign, because it can be there before the engine is.
+- **Starting UE4SS is a race.** It has to be there early: it checks one of its finds by waiting for a name that the engine only makes while it starts. Loaded after the window is there, it waits forever. Right after that check it looks for parts such as `Default__GameModeBase`, and gives up for good when one is not made yet ("Fatal Error" in `UE4SS.log`, most likely with a cold hard disk). So its own way in (`dwmapi.dll`) is left out, and the app's own `winmm.dll` does it (`Unreal` in `unity/Start.cs`): load `UE4SS.dll` at once, stop its thread when the log says "Waiting for object construction" (only while it sleeps), and let it go on when the game's window has answered ten empty messages in a row. The window alone is no sign, because it can be there before the engine is.
 - **Test with a cold disk.** Opening a file with `FILE_FLAG_NO_BUFFERING` makes Windows forget what it kept of it. A message box of the game (such as "Outdated GPU Driver Detected") also stops everything until somebody answers it.
 - **Refused:** games with EasyAntiCheat, BattlEye and the like, and games that already have another `winmm.dll`. A game with a UE4SS of the person's own needs no door.
 - **Voices:** every question to the engine takes about 0.01 ms from Lua and `FindAllOf` about 10 ms, so the texts are looked at in small parts, every 0.05 s.
-- **Not made:** BACK and AUTO for Unreal. A game in exclusive full screen hides the panel, so ask for Alt+Enter.
-- "GameThread timed out waiting for RenderThread" came up twice while a big game loaded on a PC with hardly any free memory. With more of it free, the same copy started.
+- **Exclusive full screen** hides the panel, so ask for Alt+Enter.
+- "GameThread timed out waiting for RenderThread" while loading means that there is hardly any free memory. Close other programs and start again.
 
-### 16.4 Not made yet
+### 16.4 Limits
 
-**A translator for the dialogue.** The page in the tools and the way for a line to the app are there (`line` in the report, `languages` in `about`). The plan: small OPUS-MT models (`Xenova/opus-mt-en-...`), about 110 MB per language, run by the ONNX Runtime that comes with the voices, on the device. The app has to show the text, because fonts of games lack many letters.
-
-**Unity games on Android.** Only researched, nothing built:
-
-- Editing save files is not enough: in most games we looked at, they were packed or locked.
-- On Android, Unity does not read extra files from a folder. It would need a changed copy of the game, which cannot replace the original without removing it, and with it perhaps the saves.
-- UnityExplorer and RuntimeUnityEditor are GPL. Learn from them, but do not copy their code into this MIT project.
-
-**Never tested:** Windows 10, other real phones than one Samsung with Android 17, the voices on a real 32-bit phone, translations by native speakers.
+- **Unity games on Android** are not supported. Android's Unity does not read extra files from a folder, so it would need a changed copy of the game, which cannot replace the original without removing it, and with it perhaps the saves.
+- **UnityExplorer and RuntimeUnityEditor** are GPL. Do not copy their code into an MIT project.
+- **Unreal:** no BACK and no AUTO.
+- **Untested:** Windows 10, RPG Maker MV, the voices on a real 32-bit phone, and translations by native speakers.
 
 ---
 

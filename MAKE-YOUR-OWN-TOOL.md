@@ -95,7 +95,7 @@ Where things are:
 
 ## 4. A new tool from nothing
 
-[`test-app/`](test-app) is the small app this project began with. It does three things only: put a file in a game, change one value while the game runs, and show a button over it. Start there.
+[`test-app/`](test-app) is a minimal app. It does three things only: put a file in a game, change one value while the game runs, and show a button over it. Start there.
 
 **How it works**
 
@@ -107,7 +107,7 @@ Where things are:
 
 **On Windows** it is simpler. The game's folder is open, so the file goes straight into `game/`. The game asks its questions through a named pipe, which only programs of the same user can open.
 
-**What cost us crashes and lost values**
+**How to avoid crashes and lost values**
 
 - After a change, call `renpy.retain_after_load()`, or the change is gone after loading.
 - Going back in the story brings old values back. To lock a value, check it in `config.periodic_callbacks`.

@@ -1,7 +1,7 @@
 # Editor for Doki Doki Literature Club!, for the Renpy Tools app (made for 1.1.1, the free version).
 # Starts the story on any day of any act, writes poems, keeps the saves that the game deletes,
 # softens or skips what is too much, and has a stage with music and effects.
-# The girls in this game go to school, so there is nothing sexual in here, and there never will be.
+# The characters are pupils of a school, so the editor has no sexual content.
 #
 # Nothing of this file ends up in a save: what it shows is made of the game's and Ren'Py's own parts.
 

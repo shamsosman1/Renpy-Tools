@@ -42,7 +42,7 @@ The file is plain JSON, so you can also write it yourself:
 
 ### For a Unity game, on Windows
 
-The same file, with paths that begin in another way: `["static", "Namespace.Class", "field", ...]` for a value that a class holds, or `["object", "Namespace.Class", "Name of the thing", 0, "field", ...]` for one that a thing in the game holds. Save a value in the app and share it, and you see its path. Our own Unity editors are such files too, for example [`fap-nights-at-frennis`](fap-nights-at-frennis/editor.json) (short) and [`janitor-of-love`](janitor-of-love/editor.json) (long). They can do more than a shared file may:
+The same file, with paths that begin in another way: `["static", "Namespace.Class", "field", ...]` for a value that a class holds, or `["object", "Namespace.Class", "Name of the thing", 0, "field", ...]` for one that a thing in the game holds. Save a value in the app and share it, and you see its path. The official Unity editors are such files too, for example [`fap-nights-at-frennis`](fap-nights-at-frennis/editor.json) (short) and [`janitor-of-love`](janitor-of-love/editor.json) (long). They can do more than a shared file may:
 
 | In a value | What it does |
 | --- | --- |
@@ -80,7 +80,7 @@ Two more parts of a line make the buttons **BACK** and **AUTO** work:
 
 ### For an RPG Maker MV or MZ game, on Windows
 
-The same again, with short paths for what the engine keeps: `["gold"]`, `["variable", 5]`, `["switch", 5]`, `["item", 5]`, `["weapon", 5]`, `["armor", 5]` and `["actor", 1, "level"]` (also `hp`, `mp`, `tp`, `exp`, `mhp`, `mmp`, `atk`, `def`, `mat`, `mdf`, `agi`, `luk`). Any other path begins with a name of the engine: `["$gamePlayer", "_moveSpeed"]`. Steps, `keep`, `buttons`, `with`, `also`, `empty` and conditions work like above; `rows`, `find`, `world` and `"#Class"` do not. While a `keep` with `["set", ["switch", 5], true]` is on, the events of the game cannot change that switch. `voices` needs only `cast` and `others`, because our plugin knows where the lines are. An example is [`ntr-hunter`](ntr-hunter/editor.json).
+The same again, with short paths for what the engine keeps: `["gold"]`, `["variable", 5]`, `["switch", 5]`, `["item", 5]`, `["weapon", 5]`, `["armor", 5]` and `["actor", 1, "level"]` (also `hp`, `mp`, `tp`, `exp`, `mhp`, `mmp`, `atk`, `def`, `mat`, `mdf`, `agi`, `luk`). Any other path begins with a name of the engine: `["$gamePlayer", "_moveSpeed"]`. Steps, `keep`, `buttons`, `with`, `also`, `empty` and conditions work like above; `rows`, `find`, `world` and `"#Class"` do not. While a `keep` with `["set", ["switch", 5], true]` is on, the events of the game cannot change that switch. `voices` needs only `cast` and `others`, because the plugin knows where the lines are. An example is [`ntr-hunter`](ntr-hunter/editor.json).
 
 ### For an Unreal game, on Windows
 

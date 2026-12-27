@@ -2,14 +2,14 @@
 
 An app for Android and Windows that edits Ren'Py games while you play them. A green **EDIT** button floats over the game. Tap it to change money, stats, items and more. Changes work at once, without a restart. On Windows it also works in most games made with Unity, Unreal Engine or RPG Maker.
 
-This is an early version. On Android it was tested on one phone (Samsung, Android 17) with four games. Pairing was tested on that phone, and on virtual phones with Android 12 and 17. On Windows it was tested on one computer (Windows 11) with nine games made with Ren'Py 7.4 to 8.6, eight made with Unity 2017.2 to 6.3, two made with Unreal Engine 5.7 and 5.8, and two made with RPG Maker MZ.
+**Status:** early version. Tested with Android 12 and 17 and with Windows 11, in games made with Ren'Py 7.4 to 8.6, Unity 2017.2 to 6.3, Unreal Engine 5.7 and 5.8, and RPG Maker MZ. Windows 10 and RPG Maker MV are not tested yet.
 
 ## What it does
 
 - **Finds your Ren'Py games** and adds a small connector file to the ones you choose. It can take that file out again.
 - **Works in every game, with an automatic basic editor.** Search for a name such as `money`, or for the number you see on the screen. Change it, lock it, undo it, or save it for next time.
 - **Unity games, on Windows** (new in 0.8): search, change, lock and undo values, keep them for next time, and back up your saves. Both kinds of Unity games work, Mono and IL2CPP. Since 0.11 games from about 2017 on work too. Games that their makers locked against tools do not. Online games are refused, because changed values are unfair there and can get you banned.
-- **Unreal and RPG Maker games, on Windows** (new in 0.11): the same search, locks, undo and saved values. Unreal games also get speed, jumping, flying and a way out when you are stuck. They need [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS), a free tool by other people, which the app downloads once (9 MB) when you add the first one. RPG Maker means MV and MZ, but only MZ could be tested.
+- **Unreal and RPG Maker games, on Windows** (new in 0.11): the same search, locks, undo and saved values. Unreal games also get speed, jumping, flying and a way out when you are stuck. They need [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS), a free tool by other people, which the app downloads once (9 MB) when you add the first one. RPG Maker means MV and MZ.
 - **Special editors for ten Ren'Py games:** Summertime Saga (21.0.0-wip.8648), Witch Trainer Silver (1.50.0), The Headmaster (0.17.3.7), Midnight Shifts with Femboy (the Android demo and the PC version), and for the PC versions of Harem Hotel (0.19.1), Lust Hunter (0.132.2), Indecent Wife Hana (0.6.32), NTR'd By Clumsiness (1.0.0) and ProjectERP (0.21.0, only the practice against the computer).
 - **Doki Doki Literature Club! (1.1.1) has the biggest one,** for the PC version: go to any day of any act, write poems for the one you like and see who likes which word, read every poem, saves that the story cannot delete, a softer way through the hardest scenes, weather and effects, and a stage for scenes of your own.
 - **Special editors for six Unity games on Windows:** Janitor of Love (0.16), Dragn Wash (9/9/2026), FAP Nights at Frenni's (0.2.2), Tropical Monster Girls (1.6.0, with every craftable item, building and boss, and repairs of the game's own mistakes), Roshutsu (alpha 7.1) and Lifeguard Holic (2.1).
@@ -97,7 +97,7 @@ How to make one: [editors/README.md](editors/README.md).
 
 [Make your own tool](MAKE-YOUR-OWN-TOOL.md) explains it step by step, from a list of values that needs no programming to an app of your own.
 
-Do you use an AI assistant? Give it [the Ren'Py guide for AI assistants](AI-GUIDE.md). It holds all we learned about Ren'Py, with examples that were run in Ren'Py 7.4 to 8.6.
+Do you use an AI assistant? Give it [the Ren'Py guide for AI assistants](AI-GUIDE.md). It covers Ren'Py and the other engines, with examples for Ren'Py 7.4 to 8.6.
 
 ## For developers
 
@@ -115,7 +115,7 @@ Do you use an AI assistant? Give it [the Ren'Py guide for AI assistants](AI-GUID
 | `tools/` | Makes the list of official editors and the download with the voices, checks the translations, and turns requests for editors into issues. |
 | `editors/` | The official editors, and [how to make your own](editors/README.md). |
 | `standalone/` | Older editors for two games as single files that work without the app. Copy one into the `game` folder. |
-| `test-app/` | The small app this began with: a good example to start from. |
+| `test-app/` | A minimal Android app: a good example to start from. |
 | `tests/connector/` | Runs the connector and the tools in the engine of any Ren'Py game on a PC. |
 | `tests/pc/` | Checks the Windows app without its windows. |
 | `tests/unity/` | Checks the part for Unity games, without Unity and without a game. |

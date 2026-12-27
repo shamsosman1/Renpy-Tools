@@ -1,6 +1,6 @@
 # Editor for Harem Hotel, for the Renpy Tools app (made for 0.19.1).
 # Changes money, time, the girls' values, outfits, the bar and the garden while the game runs.
-# The game says that every character is 18 or older. Ally (A11-Y), the android's child, stays out.
+# The game says that every character is 18 or older. Not included: Ally (A11-Y).
 
 init 1000 python in renpytools_editor:
 

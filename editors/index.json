@@ -56,7 +56,7 @@
       "version": 2,
       "made_for": "0.19.1",
       "file": "harem-hotel/zz_renpytools_editor.rpy",
-      "sha256": "9c6dd9d64557474b0cca96e974e5bc18c23fab70c9b9cc3c819b4614a92d0b8e"
+      "sha256": "cc68d1d082d4fcd2f792134fe0855d8cb905349793e3ddfeb1c6e54ced64df81"
     },
     {
       "name": "Lust Hunter",
@@ -113,7 +113,7 @@
       "made_for": "1.1.1",
       "file": "doki-doki-literature-club/zz_renpytools_editor.rpy",
       "only_lists": true,
-      "sha256": "403f0731f14ecf7002a06c86e0516d8bf1d127587042f9abd766ecc89dbae305"
+      "sha256": "3a70c5a7a7dbed88f1b43c70e6f1438a0a2b1b0ba94d962c6800f8a9bd216ca8"
     },
     {
       "name": "Janitor of Love",
