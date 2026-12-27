@@ -12,6 +12,7 @@ data = json.loads(old)
 for editor in data["editors"]:
     code = (folder / editor["file"]).read_bytes()
     assert b"\r" not in code, editor["file"] + " has Windows line ends"
+    assert editor.get("pc") or not editor["package"].startswith("pc."), editor["name"] + " needs \"pc\", or the Windows app does not know the game"
     editor["sha256"] = hashlib.sha256(code).hexdigest()
 new = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 if "--check" in sys.argv:

@@ -190,11 +190,14 @@
     {
       "name": "Project Exhibitionist",
       "package": "pc.projectexhibitionist",
+      "pc": [
+        "projectexhibitionist"
+      ],
+      "format": 6,
       "version": 1,
       "made_for": "3.1.0",
       "file": "project-exhibitionist/editor.json",
-      "sha256": "7534b5696412387ed012c34bf19b87d219ae0ae39ad2694d91eee54918f64dc0",
-      "format": 6
+      "sha256": "7534b5696412387ed012c34bf19b87d219ae0ae39ad2694d91eee54918f64dc0"
     },
     {
       "name": "NTR Office",
