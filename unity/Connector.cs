@@ -22,7 +22,7 @@ namespace RenpyTools
     /// <summary>What the panel shows and does. Everything here runs on the game's main thread.</summary>
     public static partial class UnityLink
     {
-        const int Version = 8;
+        const int Version = 9;
 
         // Talking to the app. The lock is for what both threads touch.
         static readonly object Lock = new object();
@@ -112,7 +112,7 @@ namespace RenpyTools
                 if (ticks % 6 == 0) Listen();
                 foreach (Dictionary<string, object> item in new List<Dictionary<string, object>>(running.Values)) if (item.ContainsKey("keep")) Repeat(item);
                 World();
-                if (ticks % 20 == 0 && watch) Watch();
+                if (watch || hear) Watch();
                 // Nothing can be shown over a game that has the whole screen for itself.
                 if (ticks % 60 == 0 && (DateTime.UtcNow - answered).TotalSeconds < 5) Unity.Share();
                 if (touched || ticks % 60 == 0) Settle();
@@ -135,7 +135,7 @@ namespace RenpyTools
                     report["ticks"] = ticks;
                     report["editor"] = null;
                     // A copy, because the other thread writes it down while the panel may change it.
-                    if (dirty) mine = Json.Parse(Json.Write(Json.Map("values", values, "presets", presets, "watch", watch)));
+                    if (dirty) mine = Json.Parse(Json.Write(Json.Map("values", values, "presets", presets, "watch", watch, "read", read)));
                     dirty = false;
                     if (mine != null) report["mine"] = mine;
                     results.AddRange(done);
@@ -164,7 +164,10 @@ namespace RenpyTools
                         values = Json.List(kept, "values");
                         presets = Json.List(kept, "presets");
                         watch = true.Equals(Json.Get(kept, "watch"));
+                        read = Json.Get(kept, "read") as Dictionary<string, object> ?? new Dictionary<string, object>();
+                        bool heard = hear;
                         hear = args.Count > 2 && ((List<object>)args[2]).Count > 0;
+                        if (hear && !heard) foreach (Shows one in seen.Values) one.Stays = false;
                         sources = new List<object>();
                         foreach (object editor in editors)
                         {
@@ -176,7 +179,7 @@ namespace RenpyTools
                         break;
                     case "back": Back(Convert.ToInt32(args[0])); break;
                     case "next": value = Next(); break;
-                    case "again": for (int i = 0; i < lines.Count; i++) lines[i] = ""; break;
+                    case "again": for (int i = 0; i < lines.Count; i++) lines[i] = ""; foreach (Shows one in seen.Values) one.Stays = false; break;
                     case "cost": value = Json.Write(costs); costs.Clear(); break;
                     case "closed": case "about": case "put_saves": break;
                     default:
@@ -200,6 +203,8 @@ namespace RenpyTools
         {
             public string Text, Who, Name;
             public Dictionary<string, object> Source;  // null when it was only seen on the screen
+            public string Place;  // where on the screen that was, and whether it was read aloud
+            public bool Aloud;
             public object Same;
             public object[] Spot;
             public bool Over;  // that talk has ended
@@ -394,37 +399,190 @@ namespace RenpyTools
             return false;
         }
 
-        // Texts on the screen, for games whose talk nobody has looked at yet.
+        // Texts on the screen, for games whose talk nobody has looked at yet. They go to the "Back" page, and those that
+        // look like a talk are read aloud. The user can say so where that is wrong.
         static List<object> texts = new List<object>();
-        static readonly Dictionary<object, string> seen = new Dictionary<object, string>(Reach.Same);
-        static DateTime gathered;
+        static readonly Dictionary<object, Shows> seen = new Dictionary<object, Shows>(Reach.Same);
+        static Dictionary<string, object> read = new Dictionary<string, object>();  // the user's word: a place, and whether it is read aloud
+        static object speaking;
+        static DateTime gather;  // when to look for all of them again
+        static int turn;
+
+        sealed class Shows
+        {
+            public string Text = "", Place;
+            public readonly List<string> Lines = new List<string>();
+            public bool Typed, Stays;
+            public DateTime At;
+        }
+
+        static readonly string[] talking = "dialog subtitle subtitul speech bubble talk conversation narrat caption sentence monolog диалог 对话 對話 セリフ 台詞 대사 thought says saytext storytext textbox messagetext linetext".Split(' ');
+        static readonly string[] other = "menu option setting button btn tooltip hint tutorial help credit version shop store inventor item quest objective mission stats score hud control debug loading title header warning disclaimer toggle slider dropdown save slot notif achiev input description email letter phone console".Split(' ');
+        static readonly string[] naming = "name nombre nom speaker actor whois character".Split(' ');
+
+        static bool Has(string name, string[] words)
+        {
+            name = Plain(name.ToLowerInvariant());
+            return Array.Exists(words, i => name.Contains(i));
+        }
+
+        /// <summary>Some systems write "\u00e1" as an "a" with a sign after it.</summary>
+        static string Plain(string text)
+        {
+            var to = new StringBuilder();
+            foreach (char c in text) if (c < '\u0300' || c > '\u036f') to.Append(c == '\u00e1' ? 'a' : c == '\u00f3' ? 'o' : c);
+            return to.ToString();
+        }
 
         static void Watch()
         {
             if (sources.Count > 0) return;
-            if ((DateTime.UtcNow - gathered).TotalSeconds > 3)
+            long from = Clock();
+            DateTime now = DateTime.UtcNow;
+            if (now > gather)
             {
-                gathered = DateTime.UtcNow;
                 texts = new List<object>(Unity.Texts());
-                seen.Clear();
+                foreach (object old in new List<object>(seen.Keys)) if (!texts.Exists(i => Reach.Same.Equals(i, old))) seen.Remove(old);
+                // The more there is in a game, the longer it takes, so it is done less often there.
+                gather = DateTime.UtcNow.AddSeconds(Math.Max(3, 150 * (DateTime.UtcNow - now).TotalSeconds));
+                turn = 0;
+                Cost("gather", from);
+                return;
             }
-            foreach (object one in texts)
+            // Not all of them in one picture.
+            for (int n = texts.Count / 12 + 1; n > 0 && texts.Count > 0; n--) Look(texts[turn++ % texts.Count]);
+            Cost("look", from);
+            if (speaking == null || seen.ContainsKey(speaking) && seen[speaking].Text != "") return;
+            // The talk is gone from the screen, so its voice stops.
+            speaking = null;
+            lock (Lock) speech.Add(Json.Map("text", "", "who", "", "name", "", "spoken", false));
+        }
+
+        static void Look(object one)
+        {
+            Shows now;
+            string text = Text(one);
+            if (!seen.TryGetValue(one, out now)) seen[one] = now = new Shows();
+            // Shorter ones are mostly names of buttons. One that is still being typed changes until it is all there.
+            if (text == null || text.Split(' ').Length < 4 && !(now.Place != null && Aloud(now) && text.Length > 1))
             {
-                string text = null, old;
-                try
-                {
-                    if (Unity.Alive(one) && (bool)Reach.Call(one, "get_isActiveAndEnabled", new List<object>())) text = Reach.Call(one, "get_text", new List<object>()) as string;
-                }
-                catch (Exception)
-                {
-                    continue;
-                }
-                // Shorter ones are mostly names of buttons. One that is still being typed changes until it is all there.
-                if (text == null || text.Split(' ').Length < 4) continue;
-                bool stays = seen.TryGetValue(one, out old) && old == text;
-                seen[one] = text;
-                if (stays && !history.Exists(i => Letters(i.Text) == Letters(text))) Remember(new Said { Text = text, Who = "", Name = "" });
+                now.Text = "";
+                return;
             }
+            if (now.Text != text)
+            {
+                if (now.Text != "" && text.Length > now.Text.Length && text.StartsWith(now.Text, StringComparison.Ordinal)) now.Typed = true;
+                now.Text = text;
+                now.Stays = false;
+                now.At = DateTime.UtcNow;
+                if (now.Place == null) now.Place = Place(one);
+                return;
+            }
+            // Typing often rests at a comma.
+            if (now.Stays || now.Typed && DateTime.UtcNow < now.At.AddSeconds(0.7)) return;
+            now.Stays = true;
+            if (now.Lines.Count < 3 && !now.Lines.Contains(Letters(text))) now.Lines.Add(Letters(text));
+            bool aloud = hear && Aloud(now);
+            string who = "";
+            if (aloud)
+            {
+                who = Speaker(one, now.Place, ref text);
+                speaking = one;
+                lock (Lock) speech.Add(Json.Map("text", text, "who", who, "name", who, "spoken", false));
+            }
+            if (aloud ? history.Count > 0 && history[history.Count - 1].Text == text : history.Exists(i => Letters(i.Text) == Letters(text))) return;
+            Remember(new Said { Text = text, Who = who, Name = who, Place = now.Place, Aloud = aloud });
+        }
+
+        /// <summary>What a text shows right now, or null when it is not on the screen.</summary>
+        static string Text(object one)
+        {
+            try
+            {
+                return Unity.Shown(one);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>Whether this is what somebody says. Its name tells it, or the way it behaves: it is typed, or one sentence follows the other in the same place.</summary>
+        static bool Aloud(Shows now)
+        {
+            object word;
+            if (read.TryGetValue(now.Place, out word)) return true.Equals(word);
+            if (Has(Last(now.Place), other) || Naming(now.Place)) return false;
+            return Has(now.Place, talking) || !Has(now.Place, other) && (now.Typed || now.Lines.Count > 2);
+        }
+
+        /// <summary>Whether a text, or what it is in, is called a name.</summary>
+        static bool Naming(string place)
+        {
+            string last = Last(place), up = Last(place.Substring(0, Math.Max(0, place.Length - last.Length - 1)));
+            return !Has(last, talking) && (Has(last, naming) || Has(up, naming) && !Has(up, talking));
+        }
+
+        static string Last(string place)
+        {
+            return place.Substring(place.LastIndexOf('/') + 1);
+        }
+
+        /// <summary>The names of a thing and of what it is in, without the numbers that copies get.</summary>
+        static string Place(object one)
+        {
+            string place = "";
+            try
+            {
+                object at = Reach.Call(one, "get_transform", new List<object>());
+                for (int i = 0; i < 5 && at != null; i++)
+                {
+                    place = Letters(Reach.Call(at, "get_name", new List<object>()) as string ?? "").Replace("/", "").Replace("(Clone)", "").Trim() + (place == "" ? "" : "/" + place);
+                    at = Reach.Call(at, "get_parent", new List<object>());
+                }
+            }
+            catch (Exception)
+            {
+                // It is new or on its way out.
+            }
+            return place;
+        }
+
+        /// <summary>Who says it: "Name: text", or the short text that stands nearest to it and is called a name.</summary>
+        static string Speaker(object one, string place, ref string text)
+        {
+            int colon = text.IndexOf(": ", StringComparison.Ordinal);
+            string start = colon > 0 ? Bare(text.Substring(0, colon)) : "";
+            if (start.Length > 1 && start.Length < 24 && char.IsUpper(start[0]) && !Array.Exists(start.ToCharArray(), i => !char.IsLetterOrDigit(i) && " .'-".IndexOf(i) < 0))
+            {
+                text = text.Substring(colon + 2);
+                return start;
+            }
+            string who = "";
+            int most = -1;
+            foreach (object near in texts)
+            {
+                if (Reach.Same.Equals(near, one)) continue;
+                string name = Bare(Text(near) ?? "").TrimEnd(':');
+                if (name == "" || name.Length > 28 || name.Split(' ').Length > 3 || !char.IsLetter(name[0])) continue;
+                string[] mine = place.Split('/'), its = Place(near).Split('/');
+                if (!Naming(Place(near))) continue;
+                int same = 100 * Array.FindAll(mine, i => Array.IndexOf(its, i) >= 0).Length;
+                // Of two beside each other it is the one with the more similar name.
+                string a = Last(place), b = its[its.Length - 1];
+                for (int i = 0; i < a.Length && i < b.Length && a[i] == b[i]; i++) same++;
+                if (same <= most) continue;
+                most = same;
+                who = name;
+            }
+            return who;
+        }
+
+        /// <summary>Without marks such as the ones for bold.</summary>
+        static string Bare(string text)
+        {
+            for (int from = text.IndexOf('<'), to; from >= 0 && (to = text.IndexOf('>', from)) > 0; from = text.IndexOf('<')) text = text.Remove(from, to - from + 1);
+            return text.Trim();
         }
 
         /// <summary>Without its numbers, so that a clock is not a new text every second.</summary>
@@ -923,7 +1081,7 @@ namespace RenpyTools
             var rows = new List<object>();
             bool can = sources.Exists(i => ((Dictionary<string, object>)i).ContainsKey("back")), on = lines.Exists(i => i != "");
             if (can) rows.Add(Row("Go back", "The game shows the lines again. What they have already changed can stay changed.", "", new[] { Button("1 line", new object[] { "back", 1 }), Button("5 lines", new object[] { "back", 5 }), Button("20 lines", new object[] { "back", 20 }) }));
-            else if (sources.Count > 0) rows.Add(Row("You can read the lines again here. This game cannot go back to them.", kind: "dim"));
+            else if (sources.Count > 0 || hear) rows.Add(Row("You can read the lines again here. This game cannot go back to them.", kind: "dim"));
             else rows.Add(Row("Remember the texts on the screen", "This game cannot go back, but you can read here what you have missed. Turn it off if the game gets slow.", "", new[] { Button(watch ? "On" : "Off", new object[] { "watch" }, watch) }));
             int here = on ? history.Count - 1 : history.Count;
             for (int i = history.Count - 1; i >= 0 && i > history.Count - 60; i--)
@@ -931,7 +1089,12 @@ namespace RenpyTools
                 Said line = history[i];
                 var buttons = new List<object>();
                 if (i < here && Reachable(line)) buttons.Add(Button("Go back here", new object[] { "back", here - i }));
-                if (hear && line.Source != null) buttons.Add(Button("Hear", new object[] { "hear", line.Text, line.Who }));
+                if (hear && line.Place != null)
+                {
+                    bool aloud = read.ContainsKey(line.Place) ? true.Equals(read[line.Place]) : line.Aloud;
+                    buttons.Add(Button(aloud ? "Never read this" : "Read this aloud", new object[] { "read", line.Place, !aloud }));
+                }
+                if (hear) buttons.Add(Button("Hear", new object[] { "hear", line.Text, line.Who }));
                 rows.Add(Row(line.Name == "" ? line.Text : line.Name, line.Name == "" ? "" : line.Text, "", buttons.ToArray()));
             }
             if (history.Count == 0) rows.Add(Row("Nothing has been said yet", kind: "dim"));
@@ -1122,6 +1285,10 @@ namespace RenpyTools
                 case "more": most += 120; break;
                 case "back": Back(Convert.ToInt32(does[1])); break;
                 case "hear": lock (Lock) speech.Add(Json.Map("text", does[1], "who", does[2], "name", "", "again", true)); break;
+                case "read":
+                    read[(string)does[1]] = does[2];
+                    dirty = true;
+                    break;
                 case "watch":
                     watch = !watch;
                     dirty = true;

@@ -797,6 +797,13 @@ namespace RenpyTools
             return All(shown, "TMPro.TMP_Text", "UnityEngine.UI.Text");
         }
 
+        /// <summary>What such a text shows right now, or null when it is not on the screen. This is asked very often.</summary>
+        public static string Shown(object one)
+        {
+            return Alive(one) && (bool)Reach.Call(one, "get_isActiveAndEnabled", none) ? Reach.Call(one, "get_text", none) as string : null;
+        }
+
+        static readonly List<object> none = new List<object>();
         static readonly Dictionary<string, List<IntPtr>> every = new Dictionary<string, List<IntPtr>>();
 
         /// <summary>Everything of a class in the open scenes.</summary>
@@ -817,7 +824,7 @@ namespace RenpyTools
                 IntPtr type = Api.il2cpp_type_get_object(Api.il2cpp_class_get_type(Reach.Find(kind)));
                 foreach (Thing thing in Reach.Array(Ask("UnityEngine.Resources", "FindObjectsOfTypeAll", new Thing { At = type, Class = Api.il2cpp_object_get_class(type) })))
                 {
-                    if (Reach.Kind(thing) == null || !Alive(thing) || kind != "UnityEngine.ScriptableObject" && !InScene(thing)) continue;
+                    if (Reach.Kind(thing) == null || !Alive(thing) || kind != "UnityEngine.ScriptableObject" && held != shown && !InScene(thing)) continue;
                     held.Add(Api.il2cpp_gchandle_new(thing.At, false));
                     yield return thing;
                 }

@@ -248,7 +248,7 @@ namespace RenpyTools
             Check("by its title, in every version", maker.Id == "ntrhunterhisakossecret" && Editors.Official(maker).Text("name") == "NTR Hunter" && Editors.ToSend(maker).List("pages").Length > 2);
             for (int i = 0; i < 2; i++) Editors.AddTo(maker);
             Check("our plugin comes once, as the last one", maker.Added && !Editors.Outdated(maker) && Regex.Matches(File.ReadAllText(list), "RenpyTools\"").Count == 1 && File.ReadAllText(list).Contains("}},\n{\"name\":\"RenpyTools\"") && File.ReadAllText(list).EndsWith("}}\n];\n"));
-            Check("voices without an editor of its own", Voices.Talk(maker, null).List("lines").Length == 1 && Voices.Can(maker));
+            Check("voices without an editor of its own", Voices.Talk(maker, null).List("lines").Length == 1);
             File.WriteAllText(list, plugins);
             Check("an update of that game is noticed", Editors.Outdated(maker));
             Editors.AddTo(maker);
@@ -267,7 +267,7 @@ namespace RenpyTools
             File.Copy(Path.Combine(Environment.SystemDirectory, "where.exe"), shipping);  // any program for 64 bits
             string[] before = Directory.GetFiles(safari, "*", SearchOption.AllDirectories);
             Game unreal = Game.At(safari);
-            Check("an Unreal game is found", Game.IsGame(safari) && unreal.IsUnreal && !unreal.IsRenpy && !unreal.Added && Path.GetFileName(unreal.Exe) == "Sapphire.exe" && unreal.Id == "sapphiresafari" && !Voices.Can(unreal));
+            Check("an Unreal game is found", Game.IsGame(safari) && unreal.IsUnreal && !unreal.IsRenpy && !unreal.Added && Path.GetFileName(unreal.Exe) == "Sapphire.exe" && unreal.Id == "sapphiresafari");
             Check("also from its real program", UnrealGames.Folder(shipping) == safari && UnrealGames.Folder(Path.Combine(safari, "Sapphire.exe")) == safari);
             Check("it needs a download, once", UnrealGames.Needs(unreal));
             Directory.CreateDirectory(App.Home);
@@ -379,7 +379,7 @@ namespace RenpyTools
             Directory.CreateDirectory(Path.Combine(wash, "DragnWash_Data\\Managed"));
             foreach (string name in new[] { "DragnWash.exe", "DragnWash_Data\\globalgamemanagers", "DragnWash_Data\\Managed\\Assembly-CSharp.dll", "DragnWash_Data\\ScriptingAssemblies.json" }) File.WriteAllText(Path.Combine(wash, name), "{}");
             Game talks = Game.At(wash);
-            Check("voices only where the game has lines and none of its own", Voices.Can(talks) && !Voices.Can(dragon) && !Voices.On(talks) && !Voices.Here(talks));
+            Check("voices in every game, also without lines in an editor", Voices.Talk(talks, Editors.ToSend(talks)).List("lines").Length == 1 && Voices.Talk(dragon, null).List("lines").Length == 1 && !Voices.On(talks) && !Voices.Here(talks));
             Func<string, object[]> hello = session => (Json.Parse(talks.Exchange(Json.Parse(("{'session':'" + session + "','results':[],'speech':[{'who':'Ryan','text':'Hello?'}]}").Replace('\'', '"')))).List("commands")[0] as Dictionary<string, object>).List("args");
             object[] off = hello("1");
             Check("the game gets its editor", (off[0] as object[]).Length == 1 && (off[2] as object[]).Length == 0 && Speech.Problem == null);
@@ -389,6 +389,10 @@ namespace RenpyTools
             Check("without the download it says so", Speech.Problem == "The voices did not start. Download them again.");
             Voices.TurnOff(talks);
             Check("and off again", !Voices.On(talks));
+            Voices.TurnOn(dragon);
+            object[] plain = (Json.Parse(dragon.Exchange(Json.Parse("{\"session\":\"1\",\"results\":[],\"speech\":[]}"))).List("commands")[0] as Dictionary<string, object>).List("args");
+            Check("a game without an editor looks for the talk itself", (plain[0] as object[]).Length == 0 && (plain[2] as object[]).Length == 1 && !dragon.Knows("back"));
+            Voices.TurnOff(dragon);
 
             // The buttons while someone talks
             Func<string, List<object>> tell = speech => Json.Parse(talks.Exchange(Json.Parse("{\"session\":\"2\",\"results\":[],\"speech\":[" + speech + "]}"))).List("commands").Select(i => (object)((Dictionary<string, object>)i).Text("op")).ToList();

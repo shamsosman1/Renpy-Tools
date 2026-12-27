@@ -387,7 +387,20 @@ namespace RenpyTools
         /// <summary>Everything that shows text.</summary>
         public static IEnumerable<object> Texts()
         {
-            foreach (string kind in new[] { "TMPro.TMP_Text", "UnityEngine.UI.Text" }) foreach (object one in Every(kind)) yield return one;
+            // Those that are not in a scene are never active, so nobody has to ask for that, which takes long.
+            foreach (string kind in new[] { "TMPro.TMP_Text", "UnityEngine.UI.Text" })
+                if (Find(kind) != null) foreach (object one in (IEnumerable)all.Invoke(null, new object[] { Find(kind) })) yield return one;
+        }
+
+        static readonly Dictionary<Type, PropertyInfo[]> showing = new Dictionary<Type, PropertyInfo[]>();
+
+        /// <summary>What such a text shows right now, or null when it is not on the screen. This is asked very often.</summary>
+        public static string Shown(object one)
+        {
+            if (!Alive(one)) return null;
+            PropertyInfo[] of;
+            if (!showing.TryGetValue(one.GetType(), out of)) showing[one.GetType()] = of = new[] { one.GetType().GetProperty("isActiveAndEnabled"), one.GetType().GetProperty("text", typeof(string)) };
+            return (bool)of[0].GetValue(one, null) ? of[1].GetValue(one, null) as string : null;
         }
 
         /// <summary>Everything of a class in the open scenes.</summary>

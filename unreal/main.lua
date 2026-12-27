@@ -3,7 +3,7 @@
 -- UE4SS (https://github.com/UE4SS-RE/RE-UE4SS, MIT) runs it. The app puts both here, and takes both out again.
 -- It speaks like maker/RenpyTools.js and unity/Connector.cs.
 
-local VERSION, MOST = 1, 64 << 20
+local VERSION, MOST = 2, 64 << 20
 
 -- JSON ---------------------------------------------------------------------------------------------
 --
@@ -707,6 +707,166 @@ local function usual()
     end
     return all
 end
+
+-- Voices --------------------------------------------------------------------------------------------
+--
+-- The app reads aloud what is said. The texts on the screen are watched for it, in the same way as in Unity's games
+-- (Connector.cs): the name of a text tells that it is a talk, or that it is typed, or that one sentence follows the other.
+
+local hear, speech, said, spoken = false, A{}, {}, {}  -- spoken: the user's word, a place and whether it is read aloud
+local listen, unsaid
+do
+    local function words(all)
+        local list = {}
+        for word in all:gmatch("%S+") do list[#list + 1] = word end
+        return function(name)
+            name = name:lower()
+            for _, word in ipairs(list) do if name:find(word, 1, true) then return true end end
+            return false
+        end
+    end
+    local talking = words("dialog subtitle speech bubble talk conversation narrat caption sentence monolog thought says saytext storytext textbox messagetext linetext")
+    local other = words("menu option setting button btn tooltip hint tutorial help credit version shop store inventor item quest objective mission stats score hud control debug loading title header warning disclaimer toggle slider dropdown save slot notif achiev input description email letter phone console")
+    local naming = words("name speaker actor whois character")
+    -- A big game has more than a thousand texts, and every question to the engine takes a hundredth of a millisecond. So only
+    -- those in front are looked at all the time: the ones called a talk, and what has just changed. The others take turns.
+    local seen, front, others, turn, from = {}, {}, {}, 0, 0
+    local raw, fresh, at, gathered, speaking = nil, {}, 0, -9, nil
+
+    --- The widget of the game that a text or a part of the screen stands in.
+    local function home(one)
+        local tree = one:GetOuter()
+        local up = there(tree) and tree:GetOuter()
+        return there(up) and up:GetClass():GetFullName():find("^WidgetBlueprintGeneratedClass") and up or nil
+    end
+    local function visible(one)
+        for _ = 1, 40 do
+            if not one:IsVisible() then return false end
+            local up = one:GetParent()
+            if not there(up) then up = home(one) end
+            if not up then return true end
+            one = up
+        end
+        return false
+    end
+    local function textOf(one)
+        local good, text = pcall(function() return (one.rich and one.thing.Text or one.thing:GetText()):ToString() end)
+        return good and text or ""
+    end
+    local function letters(text) return (text:gsub("%d", "")) end
+    local function aloud(one)
+        if spoken[one.place] ~= nil then return spoken[one.place] end
+        if other(one.own) or naming(one.own) and not talking(one.own) then return false end
+        return talking(one.place) or not other(one.place) and (one.typed or one.n > 2) or false
+    end
+    --- All texts of the game, a part in every picture. It says so when it has just asked for them, which takes long enough.
+    local function gather()
+        if not raw then
+            if speaking or os.clock() < gathered then return false end
+            local start = os.clock()
+            raw, fresh = {}, {}
+            for _, class in ipairs({ "TextBlock", "RichTextBlock" }) do
+                for _, thing in ipairs(FindAllOf(class) or {}) do raw[#raw + 1] = { thing, class == "RichTextBlock" } end
+            end
+            at = #raw
+            gathered = os.clock() + math.max(4, 200 * (os.clock() - start))  -- the more there is, the less often
+            return true
+        end
+        local new = 0
+        for _ = 1, 150 do
+            if at < 1 or new > 14 then break end
+            local thing, rich = raw[at][1], raw[at][2]
+            at = at - 1
+            if there(thing) then
+                local key = thing:GetAddress()
+                local one = seen[key]
+                if not one then
+                    new = new + 1
+                    local up = home(thing)
+                    local own = thing:GetFName():ToString():gsub("%d", "")
+                    local place = up and up:GetClass():GetFName():ToString():gsub("%d", ""):gsub("_C$", "") .. "/" .. own
+                    one = { own = own, place = place, up = up and up:GetAddress(), rich = rich, text = "", lines = {}, n = 0, at = 0 }
+                end
+                one.thing, fresh[key] = thing, one
+            end
+        end
+        if at < 1 then
+            seen, raw, front, others = fresh, nil, {}, {}
+            for _, one in pairs(seen) do if one.place then
+                if aloud(one) or os.clock() < one.at + 5 then front[#front + 1] = one else others[#others + 1] = one end
+            end end
+        end
+    end
+    --- "Name: text", or the short text beside it that is called a name. Of two such names it is the one with the more similar name.
+    local function speaker(one, text)
+        local start, rest = text:match("^%s*(%u[%w .'-]+):%s+(%S.*)$")
+        if start and #start < 24 then return start, rest end
+        local who, most = "", -1
+        for _, near in pairs(seen) do
+            if near ~= one and near.up == one.up and naming(near.own) and there(near.thing) then
+                local name, same = trim(textOf(near):gsub("<[^>]*>", "")):gsub(":$", ""), 0
+                while same < #near.own and near.own:byte(same + 1) == one.own:byte(same + 1) do same = same + 1 end
+                if same > most and #name > 0 and #name < 29 and name:find("^[%a\128-\255]") and visible(near.thing) then who, most = name, same end
+            end
+        end
+        return who, text
+    end
+    local function say(text, who) speech[#speech + 1] = { text = text, who = who, name = who, spoken = false } end
+
+    local function look(one)
+        local good = there(one.thing) and one.thing:IsVisible()
+        local text = good and textOf(one) or ""
+        local _, spaces = text:gsub("%s+", "")
+        -- Shorter ones are mostly names of buttons. One that is still being typed changes until it is all there.
+        if text == "" or spaces < 3 and not (#text > 1 and aloud(one)) or (one.text ~= text or one == speaking) and not visible(one.thing) then
+            one.text = ""
+        elseif one.text ~= text then
+            if one.text ~= "" and #text > #one.text and text:sub(1, #one.text) == one.text then one.typed = true end
+            one.text, one.stays, one.at = text, false, os.clock()
+            return true
+        elseif not one.stays and os.clock() > one.at + (one.typed and 0.7 or 0.15) then  -- typing often rests at a comma
+            one.stays = true
+            if one.n < 3 and not one.lines[letters(text)] then one.lines[letters(text)], one.n = true, one.n + 1 end
+            local on, who = aloud(one), ""
+            if on then
+                who, text = speaker(one, text)
+                speaking = one
+                say(text, who)
+            end
+            local last, known = said[#said], false
+            for _, line in ipairs(said) do known = known or letters(line.text) == letters(text) end
+            if on and (not last or last.text ~= text) or not on and not known then
+                said[#said + 1] = { text = text, who = who, place = one.place, on = on }
+                if #said > 100 then table.remove(said, 1) end
+            end
+        end
+    end
+    function listen()
+        if gather() then return end
+        for _ = 1, math.min(#front, 8) do
+            turn = turn % #front + 1
+            look(front[turn])
+        end
+        for _ = 1, math.min(#others, 4) do
+            from = from % #others + 1
+            local one = others[from]
+            if look(one) then
+                table.remove(others, from)
+                front[#front + 1] = one
+            end
+        end
+        -- The talk is gone from the screen, so its voice stops.
+        if speaking and speaking.text == "" then
+            speaking = nil
+            say("", "")
+        end
+    end
+    --- What stands on the screen is read once more.
+    function unsaid() for _, one in pairs(seen) do one.stays = false end end
+end
+function OWN.hear(text, who) speech[#speech + 1] = { text = text, who = who, name = "", again = true } end
+function OWN.read(place, on) spoken[place], dirty = on, true end
+
 local PAGES = {
     { "values", "Values", function()
         wanted = wanted or usual()
@@ -748,6 +908,18 @@ local PAGES = {
         rows[#rows + 1] = row("New preset", "Give it a name", { value = "Add", entry = A{ A{ "add_preset" }, "", "text" } })
         return rows
     end },
+    { "back", "Back", function()
+        local rows = A{ row("You can read the lines again here. This game cannot go back to them.", "", { kind = "dim" }) }
+        for i = #said, math.max(1, #said - 59), -1 do
+            local line, on = said[i], spoken[said[i].place]
+            if on == nil then on = line.on end
+            local named = line.who ~= ""
+            rows[#rows + 1] = row(named and line.who or line.text, named and line.text or "", { buttons = A{
+                button(on and "Never read this" or "Read this aloud", A{ "own", "read", line.place, not on }), button("Hear", A{ "own", "hear", line.text, line.who }) } })
+        end
+        if #said == 0 then rows[2] = row("Nothing has been said yet", "", { kind = "dim" }) end
+        return rows
+    end },
 }
 
 --- A page of an editor that was made for this game.
@@ -786,7 +958,7 @@ local function panel(does)
         for m, page in ipairs(list(editor.pages)) do name("i:" .. n .. ":" .. m - 1, page.title) end
         if #list(editor.presets) > 0 then name("i:" .. n .. ":-1", editor.name .. ": presets") end
     end
-    for _, page in ipairs(PAGES) do name(page[1], page[2]) end
+    for _, page in ipairs(PAGES) do if page[1] ~= "back" or hear then name(page[1], page[2]) end end
     if not have then tab = tabs[1][1] end
     for _, one in ipairs(tabs) do one[3] = one[1] == tab end
     local good, e = pcall(function()
@@ -839,7 +1011,7 @@ end
 -- is only taken a moment after the report, when it has long been there, so the game does not wait for it.
 
 local pipe, results, asked, mine, told = nil, A{}, false, nil, nil
-local nextTry, nextStep, nextTick = 0, 0, 0
+local nextTry, nextStep, nextTick, nextListen = 0, 0, 0, 0
 
 local function run(command)
     local args = list(command.args)
@@ -849,7 +1021,10 @@ local function run(command)
             editors = list(args[1])
             values = list(args[2] and args[2].values)
             presets = list(args[2] and args[2].presets)
-        end
+            spoken = args[2] and args[2].read or {}
+            if #list(args[3]) > 0 and not hear then unsaid() end
+            hear = #list(args[3]) > 0
+        elseif command.op == "again" then unsaid() end
         return true
     end)
     if not good then log(value) end
@@ -861,11 +1036,11 @@ local function take(n)
     return data
 end
 local function report()
-    if dirty then mine = decode(encode({ values = values, presets = presets, watch = false })) dirty = false end
-    local now = { results = results, speech = A{}, mine = mine }
+    if dirty then mine = decode(encode({ values = values, presets = presets, watch = false, read = spoken })) dirty = false end
+    local now = { results = results, speech = speech, mine = mine }
     for key, one in pairs(about) do now[key] = one end
     local body = encode(now)
-    results, told, asked = A{}, mine, true
+    results, speech, told, asked = A{}, A{}, mine, true
     pipe:write(string.pack("<i4", #body) .. body)
     pipe:flush()
     nextStep = os.clock() + 0.03
@@ -888,6 +1063,11 @@ LoopInGameThreadWithDelay(15, function()
         nextTick = now + 0.1
         local good, e = pcall(tick)
         if not good then log(e) end
+    end
+    if hear and pipe and now >= nextListen then
+        local good, e = pcall(listen)
+        if not good then log(e) end
+        nextListen = now + 0.05
     end
     if not pipe then
         -- The app is not there, was closed, or has not been opened yet.

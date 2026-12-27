@@ -321,16 +321,15 @@ namespace RenpyTools
 
         // In a game ----------------------------------------------------------------------------
 
-        /// <summary>For a game that is not made with Ren'Py, this app does the speaking itself.</summary>
-        public static bool Can(Game game)
-        {
-            return game.IsRenpy || Talk(game, Editors.ToSend(game)).Count > 0;
-        }
-
-        /// <summary>Where the lines are in a game that is not made with Ren'Py, and who has which voice. Empty when nobody has said it.</summary>
+        /// <summary>
+        /// Where the lines are in a game that is not made with Ren'Py, and who has which voice. This app does the speaking there.
+        /// Without an editor that says so, our part in the game looks for the talk among the texts on the screen.
+        /// </summary>
         public static Dictionary<string, object> Talk(Game game, Dictionary<string, object> editor)
         {
-            Dictionary<string, object> talk = editor.Object("voices");
+            // A copy: the game gets the editor as it is.
+            var talk = new Dictionary<string, object>(editor.Object("voices"));
+            if (!talk.ContainsKey("lines")) talk["lines"] = new object[] { new Dictionary<string, object>() };
             // RPG Maker always does it in the same way, and our plugin there knows it.
             if (game.IsMaker) talk["lines"] = new object[] { new Dictionary<string, object> { { "back", true }, { "next", true } } };
             return talk;

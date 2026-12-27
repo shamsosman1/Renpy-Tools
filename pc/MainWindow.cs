@@ -524,7 +524,7 @@ namespace RenpyTools
             }
             EditorsOf(game);
             Request(game);
-            if (Voices.Can(game)) VoicesOf(game);
+            VoicesOf(game);
             SavesOf(game);
             if (game.IsRenpy) ModsOf(game);
 
@@ -674,6 +674,8 @@ namespace RenpyTools
             if (Voices.On(game))
             {
                 Text(!game.IsRenpy ? "On. In this game the app does the speaking, so leave it open while you play." : "On. While someone talks, the game shows the buttons AUTO, VOICE and MORE. Under MORE you can choose another voice.", Ui.Text);
+                if ((game.IsUnity || game.IsUnreal) && Editors.ToSend(game).Object("voices").List("lines").Length == 0)
+                    Text("It finds the talk on the screen by itself. If it reads the wrong text or misses some, open EDIT in the game and correct it under Back.");
                 if (!game.IsRenpy && Speech.Problem != null) Text(Speech.Problem, Ui.Warn);
                 Button("Turn off voices", false, () => Job("Turning off the voices…", () =>
                 {

@@ -8713,6 +8713,36 @@ pt Você pode reler as falas aqui. Este jogo não consegue voltar a elas.
 ru Здесь можно перечитать реплики. Вернуться к ним эта игра не может.
 zh 你可以在这里重新阅读台词。这个游戏无法回到那里。
 
+= Never read this
+ar لا تقرأ هذا أبدًا
+de Das nie vorlesen
+es No leer esto nunca
+fr Ne jamais lire ceci
+id Jangan pernah baca ini
+pt Nunca ler isto
+ru Никогда не читать это
+zh 永远不要朗读这个
+
+= Read this aloud
+ar اقرأ هذا بصوت عالٍ
+de Das vorlesen
+es Leer esto en voz alta
+fr Lire ceci à voix haute
+id Bacakan ini
+pt Ler isto em voz alta
+ru Читать это вслух
+zh 朗读这个
+
+= It finds the talk on the screen by itself. If it reads the wrong text or misses some, open EDIT in the game and correct it under Back.
+ar يعثر على الحوار على الشاشة بنفسه. إذا قرأ نصًا خاطئًا أو فاته شيء، فافتح EDIT في اللعبة وصحّح ذلك تحت «رجوع».
+de Die Gespräche auf dem Bildschirm werden von allein gefunden. Wird etwas Falsches vorgelesen oder fehlt etwas, öffne im Spiel EDIT und korrigiere es unter „Zurück“.
+es Encuentra por sí sola la conversación en la pantalla. Si lee un texto equivocado o se salta alguno, abre EDIT en el juego y corrígelo en «Volver».
+fr L'application trouve toute seule le dialogue à l'écran. Si elle lit le mauvais texte ou en oublie, ouvrez EDIT dans le jeu et corrigez cela sous « Retour ».
+id Percakapan di layar ditemukan dengan sendirinya. Jika teks yang dibaca salah atau ada yang terlewat, buka EDIT di dalam game dan perbaiki di bagian Kembali.
+pt Encontra sozinho a conversa na tela. Se ler o texto errado ou deixar algum de fora, abra EDIT no jogo e corrija em Voltar.
+ru Разговор на экране находится сам. Если читается не тот текст или что-то пропущено, откройте в игре EDIT и исправьте это в разделе «Назад».
+zh 它会自己找到屏幕上的对话。如果读错了文字或漏读了，请在游戏里打开 EDIT，在“返回”中更正。
+
 = Remember the texts on the screen
 ar تذكّر النصوص الظاهرة على الشاشة
 de Texte auf dem Bildschirm merken

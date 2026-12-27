@@ -24,7 +24,8 @@ namespace UnityEngine
     }
     public struct Scene { public bool good; public bool IsValid() { return good; } }
     public class GameObject : Object { public Scene at; public Scene scene { get { return at; } } }
-    public class Component : Object { public GameObject body; public GameObject gameObject { get { return body; } } }
+    public class Component : Object { public GameObject body; public GameObject gameObject { get { return body; } } public Transform parent; public Transform transform { get { return new Transform { name = name, parent = parent }; } } }
+    public class Transform : Object { public Transform parent { get; set; } }
     public class MonoBehaviour : Component { }
     public class ScriptableObject : Object { }
     public static class Resources { public static Object[] FindObjectsOfTypeAll(Type type) { return Object.All.Where(i => !i.gone && type.IsInstanceOfType(i)).ToArray(); } }
@@ -533,6 +534,34 @@ namespace TheGame
             Heard(); Heard();
             Check("a long text on the screen, but not again for another number", ((object[])Panel()["rows"]).Count(i => ((string)((Dictionary<string, object>)i)["label"]).StartsWith("One two")) == 1 && (bool)mine["watch"]);
             sign.gone = true;
+
+            // The same game with voices on: it finds the talk by itself
+            var box = new UnityEngine.Transform { name = "DialogueBox (Clone)" };
+            var line = new UnityEngine.UI.Text { name = "Dialogue Text", parent = box, text = "Hello there, how are you?", body = hero.body };
+            var who = new UnityEngine.UI.Text { name = "Speaker Name", parent = box, text = "<b>Ann</b>", body = hero.body };
+            var typed = new UnityEngine.UI.Text { name = "Words", text = "", body = hero.body };
+            var help = new UnityEngine.UI.Text { name = "Hint", parent = box, text = "Press E to talk to her", body = hero.body };
+            Ask("setup", new object[0], mine, new object[] { 1 });
+            Thread.Sleep(3100);  // it does not gather them more often
+            Func<string> all = () => string.Join("|", Enumerable.Range(0, 4).Select(i => Heard()).Where(i => i != "").ToArray());
+            Check("the talk is found by the name of its place", all() == "Ann:Hello there, how are you?");
+            Check("and said once", all() == "");
+            line.text = "Fine.";
+            Check("a short answer in the same place", all() == "Ann:Fine.");
+            line.text = "";
+            Check("silence when it is gone", all() == ":");
+            typed.text = "The night is"; all();
+            typed.text = "The night is dark and"; all();
+            typed.text = "The night is dark and long.";
+            Check("a text that is typed is a talk", all().EndsWith(":The night is dark and long."));
+            Press(Row(Panel("tab", "back"), "The night is dark and long."), "Never read this");
+            typed.text = "Bob: It is not that long.";
+            Check("the user can say no", all() == "" || all() == ":");
+            Press(Row(Panel("tab", "back"), "Bob: It is not that long."), "Read this aloud");
+            typed.text = "Bob: And it is over.";
+            Check("and yes, and a name can stand in front", all() == "Bob:And it is over.");
+            foreach (UnityEngine.UI.Text one in new[] { line, who, typed, help }) one.gone = true;
+            Ask("setup", new object[0], mine);
             Check("not alone on the whole screen any more", UnityEngine.Screen.fullScreenMode == UnityEngine.FullScreenMode.FullScreenWindow);
 
             Panel("tab", "mine");
