@@ -4,7 +4,7 @@ This page holds what an AI assistant needs to make anything that was made in thi
 
 **If you are a person:** give this page, or the link to it, to your AI assistant and say what you want. For example: "Read this guide and make an editor for the game in this folder." The guide for people is [Make your own tool](MAKE-YOUR-OWN-TOOL.md).
 
-**If you are the AI:** read parts 1 to 3 always, then the parts that your task needs. Everything here describes version 0.8.1. The code is the truth: when it and this page differ, the code is right. Whatever was not tested says so.
+**If you are the AI:** read parts 1 to 3 always, then the parts that your task needs. Everything here describes version 0.11. The code is the truth: when it and this page differ, the code is right. Whatever was not tested says so.
 
 | Part | What is in it |
 | --- | --- |
@@ -23,7 +23,7 @@ This page holds what an AI assistant needs to make anything that was made in thi
 | [13](#13-testing) | Testing without disturbing the person |
 | [14](#14-building-and-publishing) | Building and publishing |
 | [15](#15-problem-cause-fix) | Problem, cause, fix |
-| [16](#16-unity-and-what-is-not-made-yet) | Unity games, and what is not made yet |
+| [16](#16-other-engines-and-what-is-not-made-yet) | Games made with Unity, RPG Maker and Unreal, and what is not made yet |
 | [17](#17-before-you-say-it-is-done) | Checklist before you say it is done |
 
 ---
@@ -69,7 +69,7 @@ Many people who ask for this are not programmers. Do the work for them, use plai
 | Dialogue read aloud | `zz_voices.rpy` | [9](#9-voices) |
 | Something in the phone app or the PC app | Java or C# | 6, 10 or 11, 14 |
 | Their own app | Rename it first: see [Make your own tool, part 3](MAKE-YOUR-OWN-TOOL.md#3-your-own-version-of-the-app) | 10, 11, 14 |
-| A Unity game on Windows | The basic editor works in most games. An editor is a list of values and buttons | [16](#16-unity-and-what-is-not-made-yet) |
+| A Unity, RPG Maker or Unreal game on Windows | The basic editor works in most games. An editor is a list of values and buttons | [16](#16-other-engines-and-what-is-not-made-yet) |
 
 **How the parts belong together**
 
@@ -113,6 +113,8 @@ The app does not know what a row or a button means. The connector describes them
 | 8.x | 3.9 to 3.12 | Newer games |
 
 Find it out from the folder: `lib/py3-...` is Ren'Py 8, `lib/py2-...` or `lib/python2.7` is 7 or older. Inside a game, `renpy.version_tuple[:3]` tells it.
+
+**Ren'Py 6 (6.99) has two traps.** There is no `import builtins`: a file that only knows that name stops the whole game from starting. And it cannot open a save that knows a store which is gone later, so a mod with a store of its own (`init python in my_mod`) breaks saves once it is removed. The end of `zz_renpytools_link.rpy` shows the way out: once everything has started, it takes the names of our stores out of the engine's list (`store_dicts`), so they never get into a save.
 
 One file has to run in both:
 
@@ -163,7 +165,8 @@ This is where most mods break games.
 3. **Nothing of yours may get into a save.** Otherwise saving fails, or the save no longer opens once your file is gone. It gets in through:
    - a variable of the game's store that points at your object, class or function
    - a variable of a screen (`$ s = my_mod.S` in a screen, or an argument of a screen)
-   - a `drag` whose `clicked` or `dragged` is yours
+   - a `drag` whose `clicked` or `dragged` is yours. One with a `drag_name` also joins a group that Ren'Py hands on from save to save, for good. Prefer a button without a name
+   - anything from `jnius`. Then saving on a phone fails with `TypeError: no default __reduce__ due to non-trivial __cinit__`. The old save stays as it was, because Ren'Py writes the new one in memory first
    - functions kept for "undo" that one of these can reach
 4. **`{}`, `[]` and `set()` in a `.rpy` file are not plain Python.** They take part in going back, and end up in saves. For your own state write `builtins.dict()`, `builtins.list()`, `builtins.set()`, also inside functions.
 5. Change your state, never assign it again: `S["open"] = True`, not `S = {...}`. A store variable that was assigned after the start is saved.
@@ -630,14 +633,21 @@ An error in an action is shown as the note. So `raise Exception("Finish the curr
 | `ntrd-by-clumsiness` | 7.6 | A story without values: chapters and a gallery |
 | `indecent-wife-hana` | 8.3 | The game's own list of scenes, a mini-game, and a key screen that is respected |
 | `project-erp` | 7.5 and 8.0 | A game between people: only the practice |
+| `doki-doki-literature-club` | 6.99 | A game that deletes its own files: saves that survive it, jumping to any day of any act, a word game, softer versions of hard scenes, and a stage that plays scenes the player puts together |
 
 ### 7.6 Making it official
 
 1. Folder `editors/<game>/` with `zz_renpytools_editor.rpy`, Unix line ends.
 2. An entry in `editors/index.json`: `name`, `package` (the Android name, or `pc.` and the id when it is not known), `pc` (names of the `.exe`, only small letters and digits), `version`, `made_for`, `file`.
 3. `python tools/update-index.py` writes the checksum.
+   - `"format"`: 2 to 5 for lists that need a newer app: see `editors/README.md`. An app passes over a number that it does not know. When you teach the connector something new, raise it, and `Newest` in `pc/Editors.cs` with it.
+   - `"only_lists": true` for a game with pupils of a school in it. The app then takes lists of values from others, but no code.
 4. After every change, raise `version` in the file **and** in the index. Apps find it by themselves, without a new app.
 5. New texts go into `languages.txt`, see [part 12](#12-moving-saves-requests-and-languages).
+
+### 7.7 Editors from other people
+
+Both apps take a `.json` file, and for Ren'Py games a `.rpy` file that uses `renpytools_link`. A `.rpy` file does not say for which game it is, so the app asks the person to look. Code always comes with a warning and a backup first; a game without saves simply has nothing to back up. The game's settings then hold `official: false` and in `over` the version of the official editor at that time. **Update all** leaves such a game alone. When the official version is higher than `over`, the game shows "New official editor available", and only the person switches.
 
 ---
 
@@ -656,7 +666,7 @@ An error in an action is shown as the note. So `raise Exception("Finish the curr
 | **Speed** | No transitions, 30 pictures a second, `less_updates`, a smaller picture cache. The old values are kept in `persistent` | - |
 | **Picture** | Draws the scene once more without the screens for dialogue and buttons, and takes that as a screenshot | - |
 | **Back** | Walks through Ren'Py's own rollback log and rolls back with `force`, so it also works where the makers turned that off. The Back page lists lines and choices from the log. The button is an overlay screen while somebody talks | Only as far as the log reaches. `persistent` stays as it is |
-| **Translate** | The page is ready, the translator is not | See [part 16](#16-unity-and-what-is-not-made-yet) |
+| **Translate** | The page is ready, the translator is not | See [part 16](#16-other-engines-and-what-is-not-made-yet) |
 
 Rules for a new tool: it works in both Python versions, does its work in pieces, can be switched off without a trace, and shows a sentence instead of crashing when the game is different.
 
@@ -720,7 +730,7 @@ What we learned about pairing:
 - On Android 11 pairing works, but only some phones let `adb` into `Android/data`.
 - The library `libadb-android` can wait forever (close the connection after a time limit), reports the normal end of a command as "Stream closed", and needs less than 1 MB per write.
 - `Android/data/<game>/files` must be made by the game. If it is missing, ask the person to open the game once. Folders that you make below it need mode `02777`, files `0666`, because the game is another user.
-- Some games lock their saves to themselves. The size shows as unreadable. Then the game has to make the copy.
+- Some games lock their saves to themselves. The size shows as unreadable, or the whole folder does not open. Then the game has to make the copy.
 
 ### 10.2 Writing a file
 
@@ -764,10 +774,11 @@ One `.exe`, WPF, built by the compiler that is part of Windows (`csc.exe` of .NE
 - An assembly version has at most four numbers.
 - Data in `%APPDATA%\RenpyTools`: `settings.json`, `log.txt`, `backups`.
 - **Only one app at a time:** a mutex. A second start only brings the first to the front.
-- **Finding games:** a folder with `game`, `renpy` and an `.exe` that has a `.py` of the same name. `-32.exe` is the 32-bit program of the same game. Games in the neighbouring folders show up by themselves.
+- **Finding games:** a folder with `game`, `renpy` and an `.exe` that has a `.py` of the same name. `-32.exe` is the 32-bit program of the same game. Games in the neighbouring folders show up by themselves. `pc/Game.cs` decides which kind a folder is: Ren'Py, Unity (`pc/Unity.cs`), RPG Maker (`pc/Maker.cs`) or Unreal (`pc/Unreal.cs`). Each of those has the same few functions: is it one, what is its id, add, remove, is it out of date.
+- **Search, list and grid** on the first page only filter and place what is there. The choice is kept in the settings.
 - **The button:** a topmost window that follows the game's window. A game in full screen is topmost too, so ours is lifted again each time. Positions in real pixels (`SetWindowPos`), because screens have different scales. It only shows while the game is in front.
 - **F8** (`RegisterHotKey`) opens and closes the panel, only while a game or the panel is in front. Another window in front makes Windows and Unity let go of the mouse.
-- **The talk bar** (`TalkBar.cs`) with BACK, AUTO, VOICE and MORE is for Unity games. It has `WS_EX_NOACTIVATE`, so a click does not take the keyboard away from the game. Settings per game: `quiet`, `auto`, `people`, `narrator`.
+- **The talk bar** (`TalkBar.cs`) with BACK, AUTO, VOICE and MORE is for Unity and RPG Maker games. It has `WS_EX_NOACTIVATE`, so a click does not take the keyboard away from the game. Settings per game: `quiet`, `auto`, `people`, `narrator`.
 - **Never open a game twice:** look for a running process from that folder with `QueryFullProcessImageName`. `Process.MainModule` fails from a 32-bit program into a 64-bit one. If two run anyway, the one the person looked at last gets the panel.
 - **Restoring saves** goes into both folders, then `put_saves([])` makes an open game read them again.
 - **Mods:** on Windows, everything that came into `game/` at least an hour after the program did, or what the person chose. Off means moved to `renpytools_off/`, nothing is deleted. `traceback.txt` names the script that caused the last error.
@@ -827,7 +838,7 @@ sh tests/connector/run.sh "D:/path/to/a/game" "D:/path/to/another/game"
 
 It uses only the engine of that game, in a folder of its own, on a desktop that nobody sees (`tests/hidden.cs`). Use one game with Ren'Py 7 and one with 8.
 
-**The Windows app:** `tests\pc\run.cmd`, with the app closed. **Moving files:** `sh tests/share/run.sh`, needs a JDK. **Requests:** `python tools/requests.py --test`.
+**The Windows app:** `tests\pc\run.cmd`, with the app closed. **Moving files:** `sh tests/share/run.sh`, needs a JDK. **Requests:** `python tools/requests.py --test`. **RPG Maker:** `node tests/maker/test.js` plays the few parts of the engine that are needed. **Unreal:** there is nothing that plays the engine. Try `unreal/main.lua` in a copy of a real game, with a small program that plays the app at the pipe.
 
 **An editor in the real game:** copy the game, put the connector and your editor into `game/renpytools/`, and this file into `game/`. It loads a save, or starts at the label `rt_new`, presses buttons the way the app does, writes `result.txt` next to the game, and closes it.
 
@@ -1003,11 +1014,15 @@ The voices are in a release of their own, `voices-1`, marked as a prerelease. So
 | A game was opened twice | Two clicks while a big game loads | Look for a running process first |
 | The app finds no update | No file of its kind in the newest release, or a version compared as text | All three files, compare as numbers |
 | `csc` complains about `$"` or `?.` | It knows only C# 5 | Write it the old way |
+| A game with Ren'Py 6 does not start any more | `import builtins` without a way back | Part 3.1 |
+| Saving on a phone: "no default `__reduce__`" and `jnius` | An Android object is in reach of a save | Part 3.4, point 3 |
+| An Unreal game stands still after an error | The second thread of UE4SS holds its lock | Everything in the game's thread, `pcall` around everything |
+| An Unreal game closes when an item is given | A big structure built from a Lua table | A function of the game that takes a table and a row |
 | Text in the panel stays English | It is not in `languages.txt` in exactly this form | Add it, run `tools/languages.py --todo` |
 
 ---
 
-## 16. Unity, and what is not made yet
+## 16. Other engines, and what is not made yet
 
 ### 16.1 Unity games on Windows
 
@@ -1016,6 +1031,7 @@ The voices are in a release of their own, `voices-1`, marked as a prerelease. So
 - **Two kinds of games.** `<Game>_Data/Managed/Assembly-CSharp.dll` means Mono: C# code that the game brings along. `GameAssembly.dll` next to the game means IL2CPP: the same code turned into machine code. Both work, 32 and 64 bits.
 - **The way in needs no mod loader.** There are two:
   - *Newer Mono games* have two lists as JSON in `<Game>_Data`. `ScriptingAssemblies.json` names the code files (`names`, and in `types` a 16 for each one of the game). `RuntimeInitializeOnLoads.json` names static methods to start (`loadTypes` 1 is before the first scene). Our DLL goes into `Managed`, with one entry at the end of each list. Removing the entries leaves the lists byte for byte as they were. An update of the game brings new lists: the app notices, and offers to add it again. Games from before about 2020 do not have these lists.
+  - *Old Mono games* (Unity 2017 and later that still have a folder `Mono` in `<Game>_Data`) get the same `winmm.dll` as the others. Their code is .NET 3.5, so `unity/build.cmd` builds the connector against `mscorlib` 2.0: that one file then fits all. In Unity 2017 a callback that posts itself again runs forever within one picture, so give the turn back while `Time.frameCount` stays the same. Games from before 2017 give us no turn on the main thread and are refused.
   - *All others* get a file `winmm.dll` next to the game, made by `Door.cs`. Windows loads it because the game asks for a library of that name. It passes every call on to the real one, and starts `RenpyToolsStart.dll` (`Start.cs`) with the .NET Framework that is part of Windows. That one waits for the game's window and goes on from a timer on its thread, because that is where Unity lets itself be asked. In an IL2CPP game the connector then runs in this .NET Framework, outside the game's own code. In a Mono game it is loaded into the game's Mono.
 - **IL2CPP without generated files.** `GameAssembly.dll` offers functions named `il2cpp_...`: classes, fields, methods and arrays can be found by name, also after an update of the game. Rules: attach each thread first, hold objects with a handle, and remember that generic lists and maps are read through their own fields (`_items`, `_entries`). A game may build its own map on top of the usual one, so look at the parent classes too.
 - **Locked games stay locked.** When the makers hid those functions or encrypted the files, the app says so and does nothing. Do not break such locks.
@@ -1039,7 +1055,33 @@ The voices are in a release of their own, `voices-1`, marked as a prerelease. So
 - **One app, one pipe.** A game that is started while you test connects to any open app of the same person. Set `RENPYTOOLS_PIPE` to an ending of your own for the test copy and for your test program, and the two never meet.
 - **Testing:** `tests\unity\run.cmd` plays the few parts of Unity that are needed. Before you start a copy of a real game, change the maker's name inside its `globalgamemanagers` (same length). Saves and settings are kept under that name, not under the one in `app.info`, so the copy would write into the person's real saves.
 
-### 16.2 Not made yet
+### 16.2 RPG Maker MV and MZ on Windows
+
+These games are a web page in a browser of their own (NW.js). `maker/RenpyTools.js` is a plugin like any other: `pc/Maker.cs` copies it into `js/plugins` and adds one entry to `js/plugins.js`, and takes both out again.
+
+- Plain ES5, because MV games run on an old browser. The pipe is opened with Node's `net`, which such a game has.
+- **Values:** `$gameParty`, `$gameVariables`, `$gameSwitches`, `$gameActors` and the rest of the engine. Their names come from the database (`$dataSystem.variables`), often in Japanese. Change them through the engine's own functions, so that the screen notices. The short paths are in [editors/README.md](editors/README.md#for-an-rpg-maker-mv-or-mz-game-on-windows).
+- **Every game's program is `Game.exe`.** So the title in `package.json` or `System.json` is its name and its id.
+- **Lines of a talk** come from `Window_Message`. That gives BACK, AUTO and the voices without anything in the editor file.
+- **The window stops when it is covered.** For a hidden test copy, start it with `--disable-backgrounding-occluded-windows --disable-features=CalculateNativeWinOcclusion`.
+- Tested with two games made with MZ. MV and "Win this battle" were never tried in a real game.
+
+### 16.3 Unreal games on Windows
+
+`unreal/main.lua` is the connector, `pc/Unreal.cs` puts it into a game. It runs in [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) 4.0.0 (MIT), which finds the names of an Unreal game while it runs. The app downloads UE4SS once, after a click, checks its SHA-256, and puts it next to `...-Win64-Shipping.exe` without its own mods. If the game already has UE4SS, only our folder in `ue4ss/Mods` is added, and only that is taken out again.
+
+- **Do everything in the game's thread**, also reading and writing the pipe: `LoopInGameThreadWithDelay(ms, fn)`. UE4SS has a second thread (`LoopAsync`). After an error in there, the lock between the two can stay closed for good, and the game stands still. For the same reason, every function that UE4SS calls has a `pcall` around it.
+- **Only read kinds that you know** (`KINDS`): numbers, texts, structures, lists, maps, objects. Asking for a delegate or a weak pointer ends in an error inside UE4SS.
+- **A missing name** gives an empty object with an object, and an error with a structure. Look with `pcall`, then go through the list of properties. Blueprint structures have names such as `Money_4_18C9...`; `clean` cuts off the end.
+- **Out-parameters** want an empty table `{}` in the call and are filled in by name. Never build a big structure from a Lua table: that closed the game at once. Call a function of the game that takes a table and a row instead.
+- **Reading behind the end of a list makes it longer.** Look at `#list` first.
+- **Finding the player:** `PlayerController` with a `Player`, then its `Pawn`. Others in the list are left over from the menu.
+- **Studying a game:** its tables (`DataTable`) name all items with their texts. `ForEachFunction` and `ForEachProperty` on the classes of the player, the controller and their components show the rest. Dialogues lie in assets too: read them for the ages before you make anything.
+- **Refused:** games with EasyAntiCheat, BattlEye and the like, and games that already have another `dwmapi.dll`.
+- **Not made:** BACK, AUTO and voices for Unreal. A game in exclusive full screen hides the panel, so ask for Alt+Enter.
+- "GameThread timed out waiting for RenderThread" came up twice while a big game loaded on a PC with hardly any free memory. With more of it free, the same copy started.
+
+### 16.4 Not made yet
 
 **A translator for the dialogue.** The page in the tools and the way for a line to the app are there (`line` in the report, `languages` in `about`). The plan: small OPUS-MT models (`Xenova/opus-mt-en-...`), about 110 MB per language, run by the ONNX Runtime that comes with the voices, on the device. The app has to show the text, because fonts of games lack many letters.
 
@@ -1059,7 +1101,7 @@ The voices are in a release of their own, `voices-1`, marked as a prerelease. So
 - [ ] Undo brings back every value.
 - [ ] Change, walk, save, load: the change is there.
 - [ ] Your files removed: the same save still opens.
-- [ ] Ren'Py 7 and 8, if it is for every game.
+- [ ] Ren'Py 6, 7 and 8, if it is for every game.
 - [ ] Main menu, intro and replay: nothing happens there, and nothing crashes.
 - [ ] A missing value, label or screen gives a sentence and no crash.
 - [ ] Every character in it was checked by rule 1, and who was left out is written down.
