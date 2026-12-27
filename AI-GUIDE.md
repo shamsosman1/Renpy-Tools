@@ -4,7 +4,7 @@ This page holds what an AI assistant needs to make anything that was made in thi
 
 **If you are a person:** give this page, or the link to it, to your AI assistant and say what you want. For example: "Read this guide and make an editor for the game in this folder." The guide for people is [Make your own tool](MAKE-YOUR-OWN-TOOL.md).
 
-**If you are the AI:** read parts 1 to 3 always, then the parts that your task needs. Everything here describes version 0.12. The code is the truth: when it and this page differ, the code is right. The limits are in [16.4](#164-limits).
+**If you are the AI:** read parts 1 to 3 always, then the parts that your task needs. Everything here describes version 0.13. The code is the truth: when it and this page differ, the code is right. The limits are in [16.4](#164-limits).
 
 | Part | What is in it |
 | --- | --- |
@@ -640,7 +640,7 @@ An error in an action is shown as the note. So `raise Exception("Finish the curr
 1. Folder `editors/<game>/` with `zz_renpytools_editor.rpy`, Unix line ends.
 2. An entry in `editors/index.json`: `name`, `package` (the Android name, or `pc.` and the id when it is not known), `pc` (names of the `.exe`, only small letters and digits), `version`, `made_for`, `file`.
 3. `python tools/update-index.py` writes the checksum.
-   - `"format"`: 2 to 5 for lists that need a newer app: see `editors/README.md`. An app passes over a number that it does not know. When you teach the connector something new, raise it, and `Newest` in `pc/Editors.cs` with it.
+   - `"format"`: 2 to 7 for lists that need a newer app: see `editors/README.md`. An app passes over a number that it does not know. When you teach the connector something new, raise it, and `Newest` in `pc/Editors.cs` with it.
    - `"only_lists": true` for a game with pupils of a school in it. The app then takes lists of values from others, but no code.
 4. After every change, raise `version` in the file **and** in the index. Apps find it by themselves, without a new app.
 5. New texts go into `languages.txt`, see [part 12](#12-moving-saves-requests-and-languages).
