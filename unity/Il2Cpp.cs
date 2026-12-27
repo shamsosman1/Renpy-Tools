@@ -824,7 +824,9 @@ namespace RenpyTools
                 IntPtr type = Api.il2cpp_type_get_object(Api.il2cpp_class_get_type(Reach.Find(kind)));
                 foreach (Thing thing in Reach.Array(Ask("UnityEngine.Resources", "FindObjectsOfTypeAll", new Thing { At = type, Class = Api.il2cpp_object_get_class(type) })))
                 {
-                    if (Reach.Kind(thing) == null || !Alive(thing) || kind != "UnityEngine.ScriptableObject" && held != shown && !InScene(thing)) continue;
+                    if (!Alive(thing)) continue;
+                    // Texts are not the game's own kind of thing, and those that are in no scene are never active.
+                    if (held != shown && (Reach.Kind(thing) == null || kind != "UnityEngine.ScriptableObject" && !InScene(thing))) continue;
                     held.Add(Api.il2cpp_gchandle_new(thing.At, false));
                     yield return thing;
                 }

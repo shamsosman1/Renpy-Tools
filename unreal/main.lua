@@ -762,7 +762,7 @@ do
     --- All texts of the game, a part in every picture. It says so when it has just asked for them, which takes long enough.
     local function gather()
         if not raw then
-            if speaking or os.clock() < gathered then return false end
+            if os.clock() < gathered then return false end
             local start = os.clock()
             raw, fresh = {}, {}
             for _, class in ipairs({ "TextBlock", "RichTextBlock" }) do

@@ -499,7 +499,8 @@ namespace RenpyTools
         {
             try
             {
-                return Unity.Shown(one);
+                string text = Unity.Shown(one);
+                return text == null ? null : text.Replace("<noparse></noparse>", "");
             }
             catch (Exception)
             {
