@@ -3,7 +3,7 @@
 -- UE4SS (https://github.com/UE4SS-RE/RE-UE4SS, MIT) runs it. The app puts both here, and takes both out again.
 -- It speaks like maker/RenpyTools.js and unity/Connector.cs.
 
-local VERSION, MOST = 2, 64 << 20
+local VERSION, MOST = 3, 64 << 20
 
 -- JSON ---------------------------------------------------------------------------------------------
 --
@@ -225,7 +225,7 @@ local function entry(map, key, act)
 end
 local function call(owner, name, args)
     local what = need(owner)[name]
-    if kindOf(what) ~= "UFunction" then fail("The game has no " .. name) end
+    if kindOf(what) ~= "UFunction" and type(what) ~= "function" then fail("The game has no " .. name) end
     local given = {}
     for i = 1, #args do given[i] = part(args[i]) end
     return what(owner, table.unpack(given, 1, #args))
@@ -337,6 +337,7 @@ end
 local tab, note, query, filter, most = "", "", "", "", 100
 local undo, locks, found, editors, values, presets, running = {}, {}, {}, A{}, A{}, A{}, {}
 local rules, place, dirty, wanted = { speed = 1, own = 1 }, nil, false, nil
+local repairs, refused, agreed, lastWorld = A{}, {}, {}, nil
 
 local function remember(back, said)
     undo[#undo + 1] = { back, said }
@@ -386,7 +387,9 @@ local function yes(what)
         return false
     end
     if what[1] == "is" then
-        local a, b = plain(part(what[2])), plain(part(what[4]))
+        local ok1, a = pcall(part, what[2])
+        local ok2, b = pcall(part, what[4])
+        a, b = ok1 and plain(a) or nil, ok2 and plain(b) or nil
         if what[3] == "!" then return a ~= b elseif what[3] == "=" then return a == b end
         if a == nil or b == nil then return false end
         if what[3] == "<" then return a < b end
@@ -431,6 +434,10 @@ local function perform(item, all, old)
     if item.each then for _, thing in ipairs(things(item.each)) do steps(all, A{ thing }, old) end
     else steps(all, nil, old) end
 end
+local function keepPerform(item, all, old)
+    if item.each then for _, thing in ipairs(things(item.each)) do pcall(steps, all, A{ thing }, old) end
+    else for _, one in ipairs(all) do pcall(steps, A{ one }, nil, old) end end
+end
 local function usePreset(preset)
     local old = {}
     for _, pair in ipairs(list(preset.set)) do
@@ -445,9 +452,11 @@ local function usePreset(preset)
     note = preset.name .. ": set " .. #old .. " of " .. #preset.set .. " values"
 end
 local function release(label)
-    local old, stop = running[label].old, running[label].item.stop
+    local cur = running[label]
+    if not cur then return end
+    local old, stop = cur.old, cur.item.stop
     running[label] = nil
-    if stop then steps(stop) end
+    if stop then for _, one in ipairs(stop) do pcall(steps, A{ one }) end end
     for _, one in pairs(old or {}) do
         local good, e = pcall(set, one[1], one[2])
         if not good then log(e) end
@@ -495,7 +504,7 @@ local OWN = {
     again = function() wanted = nil end,
 }
 
-local search
+local search, saveRepairs
 local function act(does)
     local what, p = does[1], does[2]
     if what == "tab" then tab, filter, most, wanted = p, "", 100, nil
@@ -536,12 +545,18 @@ local function act(does)
         dirty = true
     elseif what == "preset" then usePreset(p)
     elseif what == "keep" then
+        local lasting = p.on ~= nil
         if running[p.label] then
             release(p.label)
             note = p.label .. ": off"
         else
             running[p.label] = { item = p, old = p.undo and {} or nil, next = 0 }
-            note = p.label .. ": on, until you turn it off or close the game"
+            note = lasting and (p.label .. ": on") or (p.label .. ": on, until you turn it off or close the game")
+        end
+        if lasting then
+            refused[p.label] = not running[p.label] or nil
+            agreed[p.label] = running[p.label] and true or nil
+            saveRepairs()
         end
     elseif what == "do" then
         if #list(p.set) > 0 then usePreset({ name = does[3] .. ": " .. p.label, set = p.set }) return end
@@ -937,9 +952,12 @@ local function imported(editor, page)
         for i, one in ipairs(list(item.buttons)) do buttons[i] = button(one.label, A{ "do", one, item.label }, one.on and yes(one.on), one.ask) end
         return row(item.label, about, { kind = item.kind or "", value = item.value and shown(read(item.value)) or "", buttons = buttons })
     end
-    local one = editor.pages[page + 1]
-    if one.find then return many(list(one.values), make) end
-    for i, item in ipairs(list(one.values)) do rows[i] = make(item) end
+    local one, items = editor.pages[page + 1], A{}
+    for _, item in ipairs(list(one.values)) do
+        if item["if"] == nil or yes(item["if"]) then items[#items + 1] = item end
+    end
+    if one.find then return many(items, make) end
+    for i, item in ipairs(items) do rows[i] = make(item) end
     return rows
 end
 
@@ -977,6 +995,62 @@ end
 -- Again and again ----------------------------------------------------------------------------------
 
 local source = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("/", "\\")
+local repairsPath = (source:match("^(.*\\)") or "") .. "repairs.json"
+local function wantedRepair(item)
+    if refused[item.label] then return false end
+    if agreed[item.label] then return true end
+    return item.on == true
+end
+function saveRepairs()
+    pcall(function()
+        if #repairs == 0 then os.remove(repairsPath) return end
+        local off, yesList = A{}, A{}
+        for k in pairs(refused) do off[#off + 1] = k end
+        for k in pairs(agreed) do yesList[#yesList + 1] = k end
+        local f = io.open(repairsPath, "wb")
+        if not f then return end
+        f:write(encode({ on = repairs, off = off, yes = yesList }))
+        f:close()
+    end)
+end
+local function applyRepairs(now, write)
+    local keep = {}
+    for _, item in ipairs(now) do keep[item.label] = true end
+    for _, old in ipairs(repairs) do if not keep[old.label] then release(old.label) end end
+    local news = encode(now) ~= encode(repairs)
+    repairs = now
+    for _, item in ipairs(now) do
+        if wantedRepair(item) and (news or not running[item.label]) then
+            local prev = running[item.label] and running[item.label].old
+            running[item.label] = { item = item, old = prev or (item.undo and {} or nil), next = 0 }
+        end
+    end
+    if news and write then saveRepairs() end
+end
+local function beginRepairs(from, write)
+    local fixes, seen = A{}, {}
+    for _, editor in ipairs(from) do
+        for _, page in ipairs(list(editor.pages)) do
+            for _, item in ipairs(list(page.values)) do
+                if item.keep and item.on ~= nil then
+                    if seen[item.label] then fixes[seen[item.label]] = item
+                    else fixes[#fixes + 1] = item seen[item.label] = #fixes end
+                end
+            end
+        end
+    end
+    applyRepairs(fixes, write)
+end
+pcall(function()
+    local f = io.open(repairsPath, "rb")
+    if not f then return end
+    local saved = decode(f:read("a"))
+    f:close()
+    for _, k in ipairs(list(saved.off)) do refused[k] = true end
+    for _, k in ipairs(list(saved.yes)) do agreed[k] = true end
+    applyRepairs(list(saved.on), false)
+end)
+
 local about = {
     session = os.time() .. "-" .. math.floor(os.clock() * 1000), connector = VERSION, pid = 0, running = true, ticks = 0,
     folder = source:match("^(.*)\\[^\\]+\\Binaries\\[^\\]+\\") or "", name = "", saves = "", renpy = "Unreal Engine", game = "",
@@ -989,6 +1063,13 @@ local function tick()
         about.name = system:GetGameName():ToString():gsub("(%l)(%u)", "%1 %2")
         about.renpy = "Unreal Engine " .. UnrealVersion.GetMajor() .. "." .. UnrealVersion.GetMinor()
     end
+    local w = root("world")
+    local wid = w and w:GetAddress() or nil
+    if wid ~= lastWorld then
+        lastWorld = wid
+        near = {}
+        for _, one in pairs(running) do one.next = 0 end
+    end
     for _, one in pairs(locks) do
         local now = read(one.path)
         if now ~= nil and now ~= one.value then pcall(set, one.path, one.value) end
@@ -1000,7 +1081,7 @@ local function tick()
     for _, one in pairs(running) do
         if os.clock() >= one.next then
             one.next = os.clock() + (one.item.every or 0.2)
-            pcall(perform, one.item, one.item.keep, one.old)  -- fails where a part of the game is not there
+            pcall(keepPerform, one.item, one.item.keep, one.old)  -- fails where a part of the game is not there
         end
     end
 end
@@ -1024,6 +1105,7 @@ local function run(command)
             spoken = args[2] and args[2].read or {}
             if #list(args[3]) > 0 and not hear then unsaid() end
             hear = #list(args[3]) > 0
+            beginRepairs(editors, true)
         elseif command.op == "again" then unsaid() end
         return true
     end)

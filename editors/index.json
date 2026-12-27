@@ -260,6 +260,18 @@
       "format": 5,
       "file": "wicked-island/editor.json",
       "sha256": "b1d773ca7785a8246beff7c9ee0a422b5967ffda463e562c9b022045b22b9008"
+    },
+    {
+      "name": "Sex Trainers Diary",
+      "package": "pc.projecthstalk",
+      "pc": [
+        "projecthstalk"
+      ],
+      "version": 1,
+      "made_for": "1.0",
+      "format": 7,
+      "file": "sex-trainers-diary/editor.json",
+      "sha256": "3713f930ff6652ed4862a2554e886318b8e125ea2e421dca2ea77dc500219319"
     }
   ]
 }
