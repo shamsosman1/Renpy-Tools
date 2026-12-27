@@ -82,6 +82,20 @@ Two more parts of a line make the buttons **BACK** and **AUTO** work:
 
 The same again, with short paths for what the engine keeps: `["gold"]`, `["variable", 5]`, `["switch", 5]`, `["item", 5]`, `["weapon", 5]`, `["armor", 5]` and `["actor", 1, "level"]` (also `hp`, `mp`, `tp`, `exp`, `mhp`, `mmp`, `atk`, `def`, `mat`, `mdf`, `agi`, `luk`). Any other path begins with a name of the engine: `["$gamePlayer", "_moveSpeed"]`. Steps, `keep`, `buttons`, `with`, `also`, `empty` and conditions work like above; `rows`, `find`, `world` and `"#Class"` do not. While a `keep` with `["set", ["switch", 5], true]` is on, the events of the game cannot change that switch. `voices` needs only `cast` and `others`, because our plugin knows where the lines are. An example is [`ntr-hunter`](ntr-hunter/editor.json).
 
+### For an Unreal game, on Windows
+
+Paths begin with what the game has right now: `player` (who you play), `controller`, `game` (the game instance), `world`, or the name of any class, such as `Ultra_Dynamic_Sky_C`, which takes the first thing of it. After that come the names of its values. Spaces are allowed, and the numbers that Unreal hangs on names can be left out. The page **Values** and the search in the game show the path of each value when you save and share it.
+
+| In a path | What it does |
+| --- | --- |
+| `["()", "Name", argument, ...]` or `"Name()"` | Calls a function of the game. An argument can be a path, or `{"Name": ...}` for a structure. Keep structures small: a big one built by hand closes the game. |
+| `["[]", key]` | What a map holds under that key. |
+| `["asset", "/Game/Folder/Name.Name"]` at the start | A file of the game, such as a table. |
+| `["lib", "GameplayStatics"]` at the start | The functions of an engine class. |
+| `["name", "Text"]`, `["text", "Text"]`, `["sum", a, b]` | A name or a text the way Unreal keeps it, and two numbers added. |
+
+`path`, `value`, `low`, `high`, `add`, `buttons` with `do`, `keep` with `every` and `undo`, `each`, `find`, questions and `presets` work like above. A step that calls something is only the path: `["player", ["()", "Heal", 50]]`. `["every", "Class"]` as a list means all things of that class. `"stop": [step, ...]` next to `keep` runs when it is turned off. `"kind": "head"` makes a heading. `with`, `also`, `rows`, `world` and `voices` do not exist here. Examples are [`wicked-island`](wicked-island/editor.json) and [`sapphire-safari`](sapphire-safari/editor.json).
+
 To add a file, tap **Import an editor from a file** on the game's page. On a phone you can also open the file with Renpy Tools.
 
 ## 2. An editor with code
@@ -121,6 +135,6 @@ The connector, `app/src/main/assets/zz_renpytools_link.rpy`, explains each of th
 
 ## Official editors
 
-`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. Unity editors have `"format": 2`, so that versions of the app from before 0.8 pass over them, those with `rows` or `do` have `"format": 3` (from 0.9.1), and those with `world` or questions have `"format": 4` (from 0.10). `"only_lists": true` marks a game with pupils of a school in it: the app then takes no code from others for it. After a change, raise `version` in it and in the file, and run `python tools/update-index.py`. The apps look for new versions by themselves when they open.
+`index.json` lists them, and the app looks there for updates. `package` is the game's name on Android, or `pc.` and the name of its program when it is not known. `pc` holds the names of its `.exe` on Windows, in small letters, without spaces and signs. Unity editors have `"format": 2`, so that versions of the app from before 0.8 pass over them, those with `rows` or `do` have `"format": 3` (from 0.9.1), those with `world` or questions have `"format": 4` (from 0.10), and those for RPG Maker and Unreal games, or with anything else that came with 0.11, have `"format": 5`. `"only_lists": true` marks a game with pupils of a school in it: the app then takes no code from others for it. After a change, raise `version` in it and in the file, and run `python tools/update-index.py`. The apps look for new versions by themselves when they open.
 
 Not accepted here: game files, art or scripts, and anything that makes characters minors or relatives in sexual content.

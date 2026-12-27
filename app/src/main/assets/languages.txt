@@ -12483,26 +12483,6 @@ pt O jogo para você depois de 5 por dia
 ru Игра останавливает после 5 в день
 zh 游戏每天限制 5 次
 
-= Choose the program (.exe) of a Ren'Py, Unity or RPG Maker game. Other games in the same place then show up by themselves.
-ar اختر برنامج (.exe) لعبة Ren'Py أو Unity أو RPG Maker. بعد ذلك تظهر الألعاب الأخرى في المكان نفسه تلقائيًا.
-de Wähle das Programm (.exe) eines Ren'Py-, Unity- oder RPG-Maker-Spiels. Andere Spiele am selben Ort erscheinen danach von selbst.
-es Elige el programa (.exe) de un juego de Ren'Py, Unity o RPG Maker. Los demás juegos del mismo lugar aparecerán solos.
-fr Choisissez le programme (.exe) d'un jeu Ren'Py, Unity ou RPG Maker. Les autres jeux du même endroit apparaîtront ensuite tout seuls.
-id Pilih program (.exe) dari sebuah game Ren'Py, Unity, atau RPG Maker. Game lain di tempat yang sama lalu muncul sendiri.
-pt Escolha o programa (.exe) de um jogo Ren'Py, Unity ou RPG Maker. Os outros jogos do mesmo lugar aparecem sozinhos depois.
-ru Выберите программу (.exe) игры на Ren'Py, Unity или RPG Maker. Другие игры в том же месте появятся сами.
-zh 选择一个 Ren'Py、Unity 或 RPG Maker 游戏的程序（.exe）。同一位置的其他游戏随后会自动出现。
-
-= This is not a Ren'Py, Unity or RPG Maker game: %s
-ar هذه ليست لعبة Ren'Py أو Unity أو RPG Maker: %s
-de Das ist kein Ren'Py-, Unity- oder RPG-Maker-Spiel: %s
-es Esto no es un juego de Ren'Py, Unity ni RPG Maker: %s
-fr Ce n'est pas un jeu Ren'Py, Unity ou RPG Maker : %s
-id Ini bukan game Ren'Py, Unity, atau RPG Maker: %s
-pt Isto não é um jogo Ren'Py, Unity ou RPG Maker: %s
-ru Это не игра на Ren'Py, Unity или RPG Maker: %s
-zh 这不是 Ren'Py、Unity 或 RPG Maker 游戏：%s
-
 = If you do not see the button, press F4 in the game to leave full screen.
 ar إذا لم تر الزر، فاضغط F4 في اللعبة للخروج من ملء الشاشة.
 de Wenn du den Knopf nicht siehst, drücke im Spiel F4, um den Vollbildmodus zu verlassen.
@@ -12892,3 +12872,1343 @@ id 1 itu normal, 3 paling tinggi
 pt 1 é o normal, 3 é o máximo
 ru 1 — обычная, 3 — самая большая
 zh 1 是正常，3 是最大
+
+= For the shop
+ar للمتجر
+de Für den Laden
+es Para la tienda
+fr Pour la boutique
+id Untuk toko
+pt Para a loja
+ru Для магазина
+zh 用于商店
+
+= Research points
+ar نقاط البحث
+de Forschungspunkte
+es Puntos de investigación
+fr Points de recherche
+id Poin riset
+pt Pontos de pesquisa
+ru Очки исследований
+zh 研究点数
+
+= They open new things in the shop
+ar تفتح أشياء جديدة في المتجر
+de Sie schalten neue Dinge im Laden frei
+es Abren cosas nuevas en la tienda
+fr Ils débloquent de nouvelles choses dans la boutique
+id Membuka barang baru di toko
+pt Abrem coisas novas na loja
+ru Они открывают новое в магазине
+zh 解锁商店里的新东西
+
+= The animals
+ar الحيوانات
+de Die Tiere
+es Los animales
+fr Les animaux
+id Para hewan
+pt Os animais
+ru Животные
+zh 动物
+
+= Nobody notices you
+ar لا أحد يلاحظك
+de Niemand bemerkt dich
+es Nadie te nota
+fr Personne ne te remarque
+id Tidak ada yang menyadarimu
+pt Ninguém nota você
+ru Никто тебя не замечает
+zh 没有谁会注意到你
+
+= Walk up to everybody, also to those who hunt you
+ar اقترب من الجميع، حتى ممن يطاردونك
+de Geh zu allen hin, auch zu denen, die dich jagen
+es Acércate a todos, también a los que te cazan
+fr Approche-toi de tous, même de ceux qui te chassent
+id Dekati siapa saja, juga yang memburumu
+pt Chegue perto de todos, até de quem caça você
+ru Подходи ко всем, даже к тем, кто на тебя охотится
+zh 可以走近所有动物，包括追捕你的
+
+= They stand still
+ar يقفون دون حراك
+de Sie stehen still
+es Se quedan quietos
+fr Ils ne bougent plus
+id Mereka diam di tempat
+pt Eles ficam parados
+ru Они стоят на месте
+zh 它们站着不动
+
+= For the perfect photo
+ar للصورة المثالية
+de Für das perfekte Foto
+es Para la foto perfecta
+fr Pour la photo parfaite
+id Untuk foto yang sempurna
+pt Para a foto perfeita
+ru Для идеального снимка
+zh 拍出完美照片
+
+= What you throw
+ar ما ترميه
+de Was du wirfst
+es Lo que lanzas
+fr Ce que tu lances
+id Yang kamu lempar
+pt O que você joga
+ru Что ты бросаешь
+zh 投掷物
+
+= Never runs out
+ar لا ينفد أبدًا
+de Geht nie aus
+es Nunca se acaba
+fr Ne s'épuise jamais
+id Tidak pernah habis
+pt Nunca acaba
+ru Никогда не кончается
+zh 永远用不完
+
+= Bait, toys and darts that you have
+ar الطعوم والألعاب والسهام التي لديك
+de Köder, Spielzeug und Pfeile, die du hast
+es Cebos, juguetes y dardos que tienes
+fr Appâts, jouets et fléchettes que tu as
+id Umpan, mainan, dan panah yang kamu punya
+pt Iscas, brinquedos e dardos que você tem
+ru Приманки, игрушки и дротики, которые у тебя есть
+zh 你拥有的诱饵、玩具和飞镖
+
+= As many as you can carry
+ar بقدر ما يمكنك حمله
+de So viele, wie du tragen kannst
+es Tantos como puedas llevar
+fr Autant que tu peux en porter
+id Sebanyak yang bisa kamu bawa
+pt Quantos você puder carregar
+ru Столько, сколько можешь унести
+zh 能带多少就补多少
+
+= 1350 is half past one in the afternoon
+ar 1350 تعني الواحدة والنصف بعد الظهر
+de 1350 ist halb zwei am Nachmittag
+es 1350 es la una y media de la tarde
+fr 1350, c'est treize heures trente
+id 1350 berarti setengah dua siang
+pt 1350 é uma e meia da tarde
+ru 1350 — это половина второго дня
+zh 1350 表示下午一点半
+
+= The other animals come out at night
+ar تخرج الحيوانات الأخرى ليلًا
+de Die anderen Tiere kommen nachts heraus
+es Los otros animales salen de noche
+fr Les autres animaux sortent la nuit
+id Hewan lain keluar di malam hari
+pt Os outros animais saem à noite
+ru Другие животные выходят ночью
+zh 其他动物在夜里出没
+
+= Time stands still
+ar يتوقف الوقت
+de Die Zeit steht still
+es El tiempo se detiene
+fr Le temps s'arrête
+id Waktu berhenti
+pt O tempo para
+ru Время стоит
+zh 时间静止
+
+= The sun stays where it is
+ar تبقى الشمس في مكانها
+de Die Sonne bleibt, wo sie ist
+es El sol se queda donde está
+fr Le soleil reste où il est
+id Matahari tetap di tempatnya
+pt O sol fica onde está
+ru Солнце остаётся на месте
+zh 太阳停在原处
+
+= Minutes of a day
+ar دقائق النهار
+de Minuten eines Tages
+es Minutos de un día
+fr Minutes d'un jour
+id Menit dalam satu siang
+pt Minutos de um dia
+ru Минут в дне
+zh 白天的分钟数
+
+= How long the light lasts
+ar كم يدوم الضوء
+de Wie lange es hell ist
+es Cuánto dura la luz
+fr Combien de temps il fait jour
+id Berapa lama terang berlangsung
+pt Quanto tempo dura a luz
+ru Сколько длится свет
+zh 白昼持续多久
+
+= Minutes of a night
+ar دقائق الليل
+de Minuten einer Nacht
+es Minutos de una noche
+fr Minutes d'une nuit
+id Menit dalam satu malam
+pt Minutos de uma noite
+ru Минут в ночи
+zh 夜晚的分钟数
+
+= How long it stays dark
+ar كم يدوم الظلام
+de Wie lange es dunkel ist
+es Cuánto dura la oscuridad
+fr Combien de temps il fait nuit
+id Berapa lama gelap berlangsung
+pt Quanto tempo fica escuro
+ru Сколько длится темнота
+zh 黑夜持续多久
+
+= It changes within a few seconds, and later by itself again
+ar يتغير خلال ثوانٍ، ولاحقًا يتغير من تلقاء نفسه
+de Es ändert sich in ein paar Sekunden, und später wieder von selbst
+es Cambia en unos segundos, y más tarde otra vez por sí solo
+fr Elle change en quelques secondes, puis plus tard d'elle-même
+id Berubah dalam beberapa detik, dan nanti berubah lagi sendiri
+pt Muda em alguns segundos, e depois de novo sozinho
+ru Меняется за несколько секунд, а позже снова сама
+zh 几秒内改变，之后又会自己变化
+
+= Cloudy
+ar غائم
+de Bewölkt
+es Nublado
+fr Nuageux
+id Berawan
+pt Nublado
+ru Облачно
+zh 多云
+
+= Fog
+ar ضباب
+de Nebel
+es Niebla
+fr Brouillard
+id Kabut
+pt Neblina
+ru Туман
+zh 雾
+
+= Everything
+ar كل شيء
+de Alles
+es Todo
+fr Tout
+id Semuanya
+pt Tudo
+ru Всё
+zh 全部
+
+= All upgrades, tools, bait and toys. You put them on in your camp.
+ar كل الترقيات والأدوات والطعوم والألعاب. تجهزها في مخيمك.
+de Alle Verbesserungen, Werkzeuge, Köder und Spielzeuge. Du legst sie in deinem Lager an.
+es Todas las mejoras, herramientas, cebos y juguetes. Te los pones en tu campamento.
+fr Toutes les améliorations, tous les outils, appâts et jouets. Tu les équipes dans ton camp.
+id Semua peningkatan, alat, umpan, dan mainan. Kamu memasangnya di perkemahanmu.
+pt Todas as melhorias, ferramentas, iscas e brinquedos. Você os equipa no seu acampamento.
+ru Все улучшения, инструменты, приманки и игрушки. Надеваешь их в своём лагере.
+zh 所有升级、工具、诱饵和玩具。在你的营地里装备它们。
+
+= Get everything
+ar احصل على كل شيء
+de Alles holen
+es Obtener todo
+fr Tout obtenir
+id Ambil semuanya
+pt Obter tudo
+ru Получить всё
+zh 获得全部
+
+= Get everything? There is nothing left to buy then.
+ar الحصول على كل شيء؟ لن يبقى شيء لتشتريه.
+de Alles holen? Dann gibt es nichts mehr zu kaufen.
+es ¿Obtener todo? Entonces no queda nada por comprar.
+fr Tout obtenir ? Il ne restera plus rien à acheter.
+id Ambil semuanya? Setelah itu tidak ada lagi yang bisa dibeli.
+pt Obter tudo? Depois não sobra nada para comprar.
+ru Получить всё? Тогда покупать будет нечего.
+zh 获得全部？之后就没有东西可买了。
+
+= Camera
+ar الكاميرا
+de Kamera
+es Cámara
+fr Appareil photo
+id Kamera
+pt Câmera
+ru Камера
+zh 相机
+
+= Get
+ar احصل عليه
+de Holen
+es Obtener
+fr Obtenir
+id Ambil
+pt Obter
+ru Получить
+zh 获得
+
+= Tells you what is in the picture
+ar يخبرك بما في الصورة
+de Sagt dir, was auf dem Bild ist
+es Te dice qué hay en la foto
+fr Te dit ce qu'il y a sur l'image
+id Memberi tahu isi gambar
+pt Diz o que está na foto
+ru Говорит, что на снимке
+zh 告诉你照片里有什么
+
+= Spots of light in the photo
+ar بقع ضوء في الصورة
+de Lichtflecken im Foto
+es Manchas de luz en la foto
+fr Des taches de lumière sur la photo
+id Bintik cahaya di foto
+pt Manchas de luz na foto
+ru Световые пятна на снимке
+zh 照片里有光斑
+
+= Round pictures, less zoom
+ar صور مستديرة، وتقريب أقل
+de Runde Bilder, weniger Zoom
+es Fotos redondas, menos zoom
+fr Images rondes, moins de zoom
+id Gambar melengkung, zoom lebih sedikit
+pt Fotos redondas, menos zoom
+ru Круглые снимки, меньше приближение
+zh 圆形画面，变焦更少
+
+= Photos in the dark
+ar صور في الظلام
+de Fotos im Dunkeln
+es Fotos en la oscuridad
+fr Photos dans le noir
+id Foto dalam gelap
+pt Fotos no escuro
+ru Снимки в темноте
+zh 在黑暗中拍照
+
+= More photos in a row
+ar صور أكثر على التوالي
+de Mehr Fotos hintereinander
+es Más fotos seguidas
+fr Plus de photos à la suite
+id Lebih banyak foto berturut-turut
+pt Mais fotos seguidas
+ru Больше снимков подряд
+zh 连拍更多照片
+
+= The camera is ready again sooner
+ar تصبح الكاميرا جاهزة أسرع
+de Die Kamera ist schneller wieder bereit
+es La cámara vuelve a estar lista antes
+fr L'appareil est prêt plus vite
+id Kamera lebih cepat siap lagi
+pt A câmera fica pronta mais cedo
+ru Камера быстрее снова готова
+zh 相机更快准备好
+
+= Choose what is sharp
+ar اختر ما يكون واضحًا
+de Wähle, was scharf ist
+es Elige qué sale nítido
+fr Choisis ce qui est net
+id Pilih apa yang tajam
+pt Escolha o que fica nítido
+ru Выбирай, что в фокусе
+zh 选择对焦的位置
+
+= Room for more parts. You get the largest.
+ar مكان لقطع أكثر. تحصل على الأكبر.
+de Platz für mehr Teile. Du bekommst das größte.
+es Espacio para más piezas. Recibes la más grande.
+fr De la place pour plus de pièces. Tu reçois la plus grande.
+id Ruang untuk lebih banyak komponen. Kamu mendapat yang terbesar.
+pt Espaço para mais peças. Você recebe a maior.
+ru Место для большего числа деталей. Ты получишь самую большую.
+zh 能装更多部件。你会得到最大的。
+
+= Room for more photos
+ar مكان لصور أكثر
+de Platz für mehr Fotos
+es Espacio para más fotos
+fr De la place pour plus de photos
+id Ruang untuk lebih banyak foto
+pt Espaço para mais fotos
+ru Место для большего числа снимков
+zh 能存更多照片
+
+= The Q key makes the picture sharp
+ar مفتاح Q يجعل الصورة واضحة
+de Die Taste Q stellt das Bild scharf
+es La tecla Q enfoca la imagen
+fr La touche Q rend l'image nette
+id Tombol Q membuat gambar tajam
+pt A tecla Q deixa a imagem nítida
+ru Клавиша Q наводит резкость
+zh 按 Q 键自动对焦
+
+= Shows spirits in photos
+ar يُظهر الأرواح في الصور
+de Zeigt Geister auf Fotos
+es Muestra espíritus en las fotos
+fr Montre les esprits sur les photos
+id Menampilkan roh di foto
+pt Mostra espíritos nas fotos
+ru Показывает духов на снимках
+zh 能拍到灵体
+
+= Photos from far away
+ar صور من بعيد
+de Fotos aus der Ferne
+es Fotos desde lejos
+fr Photos de loin
+id Foto dari jauh
+pt Fotos de longe
+ru Снимки издалека
+zh 远距离拍照
+
+= More at the sides, less zoom
+ar مساحة أكبر على الجانبين، وتقريب أقل
+de Mehr an den Seiten, weniger Zoom
+es Más a los lados, menos zoom
+fr Plus sur les côtés, moins de zoom
+id Lebih luas di sisi, zoom lebih sedikit
+pt Mais nos lados, menos zoom
+ru Больше по бокам, меньше приближение
+zh 两侧拍得更多，变焦更少
+
+= Tools
+ar الأدوات
+de Werkzeuge
+es Herramientas
+fr Outils
+id Alat
+pt Ferramentas
+ru Инструменты
+zh 工具
+
+= Up cliffs and towers
+ar لتسلق المنحدرات والأبراج
+de Klippen und Türme hinauf
+es Para subir acantilados y torres
+fr Pour grimper falaises et tours
+id Naik tebing dan menara
+pt Para subir penhascos e torres
+ru Вверх по скалам и башням
+zh 攀爬悬崖和高塔
+
+= Beeps near a chest
+ar يصدر صوتًا قرب الصناديق
+de Piept in der Nähe einer Truhe
+es Pita cerca de un cofre
+fr Bipe près d'un coffre
+id Berbunyi di dekat peti
+pt Apita perto de um baú
+ru Пищит рядом с сундуком
+zh 靠近箱子时会响
+
+= Breaks crystals out of the way
+ar يكسر البلورات التي تسد الطريق
+de Räumt Kristalle aus dem Weg
+es Rompe los cristales del camino
+fr Brise les cristaux sur le chemin
+id Menghancurkan kristal di jalan
+pt Quebra os cristais do caminho
+ru Разбивает кристаллы на пути
+zh 击碎挡路的水晶
+
+= For cold places
+ar للأماكن الباردة
+de Für kalte Orte
+es Para lugares fríos
+fr Pour les endroits froids
+id Untuk tempat dingin
+pt Para lugares frios
+ru Для холодных мест
+zh 用于寒冷的地方
+
+= For dark places
+ar للأماكن المظلمة
+de Für dunkle Orte
+es Para lugares oscuros
+fr Pour les endroits sombres
+id Untuk tempat gelap
+pt Para lugares escuros
+ru Для тёмных мест
+zh 用于黑暗的地方
+
+= For hot places
+ar للأماكن الحارة
+de Für heiße Orte
+es Para lugares calurosos
+fr Pour les endroits chauds
+id Untuk tempat panas
+pt Para lugares quentes
+ru Для жарких мест
+zh 用于炎热的地方
+
+= Cuts plants out of the way
+ar يقطع النباتات التي تسد الطريق
+de Schneidet Pflanzen aus dem Weg
+es Corta las plantas del camino
+fr Coupe les plantes sur le chemin
+id Memotong tanaman di jalan
+pt Corta as plantas do caminho
+ru Срезает растения на пути
+zh 砍掉挡路的植物
+
+= For places under water
+ar للأماكن تحت الماء
+de Für Orte unter Wasser
+es Para lugares bajo el agua
+fr Pour les endroits sous l'eau
+id Untuk tempat di bawah air
+pt Para lugares debaixo d'água
+ru Для мест под водой
+zh 用于水下的地方
+
+= Digs up chests
+ar يستخرج الصناديق المدفونة
+de Gräbt Truhen aus
+es Desentierra cofres
+fr Déterre les coffres
+id Menggali peti
+pt Desenterra baús
+ru Выкапывает сундуки
+zh 挖出箱子
+
+= Melts ice out of the way
+ar يذيب الجليد الذي يسد الطريق
+de Schmilzt Eis aus dem Weg
+es Derrite el hielo del camino
+fr Fait fondre la glace sur le chemin
+id Melelehkan es di jalan
+pt Derrete o gelo do caminho
+ru Растапливает лёд на пути
+zh 融化挡路的冰
+
+= Room for more tools
+ar مكان لأدوات أكثر
+de Platz für mehr Werkzeuge
+es Espacio para más herramientas
+fr De la place pour plus d'outils
+id Ruang untuk lebih banyak alat
+pt Espaço para mais ferramentas
+ru Место для большего числа инструментов
+zh 能带更多工具
+
+= To throw
+ar للرمي
+de Zum Werfen
+es Para lanzar
+fr À lancer
+id Untuk dilempar
+pt Para jogar
+ru Для бросания
+zh 投掷用
+
+= Bait for those who eat plants
+ar طُعم لآكلي النباتات
+de Köder für die, die Pflanzen fressen
+es Cebo para los que comen plantas
+fr Appât pour ceux qui mangent des plantes
+id Umpan untuk pemakan tumbuhan
+pt Isca para os que comem plantas
+ru Приманка для тех, кто ест растения
+zh 给食草动物的诱饵
+
+= Bait for those who hunt
+ar طُعم للصيادين منهم
+de Köder für die, die jagen
+es Cebo para los que cazan
+fr Appât pour ceux qui chassent
+id Umpan untuk para pemburu
+pt Isca para os que caçam
+ru Приманка для тех, кто охотится
+zh 给捕食者的诱饵
+
+= Something to play with
+ar شيء يلعبون به
+de Etwas zum Spielen
+es Algo con lo que jugar
+fr De quoi jouer
+id Sesuatu untuk dimainkan
+pt Algo para brincar
+ru Чем поиграть
+zh 可以玩的东西
+
+= Keeps them busy
+ar يشغلهم
+de Beschäftigt sie
+es Los mantiene ocupados
+fr Les occupe
+id Membuat mereka sibuk
+pt Deixa eles ocupados
+ru Занимает их
+zh 让它们忙起来
+
+= A cloud of spores
+ar سحابة من الأبواغ
+de Eine Wolke aus Sporen
+es Una nube de esporas
+fr Un nuage de spores
+id Awan spora
+pt Uma nuvem de esporos
+ru Облако спор
+zh 一团孢子
+
+= Sends one of them to sleep
+ar ينوّم واحدًا منهم
+de Lässt eines von ihnen einschlafen
+es Duerme a uno de ellos
+fr Endort l'un d'eux
+id Menidurkan salah satu dari mereka
+pt Faz um deles dormir
+ru Усыпляет одного из них
+zh 让其中一只睡着
+
+= For running
+ar للجري
+de Zum Laufen
+es Para correr
+fr Pour courir
+id Untuk berlari
+pt Para correr
+ru Для бега
+zh 适合跑步
+
+= A bikini
+ar بيكيني
+de Ein Bikini
+es Un bikini
+fr Un bikini
+id Bikini
+pt Um biquíni
+ru Бикини
+zh 比基尼
+
+= For the desert
+ar للصحراء
+de Für die Wüste
+es Para el desierto
+fr Pour le désert
+id Untuk gurun
+pt Para o deserto
+ru Для пустыни
+zh 适合沙漠
+
+= Survival
+ar البقاء
+de Überleben
+es Supervivencia
+fr Survie
+id Bertahan hidup
+pt Sobrevivência
+ru Выживание
+zh 生存
+
+= Nothing can hurt you
+ar لا شيء يؤذيك
+de Nichts kann dir schaden
+es Nada puede hacerte daño
+fr Rien ne peut te blesser
+id Tidak ada yang bisa melukaimu
+pt Nada pode ferir você
+ru Ничто не может тебе навредить
+zh 什么都伤不了你
+
+= The game's own god mode
+ar وضع الحصانة الخاص باللعبة
+de Der Gott-Modus des Spiels selbst
+es El modo dios del propio juego
+fr Le mode dieu du jeu lui-même
+id Mode dewa milik game itu sendiri
+pt O modo deus do próprio jogo
+ru Собственный режим бога в игре
+zh 游戏自带的无敌模式
+
+= Never thirsty
+ar لا عطش أبدًا
+de Nie durstig
+es Nunca con sed
+fr Jamais soif
+id Tidak pernah haus
+pt Nunca com sede
+ru Никогда не хочется пить
+zh 永不口渴
+
+= Never out of breath
+ar لا ينقطع نفسك أبدًا
+de Nie außer Atem
+es Nunca sin aliento
+fr Jamais essoufflé
+id Tidak pernah kehabisan napas
+pt Nunca sem fôlego
+ru Никогда не выдыхаешься
+zh 永不气喘
+
+= Run, climb and fight without a break
+ar اركض وتسلق وقاتل دون توقف
+de Laufen, klettern und kämpfen ohne Pause
+es Corre, trepa y lucha sin parar
+fr Cours, grimpe et combats sans pause
+id Lari, panjat, dan bertarung tanpa jeda
+pt Corra, escale e lute sem parar
+ru Беги, лезь и сражайся без передышки
+zh 奔跑、攀爬、战斗都不用休息
+
+= Breathe under water
+ar تنفس تحت الماء
+de Unter Wasser atmen
+es Respirar bajo el agua
+fr Respirer sous l'eau
+id Bernapas di bawah air
+pt Respirar debaixo d'água
+ru Дышать под водой
+zh 水下呼吸
+
+= Your things
+ar أشياؤك
+de Deine Sachen
+es Tus cosas
+fr Tes affaires
+id Barang-barangmu
+pt Suas coisas
+ru Твои вещи
+zh 你的物品
+
+= The bag weighs nothing
+ar الحقيبة بلا وزن
+de Die Tasche wiegt nichts
+es La bolsa no pesa nada
+fr Le sac ne pèse rien
+id Tas tidak ada beratnya
+pt A bolsa não pesa nada
+ru Сумка ничего не весит
+zh 背包没有重量
+
+= Carry as much as fits
+ar احمل كل ما تتسع له
+de Trage so viel, wie hineinpasst
+es Lleva todo lo que quepa
+fr Porte tout ce qui rentre
+id Bawa sebanyak yang muat
+pt Carregue tudo o que couber
+ru Неси сколько влезет
+zh 装得下多少就带多少
+
+= Nothing wears out
+ar لا شيء يبلى
+de Nichts nutzt sich ab
+es Nada se desgasta
+fr Rien ne s'use
+id Tidak ada yang aus
+pt Nada se desgasta
+ru Ничего не изнашивается
+zh 什么都不会磨损
+
+= Tools, weapons and armor
+ar الأدوات والأسلحة والدروع
+de Werkzeuge, Waffen und Rüstung
+es Herramientas, armas y armaduras
+fr Outils, armes et armures
+id Alat, senjata, dan baju zirah
+pt Ferramentas, armas e armaduras
+ru Инструменты, оружие и броня
+zh 工具、武器和护甲
+
+= Build for free
+ar ابنِ مجانًا
+de Kostenlos bauen
+es Construir gratis
+fr Construire gratuitement
+id Membangun gratis
+pt Construir de graça
+ru Строить бесплатно
+zh 免费建造
+
+= No wood and no stones needed
+ar لا حاجة إلى خشب أو حجارة
+de Kein Holz und keine Steine nötig
+es Sin madera ni piedras
+fr Ni bois ni pierres
+id Tanpa kayu dan batu
+pt Sem madeira nem pedras
+ru Не нужны ни дерево, ни камни
+zh 不需要木头和石头
+
+= Fill up the bag
+ar املأ الحقيبة
+de Die Tasche auffüllen
+es Llenar la bolsa
+fr Remplir le sac
+id Isi penuh tas
+pt Encher a bolsa
+ru Наполнить сумку
+zh 装满背包
+
+= Get gives you one of a thing. This makes every pile in the bag as big as it can be.
+ar زر الحصول يعطيك واحدًا من الشيء. وهذا يجعل كل كومة في الحقيبة بأكبر حجم ممكن.
+de Holen gibt dir eins davon. Das hier macht jeden Stapel in der Tasche so groß, wie er sein kann.
+es Obtener te da uno. Esto hace cada montón de la bolsa tan grande como puede ser.
+fr Obtenir t'en donne un. Ceci rend chaque pile du sac aussi grande que possible.
+id Ambil memberimu satu. Ini membuat setiap tumpukan di tas sebesar mungkin.
+pt Obter dá um de cada. Isto deixa cada pilha da bolsa do maior tamanho possível.
+ru «Получить» даёт одну штуку. А это делает каждую стопку в сумке максимальной.
+zh “获得”只给你一个。这个按钮会把背包里的每一堆都补到最大。
+
+= Fights and work
+ar القتال والعمل
+de Kämpfe und Arbeit
+es Peleas y trabajo
+fr Combats et travail
+id Pertarungan dan kerja
+pt Lutas e trabalho
+ru Бои и работа
+zh 战斗与劳动
+
+= Your damage
+ar ضررك
+de Dein Schaden
+es Tu daño
+fr Tes dégâts
+id Kerusakan darimu
+pt Seu dano
+ru Твой урон
+zh 你的伤害
+
+= 1 is normal, 10 is ten times as much
+ar 1 هو العادي، و10 عشرة أضعاف
+de 1 ist normal, 10 ist zehnmal so viel
+es 1 es normal, 10 es diez veces más
+fr 1 est normal, 10 est dix fois plus
+id 1 itu normal, 10 berarti sepuluh kali lipat
+pt 1 é normal, 10 é dez vezes mais
+ru 1 — обычно, 10 — в десять раз больше
+zh 1 是正常，10 是十倍
+
+= Their damage
+ar ضررهم
+de Ihr Schaden
+es El daño de ellos
+fr Leurs dégâts
+id Kerusakan dari mereka
+pt O dano deles
+ru Их урон
+zh 他们的伤害
+
+= 1 is normal, 0 is none
+ar 1 هو العادي، و0 لا شيء
+de 1 ist normal, 0 ist keiner
+es 1 es normal, 0 es nada
+fr 1 est normal, 0 est aucun
+id 1 itu normal, 0 berarti tidak ada
+pt 1 é normal, 0 é nenhum
+ru 1 — обычно, 0 — никакого
+zh 1 是正常，0 是没有
+
+= What you gather
+ar ما تجمعه
+de Was du sammelst
+es Lo que recoges
+fr Ce que tu récoltes
+id Yang kamu kumpulkan
+pt O que você coleta
+ru Что ты собираешь
+zh 你采集的量
+
+= 1 is normal, 5 is five times as much
+ar 1 هو العادي، و5 خمسة أضعاف
+de 1 ist normal, 5 ist fünfmal so viel
+es 1 es normal, 5 es cinco veces más
+fr 1 est normal, 5 est cinq fois plus
+id 1 itu normal, 5 berarti lima kali lipat
+pt 1 é normal, 5 é cinco vezes mais
+ru 1 — обычно, 5 — в пять раз больше
+zh 1 是正常，5 是五倍
+
+= How fast you learn
+ar سرعة تعلمك
+de Wie schnell du lernst
+es Lo rápido que aprendes
+fr À quelle vitesse tu apprends
+id Seberapa cepat kamu belajar
+pt A rapidez com que você aprende
+ru Как быстро ты учишься
+zh 学习速度
+
+= Experience for all skills. 1 is normal.
+ar خبرة لكل المهارات. 1 هو العادي.
+de Erfahrung für alle Fähigkeiten. 1 ist normal.
+es Experiencia para todas las habilidades. 1 es normal.
+fr Expérience pour toutes les compétences. 1 est normal.
+id Pengalaman untuk semua keahlian. 1 itu normal.
+pt Experiência para todas as habilidades. 1 é normal.
+ru Опыт для всех навыков. 1 — обычно.
+zh 所有技能的经验。1 是正常。
+
+= 1% more damage per level
+ar ضرر أكثر بنسبة 1% لكل مستوى
+de 1 % mehr Schaden pro Stufe
+es 1 % más de daño por nivel
+fr 1 % de dégâts en plus par niveau
+id 1% lebih banyak kerusakan per level
+pt 1% mais dano por nível
+ru На 1% больше урона за уровень
+zh 每级伤害增加 1%
+
+= More time to block
+ar وقت أطول للصد
+de Mehr Zeit zum Abwehren
+es Más tiempo para bloquear
+fr Plus de temps pour parer
+id Lebih banyak waktu untuk menangkis
+pt Mais tempo para bloquear
+ru Больше времени на блок
+zh 格挡时间更长
+
+= Takes away half of the damage more often
+ar يزيل نصف الضرر مرات أكثر
+de Nimmt öfter die Hälfte des Schadens weg
+es Quita la mitad del daño más a menudo
+fr Enlève plus souvent la moitié des dégâts
+id Lebih sering mengurangi separuh kerusakan
+pt Tira metade do dano com mais frequência
+ru Чаще снимает половину урона
+zh 更常抵消一半伤害
+
+= You dodge more often
+ar تتفادى مرات أكثر
+de Du weichst öfter aus
+es Esquivas más a menudo
+fr Tu esquives plus souvent
+id Kamu lebih sering menghindar
+pt Você desvia com mais frequência
+ru Ты чаще уклоняешься
+zh 更常闪避
+
+= Work
+ar العمل
+de Arbeit
+es Trabajo
+fr Travail
+id Kerja
+pt Trabalho
+ru Работа
+zh 劳动
+
+= 1% more damage to trees per level
+ar ضرر أكثر للأشجار بنسبة 1% لكل مستوى
+de 1 % mehr Schaden an Bäumen pro Stufe
+es 1 % más de daño a los árboles por nivel
+fr 1 % de dégâts en plus aux arbres par niveau
+id 1% lebih banyak kerusakan pada pohon per level
+pt 1% mais dano em árvores por nível
+ru На 1% больше урона деревьям за уровень
+zh 每级对树木伤害增加 1%
+
+= 1% more damage to rocks per level
+ar ضرر أكثر للصخور بنسبة 1% لكل مستوى
+de 1 % mehr Schaden an Felsen pro Stufe
+es 1 % más de daño a las rocas por nivel
+fr 1 % de dégâts en plus aux rochers par niveau
+id 1% lebih banyak kerusakan pada batu per level
+pt 1% mais dano em rochas por nível
+ru На 1% больше урона камням за уровень
+zh 每级对岩石伤害增加 1%
+
+= 1% more from everything you gather per level
+ar 1% أكثر من كل ما تجمعه لكل مستوى
+de 1 % mehr von allem, was du sammelst, pro Stufe
+es 1 % más de todo lo que recoges por nivel
+fr 1 % de plus de tout ce que tu récoltes par niveau
+id 1% lebih banyak dari semua yang kamu kumpulkan per level
+pt 1% a mais de tudo o que você coleta por nível
+ru На 1% больше всего, что собираешь, за уровень
+zh 每级所有采集物增加 1%
+
+= You craft faster
+ar تصنع أسرع
+de Du stellst schneller her
+es Fabricas más rápido
+fr Tu fabriques plus vite
+id Kamu membuat barang lebih cepat
+pt Você cria mais rápido
+ru Ты быстрее мастеришь
+zh 制作更快
+
+= Building needs less
+ar البناء يحتاج إلى أقل
+de Bauen braucht weniger
+es Construir necesita menos
+fr Construire demande moins
+id Membangun butuh lebih sedikit
+pt Construir precisa de menos
+ru Стройка требует меньше
+zh 建造需要更少材料
+
+= Travel and people
+ar السفر والناس
+de Reisen und Leute
+es Viajes y gente
+fr Voyage et gens
+id Perjalanan dan orang
+pt Viagem e pessoas
+ru Путь и люди
+zh 旅行与人
+
+= Running costs less breath
+ar الجري يستهلك نفسًا أقل
+de Laufen kostet weniger Atem
+es Correr cansa menos
+fr Courir essouffle moins
+id Berlari lebih hemat napas
+pt Correr cansa menos
+ru Бег меньше утомляет
+zh 奔跑消耗更少体力
+
+= You jump higher
+ar تقفز أعلى
+de Du springst höher
+es Saltas más alto
+fr Tu sautes plus haut
+id Kamu melompat lebih tinggi
+pt Você pula mais alto
+ru Ты прыгаешь выше
+zh 跳得更高
+
+= You swim faster
+ar تسبح أسرع
+de Du schwimmst schneller
+es Nadas más rápido
+fr Tu nages plus vite
+id Kamu berenang lebih cepat
+pt Você nada mais rápido
+ru Ты плаваешь быстрее
+zh 游得更快
+
+= You find more
+ar تجد أشياء أكثر
+de Du findest mehr
+es Encuentras más
+fr Tu trouves plus de choses
+id Kamu menemukan lebih banyak
+pt Você acha mais
+ru Ты находишь больше
+zh 找到更多东西
+
+= Locks open more easily
+ar تُفتح الأقفال بسهولة أكبر
+de Schlösser gehen leichter auf
+es Las cerraduras se abren más fácil
+fr Les serrures s'ouvrent plus facilement
+id Kunci lebih mudah dibuka
+pt As fechaduras abrem mais fácil
+ru Замки легче открываются
+zh 开锁更容易
+
+= Better prices
+ar أسعار أفضل
+de Bessere Preise
+es Mejores precios
+fr De meilleurs prix
+id Harga lebih baik
+pt Preços melhores
+ru Цены лучше
+zh 价格更好
+
+= Food and potions
+ar الطعام والجرعات
+de Essen und Tränke
+es Comida y pociones
+fr Nourriture et potions
+id Makanan dan ramuan
+pt Comida e poções
+ru Еда и зелья
+zh 食物和药水
+
+= Seeds
+ar البذور
+de Samen
+es Semillas
+fr Graines
+id Benih
+pt Sementes
+ru Семена
+zh 种子
+
+= Chest, legs, gloves and boots
+ar الصدر والساقان والقفازات والحذاء
+de Brust, Beine, Handschuhe und Stiefel
+es Pecho, piernas, guantes y botas
+fr Torse, jambes, gants et bottes
+id Dada, kaki, sarung tangan, dan sepatu bot
+pt Peito, pernas, luvas e botas
+ru Нагрудник, поножи, перчатки и сапоги
+zh 胸甲、腿甲、手套和靴子
+
+= Tier 1
+ar المستوى 1
+de Stufe 1
+es Nivel 1
+fr Niveau 1
+id Tingkat 1
+pt Nível 1
+ru Уровень 1
+zh 一级
+
+= Tier 2
+ar المستوى 2
+de Stufe 2
+es Nivel 2
+fr Niveau 2
+id Tingkat 2
+pt Nível 2
+ru Уровень 2
+zh 二级
+
+= Tier 3
+ar المستوى 3
+de Stufe 3
+es Nivel 3
+fr Niveau 3
+id Tingkat 3
+pt Nível 3
+ru Уровень 3
+zh 三级
+
+= Values that games often have
+ar قيم موجودة كثيرًا في الألعاب
+de Werte, die Spiele oft haben
+es Valores que los juegos suelen tener
+fr Valeurs que les jeux ont souvent
+id Nilai yang sering ada di game
+pt Valores que os jogos costumam ter
+ru Значения, которые часто бывают в играх
+zh 游戏里常见的数值
+
+= What you miss here, you find with Search.
+ar ما لا تجده هنا تجده بالبحث.
+de Was dir hier fehlt, findest du mit der Suche.
+es Lo que falte aquí, lo encuentras con Buscar.
+fr Ce qui manque ici, tu le trouves avec la recherche.
+id Yang tidak ada di sini bisa kamu temukan dengan Cari.
+pt O que faltar aqui, você acha com a busca.
+ru Чего здесь нет, найдёшь через поиск.
+zh 这里没有的，用搜索就能找到。
+
+= Look again
+ar ابحث مجددًا
+de Noch einmal nachsehen
+es Mirar otra vez
+fr Regarder encore
+id Lihat lagi
+pt Olhar de novo
+ru Посмотреть ещё раз
+zh 再看一次
+
+= Everything gets faster or slower
+ar يصبح كل شيء أسرع أو أبطأ
+de Alles wird schneller oder langsamer
+es Todo va más rápido o más lento
+fr Tout va plus vite ou plus lentement
+id Semuanya jadi lebih cepat atau lebih lambat
+pt Tudo fica mais rápido ou mais lento
+ru Всё становится быстрее или медленнее
+zh 一切变快或变慢
+
+= Your own speed
+ar سرعتك أنت
+de Deine eigene Geschwindigkeit
+es Tu propia velocidad
+fr Ta propre vitesse
+id Kecepatanmu sendiri
+pt Sua própria velocidade
+ru Твоя собственная скорость
+zh 你自己的速度
+
+= Only you
+ar أنت فقط
+de Nur du
+es Solo tú
+fr Toi seul
+id Hanya kamu
+pt Só você
+ru Только ты
+zh 只影响你
+
+= Lock it when the game changes it back
+ar ثبّته إذا أعادته اللعبة
+de Sperre es, wenn das Spiel es zurückändert
+es Bloquéalo si el juego lo vuelve a cambiar
+fr Verrouille-la si le jeu la remet comme avant
+id Kunci jika game mengubahnya kembali
+pt Trave se o jogo mudar de volta
+ru Зафиксируй, если игра меняет обратно
+zh 如果游戏改回去，就锁定它
+
+= Height of a jump
+ar ارتفاع القفزة
+de Höhe eines Sprungs
+es Altura de un salto
+fr Hauteur d'un saut
+id Tinggi lompatan
+pt Altura de um pulo
+ru Высота прыжка
+zh 跳跃高度
+
+= Weight
+ar الوزن
+de Gewicht
+es Peso
+fr Poids
+id Berat
+pt Peso
+ru Вес
+zh 重量
+
+= Less than 1: you fall slowly
+ar أقل من 1: تسقط ببطء
+de Weniger als 1: du fällst langsam
+es Menos de 1: caes despacio
+fr Moins de 1 : tu tombes lentement
+id Kurang dari 1: kamu jatuh pelan
+pt Menos de 1: você cai devagar
+ru Меньше 1: ты падаешь медленно
+zh 小于 1：下落变慢
+
+= Works in most games, but not in all
+ar يعمل في معظم الألعاب، لا كلها
+de Geht in den meisten Spielen, aber nicht in allen
+es Funciona en la mayoría de los juegos, pero no en todos
+fr Marche dans la plupart des jeux, mais pas dans tous
+id Berfungsi di sebagian besar game, tetapi tidak semua
+pt Funciona na maioria dos jogos, mas não em todos
+ru Работает в большинстве игр, но не во всех
+zh 适用于大多数游戏，但不是全部
+
+= Fly through everything
+ar طِر عبر كل شيء
+de Durch alles hindurchfliegen
+es Volar a través de todo
+fr Voler à travers tout
+id Terbang menembus segalanya
+pt Voar através de tudo
+ru Летать сквозь всё
+zh 穿过一切飞行
+
+= Turn it off above the ground, not inside a wall
+ar أوقفه فوق الأرض، لا داخل جدار
+de Schalte es über dem Boden aus, nicht in einer Wand
+es Apágalo sobre el suelo, no dentro de una pared
+fr Désactive-le au-dessus du sol, pas dans un mur
+id Matikan di atas tanah, jangan di dalam dinding
+pt Desligue acima do chão, não dentro de uma parede
+ru Выключай над землёй, а не внутри стены
+zh 在地面上方关闭，不要在墙里关闭
+
+= Move
+ar تحرك
+de Bewegen
+es Mover
+fr Se déplacer
+id Pindah
+pt Mover
+ru Сдвинуться
+zh 移动
+
+= To get out when you are stuck
+ar للخروج عندما تعلق
+de Um herauszukommen, wenn du feststeckst
+es Para salir cuando te quedas atascado
+fr Pour sortir quand tu es coincé
+id Untuk keluar saat kamu tersangkut
+pt Para sair quando você fica preso
+ru Чтобы выбраться, если застрял
+zh 卡住时用来脱身
+
+= Nobody is there to play right now. Load a save first.
+ar لا توجد شخصية للعب الآن. حمّل حفظًا أولًا.
+de Gerade ist niemand zum Spielen da. Lade zuerst einen Spielstand.
+es Ahora no hay nadie con quien jugar. Carga primero una partida.
+fr Personne à jouer pour l'instant. Charge d'abord une sauvegarde.
+id Belum ada tokoh yang bisa dimainkan. Muat simpanan dulu.
+pt Não há ninguém para jogar agora. Carregue um save primeiro.
+ru Сейчас некем играть. Сначала загрузи сохранение.
+zh 现在没有可操作的角色。请先读取存档。
+
+= Your own speed: %s
+ar سرعتك أنت: %s
+de Deine eigene Geschwindigkeit: %s
+es Tu propia velocidad: %s
+fr Ta propre vitesse : %s
+id Kecepatanmu sendiri: %s
+pt Sua própria velocidade: %s
+ru Твоя собственная скорость: %s
+zh 你自己的速度：%s
+
+= Choose the program (.exe) of a Ren'Py, Unity, Unreal or RPG Maker game. Other games in the same place then show up by themselves.
+ar اختر برنامج (.exe) لعبة Ren'Py أو Unity أو Unreal أو RPG Maker. بعد ذلك تظهر الألعاب الأخرى في المكان نفسه تلقائيًا.
+de Wähle das Programm (.exe) eines Ren'Py-, Unity-, Unreal- oder RPG-Maker-Spiels. Andere Spiele am selben Ort erscheinen danach von selbst.
+es Elige el programa (.exe) de un juego de Ren'Py, Unity, Unreal o RPG Maker. Los demás juegos del mismo lugar aparecen después solos.
+fr Choisis le programme (.exe) d'un jeu Ren'Py, Unity, Unreal ou RPG Maker. Les autres jeux au même endroit apparaissent ensuite tout seuls.
+id Pilih program (.exe) dari game Ren'Py, Unity, Unreal, atau RPG Maker. Game lain di tempat yang sama lalu muncul sendiri.
+pt Escolha o programa (.exe) de um jogo Ren'Py, Unity, Unreal ou RPG Maker. Os outros jogos no mesmo lugar aparecem depois sozinhos.
+ru Выбери программу (.exe) игры на Ren'Py, Unity, Unreal или RPG Maker. Другие игры из того же места появятся сами.
+zh 选择一个 Ren'Py、Unity、Unreal 或 RPG Maker 游戏的程序（.exe）。同一位置的其他游戏会自动出现。
+
+= This is not a Ren'Py, Unity, Unreal or RPG Maker game: %s
+ar هذه ليست لعبة Ren'Py أو Unity أو Unreal أو RPG Maker: %s
+de Das ist kein Ren'Py-, Unity-, Unreal- oder RPG-Maker-Spiel: %s
+es Esto no es un juego de Ren'Py, Unity, Unreal ni RPG Maker: %s
+fr Ce n'est pas un jeu Ren'Py, Unity, Unreal ou RPG Maker : %s
+id Ini bukan game Ren'Py, Unity, Unreal, atau RPG Maker: %s
+pt Isto não é um jogo Ren'Py, Unity, Unreal ou RPG Maker: %s
+ru Это не игра на Ren'Py, Unity, Unreal или RPG Maker: %s
+zh 这不是 Ren'Py、Unity、Unreal 或 RPG Maker 游戏：%s
+
+= An Unreal game also needs UE4SS, a free tool by other people. The app downloads it once (%s MB) from its page on GitHub, and checks it.
+ar تحتاج لعبة Unreal أيضًا إلى UE4SS، وهي أداة مجانية من أشخاص آخرين. ينزّلها التطبيق مرة واحدة (%s ميغابايت) من صفحتها على GitHub ويتحقق منها.
+de Ein Unreal-Spiel braucht auch UE4SS, ein kostenloses Werkzeug von anderen Leuten. Die App lädt es einmal (%s MB) von seiner Seite auf GitHub herunter und prüft es.
+es Un juego de Unreal también necesita UE4SS, una herramienta gratuita de otras personas. La app la descarga una vez (%s MB) de su página en GitHub y la comprueba.
+fr Un jeu Unreal a aussi besoin d'UE4SS, un outil gratuit fait par d'autres personnes. L'application le télécharge une fois (%s Mo) depuis sa page sur GitHub et le vérifie.
+id Game Unreal juga membutuhkan UE4SS, alat gratis buatan orang lain. Aplikasi mengunduhnya sekali (%s MB) dari halamannya di GitHub, lalu memeriksanya.
+pt Um jogo Unreal também precisa do UE4SS, uma ferramenta gratuita de outras pessoas. O app baixa uma vez (%s MB) da página dela no GitHub e verifica.
+ru Игре на Unreal нужен ещё UE4SS — бесплатный инструмент других людей. Приложение скачает его один раз (%s МБ) с его страницы на GitHub и проверит.
+zh Unreal 游戏还需要 UE4SS，这是其他人制作的免费工具。应用会从它的 GitHub 页面下载一次（%s MB）并进行校验。
+
+= Download and add
+ar تنزيل وإضافة
+de Herunterladen und hinzufügen
+es Descargar y añadir
+fr Télécharger et ajouter
+id Unduh dan tambahkan
+pt Baixar e adicionar
+ru Скачать и добавить
+zh 下载并添加
+
+= This game already has a file named dwmapi.dll from another tool. Take that tool out first.
+ar لدى هذه اللعبة ملف باسم dwmapi.dll من أداة أخرى. أزل تلك الأداة أولًا.
+de Dieses Spiel hat schon eine Datei namens dwmapi.dll von einem anderen Werkzeug. Entferne zuerst dieses Werkzeug.
+es Este juego ya tiene un archivo llamado dwmapi.dll de otra herramienta. Quita primero esa herramienta.
+fr Ce jeu a déjà un fichier nommé dwmapi.dll d'un autre outil. Retire d'abord cet outil.
+id Game ini sudah punya file bernama dwmapi.dll dari alat lain. Keluarkan alat itu dulu.
+pt Este jogo já tem um arquivo chamado dwmapi.dll de outra ferramenta. Tire essa ferramenta primeiro.
+ru В этой игре уже есть файл dwmapi.dll от другого инструмента. Сначала убери тот инструмент.
+zh 这个游戏已有来自其他工具的 dwmapi.dll 文件。请先移除那个工具。

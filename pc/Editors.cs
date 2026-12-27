@@ -35,6 +35,11 @@ namespace RenpyTools
                 MakerGames.AddTo(game);
                 return;
             }
+            if (game.IsUnreal)
+            {
+                UnrealGames.AddTo(game);
+                return;
+            }
             Put(game, Link, App.Asset(Link));
             Put(game, Tools, App.Asset(Tools));
             Dictionary<string, object> official = Official(game), now = Now(game);
@@ -48,6 +53,7 @@ namespace RenpyTools
         {
             if (game.IsUnity) return UnityGames.Outdated(game);
             if (game.IsMaker) return MakerGames.Outdated(game);
+            if (game.IsUnreal) return UnrealGames.Outdated(game);
             if (!Same(game, Link) || !Same(game, Tools) || Voices.Outdated(game)) return true;
             Dictionary<string, object> official = Official(game), now = Now(game);
             return official != null && now.Yes("official") && now.Number("version") < official.Number("version");
@@ -96,6 +102,7 @@ namespace RenpyTools
             if (!game.IsRenpy)
             {
                 if (game.IsMaker) MakerGames.RemoveFrom(game);
+                else if (game.IsUnreal) UnrealGames.RemoveFrom(game);
                 else UnityGames.RemoveFrom(game);
                 game.Forget();
                 return;

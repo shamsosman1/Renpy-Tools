@@ -19,5 +19,5 @@ call ..\unity\build.cmd unity || exit /b 1
   /lib:"%net%\WPF" /r:PresentationCore.dll /r:PresentationFramework.dll /r:WindowsBase.dll /r:System.Xaml.dll /r:UIAutomationTypes.dll /r:UIAutomationProvider.dll ^
   /r:System.Web.Extensions.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Drawing.dll ^
   /resource:%assets%\zz_renpytools_link.rpy,zz_renpytools_link.rpy /resource:%assets%\zz_renpytools_tools.rpy,zz_renpytools_tools.rpy /resource:%assets%\zz_voices.rpy,zz_voices.rpy /resource:%assets%\languages.txt,languages.txt ^
-  /resource:unity\RenpyToolsUnity.dll,RenpyToolsUnity.dll /resource:unity\RenpyToolsStart.dll,RenpyToolsStart.dll /resource:unity\winmm64.dll,winmm64.dll /resource:unity\winmm32.dll,winmm32.dll /resource:unity\unity-source.txt,unity-source.txt /resource:..\maker\RenpyTools.js,RenpyTools.js ^
+  /resource:unity\RenpyToolsUnity.dll,RenpyToolsUnity.dll /resource:unity\RenpyToolsStart.dll,RenpyToolsStart.dll /resource:unity\winmm64.dll,winmm64.dll /resource:unity\winmm32.dll,winmm32.dll /resource:unity\unity-source.txt,unity-source.txt /resource:..\maker\RenpyTools.js,RenpyTools.js /resource:..\unreal\main.lua,main.lua ^
   /resource:..\editors\index.json,index.json %files% *.cs

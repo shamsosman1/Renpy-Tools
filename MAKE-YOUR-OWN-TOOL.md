@@ -88,7 +88,9 @@ Where things are:
 | `zz_renpytools_link.rpy` | The part inside the game. It finds, changes and locks values |
 | `zz_renpytools_tools.rpy` | The page **Tools**, for every game |
 | `unity/`, `pc/Unity.cs` | The part inside a Unity game, and how the Windows app puts it there |
-| `pc/Speech.cs` | The voices for Unity games: there the app itself speaks |
+| `unreal/`, `pc/Unreal.cs` | The same for an Unreal game. UE4SS, a tool by other people, runs our script there |
+| `maker/`, `pc/Maker.cs` | The same for RPG Maker MV and MZ, as a plugin |
+| `pc/Speech.cs` | The voices for games that are not made with Ren'Py: there the app itself speaks |
 | `languages.txt` | All texts in nine languages. `python tools/languages.py` finds mistakes |
 
 ## 4. A new tool from nothing

@@ -258,6 +258,37 @@ namespace RenpyTools
             Editors.AddTo(maker);
             Check("the only plugin", File.ReadAllText(list).StartsWith("var $plugins = [\n{\"name\":\"RenpyTools\"") && File.ReadAllText(list).EndsWith("}];"));
 
+            // An Unreal game. UE4SS is a small stand-in here, as if it had been downloaded before.
+            string safari = Path.Combine(home, "Safari"), shipping = Path.Combine(safari, @"SapphireSafari\Binaries\Win64\SapphireSafari-Win64-Shipping.exe"), beside = Path.GetDirectoryName(shipping), lua = Path.Combine(beside, @"ue4ss\Mods\RenpyTools\Scripts\main.lua");
+            Directory.CreateDirectory(beside);
+            Directory.CreateDirectory(Path.Combine(safari, @"Engine\Binaries\Win64"));
+            foreach (string name in new[] { "Sapphire.exe", "unins000.exe", @"Engine\Binaries\Win64\Other-Win64-Shipping.exe" }) File.WriteAllText(Path.Combine(safari, name), "");
+            Check("no Unreal game without its real program", !Game.IsGame(safari));
+            File.WriteAllText(shipping, "");
+            string[] before = Directory.GetFiles(safari, "*", SearchOption.AllDirectories);
+            Game unreal = Game.At(safari);
+            Check("an Unreal game is found", Game.IsGame(safari) && unreal.IsUnreal && !unreal.IsRenpy && !unreal.Added && Path.GetFileName(unreal.Exe) == "Sapphire.exe" && unreal.Id == "sapphiresafari" && !Voices.Can(unreal));
+            Check("also from its real program", UnrealGames.Folder(shipping) == safari && UnrealGames.Folder(Path.Combine(safari, "Sapphire.exe")) == safari);
+            Check("it needs a download, once", UnrealGames.Needs(unreal));
+            Directory.CreateDirectory(App.Home);
+            using (ZipArchive zip = ZipFile.Open(Path.Combine(App.Home, "UE4SS_v4.0.0.zip"), ZipArchiveMode.Create)) foreach (string name in new[] { "dwmapi.dll", "ue4ss/UE4SS.dll", "ue4ss/LICENSE", "ue4ss/Mods/mods.txt", "ue4ss/Mods/Keybinds/Scripts/main.lua" }) zip.CreateEntry(name);
+            Check("and not again", !UnrealGames.Needs(unreal));
+            for (int i = 0; i < 2; i++) Editors.AddTo(unreal);
+            Check("our script is there, without the mods that come along", unreal.Added && !Editors.Outdated(unreal) && File.Exists(Path.Combine(beside, "dwmapi.dll")) && File.Exists(Path.Combine(beside, @"ue4ss\LICENSE")) && Directory.GetFileSystemEntries(Path.Combine(beside, @"ue4ss\Mods")).Length == 1);
+            File.WriteAllText(lua, "old");
+            Check("an older script is noticed", Editors.Outdated(unreal));
+            Editors.RemoveFrom(unreal);
+            Check("taken out, nothing is left", !unreal.Added && Directory.GetFiles(safari, "*", SearchOption.AllDirectories).SequenceEqual(before));
+            Editors.AddTo(unreal);
+            Directory.CreateDirectory(Path.Combine(beside, @"ue4ss\Mods\Theirs"));
+            Editors.RemoveFrom(unreal);
+            Check("UE4SS stays for the mods of others", !unreal.Added && File.Exists(Path.Combine(beside, @"ue4ss\UE4SS.dll")) && File.Exists(Path.Combine(beside, "dwmapi.dll")));
+            Directory.Delete(Path.Combine(beside, "ue4ss"), true);
+            Check("somebody else's dwmapi.dll is left alone", !Game.IsGame(safari) && Fails(() => Editors.AddTo(unreal)).Contains("dwmapi.dll"));
+            File.Delete(Path.Combine(beside, "dwmapi.dll"));
+            Directory.CreateDirectory(Path.Combine(safari, "EasyAntiCheat"));
+            Check("no online games", !Game.IsGame(safari) && Fails(() => Editors.AddTo(unreal)).Contains("online"));
+
             // A Unity game
             string unity = Path.Combine(home, "Dragons"), data = Path.Combine(unity, "Dragon_Data"), kept = Path.Combine(unity, "own");
             foreach (string name in new[] { "Managed", "Plugins" }) Directory.CreateDirectory(Path.Combine(data, name));

@@ -287,15 +287,15 @@ namespace RenpyTools
             list.Children.Add(noneFound);
             Find();
             Card("Add a game");
-            Text("Choose the program (.exe) of a Ren'Py, Unity or RPG Maker game. Other games in the same place then show up by themselves.");
+            Text("Choose the program (.exe) of a Ren'Py, Unity, Unreal or RPG Maker game. Other games in the same place then show up by themselves.");
             Button("Choose a game", games.Count == 0, () =>
             {
-                string file = Pick("Choose the program of a game", "Ren'Py, Unity, RPG Maker|*.exe");
+                string file = Pick("Choose the program of a game", "Ren'Py, Unity, Unreal, RPG Maker|*.exe");
                 if (file == null) return;
-                string folder = Path.GetDirectoryName(file);
+                string folder = UnrealGames.Folder(file);
                 if (!Game.IsGame(folder))
                 {
-                    Say((UnityGames.Is(file) ? UnityGames.Problem(file) : null) ?? "This is not a Ren'Py, Unity or RPG Maker game: " + Path.GetFileName(file), true);
+                    Say((UnityGames.Is(file) ? UnityGames.Problem(file) : UnrealGames.Program(folder) != null ? UnrealGames.Problem(folder) : null) ?? "This is not a Ren'Py, Unity, Unreal or RPG Maker game: " + Path.GetFileName(file), true);
                     return;
                 }
                 Game game = Game.At(folder);
@@ -486,7 +486,9 @@ namespace RenpyTools
                 Card("Add Renpy Tools to this game");
                 Text(!game.IsRenpy ? "This puts a few small files into the game's folder. No file of the game is replaced. Your saves are not changed, and you can take it out again."
                     : "This puts one small file into the game's folder. The game itself and your saves are not changed, and you can take it out again.");
-                Button("Add", true, () => Job("Adding…", () =>
+                bool needs = UnrealGames.Needs(game);
+                if (needs) Text("An Unreal game also needs UE4SS, a free tool by other people. The app downloads it once (" + UnrealGames.Mb + " MB) from its page on GitHub, and checks it.");
+                Button(needs ? "Download and add" : "Add", true, () => Job("Adding…", () =>
                 {
                     Editors.AddTo(game);
                     return "Added. Close the game fully if it is open, then tap Play.";
@@ -506,7 +508,7 @@ namespace RenpyTools
             if (game.Exe32 != null) Button("Play the 32-bit version", false, () => Play(game, true));
             Text("Load a save, then tap the green EDIT button that floats over the game.");
             Text("The F8 key does the same, also when the game holds on to the mouse.");
-            Text(game.IsUnity ? "If you do not see the button, press Alt and Enter in the game to leave full screen." : game.IsMaker ? "If you do not see the button, press F4 in the game to leave full screen." : "If you do not see the button, press F in the game to leave full screen.");
+            Text(game.IsUnity || game.IsUnreal ? "If you do not see the button, press Alt and Enter in the game to leave full screen." : game.IsMaker ? "If you do not see the button, press F4 in the game to leave full screen." : "If you do not see the button, press F in the game to leave full screen.");
             if (!game.IsRenpy)
             {
                 Text("Save in the game before you change something. A wrong value can make a game close.");

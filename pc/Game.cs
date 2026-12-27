@@ -13,7 +13,7 @@ using System.Threading;
 
 namespace RenpyTools
 {
-    /// <summary>A Ren'Py, Unity or RPG Maker game on this computer, what the app keeps for it, and what its connector last said. Used from several threads.</summary>
+    /// <summary>A Ren'Py, Unity, Unreal or RPG Maker game on this computer, what the app keeps for it, and what its connector last said. Used from several threads.</summary>
     sealed class Game
     {
         static readonly Dictionary<string, Game> known = new Dictionary<string, Game>(StringComparer.OrdinalIgnoreCase);
@@ -58,7 +58,7 @@ namespace RenpyTools
         public static bool IsGame(string folder)
         {
             string exe = ExeOf(folder);
-            return exe != null && (UnityGames.Is(exe) ? UnityGames.Problem(exe) == null : MakerGames.Is(exe) || Directory.Exists(Path.Combine(folder, "game")) && Directory.Exists(Path.Combine(folder, "renpy")));
+            return exe != null && (UnityGames.Is(exe) ? UnityGames.Problem(exe) == null : UnrealGames.Is(exe) ? UnrealGames.Problem(folder) == null : MakerGames.Is(exe) || Directory.Exists(Path.Combine(folder, "game")) && Directory.Exists(Path.Combine(folder, "renpy")));
         }
 
         /// <summary>Ren'Py puts a script with the same name next to each game's program, and Unity a folder.</summary>
@@ -69,7 +69,15 @@ namespace RenpyTools
 
         static IEnumerable<string> ExesOf(string folder)
         {
-            return Directory.GetFiles(folder, "*.exe").Where(i => File.Exists(Regex.Replace(i, @"(-32)?\.exe$", ".py", RegexOptions.IgnoreCase)) || UnityGames.Is(i) || MakerGames.Is(i));
+            return Directory.GetFiles(folder, "*.exe").Where(i => File.Exists(Regex.Replace(i, @"(-32)?\.exe$", ".py", RegexOptions.IgnoreCase)) || UnityGames.Is(i) || MakerGames.Is(i) || UnrealGames.Is(i));
+        }
+
+        /// <summary>The programs that can be open while the game runs.</summary>
+        static IEnumerable<string> Programs(string folder)
+        {
+            List<string> all = ExesOf(folder).ToList();
+            if (all.Any(UnrealGames.Is)) all.Add(UnrealGames.Program(folder));
+            return all;
         }
 
         /// <summary>Some games bring a second program, for Windows with 32 bits.</summary>
@@ -134,10 +142,15 @@ namespace RenpyTools
             get { return Exe != null && MakerGames.Is(Exe); }
         }
 
+        public bool IsUnreal
+        {
+            get { return Exe != null && UnrealGames.Is(Exe); }
+        }
+
         /// <summary>The others get their editor and their voices over the connection, not as files.</summary>
         public bool IsRenpy
         {
-            get { return !IsUnity && !IsMaker; }
+            get { return !IsUnity && !IsMaker && !IsUnreal; }
         }
 
         /// <summary>The 32-bit program of a game that has both, or null.</summary>
@@ -162,7 +175,7 @@ namespace RenpyTools
             get
             {
                 string exe = Exe;
-                return exe == null ? "" : MakerGames.Is(exe) ? MakerGames.Id(Folder) : Regex.Replace(Regex.Replace(Path.GetFileNameWithoutExtension(exe), "-32$", "").ToLowerInvariant(), "[^a-z0-9]+", "");
+                return exe == null ? "" : MakerGames.Is(exe) ? MakerGames.Id(Folder) : UnrealGames.Is(exe) ? UnrealGames.Id(Folder) : Regex.Replace(Regex.Replace(Path.GetFileNameWithoutExtension(exe), "-32$", "").ToLowerInvariant(), "[^a-z0-9]+", "");
             }
         }
 
@@ -173,7 +186,7 @@ namespace RenpyTools
 
         public bool Added
         {
-            get { return IsUnity ? UnityGames.Added(Exe) : IsMaker ? MakerGames.Added(this) : File.Exists(InGame(Editors.Folder + Editors.Link)); }
+            get { return IsUnity ? UnityGames.Added(Exe) : IsMaker ? MakerGames.Added(this) : IsUnreal ? UnrealGames.Added(Folder) : File.Exists(InGame(Editors.Folder + Editors.Link)); }
         }
 
         /// <summary>Whether the user or a connector told us about it, not just because it lies next to another game.</summary>
@@ -437,7 +450,7 @@ namespace RenpyTools
         /// <summary>The process with the window of this game, or 0. An old RPG Maker game does not know it, because its page has a process of its own.</summary>
         int Shown()
         {
-            Process[] all = ExesOf(Folder).SelectMany(i => System.Diagnostics.Process.GetProcessesByName(Path.GetFileNameWithoutExtension(i))).ToArray();
+            Process[] all = Programs(Folder).SelectMany(i => System.Diagnostics.Process.GetProcessesByName(Path.GetFileNameWithoutExtension(i))).ToArray();
             int found = all.Where(i => i.MainWindowHandle != IntPtr.Zero).Select(i => i.Id).FirstOrDefault();
             foreach (Process one in all) one.Dispose();
             return found;
@@ -447,7 +460,7 @@ namespace RenpyTools
         public int Open()
         {
             string start = Folder + "\\";
-            foreach (string exe in ExesOf(Folder))
+            foreach (string exe in Programs(Folder))
                 foreach (Process one in System.Diagnostics.Process.GetProcessesByName(Path.GetFileNameWithoutExtension(exe)))
                     using (one)
                     {

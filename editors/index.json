@@ -224,6 +224,30 @@
       "made_for": "0.2.6.0c",
       "file": "cloud-meadow/editor.json",
       "sha256": "357e09c943051937fe20be57a81bfec544273b8a676a78a6cb9481d1148d2484"
+    },
+    {
+      "name": "Sapphire Safari",
+      "package": "pc.sapphiresafari",
+      "pc": [
+        "sapphiresafari"
+      ],
+      "version": 1,
+      "made_for": "2.1.427",
+      "format": 5,
+      "file": "sapphire-safari/editor.json",
+      "sha256": "f991c1486c55f654f0a36623b124b76dc79918f9e1cf0cd10f88404b458e450b"
+    },
+    {
+      "name": "Wicked Island",
+      "package": "pc.wickedisland",
+      "pc": [
+        "wickedisland"
+      ],
+      "version": 1,
+      "made_for": "26.12.15",
+      "format": 5,
+      "file": "wicked-island/editor.json",
+      "sha256": "b1d773ca7785a8246beff7c9ee0a422b5967ffda463e562c9b022045b22b9008"
     }
   ]
 }
