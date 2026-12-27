@@ -1068,7 +1068,7 @@ These games are a web page in a browser of their own (NW.js). `maker/RenpyTools.
 
 ### 16.3 Unreal games on Windows
 
-`unreal/main.lua` is the connector, `pc/Unreal.cs` puts it into a game. It runs in [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) 4.0.0 (MIT), which finds the names of an Unreal game while it runs. The app downloads UE4SS once, after a click, checks its SHA-256, and puts it next to `...-Win64-Shipping.exe` without its own mods. If the game already has UE4SS, only our folder in `ue4ss/Mods` is added, and only that is taken out again.
+`unreal/main.lua` is the connector, `pc/Unreal.cs` puts it into a game. It runs in [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) 4.0.0 (MIT), which finds the names of an Unreal game while it runs. The app downloads UE4SS once, after a click, checks its SHA-256, and puts it next to `...-Win64-Shipping.exe` without its own mods and without its own way in (`dwmapi.dll`). If the game already has UE4SS, only our folder in `ue4ss/Mods` is added, and only that is taken out again.
 
 - **Do everything in the game's thread**, also reading and writing the pipe: `LoopInGameThreadWithDelay(ms, fn)`. UE4SS has a second thread (`LoopAsync`). After an error in there, the lock between the two can stay closed for good, and the game stands still. For the same reason, every function that UE4SS calls has a `pcall` around it.
 - **Only read kinds that you know** (`KINDS`): numbers, texts, structures, lists, maps, objects. Asking for a delegate or a weak pointer ends in an error inside UE4SS.
@@ -1077,7 +1077,9 @@ These games are a web page in a browser of their own (NW.js). `maker/RenpyTools.
 - **Reading behind the end of a list makes it longer.** Look at `#list` first.
 - **Finding the player:** `PlayerController` with a `Player`, then its `Pawn`. Others in the list are left over from the menu.
 - **Studying a game:** its tables (`DataTable`) name all items with their texts. `ForEachFunction` and `ForEachProperty` on the classes of the player, the controller and their components show the rest. Dialogues lie in assets too: read them for the ages before you make anything.
-- **Refused:** games with EasyAntiCheat, BattlEye and the like, and games that already have another `dwmapi.dll`.
+- **Starting UE4SS is a race.** It has to be there early: it checks one of its finds by waiting for a name that the engine only makes while it starts. Loaded after the window is there, it waits forever. Right after that check it looks for parts such as `Default__GameModeBase`, and gives up for good when one is not made yet ("Fatal Error" in `UE4SS.log`, 1 of 4 starts with a cold hard disk). So its own way in (`dwmapi.dll`) is left out, and our door does it, `Unreal` in `unity/Start.cs`: load `UE4SS.dll` at once, stop its thread when the log says "Waiting for object construction" (only while it sleeps), and let it go on when the game's window has answered ten empty messages in a row. The window alone is no sign, because it can be there before the engine is.
+- **Test with a cold disk.** Opening a file with `FILE_FLAG_NO_BUFFERING` makes Windows forget what it kept of it. A message box of the game (such as "Outdated GPU Driver Detected") also stops everything until somebody answers it.
+- **Refused:** games with EasyAntiCheat, BattlEye and the like, and games that already have another `winmm.dll`. A game with a UE4SS of the person's own needs no door.
 - **Not made:** BACK, AUTO and voices for Unreal. A game in exclusive full screen hides the panel, so ask for Alt+Enter.
 - "GameThread timed out waiting for RenderThread" came up twice while a big game loaded on a PC with hardly any free memory. With more of it free, the same copy started.
 

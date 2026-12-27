@@ -10,14 +10,15 @@ namespace RenpyTools
 {
     /// <summary>
     /// Games made with Unreal Engine 4 and 5: finding them, and having them load the connector. That needs UE4SS, a free
-    /// tool that runs small Lua scripts in such games. Windows loads it because it lies next to the game's program under the
-    /// name of a part of Windows. Our script is one of its mods, so nothing of the game is replaced.
+    /// tool that runs small Lua scripts in such games. The door that Unity games get (see unity\Door.cs and Start.cs) starts it
+    /// and holds it back while the engine is not ready, because with its own way in it gives up on slow disks. Our script is one
+    /// of its mods, so nothing of the game is replaced.
     /// </summary>
     static class UnrealGames
     {
         const string Url = "https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v4.0.0/UE4SS_v4.0.0.zip";
         const string Sum = "251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45";
-        const string Door = "dwmapi.dll", Script = "main.lua", Mark = "from-renpy-tools.txt", End = "-Win64-Shipping.exe";
+        const string Theirs = "dwmapi.dll", Script = "main.lua", Mark = "from-renpy-tools.txt", End = "-Win64-Shipping.exe";
         public const string Mb = "9";
         static readonly string Kept = Path.Combine(App.Home, "UE4SS_v4.0.0.zip");
 
@@ -65,13 +66,19 @@ namespace RenpyTools
             return Path.Combine(Home(folder) ?? Beside(folder, "ue4ss"), @"Mods\RenpyTools");
         }
 
+        /// <summary>Whether UE4SS came from this app. The user may have their own, with other mods.</summary>
+        static bool Brought(string folder)
+        {
+            return File.Exists(Beside(folder, @"ue4ss\" + Mark));
+        }
+
         /// <summary>Why this app cannot work with an Unreal game, or null when it can.</summary>
         public static string Problem(string folder)
         {
             // Changed values would be unfair to others there, and can get the user banned.
             if (new[] { folder, Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(Program(folder)))), Beside(folder, "") }.SelectMany(Directory.EnumerateFileSystemEntries).Any(i => Regex.IsMatch(Path.GetFileName(i), "^(EasyAntiCheat|BattlEye|BEService|start_protected_game)", RegexOptions.IgnoreCase)))
                 return "This is an online game. Renpy Tools stays out of those: changed values are unfair to other players and can get you banned.";
-            return File.Exists(Beside(folder, Door)) && Home(folder) == null ? "This game already has a file named dwmapi.dll from another tool. Take that tool out first." : null;
+            return Home(folder) == null ? UnityGames.Taken(Program(folder)) : null;
         }
 
         public static bool Added(string folder)
@@ -81,7 +88,7 @@ namespace RenpyTools
 
         public static bool Outdated(Game game)
         {
-            return !File.ReadAllBytes(Path.Combine(Ours(game.Folder), "Scripts", Script)).SequenceEqual(App.Asset(Script));
+            return !File.ReadAllBytes(Path.Combine(Ours(game.Folder), "Scripts", Script)).SequenceEqual(App.Asset(Script)) || Brought(game.Folder) && game.KeptText("unity") != UnityGames.Stamp;
         }
 
         /// <summary>True when the user has to agree to a download first.</summary>
@@ -116,7 +123,7 @@ namespace RenpyTools
                 {
                     Fetch();
                     using (ZipArchive zip = ZipFile.OpenRead(Kept))
-                        foreach (ZipArchiveEntry file in zip.Entries.Where(i => i.Name != "" && !i.FullName.Replace('\\', '/').StartsWith("ue4ss/Mods/")))
+                        foreach (ZipArchiveEntry file in zip.Entries.Where(i => i.Name != "" && i.Name != Theirs && !i.FullName.Replace('\\', '/').StartsWith("ue4ss/Mods/")))
                         {
                             string to = Beside(game.Folder, file.FullName.Replace('/', '\\'));
                             Directory.CreateDirectory(Path.GetDirectoryName(to));
@@ -124,11 +131,13 @@ namespace RenpyTools
                         }
                     App.Write(Beside(game.Folder, @"ue4ss\" + Mark), Encoding.UTF8.GetBytes("Renpy Tools put UE4SS here, and takes it out again. " + Url + "\r\n"));
                 }
+                if (Brought(game.Folder)) UnityGames.PutDoor(Program(game.Folder), UnityGames.Part);
                 Directory.CreateDirectory(Path.Combine(Ours(game.Folder), "Scripts"));
                 App.Write(Path.Combine(Ours(game.Folder), "Scripts", Script), App.Asset(Script));
                 // This file switches a mod on, and leaves the list of the user's own mods alone.
                 App.Write(Path.Combine(Ours(game.Folder), "enabled.txt"), new byte[0]);
             });
+            game.Keep("unity", UnityGames.Stamp);
             game.List();
         }
 
@@ -140,9 +149,9 @@ namespace RenpyTools
                 string home = Home(game.Folder);
                 if (home == null) return;
                 if (Directory.Exists(Ours(game.Folder))) Directory.Delete(Ours(game.Folder), true);
-                if (!File.Exists(Path.Combine(home, Mark)) || Directory.Exists(Path.Combine(home, "Mods")) && Directory.EnumerateFileSystemEntries(Path.Combine(home, "Mods")).Any()) return;
+                if (!Brought(game.Folder) || Directory.Exists(Path.Combine(home, "Mods")) && Directory.EnumerateFileSystemEntries(Path.Combine(home, "Mods")).Any()) return;
                 // The door first, so that the game never looks for something that is gone.
-                File.Delete(Beside(game.Folder, Door));
+                UnityGames.TakeDoor(Program(game.Folder));
                 Directory.Delete(home, true);
             });
         }

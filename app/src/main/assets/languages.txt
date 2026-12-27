@@ -14202,13 +14202,3 @@ id Unduh dan tambahkan
 pt Baixar e adicionar
 ru Скачать и добавить
 zh 下载并添加
-
-= This game already has a file named dwmapi.dll from another tool. Take that tool out first.
-ar لدى هذه اللعبة ملف باسم dwmapi.dll من أداة أخرى. أزل تلك الأداة أولًا.
-de Dieses Spiel hat schon eine Datei namens dwmapi.dll von einem anderen Werkzeug. Entferne zuerst dieses Werkzeug.
-es Este juego ya tiene un archivo llamado dwmapi.dll de otra herramienta. Quita primero esa herramienta.
-fr Ce jeu a déjà un fichier nommé dwmapi.dll d'un autre outil. Retire d'abord cet outil.
-id Game ini sudah punya file bernama dwmapi.dll dari alat lain. Keluarkan alat itu dulu.
-pt Este jogo já tem um arquivo chamado dwmapi.dll de outra ferramenta. Tire essa ferramenta primeiro.
-ru В этой игре уже есть файл dwmapi.dll от другого инструмента. Сначала убери тот инструмент.
-zh 这个游戏已有来自其他工具的 dwmapi.dll 文件。请先移除那个工具。

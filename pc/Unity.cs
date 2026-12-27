@@ -16,7 +16,8 @@ namespace RenpyTools
     /// </summary>
     static class UnityGames
     {
-        const string Dll = "RenpyToolsUnity.dll", Part = "RenpyToolsStart.dll", Door = "winmm.dll", Source = "unity-source.txt";
+        public const string Part = "RenpyToolsStart.dll";
+        const string Dll = "RenpyToolsUnity.dll", Door = "winmm.dll", Source = "unity-source.txt";
         const string Names = "ScriptingAssemblies.json", Starts = "RuntimeInitializeOnLoads.json";
         const string Start = "{\"assemblyName\":\"RenpyToolsUnity\",\"nameSpace\":\"RenpyTools\",\"className\":\"UnityLink\",\"methodName\":\"Start\",\"loadTypes\":1,\"isUnityClass\":false}";
 
@@ -60,7 +61,7 @@ namespace RenpyTools
             if (Lists(exe)) return null;
             if (File.Exists(code) ? !Offers(code, "il2cpp_domain_get") : !new[] { folder, Data(exe) }.Any(i => Directory.Exists(Path.Combine(i, "MonoBleedingEdge"))) && !Old(exe))
                 return File.Exists(code) ? "The makers of this game have locked it against tools like this one. Renpy Tools does not break such locks." : "This Unity game is too old for this app.";
-            return File.Exists(Beside(exe, Door)) && !Ours(exe) ? "This game already has a file named winmm.dll from another tool. Take that tool out first." : null;
+            return Taken(exe);
         }
 
         /// <summary>Where a program file has something: the start of its header.</summary>
@@ -121,6 +122,31 @@ namespace RenpyTools
             return File.Exists(door) && new FileInfo(door).Length < 1 << 20 && Encoding.GetEncoding(28591).GetString(File.ReadAllBytes(door)).Contains(string.Join("\0", Part.ToCharArray()));
         }
 
+        /// <summary>Why there is no place for our door, or null.</summary>
+        public static string Taken(string exe)
+        {
+            return File.Exists(Beside(exe, Door)) && !Ours(exe) ? "This game already has a file named winmm.dll from another tool. Take that tool out first." : null;
+        }
+
+        /// <summary>Puts the file that the game loads by itself next to its program, and what that one starts. Unreal games get it too.</summary>
+        public static void PutDoor(string exe, params string[] parts)
+        {
+            Directory.CreateDirectory(Beside(exe, Editors.Folder));
+            foreach (string part in parts) App.Write(Beside(exe, Editors.Folder + part), App.Asset(part));
+            App.Write(Beside(exe, Door), App.Asset(Wide(exe) ? "winmm64.dll" : "winmm32.dll"));
+        }
+
+        public static void TakeDoor(string exe)
+        {
+            string folder = Beside(exe, Editors.Folder);
+            if (Ours(exe)) File.Delete(Beside(exe, Door));
+            foreach (string part in new[] { Dll, Part, "log.txt" }) if (File.Exists(folder + part)) File.Delete(folder + part);
+            if (Directory.Exists(folder) && !Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);
+        }
+
+        /// <summary>Changes with everything that goes into a game through the door.</summary>
+        public static string Stamp { get { return App.Sha256(App.Asset(Source)); } }
+
         public static bool Added(string exe)
         {
             return File.Exists(Path.Combine(Data(exe), "Managed", Dll)) || Ours(exe);
@@ -135,7 +161,7 @@ namespace RenpyTools
         /// <summary>Also true after an update of the game, which brings lists without our part.</summary>
         public static bool Outdated(Game game)
         {
-            return !Modded(game) && (game.KeptText("unity") != App.Sha256(App.Asset(Source))
+            return !Modded(game) && (game.KeptText("unity") != Stamp
                 || (Lists(game.Exe) ? !new[] { Names, Starts }.All(i => Text(game, i).Contains("RenpyToolsUnity")) : !new[] { Dll, Part }.All(i => File.Exists(Beside(game.Exe, Editors.Folder + i)))));
         }
 
@@ -149,9 +175,7 @@ namespace RenpyTools
                 TakeOut(game);  // so that it is never in there twice
                 if (!Lists(game.Exe))
                 {
-                    Directory.CreateDirectory(Beside(game.Exe, Editors.Folder));
-                    foreach (string part in new[] { Dll, Part }) App.Write(Beside(game.Exe, Editors.Folder + part), App.Asset(part));
-                    App.Write(Beside(game.Exe, Door), App.Asset(Wide(game.Exe) ? "winmm64.dll" : "winmm32.dll"));
+                    PutDoor(game.Exe, Dll, Part);
                     return;
                 }
                 string names = Text(game, Names), starts = Text(game, Starts);
@@ -161,7 +185,7 @@ namespace RenpyTools
                 Write(game, Names, name.Groups[1].Value + name.Groups[2].Value + ",\"" + Dll + "\"" + name.Groups[3].Value + name.Groups[4].Value + ",16" + name.Groups[5].Value);
                 Write(game, Starts, start.Groups[1].Value + start.Groups[2].Value + (start.Groups[2].Value.Trim() == "" ? "" : ",") + Start + start.Groups[3].Value);
             });
-            game.Keep("unity", App.Sha256(App.Asset(Source)));
+            game.Keep("unity", Stamp);
         }
 
         public static void RemoveFrom(Game game)
@@ -191,10 +215,7 @@ namespace RenpyTools
         /// <summary>The lists first: a game that lists a file it does not have could fail to start.</summary>
         static void TakeOut(Game game)
         {
-            string folder = Beside(game.Exe, Editors.Folder);
-            if (Ours(game.Exe)) File.Delete(Beside(game.Exe, Door));
-            foreach (string part in new[] { Dll, Part, "log.txt" }) if (File.Exists(folder + part)) File.Delete(folder + part);
-            if (Directory.Exists(folder) && !Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);
+            TakeDoor(game.Exe);
             if (!Lists(game.Exe)) return;
             string names = Text(game, Names), starts = Text(game, Starts);
             if (starts.Contains(Start)) Write(game, Starts, starts.Replace("," + Start, "").Replace(Start + ",", "").Replace(Start, ""));

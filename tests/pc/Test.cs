@@ -264,7 +264,7 @@ namespace RenpyTools
             Directory.CreateDirectory(Path.Combine(safari, @"Engine\Binaries\Win64"));
             foreach (string name in new[] { "Sapphire.exe", "unins000.exe", @"Engine\Binaries\Win64\Other-Win64-Shipping.exe" }) File.WriteAllText(Path.Combine(safari, name), "");
             Check("no Unreal game without its real program", !Game.IsGame(safari));
-            File.WriteAllText(shipping, "");
+            File.Copy(Path.Combine(Environment.SystemDirectory, "where.exe"), shipping);  // any program for 64 bits
             string[] before = Directory.GetFiles(safari, "*", SearchOption.AllDirectories);
             Game unreal = Game.At(safari);
             Check("an Unreal game is found", Game.IsGame(safari) && unreal.IsUnreal && !unreal.IsRenpy && !unreal.Added && Path.GetFileName(unreal.Exe) == "Sapphire.exe" && unreal.Id == "sapphiresafari" && !Voices.Can(unreal));
@@ -274,7 +274,7 @@ namespace RenpyTools
             using (ZipArchive zip = ZipFile.Open(Path.Combine(App.Home, "UE4SS_v4.0.0.zip"), ZipArchiveMode.Create)) foreach (string name in new[] { "dwmapi.dll", "ue4ss/UE4SS.dll", "ue4ss/LICENSE", "ue4ss/Mods/mods.txt", "ue4ss/Mods/Keybinds/Scripts/main.lua" }) zip.CreateEntry(name);
             Check("and not again", !UnrealGames.Needs(unreal));
             for (int i = 0; i < 2; i++) Editors.AddTo(unreal);
-            Check("our script is there, without the mods that come along", unreal.Added && !Editors.Outdated(unreal) && File.Exists(Path.Combine(beside, "dwmapi.dll")) && File.Exists(Path.Combine(beside, @"ue4ss\LICENSE")) && Directory.GetFileSystemEntries(Path.Combine(beside, @"ue4ss\Mods")).Length == 1);
+            Check("our script is there, without the mods that come along", unreal.Added && !Editors.Outdated(unreal) && File.Exists(Path.Combine(beside, "winmm.dll")) && !File.Exists(Path.Combine(beside, "dwmapi.dll")) && File.Exists(Path.Combine(beside, @"renpytools\RenpyToolsStart.dll")) && File.Exists(Path.Combine(beside, @"ue4ss\LICENSE")) && Directory.GetFileSystemEntries(Path.Combine(beside, @"ue4ss\Mods")).Length == 1);
             File.WriteAllText(lua, "old");
             Check("an older script is noticed", Editors.Outdated(unreal));
             Editors.RemoveFrom(unreal);
@@ -282,10 +282,17 @@ namespace RenpyTools
             Editors.AddTo(unreal);
             Directory.CreateDirectory(Path.Combine(beside, @"ue4ss\Mods\Theirs"));
             Editors.RemoveFrom(unreal);
-            Check("UE4SS stays for the mods of others", !unreal.Added && File.Exists(Path.Combine(beside, @"ue4ss\UE4SS.dll")) && File.Exists(Path.Combine(beside, "dwmapi.dll")));
+            Check("UE4SS stays for the mods of others", !unreal.Added && File.Exists(Path.Combine(beside, @"ue4ss\UE4SS.dll")) && File.Exists(Path.Combine(beside, "winmm.dll")));
             Directory.Delete(Path.Combine(beside, "ue4ss"), true);
-            Check("somebody else's dwmapi.dll is left alone", !Game.IsGame(safari) && Fails(() => Editors.AddTo(unreal)).Contains("dwmapi.dll"));
-            File.Delete(Path.Combine(beside, "dwmapi.dll"));
+            File.WriteAllText(Path.Combine(beside, "winmm.dll"), "from another tool");
+            Check("somebody else's winmm.dll is left alone", !Game.IsGame(safari) && Fails(() => Editors.AddTo(unreal)).Contains("winmm.dll"));
+            File.Delete(Path.Combine(beside, "winmm.dll"));
+            Directory.CreateDirectory(Path.Combine(beside, "ue4ss"));
+            File.WriteAllText(Path.Combine(beside, @"ue4ss\UE4SS.dll"), "the user's own");
+            Editors.AddTo(unreal);
+            Check("the user's own UE4SS needs no door", unreal.Added && !Editors.Outdated(unreal) && !File.Exists(Path.Combine(beside, "winmm.dll")));
+            Editors.RemoveFrom(unreal);
+            Check("and stays", !unreal.Added && File.Exists(Path.Combine(beside, @"ue4ss\UE4SS.dll")));
             Directory.CreateDirectory(Path.Combine(safari, "EasyAntiCheat"));
             Check("no online games", !Game.IsGame(safari) && Fails(() => Editors.AddTo(unreal)).Contains("online"));
 
