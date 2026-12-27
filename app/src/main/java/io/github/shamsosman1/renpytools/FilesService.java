@@ -63,6 +63,8 @@ public final class FilesService extends IFiles.Stub {
             File[] files = folder.listFiles();
             if (files == null) {
                 if (!folder.exists()) return null;
+                // On some phones the whole folder is closed. That is like a file that only the game can read.
+                if (path.equals("saves")) return "-1 0 closed";
                 throw new IOException("Android does not let us open " + folder);
             }
             StringBuilder out = new StringBuilder();

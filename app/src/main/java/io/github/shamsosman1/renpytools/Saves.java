@@ -53,6 +53,15 @@ final class Saves {
         }
     }
 
+    /** A backup before something that could harm the saves. Without saves, there is nothing to lose. */
+    static void keep(Context context, Game game, String why) throws Exception {
+        try {
+            backUp(context, game, why);
+        } catch (None nothing) {
+            App.log(nothing.getMessage());
+        }
+    }
+
     /** Returns the new backup. `why` becomes part of its name. */
     static File backUp(Context context, Game game, String why) throws Exception {
         String from = "saves";
@@ -116,7 +125,7 @@ final class Saves {
     static String restore(Context context, Game game, File backup, Collection<String> names) throws Exception {
         boolean locked = locked(game);
         if (GameFiles.list(game, "saves") == null) throw new Exception("Open " + game.name + " once first, so that it makes its save folder.");
-        if (!GameFiles.list(game, "saves").isEmpty()) backUp(context, game, " (before a restore)");
+        keep(context, game, " (before a restore)");
         if (locked) game.open(context);
         String to = locked ? SHARED + "in/" : "saves/";
         try (ZipFile zip = new ZipFile(backup)) {

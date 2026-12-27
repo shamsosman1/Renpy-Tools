@@ -254,7 +254,7 @@ final class Editors {
         if (editor.has("code")) {
             allow(game, editor);
             JSONObject official = official(game);
-            if (GameFiles.list(game, "saves") != null) Saves.backUp(context, game, " (before " + name.replaceAll("[^\\w .-]", "") + ")");
+            Saves.keep(context, game, " (before " + name.replaceAll("[^\\w .-]", "") + ")");
             put(game, EDITOR, editor.getString("code").getBytes(StandardCharsets.UTF_8));
             game.keep("editor", new JSONObject().put("name", name).put("version", 0).put("official", false).put("over", official == null ? 0 : official.getInt("version")));
             return name + " is added. It starts the next time you open the game.";
