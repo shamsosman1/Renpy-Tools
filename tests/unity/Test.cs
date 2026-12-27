@@ -447,7 +447,8 @@ namespace TheGame
                     { "label", new object[] { "$0", "Name()" } }, { "about", new object[] { "text", new object[] { "$0", "worth" }, " made of ", new object[] { "each", new object[] { "$0", "parts" }, new object[] { "text", new object[] { "$1", "worth" }, " ", new object[] { "$1", "id" } } } } },
                     { "buttons", new object[] {
                         new Dictionary<string, object> { { "label", "Take" }, { "do", new object[] { new object[] { store("Put"), new object[] { "$0" }, 2 } } } },
-                        new Dictionary<string, object> { { "label", "New" }, { "do", new object[] { new object[] { store("Put"), new object[] { "new", "TheGame.Good", new object[] { new object[] { "$0", "id" }, 7 } }, 1 } } } } } } } } },
+                        new Dictionary<string, object> { { "label", "New" }, { "do", new object[] { new object[] { store("Put"), new object[] { "new", "TheGame.Good", new object[] { new object[] { "$0", "id" }, 7 } }, 1 } } } },
+                        new Dictionary<string, object> { { "label", "Parts" }, { "do", new object[] { new object[] { "each", new object[] { "$0", "parts" }, new object[] { new object[] { "set", new object[] { "$1", "worth" }, 5 } } } } } } } } } } },
             });
             Ask("setup", new object[] { shelf }, mine);
             page = Panel("tab", "i:0:0");
@@ -459,6 +460,8 @@ namespace TheGame
             Check("a button in such a row is for its own thing", Store.bag.Count == 2 && Store.bag[0] == Store.goods[5]);
             page = Press(Row(page, "The good5"), "New");
             Check("a new thing", Store.bag.Count == 3 && Store.bag[2] != Store.goods[5] && Store.bag[2].id == "good5" && Store.bag[2].worth == 7);
+            page = Press(Row(page, "The good6"), "Parts");
+            Check("all in the one thing of a row", Store.goods[6].parts.All(k => k.worth == 5) && Store.goods[7].parts.All(k => k.worth != 5));
             Check("a name and a value from the game", (string)((Dictionary<string, object>)((object[])page["rows"])[1])["label"] == "The good1" && (string)((Dictionary<string, object>)((object[])page["rows"])[1])["value"] == "3");
             Panel((object[])((Dictionary<string, object>)((object[])((Dictionary<string, object>)((object[])page["rows"])[1])["buttons"])[0])["do"]);
             Check("steps for the parts of each", Store.goods.All(i => i.parts.All(k => k.worth == 1)));

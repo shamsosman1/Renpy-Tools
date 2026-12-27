@@ -402,10 +402,12 @@ namespace RenpyTools
         // Texts on the screen, for games whose talk nobody has looked at yet. They go to the "Back" page, and those that
         // look like a talk are read aloud. The user can say so where that is wrong.
         static List<object> texts = new List<object>();
-        static readonly Dictionary<object, Shows> seen = new Dictionary<object, Shows>(Reach.Same);
+        static Dictionary<object, Shows> seen = new Dictionary<object, Shows>(Reach.Same);
         static Dictionary<string, object> read = new Dictionary<string, object>();  // the user's word: a place, and whether it is read aloud
         static object speaking;
         static DateTime gather;  // when to look for all of them again
+        static DateTime gathered;
+        static bool gone;
         static int turn;
 
         sealed class Shows
@@ -439,12 +441,17 @@ namespace RenpyTools
             if (sources.Count > 0) return;
             long from = Clock();
             DateTime now = DateTime.UtcNow;
-            if (now > gather)
+            // One that is gone tells of a new scene, where the talk has a window of its own.
+            if (now > gather || gone && now > gathered.AddSeconds(3))
             {
                 texts = new List<object>(Unity.Texts());
-                foreach (object old in new List<object>(seen.Keys)) if (!texts.Exists(i => Reach.Same.Equals(i, old))) seen.Remove(old);
+                var left = new Dictionary<object, Shows>(Reach.Same);
+                foreach (object one in texts) if (seen.ContainsKey(one)) left[one] = seen[one];
+                seen = left;
                 // The more there is in a game, the longer it takes, so it is done less often there.
-                gather = DateTime.UtcNow.AddSeconds(Math.Max(3, 150 * (DateTime.UtcNow - now).TotalSeconds));
+                gathered = DateTime.UtcNow;
+                gather = gathered.AddSeconds(Math.Max(3, 500 * (gathered - now).TotalSeconds));
+                gone = false;
                 turn = 0;
                 Cost("gather", from);
                 return;
@@ -462,6 +469,7 @@ namespace RenpyTools
         {
             Shows now;
             string text = Text(one);
+            if (text == null && !Unity.Alive(one)) gone = true;
             if (!seen.TryGetValue(one, out now)) seen[one] = now = new Shows();
             // Shorter ones are mostly names of buttons. One that is still being typed changes until it is all there.
             if (text == null || text.Split(' ').Length < 4 && !(now.Place != null && Aloud(now) && text.Length > 1))
@@ -1187,7 +1195,8 @@ namespace RenpyTools
                 }
                 room--;
                 // The buttons come back later, when only the way to a thing is still good, not the thing itself.
-                var row = (Dictionary<string, object>)Fill(how, new object[] { new List<object>(from) { one.Key } }, null);
+                // The steps know nobody at first: what is "$1" in the row, the first thing they find, is "$0" to them.
+                var row = (Dictionary<string, object>)Fill(how, new object[] { new List<object>(from) { one.Key }, "$0", "$1" }, null);
                 row["label"] = label;
                 row["about"] = Words(Json.Get(how, "about"), own);
                 made.Add(row);
