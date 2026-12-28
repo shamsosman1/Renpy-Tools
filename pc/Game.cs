@@ -61,6 +61,20 @@ namespace RenpyTools
             return exe != null && (UnityGames.Is(exe) ? UnityGames.Problem(exe) == null : UnrealGames.Is(exe) ? UnrealGames.Problem(folder) == null : MakerGames.Is(exe) || Directory.Exists(Path.Combine(folder, "game")) && Directory.Exists(Path.Combine(folder, "renpy")));
         }
 
+        /// <summary>The folder of the game when this one is chosen, or null. Some RPG Maker games lie in a folder below, such as "bin", next to a small program that only starts them.</summary>
+        public static string Real(string folder)
+        {
+            if (IsGame(folder)) return folder;
+            try
+            {
+                return Directory.GetDirectories(folder).FirstOrDefault(i => Directory.GetFiles(i, "*.exe").Any(MakerGames.Is));
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return null;
+            }
+        }
+
         /// <summary>Ren'Py puts a script with the same name next to each game's program, and Unity a folder.</summary>
         static string ExeOf(string folder)
         {
@@ -109,7 +123,7 @@ namespace RenpyTools
             {
                 try
                 {
-                    foreach (string folder in Directory.GetDirectories(around)) if (!found.Contains(folder, StringComparer.OrdinalIgnoreCase) && IsGame(folder)) found.Add(folder);
+                    foreach (string folder in Directory.GetDirectories(around).Select(Real).Where(i => i != null)) if (!found.Contains(folder, StringComparer.OrdinalIgnoreCase)) found.Add(folder);
                 }
                 catch (Exception e)
                 {

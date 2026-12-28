@@ -293,12 +293,13 @@ namespace RenpyTools
                 string file = Pick("Choose the program of a game", "Ren'Py, Unity, Unreal, RPG Maker|*.exe");
                 if (file == null) return;
                 string folder = UnrealGames.Folder(file);
-                if (!Game.IsGame(folder))
+                string real = Game.Real(folder);
+                if (real == null)
                 {
                     Say((UnityGames.Is(file) ? UnityGames.Problem(file) : UnrealGames.Program(folder) != null ? UnrealGames.Problem(folder) : null) ?? "This is not a Ren'Py, Unity, Unreal or RPG Maker game: " + Path.GetFileName(file), true);
                     return;
                 }
-                Game game = Game.At(folder);
+                Game game = Game.At(real);
                 game.List();
                 Say("");
                 Go(() => One(game));

@@ -18,10 +18,10 @@ namespace RenpyTools
         const string Entry = "{\"name\":\"RenpyTools\",\"status\":true,\"description\":\"Lets the Renpy Tools app read and change values.\",\"parameters\":{}}";
         static readonly Dictionary<string, string> titles = new Dictionary<string, string>();
 
-        /// <summary>The folder with the page of the game: next to its program, or in "www" there. Null when it is no such game.</summary>
+        /// <summary>The folder with the page of the game: next to its program, or in "www" or "package.nw" there. Null when it is no such game.</summary>
         static string Page(string folder)
         {
-            return new[] { folder, Path.Combine(folder, "www") }.FirstOrDefault(i => File.Exists(Path.Combine(i, @"js\plugins.js")) && new[] { "rmmz_core.js", "rpg_core.js" }.Any(k => File.Exists(Path.Combine(i, "js", k))));
+            return new[] { "", "www", "package.nw", @"package.nw\www" }.Select(i => Path.Combine(folder, i)).FirstOrDefault(i => File.Exists(Path.Combine(i, @"js\plugins.js")) && new[] { "rmmz_core.js", "rpg_core.js" }.Any(k => File.Exists(Path.Combine(i, "js", k))));
         }
 
         /// <summary>The browser brings a few more programs along.</summary>

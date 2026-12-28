@@ -277,6 +277,27 @@ namespace RenpyTools
             Editors.RemoveFrom(mvGame);
             Check("MV plugin removed without a trace", !mvGame.Added && File.ReadAllText(mvList) == plugins && File.ReadAllText(Path.Combine(mv, @"www\index.html")) == @"www\index.html" && File.ReadAllText(Path.Combine(mv, "package.json")) == "package.json");
 
+            // The same game with its files in other places
+            foreach (string place in new[] { "", "www", "package.nw", @"package.nw\www" })
+            {
+                string starter = Path.Combine(home, "started" + place.Replace("\\", "")), inner = Path.Combine(starter, "bin"), page = Path.Combine(inner, place), rows = Path.Combine(page, @"js\plugins.js");
+                foreach (string name in new[] { "js", "data" }) Directory.CreateDirectory(Path.Combine(page, name));
+                File.WriteAllText(Path.Combine(starter, "Game.exe"), "");
+                File.WriteAllText(Path.Combine(inner, "nw.exe"), "");
+                File.WriteAllText(Path.Combine(page, @"js\rmmz_core.js"), "");
+                File.WriteAllText(Path.Combine(page, @"data\System.json"), "{\"gameTitle\":\"Started Tale\"}");
+                File.WriteAllText(rows, plugins);
+                Game below = Game.At(Game.Real(starter));
+                Check("a game below its starter, files in \"" + place + "\"", !Game.IsGame(starter) && below == Game.At(inner) && Game.Real(inner) == inner && below.Name == "Started Tale" && Path.GetFileName(below.Exe) == "nw.exe");
+                Editors.AddTo(below);
+                bool added = below.Added && File.ReadAllText(rows).Contains("RenpyTools");
+                Editors.RemoveFrom(below);
+                Check("our plugin there, and out again", added && !below.Added && File.ReadAllText(rows) == plugins);
+            }
+            Directory.CreateDirectory(Path.Combine(home, @"nothing\bin"));
+            File.WriteAllText(Path.Combine(home, @"nothing\bin\nw.exe"), "");
+            Check("another program is no game", Game.Real(Path.Combine(home, "nothing")) == null);
+
             // An Unreal game. UE4SS is a small stand-in here, as if it had been downloaded before.
             string safari = Path.Combine(home, "Safari"), shipping = Path.Combine(safari, @"SapphireSafari\Binaries\Win64\SapphireSafari-Win64-Shipping.exe"), beside = Path.GetDirectoryName(shipping), lua = Path.Combine(beside, @"ue4ss\Mods\RenpyTools\Scripts\main.lua");
             Directory.CreateDirectory(beside);
