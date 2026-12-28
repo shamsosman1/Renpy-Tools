@@ -221,6 +221,8 @@ init 999 python in live_voices:
         persistent.live_voices_narrator = True
     if persistent.live_voices_cast is None:
         persistent.live_voices_cast = {}
+    if persistent.live_voices_silent is None:
+        persistent.live_voices_silent = {}
     if persistent.live_voices_guesses is None:
         # Guesses used to be stored like the player's own choices. Forget those,
         # so that everyone is cast again now that there are younger voices.
@@ -900,7 +902,7 @@ init 999 python in live_voices:
                 return woman, younger, builtins.list(voices)
 
     def keys_for(who, name, what):
-        if who == "narrator" and not persistent.live_voices_narrator:
+        if who in persistent.live_voices_silent or who == "narrator" and not persistent.live_voices_narrator:
             return ()
         voice = voice_of(who, name)
         return tuple(voice + (i,) for i in pieces(speakable(what)))
@@ -1148,6 +1150,14 @@ init 999 python in live_voices:
         restart_line()
         remember()
 
+    def toggle_speaker():
+        """Read whoever is speaking aloud, or not. The narrator has a switch of its own."""
+        line = S.line
+        if line and not persistent.live_voices_silent.pop(line.who, None):
+            persistent.live_voices_silent[line.who] = True
+        restart_line()
+        remember()
+
     def toggle_panel():
         S.panel = not S.panel
         renpy.restart_interaction()
@@ -1265,6 +1275,12 @@ screen live_voices_panel(now):
         vbox:
             spacing live_voices.z(8)
             text live_voices.S.line.name style "live_voices_text" bold True substitute False
+            if live_voices.S.line.who != "narrator":
+                button:
+                    style "live_voices_button"
+                    selected live_voices.S.line.who not in persistent.live_voices_silent
+                    action Function(live_voices.toggle_speaker)
+                    text "Read aloud" style "live_voices_text"
             for part, choices in (("woman", (("Female", True), ("Male", False))), ("younger", (("Younger", True), ("Older", False)))):
                 hbox:
                     spacing live_voices.z(8)

@@ -8933,6 +8933,16 @@ pt Tom
 ru Высота
 zh 音高
 
+= Read aloud
+ar قراءة بصوت عالٍ
+de Vorlesen
+es Leer en voz alta
+fr Lire à voix haute
+id Bacakan
+pt Ler em voz alta
+ru Читать вслух
+zh 朗读
+
 = Hear again
 ar استماع مرة أخرى
 de Noch einmal hören

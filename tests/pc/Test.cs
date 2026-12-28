@@ -412,6 +412,13 @@ namespace RenpyTools
             Check("what the user chose comes first", talks.VoiceOf("Ryan").SequenceEqual(other));
             talks.Choose("Ryan", null);
             Check("until it is reset", talks.VoiceOf("Ryan").SequenceEqual(cast));
+            talks.Read("Ryan", false);
+            talks.Read("Ryan", false);
+            Check("one character without a voice, the others keep theirs", !talks.Reads("Ryan") && talks.Reads("Anna") && talks.Reads("") && talks.KeptList("silent").Length == 1);
+            talks.Read("", false);
+            talks.Read("Ryan", true);
+            Check("the narrator has a switch of its own", talks.Reads("Ryan") && !talks.Reads(""));
+            talks.Read("", true);
             double[] high = Speech.Adjust(cast, "younger", 1);
             for (int i = 0; i < 30; i++) high = Speech.Adjust(Speech.Adjust(high, "pitch", 1), "speed", 1);
             Check("a younger voice stays an adult's", Speech.About(high[0])[1] == 1 && high[1] == 1.05 && high[2] == 1.3);

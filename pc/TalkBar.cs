@@ -61,7 +61,7 @@ namespace RenpyTools
         {
             bool voices = Voices.On(game), silent = game.KeptText("quiet") != "", auto = game.Auto;
             double[] how = game.VoiceOf(line.Text("who"));
-            string look = string.Join("|", game.Folder, voices, silent, auto, more, line.Text("who"), line.Text("name"), line.Yes("spoken"), string.Join(" ", how), game.KeptText("narrator"), problem, Speech.Problem);
+            string look = string.Join("|", game.Folder, voices, silent, auto, more, line.Text("who"), line.Text("name"), line.Yes("spoken"), string.Join(" ", how), game.Reads(""), game.Reads(line.Text("who")), problem, Speech.Problem);
             if (look == drawn) return;
             drawn = look;
             all.Children.Clear();
@@ -91,6 +91,7 @@ namespace RenpyTools
             var rows = new StackPanel();
             rows.Children.Add(Ui.Words(name == "" ? "Narrator" : name, 15, Ui.Text, true));
             if (line.Yes("spoken")) rows.Children.Add(Ui.Words("The game speaks this line itself.", 12.5, Ui.Dim));
+            bool aloud = game.Reads(who);
             Func<string, int, Action> step = (part, by) => () => game.Choose(who, Speech.Adjust(how, part, by));
             Action<UIElement[]> add = parts =>
             {
@@ -98,6 +99,7 @@ namespace RenpyTools
                 foreach (UIElement part in parts) one.Children.Add(part);
                 rows.Children.Add(one);
             };
+            if (who != "") add(new UIElement[] { Button("Read aloud", aloud, () => game.Read(who, !aloud)) });
             add(new UIElement[] { Button("Female", about[0] == 0, step("man", 0)), Button("Male", about[0] == 1, step("man", 1)) });
             add(new UIElement[] { Button("Younger", about[1] == 1, step("younger", 1)), Button("Older", about[1] == 0, step("younger", 0)) });
             foreach (string[] part in new[] { new[] { "voice", "Voice", (about[2] + 1) + " / " + about[3] }, new[] { "pitch", "Pitch", Math.Round(how[1] * 100) + "%" }, new[] { "speed", "Speed", Math.Round(how[2] * 100) + "%" } })
@@ -111,12 +113,8 @@ namespace RenpyTools
                 AutomationProperties.SetName(plus, Lang.T(part[1]) + " +");
                 add(new UIElement[] { title, less, value, plus });
             }
-            bool narrator = game.KeptText("narrator") == "";
-            add(new UIElement[] { Button("Hear again", false, game.SayAgain), Button("Reset", false, () => game.Choose(who, null)), Button("Narrator", narrator, () =>
-            {
-                game.Keep("narrator", narrator ? "off" : null, false);
-                game.SayAgain();
-            }) });
+            bool narrator = game.Reads("");
+            add(new UIElement[] { Button("Hear again", false, game.SayAgain), Button("Reset", false, () => game.Choose(who, null)), Button("Narrator", narrator, () => game.Read("", !narrator)) });
             if (Speech.Problem != null) rows.Children.Add(Ui.Words(Speech.Problem, 12.5, Ui.Warn));
             return Ui.Box(rows, Ui.Back, 10, new Thickness(12));
         }

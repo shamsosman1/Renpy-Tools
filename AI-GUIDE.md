@@ -778,7 +778,7 @@ One `.exe`, WPF, built by the compiler that is part of Windows (`csc.exe` of .NE
 - **Search, list and grid** on the first page only filter and place what is there. The choice is kept in the settings.
 - **The button:** a topmost window that follows the game's window. A game in full screen is topmost too, so the panel is lifted again each time. Positions in real pixels (`SetWindowPos`), because screens have different scales. It only shows while the game is in front.
 - **F8** (`RegisterHotKey`) opens and closes the panel, only while a game or the panel is in front. Another window in front makes Windows and Unity let go of the mouse.
-- **The talk bar** (`TalkBar.cs`) with BACK, AUTO, VOICE and MORE is for Unity and RPG Maker games. It has `WS_EX_NOACTIVATE`, so a click does not take the keyboard away from the game. Settings per game: `quiet`, `auto`, `people`, `narrator`.
+- **The talk bar** (`TalkBar.cs`) with BACK, AUTO, VOICE and MORE is for Unity and RPG Maker games. It has `WS_EX_NOACTIVATE`, so a click does not take the keyboard away from the game. Settings per game: `quiet`, `auto`, `people`, `silent` (the characters that are not read aloud), `narrator`.
 - **Never open a game twice:** look for a running process from that folder with `QueryFullProcessImageName`. `Process.MainModule` fails from a 32-bit program into a 64-bit one. If two run anyway, the one the person looked at last gets the panel.
 - **Restoring saves** goes into both folders, then `put_saves([])` makes an open game read them again.
 - **Mods:** on Windows, everything that came into `game/` at least an hour after the program did, or what the person chose. Off means moved to `renpytools_off/`, nothing is deleted. `traceback.txt` names the script that caused the last error.

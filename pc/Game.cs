@@ -386,7 +386,7 @@ namespace RenpyTools
 
         void Say(Dictionary<string, object> said)
         {
-            bool silent = said.Yes("spoken") || said.Text("who") == "" && KeptText("narrator") != "";
+            bool silent = said.Yes("spoken") || !Reads(said.Text("who"));
             Speech.Say(VoiceOf(said.Text("who")), silent ? "" : said.Text("text"));
         }
 
@@ -394,8 +394,25 @@ namespace RenpyTools
         bool Told()
         {
             double seconds = (DateTime.UtcNow - since).TotalSeconds;
-            bool aloud = Speaks && Speech.Problem == null && !line.Yes("spoken") && Speech.Speakable(line.Text("text")) != "" && (line.Text("who") != "" || KeptText("narrator") == "");
+            bool aloud = Speaks && Speech.Problem == null && !line.Yes("spoken") && Speech.Speakable(line.Text("text")) != "" && Reads(line.Text("who"));
             return aloud ? seconds > 0.6 && Speech.Done : seconds > 1.5 + 0.055 * line.Text("text").Length;
+        }
+
+        /// <summary>Whether this one is read aloud. "" is the narrator.</summary>
+        public bool Reads(string who)
+        {
+            return who == "" ? KeptText("narrator") == "" : !KeptList("silent").Contains(who);
+        }
+
+        public void Read(string who, bool aloud)
+        {
+            if (who == "") Keep("narrator", aloud ? null : "off", false);
+            else
+            {
+                object[] others = KeptList("silent").Where(i => !who.Equals(i)).ToArray();
+                Keep("silent", aloud ? others : others.Concat(new object[] { who }).ToArray(), false);
+            }
+            SayAgain();
         }
 
         public double[] VoiceOf(string who)
