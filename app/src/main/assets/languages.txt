@@ -14242,3 +14242,1763 @@ id Unduh dan tambahkan
 pt Baixar e adicionar
 ru Скачать и добавить
 zh 下载并添加
+
+= Map
+ar الخريطة
+de Karte
+es Mapa
+fr Carte
+id Peta
+pt Mapa
+ru Карта
+zh 地图
+
+= Game
+ar اللعبة
+de Spiel
+es Juego
+fr Jeu
+id Game
+pt Jogo
+ru Игра
+zh 游戏
+
+= Nickname
+ar اللقب
+de Spitzname
+es Apodo
+fr Surnom
+id Julukan
+pt Apelido
+ru Прозвище
+zh 昵称
+
+= Steps
+ar الخطوات
+de Schritte
+es Pasos
+fr Pas
+id Langkah
+pt Passos
+ru Шаги
+zh 步数
+
+= Play time
+ar وقت اللعب
+de Spielzeit
+es Tiempo de juego
+fr Temps de jeu
+id Waktu main
+pt Tempo de jogo
+ru Время игры
+zh 游戏时间
+
+= Battles
+ar المعارك
+de Kämpfe
+es Batallas
+fr Combats
+id Pertarungan
+pt Batalhas
+ru Битвы
+zh 战斗次数
+
+= Music volume
+ar مستوى الموسيقى
+de Musiklautstärke
+es Volumen de música
+fr Volume musique
+id Volume musik
+pt Volume da música
+ru Громкость музыки
+zh 音乐音量
+
+= Background volume
+ar مستوى الخلفية
+de Hintergrundlautstärke
+es Volumen de fondo
+fr Volume ambiance
+id Volume latar
+pt Volume de fundo
+ru Громкость фона
+zh 环境音音量
+
+= Fanfare volume
+ar مستوى المؤثرات الموسيقية
+de Fanfarenlautstärke
+es Volumen de fanfarrias
+fr Volume fanfares
+id Volume fanfare
+pt Volume de fanfarras
+ru Громкость фанфар
+zh 音效音乐音量
+
+= Sound effects volume
+ar مستوى المؤثرات الصوتية
+de Effektlautstärke
+es Volumen de efectos
+fr Volume effets
+id Volume efek suara
+pt Volume de efeitos
+ru Громкость эффектов
+zh 音效音量
+
+= Volume is not available here.
+ar التحكم في الصوت غير متاح هنا.
+de Lautstärke ist hier nicht verfügbar.
+es El volumen no está disponible aquí.
+fr Le volume n'est pas disponible ici.
+id Volume tidak tersedia di sini.
+pt O volume não está disponível aqui.
+ru Громкость здесь недоступна.
+zh 此处无法调整音量。
+
+= Start or load a game first
+ar ابدأ لعبة أو حمّل حفظًا أولًا
+de Starte oder lade zuerst ein Spiel
+es Inicia o carga una partida primero
+fr Lance ou charge d'abord une partie
+id Mulai atau muat game dulu
+pt Inicie ou carregue um jogo primeiro
+ru Сначала начни или загрузи игру
+zh 请先开始或读取游戏
+
+= Party values are ready once a game has started.
+ar قيم الفريق جاهزة بعد بدء اللعبة.
+de Die Werte der Gruppe sind bereit, sobald das Spiel läuft.
+es Los valores del grupo están listos al iniciar la partida.
+fr Les valeurs du groupe sont prêtes une fois la partie lancée.
+id Nilai tim siap setelah game dimulai.
+pt Os valores do grupo ficam prontos depois que o jogo começa.
+ru Параметры отряда доступны после начала игры.
+zh 开始游戏后即可查看队伍数值。
+
+= Items are ready once a game has started.
+ar العناصر جاهزة بعد بدء اللعبة.
+de Gegenstände sind bereit, sobald das Spiel läuft.
+es Los objetos están listos al iniciar la partida.
+fr Les objets sont prêts une fois la partie lancée.
+id Item siap setelah game dimulai.
+pt Os itens ficam prontos depois que o jogo começa.
+ru Предметы доступны после начала игры.
+zh 开始游戏后即可查看物品。
+
+= Map tools are ready once a game has started.
+ar أدوات الخريطة جاهزة بعد بدء اللعبة.
+de Kartenwerkzeuge sind bereit, sobald das Spiel läuft.
+es Las herramientas del mapa están listas al iniciar la partida.
+fr Les outils de carte sont prêts une fois la partie lancée.
+id Alat peta siap setelah game dimulai.
+pt As ferramentas de mapa ficam prontas depois que o jogo começa.
+ru Инструменты карты доступны после начала игры.
+zh 开始游戏后即可使用地图工具。
+
+= Battle tools are ready once a game has started.
+ar أدوات المعركة جاهزة بعد بدء اللعبة.
+de Kampfwerkzeuge sind bereit, sobald das Spiel läuft.
+es Las herramientas de batalla están listas al iniciar la partida.
+fr Les outils de combat sont prêts une fois la partie lancée.
+id Alat pertarungan siap setelah game dimulai.
+pt As ferramentas de batalha ficam prontas depois que o jogo começa.
+ru Инструменты битвы доступны после начала игры.
+zh 开始游戏后即可使用战斗工具。
+
+= Variables are ready once a game has started.
+ar المتغيرات جاهزة بعد بدء اللعبة.
+de Variablen sind bereit, sobald das Spiel läuft.
+es Las variables están listas al iniciar la partida.
+fr Les variables sont prêtes une fois la partie lancée.
+id Variabel siap setelah game dimulai.
+pt As variáveis ficam prontas depois que o jogo começa.
+ru Переменные доступны после начала игры.
+zh 开始游戏后即可查看变量。
+
+= Switches are ready once a game has started.
+ar المفاتيح جاهزة بعد بدء اللعبة.
+de Schalter sind bereit, sobald das Spiel läuft.
+es Los interruptores están listos al iniciar la partida.
+fr Les interrupteurs sont prêts une fois la partie lancée.
+id Sakelar siap setelah game dimulai.
+pt Os interruptores ficam prontos depois que o jogo começa.
+ru Переключатели доступны после начала игры.
+zh 开始游戏后即可查看开关。
+
+= Search is ready once a game has started.
+ar البحث جاهز بعد بدء اللعبة.
+de Die Suche ist bereit, sobald das Spiel läuft.
+es La búsqueda está lista al iniciar la partida.
+fr La recherche est prête une fois la partie lancée.
+id Pencarian siap setelah game dimulai.
+pt A busca fica pronta depois que o jogo começa.
+ru Поиск доступен после начала игры.
+zh 开始游戏后即可使用搜索。
+
+= Members
+ar الأعضاء
+de Mitglieder
+es Miembros
+fr Membres
+id Anggota
+pt Membros
+ru Участники
+zh 成员
+
+= Edit
+ar تعديل
+de Bearbeiten
+es Editar
+fr Modifier
+id Ubah
+pt Editar
+ru Изменить
+zh 编辑
+
+= Up
+ar أعلى
+de Hoch
+es Subir
+fr Monter
+id Naik
+pt Subir
+ru Вверх
+zh 上移
+
+= Down
+ar أسفل
+de Runter
+es Bajar
+fr Descendre
+id Turun
+pt Descer
+ru Вниз
+zh 下移
+
+= No one is in the party right now
+ar لا يوجد أحد في الفريق الآن
+de Gerade ist niemand in der Gruppe
+es No hay nadie en el grupo ahora
+fr Personne n'est dans le groupe pour l'instant
+id Tidak ada anggota di tim saat ini
+pt Não há ninguém no grupo agora
+ru Сейчас в отряде никого нет
+zh 当前队伍中没有成员
+
+= Add member
+ar إضافة عضو
+de Mitglied hinzufügen
+es Añadir miembro
+fr Ajouter un membre
+id Tambah anggota
+pt Adicionar membro
+ru Добавить участника
+zh 添加成员
+
+= Close list
+ar إغلاق القائمة
+de Liste schließen
+es Cerrar lista
+fr Fermer la liste
+id Tutup daftar
+pt Fechar lista
+ru Закрыть список
+zh 关闭列表
+
+= %s available
+ar %s متاح
+de %s verfügbar
+es %s disponibles
+fr %s disponibles
+id %s tersedia
+pt %s disponíveis
+ru Доступно: %s
+zh 可用：%s
+
+= Type an actor name or number
+ar اكتب اسم الشخصية أو رقمها
+de Name oder Nummer der Figur
+es Escribe el nombre o número del personaje
+fr Tape le nom ou numéro du personnage
+id Ketik nama atau nomor karakter
+pt Digite o nome ou número do personagem
+ru Введи имя или номер персонажа
+zh 输入角色名称或编号
+
+= Stats
+ar الإحصائيات
+de Werte
+es Atributos
+fr Stats
+id Statistik
+pt Atributos
+ru Параметры
+zh 属性
+
+= States
+ar الحالات
+de Zustände
+es Estados
+fr États
+id Status
+pt Estados
+ru Состояния
+zh 状态
+
+= Equipment
+ar المعدات
+de Ausrüstung
+es Equipo
+fr Équipement
+id Perlengkapan
+pt Equipamento
+ru Снаряжение
+zh 装备
+
+= Actor sections
+ar أقسام الشخصية
+de Bereiche der Figur
+es Secciones del personaje
+fr Sections du personnage
+id Bagian karakter
+pt Seções do personagem
+ru Разделы персонажа
+zh 角色栏目
+
+= This game has no %s
+ar لا تحتوي هذه اللعبة على %s
+de Dieses Spiel hat kein %s
+es Este juego no tiene %s
+fr Ce jeu n'a pas de %s
+id Game ini tidak memiliki %s
+pt Este jogo não tem %s
+ru В этой игре нет: %s
+zh 此游戏没有%s
+
+= Turn states on or off for %s
+ar تشغيل أو إيقاف الحالات لـ %s
+de Zustände für %s ein- oder ausschalten
+es Activar o desactivar estados para %s
+fr Activer ou désactiver les états pour %s
+id Aktifkan atau matikan status untuk %s
+pt Ativar ou desativar estados para %s
+ru Включить или выключить состояния для %s
+zh 为 %s 开启或关闭状态
+
+= Clear all
+ar مسح الكل
+de Alle entfernen
+es Quitar todo
+fr Tout effacer
+id Hapus semua
+pt Limpar tudo
+ru Снять все
+zh 全部清除
+
+= Type a state name or number
+ar اكتب اسم الحالة أو رقمها
+de Name oder Nummer des Zustands
+es Escribe el nombre o número del estado
+fr Tape le nom ou numéro de l'état
+id Ketik nama atau nomor status
+pt Digite o nome ou número do estado
+ru Введи название или номер состояния
+zh 输入状态名称或编号
+
+= All
+ar الكل
+de Alle
+es Todo
+fr Tout
+id Semua
+pt Todos
+ru Все
+zh 全部
+
+= Learned only
+ar المتعلّمة فقط
+de Nur gelernte
+es Solo aprendidas
+fr Apprises uniquement
+id Yang dipelajari saja
+pt Apenas aprendidas
+ru Только изученные
+zh 仅已学会
+
+= Forget
+ar نسيان
+de Vergessen
+es Olvidar
+fr Oublier
+id Lupakan
+pt Esquecer
+ru Забыть
+zh 遗忘
+
+= Learn
+ar تعلّم
+de Lernen
+es Aprender
+fr Apprendre
+id Pelajari
+pt Aprender
+ru Изучить
+zh 学习
+
+= Type a skill name or number
+ar اكتب اسم المهارة أو رقمها
+de Name oder Nummer der Fähigkeit
+es Escribe el nombre o número de la habilidad
+fr Tape le nom ou numéro de la compétence
+id Ketik nama atau nomor keahlian
+pt Digite o nome ou número da habilidade
+ru Введи название или номер навыка
+zh 输入技能名称或编号
+
+= Choose %s
+ar اختر %s
+de %s wählen
+es Elegir %s
+fr Choisir %s
+id Pilih %s
+pt Escolher %s
+ru Выбрать: %s
+zh 选择 %s
+
+= Empty slot
+ar إفراغ الخانة
+de Platz leeren
+es Vaciar ranura
+fr Vider l'emplacement
+id Kosongkan slot
+pt Esvaziar espaço
+ru Очистить слот
+zh 清空栏位
+
+= Equipped
+ar مجهّز
+de Angelegt
+es Equipado
+fr Équipé
+id Dipakai
+pt Equipado
+ru Надето
+zh 已装备
+
+= Equip
+ar تجهيز
+de Anlegen
+es Equipar
+fr Équiper
+id Pakai
+pt Equipar
+ru Надеть
+zh 装备
+
+= Type a weapon or armor name
+ar اكتب اسم سلاح أو درع
+de Name einer Waffe oder Rüstung
+es Escribe el nombre de un arma o armadura
+fr Tape le nom d'une arme ou armure
+id Ketik nama senjata atau pelindung
+pt Digite o nome de uma arma ou armadura
+ru Введи название оружия или брони
+zh 输入武器或防具名称
+
+= Best equipment
+ar أفضل معدات
+de Beste Ausrüstung
+es Mejor equipo
+fr Meilleur équipement
+id Perlengkapan terbaik
+pt Melhor equipamento
+ru Лучшее снаряжение
+zh 最强装备
+
+= Equip the strongest items from your bag
+ar تجهيز أقوى العناصر من حقيبتك
+de Legt die stärksten Sachen aus dem Beutel an
+es Equipa los mejores objetos de tu bolsa
+fr Équipe les meilleurs objets de ton sac
+id Pakai item terkuat dari tasmu
+pt Equipa os itens mais fortes da sua bolsa
+ru Надевает самые сильные вещи из сумки
+zh 装备背包中最强的物品
+
+= Change
+ar تغيير
+de Ändern
+es Cambiar
+fr Changer
+id Ganti
+pt Trocar
+ru Сменить
+zh 更换
+
+= Empty
+ar فارغ
+de Leer
+es Vacío
+fr Vide
+id Kosong
+pt Vazio
+ru Пусто
+zh 空
+
+= Choose class
+ar اختر الفئة
+de Klasse wählen
+es Elegir clase
+fr Choisir la classe
+id Pilih kelas
+pt Escolher classe
+ru Выбрать класс
+zh 选择职业
+
+= Current
+ar الحالي
+de Aktuell
+es Actual
+fr Actuel
+id Saat ini
+pt Atual
+ru Текущий
+zh 当前
+
+= Type a class name
+ar اكتب اسم الفئة
+de Name einer Klasse
+es Escribe el nombre de una clase
+fr Tape le nom d'une classe
+id Ketik nama kelas
+pt Digite o nome de uma classe
+ru Введи название класса
+zh 输入职业名称
+
+= Class
+ar الفئة
+de Klasse
+es Clase
+fr Classe
+id Kelas
+pt Classe
+ru Класс
+zh 职业
+
+= This game has no items, weapons or armor
+ar لا تحتوي هذه اللعبة على عناصر أو أسلحة أو دروع
+de Dieses Spiel hat keine Gegenstände, Waffen oder Rüstungen
+es Este juego no tiene objetos, armas ni armaduras
+fr Ce jeu n'a ni objets, ni armes, ni armures
+id Game ini tidak memiliki item, senjata, atau pelindung
+pt Este jogo não tem itens, armas ou armaduras
+ru В этой игре нет предметов, оружия или брони
+zh 此游戏没有物品、武器或防具
+
+= Bag filter
+ar تصفية الحقيبة
+de Beutel-Filter
+es Filtro de bolsa
+fr Filtre du sac
+id Filter tas
+pt Filtro da bolsa
+ru Фильтр сумки
+zh 背包筛选
+
+= Key items are marked and never added by Get everything.
+ar العناصر المهمة مميزة ولا تُضاف أبدًا عبر الحصول على كل شيء.
+de Schlüsselgegenstände sind markiert und werden bei Alles holen ausgelassen.
+es Los objetos clave están marcados y nunca se añaden con Obtener todo.
+fr Les objets clés sont marqués et jamais ajoutés par Tout obtenir.
+id Item kunci ditandai dan tidak pernah ditambahkan oleh Ambil semua.
+pt Itens-chave são marcados e nunca adicionados por Pegar tudo.
+ru Ключевые предметы отмечены и не добавляются кнопкой Получить всё.
+zh 重要物品已标记，且不会被“全部获取”添加。
+
+= Only owned
+ar المملوكة فقط
+de Nur im Besitz
+es Solo en posesión
+fr Possédés uniquement
+id Hanya yang dimiliki
+pt Apenas possuídos
+ru Только имеющиеся
+zh 仅已拥有
+
+= Add regular items, weapons and armor? Key items are left out.
+ar إضافة العناصر العادية والأسلحة والدروع؟ تُستبعد العناصر المهمة.
+de Normale Gegenstände, Waffen und Rüstungen hinzufügen? Schlüsselgegenstände bleiben weg.
+es ¿Añadir objetos normales, armas y armaduras? Los objetos clave se omiten.
+fr Ajouter les objets normaux, armes et armures ? Les objets clés sont exclus.
+id Tambah item biasa, senjata, dan pelindung? Item kunci dilewati.
+pt Adicionar itens comuns, armas e armaduras? Itens-chave ficam de fora.
+ru Добавить обычные предметы, оружие и броню? Ключевые предметы пропускаются.
+zh 添加普通物品、武器和防具？重要物品会被跳过。
+
+= Key item
+ar عنصر مهم
+de Schlüsselgegenstand
+es Objeto clave
+fr Objet clé
+id Item kunci
+pt Item-chave
+ru Ключевой предмет
+zh 重要物品
+
+= Key item | %s
+ar عنصر مهم | %s
+de Schlüsselgegenstand | %s
+es Objeto clave | %s
+fr Objet clé | %s
+id Item kunci | %s
+pt Item-chave | %s
+ru Ключевой предмет | %s
+zh 重要物品 | %s
+
+= Most
+ar الأقصى
+de Maximum
+es Máximo
+fr Max
+id Maks
+pt Máximo
+ru Макс.
+zh 最大
+
+= Type an item name
+ar اكتب اسم عنصر
+de Name eines Gegenstands
+es Escribe el nombre de un objeto
+fr Tape le nom d'un objet
+id Ketik nama item
+pt Digite o nome de um item
+ru Введи название предмета
+zh 输入物品名称
+
+= No map is loaded right now
+ar لا توجد خريطة محمّلة الآن
+de Gerade ist keine Karte geladen
+es No hay ningún mapa cargado ahora
+fr Aucune carte n'est chargée pour l'instant
+id Tidak ada peta yang dimuat saat ini
+pt Nenhum mapa está carregado agora
+ru Сейчас карта не загружена
+zh 当前没有加载地图
+
+= Controls
+ar التحكم
+de Steuerung
+es Controles
+fr Contrôles
+id Kontrol
+pt Controles
+ru Управление
+zh 控制
+
+= Maps (%s)
+ar الخرائط (%s)
+de Karten (%s)
+es Mapas (%s)
+fr Cartes (%s)
+id Peta (%s)
+pt Mapas (%s)
+ru Карты (%s)
+zh 地图（%s）
+
+= Events (%s)
+ar الأحداث (%s)
+de Ereignisse (%s)
+es Eventos (%s)
+fr Événements (%s)
+id Peristiwa (%s)
+pt Eventos (%s)
+ru События (%s)
+zh 事件（%s）
+
+= Map sections
+ar أقسام الخريطة
+de Kartenbereiche
+es Secciones del mapa
+fr Sections de la carte
+id Bagian peta
+pt Seções do mapa
+ru Разделы карты
+zh 地图栏目
+
+= Teleport to map
+ar الانتقال إلى خريطة
+de Zu Karte teleportieren
+es Teletransportar al mapa
+fr Téléporter vers une carte
+id Teleport ke peta
+pt Teleportar para o mapa
+ru Телепорт на карту
+zh 传送到地图
+
+= Lands on a passable tile. Undo takes you back.
+ar يهبط على خانة قابلة للمرور. التراجع يعيدك للخلف.
+de Landet auf einem begehbaren Feld. Rückgängig bringt dich zurück.
+es Aterriza en una casilla transitable. Deshacer te devuelve atrás.
+fr Atterrit sur une case praticable. Annuler te ramène en arrière.
+id Mendarat di petak yang bisa dilalui. Urungkan membawamu kembali.
+pt Cai em um piso transitável. Desfazer leva você de volta.
+ru Выбирает проходимую клетку. Отмена вернёт тебя назад.
+zh 会落到可通行的格子上。撤销可返回原处。
+
+= Teleport
+ar انتقال
+de Teleport
+es Teletransportar
+fr Téléporter
+id Teleport
+pt Teleportar
+ru Телепорт
+zh 传送
+
+= Type a map name or number
+ar اكتب اسم الخريطة أو رقمها
+de Name oder Nummer der Karte
+es Escribe el nombre o número del mapa
+fr Tape le nom ou numéro de la carte
+id Ketik nama atau nomor peta
+pt Digite o nome ou número do mapa
+ru Введи название или номер карты
+zh 输入地图名称或编号
+
+= No events on this map
+ar لا توجد أحداث في هذه الخريطة
+de Keine Ereignisse auf dieser Karte
+es No hay eventos en este mapa
+fr Aucun événement sur cette carte
+id Tidak ada peristiwa di peta ini
+pt Não há eventos neste mapa
+ru На этой карте нет событий
+zh 此地图上没有事件
+
+= Go next to it
+ar اذهب بجانبه
+de Daneben gehen
+es Ir al lado
+fr Aller à côté
+id Pergi ke sampingnya
+pt Ir ao lado
+ru Подойти рядом
+zh 移到旁边
+
+= Type an event name or number
+ar اكتب اسم الحدث أو رقمه
+de Name oder Nummer des Ereignisses
+es Escribe el nombre o número del evento
+fr Tape le nom ou numéro de l'événement
+id Ketik nama atau nomor peristiwa
+pt Digite o nome ou número do evento
+ru Введи название или номер события
+zh 输入事件名称或编号
+
+= Where you are
+ar مكانك الحالي
+de Wo du bist
+es Dónde estás
+fr Où tu es
+id Lokasimu
+pt Onde você está
+ru Где ты сейчас
+zh 当前位置
+
+= Not on a map
+ar لست على خريطة
+de Auf keiner Karte
+es No estás en un mapa
+fr Pas sur une carte
+id Tidak di peta
+pt Fora de um mapa
+ru Не на карте
+zh 不在地图上
+
+= Always run
+ar الركض دائمًا
+de Immer rennen
+es Correr siempre
+fr Toujours courir
+id Selalu berlari
+pt Correr sempre
+ru Всегда бежать
+zh 始终奔跑
+
+= Move fast without holding Shift
+ar تحرك بسرعة دون الضغط على Shift
+de Schnell laufen ohne Shift zu halten
+es Muévete rápido sin mantener Shift
+fr Avance vite sans maintenir Maj
+id Bergerak cepat tanpa menahan Shift
+pt Mova-se rápido sem segurar Shift
+ru Быстрый бег без удержания Shift
+zh 无需按住 Shift 即可快速移动
+
+= Remembered places
+ar الأماكن المحفوظة
+de Gemerkte Orte
+es Lugares guardados
+fr Lieux mémorisés
+id Tempat yang diingat
+pt Lugares lembrados
+ru Сохранённые места
+zh 记住的地点
+
+= Save spots to return to later in this session
+ar احفظ أماكن للعودة إليها لاحقًا في هذه الجلسة
+de Merke dir Orte, um später in dieser Sitzung zurückzukehren
+es Guarda sitios para volver luego en esta sesión
+fr Enregistre des lieux pour y revenir pendant cette session
+id Simpan tempat untuk kembali nanti di sesi ini
+pt Salve locais para voltar depois nesta sessão
+ru Сохраняй точки, чтобы вернуться позже в этой сессии
+zh 保存地点以便本次游戏稍后返回
+
+= Remember here
+ar تذكّر هنا
+de Hier merken
+es Recordar aquí
+fr Mémoriser ici
+id Ingat di sini
+pt Lembrar daqui
+ru Запомнить здесь
+zh 记住此处
+
+= Go
+ar اذهب
+de Hin
+es Ir
+fr Aller
+id Pergi
+pt Ir
+ru Перейти
+zh 前往
+
+= This game has no battles
+ar لا تحتوي هذه اللعبة على معارك
+de Dieses Spiel hat keine Kämpfe
+es Este juego no tiene batallas
+fr Ce jeu n'a pas de combats
+id Game ini tidak memiliki pertarungan
+pt Este jogo não tem batalhas
+ru В этой игре нет битв
+zh 此游戏没有战斗
+
+= No enemies were found in the database.
+ar لم يُعثر على أعداء في قاعدة البيانات.
+de In der Datenbank wurden keine Gegner gefunden.
+es No se encontraron enemigos en la base de datos.
+fr Aucun ennemi trouvé dans la base de données.
+id Tidak ada musuh di basis data.
+pt Nenhum inimigo foi encontrado no banco de dados.
+ru В базе данных не найдено врагов.
+zh 数据库中未找到敌人。
+
+= Battle actions
+ar إجراءات المعركة
+de Kampfaktionen
+es Acciones de batalla
+fr Actions de combat
+id Aksi pertarungan
+pt Ações de batalha
+ru Действия в бою
+zh 战斗操作
+
+= Win or leave this battle right away.
+ar اربح هذه المعركة أو غادرها فورًا.
+de Diesen Kampf sofort gewinnen oder verlassen.
+es Gana o sal de esta batalla al instante.
+fr Gagne ou quitte ce combat tout de suite.
+id Menangkan atau tinggalkan pertarungan ini sekarang.
+pt Vença ou saia desta batalha agora mesmo.
+ru Сразу победить или покинуть этот бой.
+zh 立即赢得或离开这场战斗。
+
+= Escape
+ar هروب
+de Fliehen
+es Huir
+fr Fuir
+id Kabur
+pt Fugir
+ru Сбежать
+zh 逃跑
+
+= Type a state name
+ar اكتب اسم حالة
+de Name eines Zustands
+es Escribe el nombre de un estado
+fr Tape le nom d'un état
+id Ketik nama status
+pt Digite o nome de um estado
+ru Введи название состояния
+zh 输入状态名称
+
+= Enemies
+ar الأعداء
+de Gegner
+es Enemigos
+fr Ennemis
+id Musuh
+pt Inimigos
+ru Враги
+zh 敌人
+
+= 1 HP
+ar 1 HP
+de 1 HP
+es 1 HP
+fr 1 PV
+id 1 HP
+pt 1 HP
+ru 1 ОЗ
+zh 1 HP
+
+= Max HP %s
+ar أقصى HP %s
+de Max. HP %s
+es HP máx. %s
+fr PV max %s
+id HP maks %s
+pt HP máx. %s
+ru Макс. ОЗ %s
+zh 最大 HP %s
+
+= Not in a battle right now
+ar لست في معركة الآن
+de Gerade nicht im Kampf
+es No estás en batalla ahora
+fr Pas en combat pour l'instant
+id Tidak sedang bertarung
+pt Fora de batalha agora
+ru Сейчас ты не в бою
+zh 当前不在战斗中
+
+= The rules below apply to your next battle.
+ar تنطبق القواعد أدناه على معركتك القادمة.
+de Die Regeln unten gelten für den nächsten Kampf.
+es Las reglas de abajo se aplican a tu próxima batalla.
+fr Les règles ci-dessous s'appliquent au prochain combat.
+id Aturan di bawah berlaku untuk pertarungan berikutnya.
+pt As regras abaixo valem para sua próxima batalha.
+ru Правила ниже подействуют в следующем бою.
+zh 以下规则将在下一场战斗中生效。
+
+= Battle rules
+ar قواعد المعركة
+de Kampfregeln
+es Reglas de batalla
+fr Règles de combat
+id Aturan pertarungan
+pt Regras de batalha
+ru Правила боя
+zh 战斗规则
+
+= Full HP, MP and TP each turn
+ar HP وMP وTP كاملة كل دور
+de Volle HP, MP und TP jede Runde
+es HP, MP y TP llenos cada turno
+fr PV, PM et PT pleins à chaque tour
+id HP, MP, dan TP penuh tiap giliran
+pt HP, MP e TP cheios a cada turno
+ru Полные ОЗ, ОМ и ОТ каждый ход
+zh 每回合恢复满 HP、MP 和 TP
+
+= Heals the party at the start and end of each turn
+ar يشفي الفريق في بداية كل دور ونهايته
+de Heilt die Gruppe zu Beginn und Ende jeder Runde
+es Cura al grupo al inicio y final de cada turno
+fr Soigne le groupe au début et à la fin de chaque tour
+id Menyembuhkan tim di awal dan akhir setiap giliran
+pt Cura o grupo no início e no fim de cada turno
+ru Лечит отряд в начале и конце каждого хода
+zh 在每回合开始和结束时治愈队伍
+
+= No damage to the party
+ar لا ضرر على الفريق
+de Kein Schaden für die Gruppe
+es Sin daño al grupo
+fr Aucun dégât au groupe
+id Tidak ada kerusakan ke tim
+pt Sem dano ao grupo
+ru Нет урона по отряду
+zh 队伍不受伤害
+
+= Party members do not lose HP or MP
+ar لا يفقد أعضاء الفريق HP أو MP
+de Gruppenmitglieder verlieren keine HP oder MP
+es Los miembros del grupo no pierden HP ni MP
+fr Les membres du groupe ne perdent ni PV ni PM
+id Anggota tim tidak kehilangan HP atau MP
+pt Os membros do grupo não perdem HP nem MP
+ru Участники отряда не теряют ОЗ и ОМ
+zh 队伍成员不会损失 HP 或 MP
+
+= One hit wins
+ar ضربة واحدة تفوز
+de Ein Treffer gewinnt
+es Un golpe gana
+fr Un coup suffit
+id Satu pukulan menang
+pt Um golpe vence
+ru Победа с одного удара
+zh 一击必杀
+
+= Any damaging attack from the party defeats an enemy
+ar أي هجوم يسبب ضررًا من الفريق يهزم العدو
+de Jeder Schadenstreffer der Gruppe besiegt einen Gegner
+es Cualquier ataque dañino del grupo derrota al enemigo
+fr Toute attaque infligeant des dégâts bat un ennemi
+id Serangan apa pun dari tim mengalahkan musuh
+pt Qualquer ataque que cause dano derrota um inimigo
+ru Любая наносящая урон атака отряда побеждает врага
+zh 队伍的任何伤害攻击都能击败敌人
+
+= Battle experience
+ar خبرة المعركة
+de Kampferfahrung
+es Experiencia de batalla
+fr Expérience de combat
+id Pengalaman bertarung
+pt Experiência de batalha
+ru Опыт за бой
+zh 战斗经验
+
+= Multiply experience won after battle
+ar مضاعفة الخبرة المكتسبة بعد المعركة
+de Vervielfacht die Erfahrung nach dem Kampf
+es Multiplica la experiencia ganada tras la batalla
+fr Multiplie l'expérience gagnée après un combat
+id Lipatgandakan pengalaman setelah bertarung
+pt Multiplica a experiência ganha após a batalha
+ru Умножает опыт после боя
+zh 战斗后获得的经验倍率
+
+= Battle gold
+ar مال المعركة
+de Kampfgold
+es Oro de batalla
+fr Or de combat
+id Uang pertarungan
+pt Ouro de batalha
+ru Деньги за бой
+zh 战斗金钱
+
+= Multiply money won after battle
+ar مضاعفة المال المكتسب بعد المعركة
+de Vervielfacht das Geld nach dem Kampf
+es Multiplica el dinero ganado tras la batalla
+fr Multiplie l'argent gagné après un combat
+id Lipatgandakan uang setelah bertarung
+pt Multiplica o dinheiro ganho após a batalha
+ru Умножает деньги после боя
+zh 战斗后获得的金钱倍率
+
+= Battle drops
+ar غنائم المعركة
+de Kampfbeute
+es Botín de batalla
+fr Butin de combat
+id Jarahan bertarung
+pt Espólios de batalha
+ru Трофеи за бой
+zh 战斗掉落
+
+= Multiply enemy item drops after battle
+ar مضاعفة غنائم الأعداء بعد المعركة
+de Vervielfacht die Beute nach dem Kampf
+es Multiplica los objetos soltados tras la batalla
+fr Multiplie le butin lâché par les ennemis
+id Lipatgandakan item jatuh dari musuh
+pt Multiplica os itens largados pelos inimigos
+ru Умножает выпадение предметов после боя
+zh 战斗后敌人掉落物品倍率
+
+= Volume
+ar مستوى الصوت
+de Lautstärke
+es Volumen
+fr Volume
+id Volume
+pt Volume
+ru Громкость
+zh 音量
+
+= All sound
+ar كل الأصوات
+de Alle Töne
+es Todo el sonido
+fr Tout le son
+id Semua suara
+pt Todo o som
+ru Весь звук
+zh 全部声音
+
+= Restore volume
+ar استعادة الصوت
+de Ton an
+es Restaurar volumen
+fr Rétablir le son
+id Pulihkan volume
+pt Restaurar volume
+ru Вернуть звук
+zh 恢复音量
+
+= Mute all
+ar كتم الكل
+de Alles stumm
+es Silenciar todo
+fr Tout couper
+id Bisukan semua
+pt Silenciar tudo
+ru Выключить звук
+zh 全部静音
+
+= Volume controls are not available here
+ar عناصر التحكم في الصوت غير متاحة هنا
+de Lautstärkeregler sind hier nicht verfügbar
+es Los controles de volumen no están disponibles aquí
+fr Les réglages de volume ne sont pas disponibles ici
+id Kontrol volume tidak tersedia di sini
+pt Os controles de volume não estão disponíveis aqui
+ru Регулировка громкости здесь недоступна
+zh 此处无法使用音量控制
+
+= Start or load a game to edit counters
+ar ابدأ لعبة أو حمّل حفظًا لتعديل العدادات
+de Starte oder lade ein Spiel, um Zähler zu ändern
+es Inicia o carga una partida para editar contadores
+fr Lance ou charge une partie pour modifier les compteurs
+id Mulai atau muat game untuk mengubah penghitung
+pt Inicie ou carregue um jogo para editar contadores
+ru Начни или загрузи игру, чтобы менять счётчики
+zh 开始或读取游戏后可编辑计数器
+
+= Money and counters
+ar المال والعدادات
+de Geld und Zähler
+es Dinero y contadores
+fr Argent et compteurs
+id Uang dan penghitung
+pt Dinheiro e contadores
+ru Деньги и счётчики
+zh 金钱与计数器
+
+= Timer
+ar المؤقت
+de Timer
+es Temporizador
+fr Minuteur
+id Pengatur waktu
+pt Temporizador
+ru Таймер
+zh 计时器
+
+= Stopped
+ar متوقف
+de Gestoppt
+es Detenido
+fr Arrêté
+id Berhenti
+pt Parado
+ru Остановлен
+zh 已停止
+
+= %s s running
+ar %s ث قيد التشغيل
+de %s s laufen
+es %s s en marcha
+fr %s s en cours
+id %s dtk berjalan
+pt %s s rodando
+ru Идёт: %s с
+zh 运行中：%s 秒
+
+= Story variables can break quests or scenes. Save first.
+ar قد تؤدي متغيرات القصة إلى تعطيل المهام أو المشاهد. احفظ أولًا.
+de Story-Variablen können Aufgaben oder Szenen kaputt machen. Speichere zuerst.
+es Las variables de historia pueden romper misiones o escenas. Guarda primero.
+fr Les variables d'histoire peuvent casser des quêtes ou scènes. Sauvegarde d'abord.
+id Variabel cerita dapat merusak misi atau adegan. Simpan dulu.
+pt Variáveis da história podem quebrar missões ou cenas. Salve primeiro.
+ru Сюжетные переменные могут сломать задания или сцены. Сначала сохранись.
+zh 剧情变量可能破坏任务或场景。请先存档。
+
+= Story switches can break quests or scenes. Save first.
+ar قد تؤدي مفاتيح القصة إلى تعطيل المهام أو المشاهد. احفظ أولًا.
+de Story-Schalter können Aufgaben oder Szenen kaputt machen. Speichere zuerst.
+es Los interruptores de historia pueden romper misiones o escenas. Guarda primero.
+fr Les interrupteurs d'histoire peuvent casser des quêtes ou scènes. Sauvegarde d'abord.
+id Sakelar cerita dapat merusak misi atau adegan. Simpan dulu.
+pt Interruptores da história podem quebrar missões ou cenas. Salve primeiro.
+ru Сюжетные переключатели могут сломать задания или сцены. Сначала сохранись.
+zh 剧情开关可能破坏任务或场景。请先存档。
+
+= Named
+ar المسمّاة
+de Benannte
+es Con nombre
+fr Nommés
+id Bernama
+pt Com nome
+ru Именованные
+zh 已命名
+
+= Changed recently
+ar تغيّرت مؤخرًا
+de Kürzlich geändert
+es Cambiados hace poco
+fr Modifiés récemment
+id Baru berubah
+pt Mudados há pouco
+ru Недавно изменённые
+zh 最近变化
+
+= Type a name, number or value
+ar اكتب اسمًا أو رقمًا أو قيمة
+de Name, Nummer oder Wert eingeben
+es Escribe un nombre, número o valor
+fr Tape un nom, un numéro ou une valeur
+id Ketik nama, nomor, atau nilai
+pt Digite um nome, número ou valor
+ru Введи имя, номер или значение
+zh 输入名称、编号或数值
+
+= Map self switches
+ar مفاتيح أحداث الخريطة
+de Selbstschalter der Karte
+es Interruptores propios del mapa
+fr Interrupteurs locaux de la carte
+id Sakelar mandiri peta
+pt Interruptores locais do mapa
+ru Локальные переключатели карты
+zh 地图独立开关
+
+= A name such as money, a word, or the number you see in the game
+ar اسم مثل المال، أو كلمة، أو الرقم الذي تراه في اللعبة
+de Ein Name wie Geld, ein Wort oder die Zahl aus dem Spiel
+es Un nombre como dinero, una palabra o el número que ves en el juego
+fr Un nom comme argent, un mot ou le nombre affiché dans le jeu
+id Nama seperti uang, kata, atau angka yang terlihat di game
+pt Um nome como dinheiro, uma palavra ou o número que aparece no jogo
+ru Название вроде денег, слово или число из игры
+zh 名称（如金钱）、文字或游戏中看到的数字
+
+= Already in the party.
+ar موجود بالفعل في الفريق.
+de Ist bereits in der Gruppe.
+es Ya está en el grupo.
+fr Déjà dans le groupe.
+id Sudah ada di dalam tim.
+pt Já está no grupo.
+ru Уже в отряде.
+zh 已在队伍中。
+
+= Cannot remove the last party member.
+ar لا يمكن إزالة آخر عضو في الفريق.
+de Das letzte Gruppenmitglied kann nicht entfernt werden.
+es No se puede quitar al último miembro del grupo.
+fr Impossible de retirer le dernier membre du groupe.
+id Tidak bisa menghapus anggota tim terakhir.
+pt Não é possível remover o último membro do grupo.
+ru Нельзя убрать последнего участника отряда.
+zh 无法移除最后一名队伍成员。
+
+= Party order changed
+ar تم تغيير ترتيب الفريق
+de Reihenfolge der Gruppe geändert
+es Orden del grupo cambiado
+fr Ordre du groupe modifié
+id Urutan tim diubah
+pt Ordem do grupo alterada
+ru Порядок отряда изменён
+zh 队伍顺序已更改
+
+= Party order is undone
+ar تم التراجع عن ترتيب الفريق
+de Reihenfolge der Gruppe rückgängig
+es Orden del grupo deshecho
+fr Ordre du groupe annulé
+id Urutan tim diurungkan
+pt Ordem do grupo desfeita
+ru Порядок отряда восстановлен
+zh 已撤销队伍顺序更改
+
+= Heal everybody is undone
+ar تم التراجع عن شفاء الجميع
+de Alle heilen rückgängig
+es Curar a todos deshecho
+fr Soin général annulé
+id Sembuhkan semua diurungkan
+pt Curar todos desfeito
+ru Лечение всех отменено
+zh 已撤销全体治愈
+
+= This game does not support changing classes.
+ar لا تدعم هذه اللعبة تغيير الفئات.
+de Dieses Spiel unterstützt keinen Klassenwechsel.
+es Este juego no permite cambiar de clase.
+fr Ce jeu ne permet pas de changer de classe.
+id Game ini tidak mendukung penggantian kelas.
+pt Este jogo não permite trocar de classe.
+ru Эта игра не поддерживает смену класса.
+zh 此游戏不支持更换职业。
+
+= No states to clear
+ar لا توجد حالات لمسحها
+de Keine Zustände zum Entfernen
+es No hay estados que quitar
+fr Aucun état à effacer
+id Tidak ada status untuk dihapus
+pt Nenhum estado para limpar
+ru Нет состояний для снятия
+zh 没有可清除的状态
+
+= States restored
+ar تمت استعادة الحالات
+de Zustände wiederhergestellt
+es Estados restaurados
+fr États restaurés
+id Status dipulihkan
+pt Estados restaurados
+ru Состояния восстановлены
+zh 已恢复状态
+
+= Cleared all states
+ar تم مسح كل الحالات
+de Alle Zustände entfernt
+es Todos los estados quitados
+fr Tous les états effacés
+id Semua status dihapus
+pt Todos os estados removidos
+ru Все состояния сняты
+zh 已清除所有状态
+
+= This actor cannot equip that.
+ar لا يمكن لهذه الشخصية تجهيز هذا العنصر.
+de Diese Figur kann das nicht anlegen.
+es Este personaje no puede equipar eso.
+fr Ce personnage ne peut pas équiper cela.
+id Karakter ini tidak bisa memakai itu.
+pt Este personagem não pode equipar isso.
+ru Этот персонаж не может это надеть.
+zh 该角色无法装备此物品。
+
+= Equipment cannot be changed in this game.
+ar لا يمكن تغيير المعدات في هذه اللعبة.
+de Ausrüstung kann in diesem Spiel nicht geändert werden.
+es No se puede cambiar el equipo en este juego.
+fr Impossible de changer l'équipement dans ce jeu.
+id Perlengkapan tidak bisa diubah di game ini.
+pt Não é possível trocar equipamento neste jogo.
+ru В этой игре нельзя менять снаряжение.
+zh 此游戏无法更换装备。
+
+= Equipment change is undone
+ar تم التراجع عن تغيير المعدات
+de Ausrüstungswechsel rückgängig
+es Cambio de equipo deshecho
+fr Changement d'équipement annulé
+id Perubahan perlengkapan diurungkan
+pt Troca de equipamento desfeita
+ru Смена снаряжения отменена
+zh 已撤销装备更改
+
+= Equipment removed
+ar تمت إزالة المعدات
+de Ausrüstung abgelegt
+es Equipo quitado
+fr Équipement retiré
+id Perlengkapan dilepas
+pt Equipamento removido
+ru Снаряжение снято
+zh 已卸下装备
+
+= Best equipment is not supported in this game.
+ar أفضل معدات غير مدعوم في هذه اللعبة.
+de Beste Ausrüstung wird in diesem Spiel nicht unterstützt.
+es Mejor equipo no es compatible con este juego.
+fr Le meilleur équipement n'est pas pris en charge dans ce jeu.
+id Perlengkapan terbaik tidak didukung di game ini.
+pt Melhor equipamento não é suportado neste jogo.
+ru Лучшее снаряжение не поддерживается в этой игре.
+zh 此游戏不支持最强装备。
+
+= Best equipment is undone
+ar تم التراجع عن أفضل معدات
+de Beste Ausrüstung rückgängig
+es Mejor equipo deshecho
+fr Meilleur équipement annulé
+id Perlengkapan terbaik diurungkan
+pt Melhor equipamento desfeito
+ru Лучшее снаряжение отменено
+zh 已撤销最强装备
+
+= You already have all regular items, weapons and armor
+ar لديك بالفعل كل العناصر العادية والأسلحة والدروع
+de Du hast schon alle normalen Gegenstände, Waffen und Rüstungen
+es Ya tienes todos los objetos normales, armas y armaduras
+fr Tu as déjà tous les objets normaux, armes et armures
+id Kamu sudah memiliki semua item biasa, senjata, dan pelindung
+pt Você já tem todos os itens comuns, armas e armaduras
+ru У тебя уже есть все обычные предметы, оружие и броня
+zh 你已经拥有全部普通物品、武器和防具
+
+= Get everything is undone
+ar تم التراجع عن الحصول على كل شيء
+de Alles holen rückgängig
+es Obtener todo deshecho
+fr Tout obtenir annulé
+id Ambil semua diurungkan
+pt Pegar tudo desfeito
+ru Получить всё отменено
+zh 已撤销全部获取
+
+= Added %s items, weapons and armor (key items skipped)
+ar تمت إضافة %s عنصرًا وسلاحًا ودرعًا (مع تخطي العناصر المهمة)
+de %s Gegenstände, Waffen und Rüstungen hinzugefügt (Schlüsselgegenstände übersprungen)
+es Se añadieron %s objetos, armas y armaduras (objetos clave omitidos)
+fr %s objets, armes et armures ajoutés (objets clés ignorés)
+id Menambahkan %s item, senjata, dan pelindung (item kunci dilewati)
+pt Adicionados %s itens, armas e armaduras (itens-chave pulados)
+ru Добавлено предметов, оружия и брони: %s (ключевые пропущены)
+zh 已添加 %s 件物品、武器和防具（已跳过重要物品）
+
+= Timer is already stopped
+ar المؤقت متوقف بالفعل
+de Der Timer ist schon gestoppt
+es El temporizador ya está detenido
+fr Le minuteur est déjà arrêté
+id Pengatur waktu sudah berhenti
+pt O temporizador já está parado
+ru Таймер уже остановлен
+zh 计时器已经停止
+
+= Timer restored
+ar تمت استعادة المؤقت
+de Timer wiederhergestellt
+es Temporizador restaurado
+fr Minuteur restauré
+id Pengatur waktu dipulihkan
+pt Temporizador restaurado
+ru Таймер восстановлен
+zh 已恢复计时器
+
+= Timer stopped
+ar تم إيقاف المؤقت
+de Timer gestoppt
+es Temporizador detenido
+fr Minuteur arrêté
+id Pengatur waktu dihentikan
+pt Temporizador parado
+ru Таймер остановлен
+zh 计时器已停止
+
+= Timer change is undone
+ar تم التراجع عن تغيير المؤقت
+de Timer-Änderung rückgängig
+es Cambio del temporizador deshecho
+fr Modification du minuteur annulée
+id Perubahan pengatur waktu diurungkan
+pt Mudança do temporizador desfeita
+ru Изменение таймера отменено
+zh 已撤销计时器更改
+
+= Timer is now %s s
+ar المؤقت الآن %s ث
+de Timer ist jetzt %s s
+es El temporizador está en %s s
+fr Le minuteur est à %s s
+id Pengatur waktu sekarang %s dtk
+pt O temporizador está em %s s
+ru Таймер теперь: %s с
+zh 计时器现在为 %s 秒
+
+= Volume restored
+ar تمت استعادة مستوى الصوت
+de Lautstärke wiederhergestellt
+es Volumen restaurado
+fr Volume rétabli
+id Volume dipulihkan
+pt Volume restaurado
+ru Громкость восстановлена
+zh 已恢复音量
+
+= Volume restored to 100
+ar تمت استعادة الصوت إلى 100
+de Lautstärke auf 100 gestellt
+es Volumen restaurado a 100
+fr Volume rétabli à 100
+id Volume dikembalikan ke 100
+pt Volume restaurado para 100
+ru Громкость установлена на 100
+zh 音量已恢复至 100
+
+= Muted all sound
+ar تم كتم كل الأصوات
+de Alle Töne stummgeschaltet
+es Todo el sonido silenciado
+fr Tout le son est coupé
+id Semua suara dibisukan
+pt Todo o som foi silenciado
+ru Весь звук выключен
+zh 已静音所有声音
+
+= No passable tile found on this map.
+ar لم يُعثر على خانة قابلة للمرور في هذه الخريطة.
+de Kein begehbares Feld auf dieser Karte gefunden.
+es No se encontró ninguna casilla transitable en este mapa.
+fr Aucune case praticable trouvée sur cette carte.
+id Tidak ditemukan petak yang bisa dilalui di peta ini.
+pt Nenhum piso transitável foi encontrado neste mapa.
+ru На этой карте не найдено проходимых клеток.
+zh 在此地图上未找到可通行的格子。
+
+= This event is not on this map.
+ar هذا الحدث غير موجود على هذه الخريطة.
+de Dieses Ereignis ist nicht auf dieser Karte.
+es Este evento no está en este mapa.
+fr Cet événement n'est pas sur cette carte.
+id Peristiwa ini tidak ada di peta ini.
+pt Este evento não está neste mapa.
+ru Этого события нет на этой карте.
+zh 此地图上没有该事件。
+
+= No passable tile next to this event.
+ar لا توجد خانة قابلة للمرور بجانب هذا الحدث.
+de Kein begehbares Feld neben diesem Ereignis.
+es No hay casilla transitable junto a este evento.
+fr Aucune case praticable à côté de cet événement.
+id Tidak ada petak yang bisa dilalui di samping peristiwa ini.
+pt Nenhum piso transitável ao lado deste evento.
+ru Рядом с этим событием нет проходимой клетки.
+zh 该事件旁边没有可通行的格子。
+
+= Back to previous spot
+ar العودة إلى الموضع السابق
+de Zurück zur vorigen Stelle
+es De vuelta al punto anterior
+fr Retour à l'endroit précédent
+id Kembali ke titik sebelumnya
+pt De volta ao ponto anterior
+ru Возврат на прежнее место
+zh 已返回之前的位置
+
+= Cannot escape in this version of the game.
+ar لا يمكن الهروب في هذا الإصدار من اللعبة.
+de Fliehen geht in dieser Version des Spiels nicht.
+es No se puede huir en esta versión del juego.
+fr Impossible de fuir dans cette version du jeu.
+id Tidak bisa kabur di versi game ini.
+pt Não é possível fugir nesta versão do jogo.
+ru В этой версии игры нельзя сбежать.
+zh 此版本游戏无法逃跑。
+
+= Escaped from battle
+ar تم الهروب من المعركة
+de Aus dem Kampf geflohen
+es Huiste de la batalla
+fr Tu as fui le combat
+id Kabur dari pertarungan
+pt Fugiu da batalha
+ru Побег из боя выполнен
+zh 已逃离战斗
+
+= Removed remembered place
+ar تم حذف المكان المحفوظ
+de Gemerkten Ort entfernt
+es Lugar guardado eliminado
+fr Lieu mémorisé supprimé
+id Tempat yang diingat dihapus
+pt Lugar lembrado removido
+ru Сохранённое место удалено
+zh 已移除记住的地点
+
+= Back to previous place
+ar العودة إلى المكان السابق
+de Zurück zum vorigen Ort
+es De vuelta al lugar anterior
+fr Retour au lieu précédent
+id Kembali ke tempat sebelumnya
+pt De volta ao lugar anterior
+ru Возврат к прежнему месту
+zh 已返回之前的地点
+
+= Restored remembered place
+ar تمت استعادة المكان المحفوظ
+de Gemerkten Ort wiederhergestellt
+es Lugar guardado restaurado
+fr Lieu mémorisé restauré
+id Tempat yang diingat dipulihkan
+pt Lugar lembrado restaurado
+ru Сохранённое место восстановлено
+zh 已恢复记住的地点
+
+= Going to %s
+ar الانتقال إلى %s
+de Gehe zu %s
+es Yendo a %s
+fr Direction %s
+id Pergi ke %s
+pt Indo para %s
+ru Переход на %s
+zh 正在前往 %s
+
+= Back to %s
+ar العودة إلى %s
+de Zurück zu %s
+es De vuelta a %s
+fr Retour à %s
+id Kembali ke %s
+pt De volta a %s
+ru Возврат на %s
+zh 返回 %s
+
+= Back at %s
+ar عدت إلى %s
+de Wieder bei %s
+es De vuelta en %s
+fr De retour à %s
+id Kembali di %s
+pt De volta a %s
+ru Снова в %s
+zh 已回到 %s
+
+= Remembered %s
+ar تم تذكّر %s
+de %s gemerkt
+es Guardado: %s
+fr Mémorisé : %s
+id Mengingat %s
+pt Lembrado: %s
+ru Запомнено: %s
+zh 已记住 %s
+
+= Removed %s
+ar تمت إزالة %s
+de %s entfernt
+es Eliminado: %s
+fr Supprimé : %s
+id Menghapus %s
+pt Removido: %s
+ru Удалено: %s
+zh 已移除 %s
+
+= Moved next to %s
+ar انتقلت بجانب %s
+de Neben %s gestellt
+es Movido junto a %s
+fr Déplacé à côté de %s
+id Pindah ke samping %s
+pt Movido ao lado de %s
+ru Перемещено рядом с %s
+zh 已移到 %s 旁边
+
+= Equipped %s
+ar تم تجهيز %s
+de %s angelegt
+es Equipado: %s
+fr Équipé : %s
+id Memakai %s
+pt Equipado: %s
+ru Надето: %s
+zh 已装备 %s
+
+= %s joined the party
+ar انضم %s إلى الفريق
+de %s ist der Gruppe beigetreten
+es %s se unió al grupo
+fr %s a rejoint le groupe
+id %s bergabung ke tim
+pt %s entrou no grupo
+ru %s присоединился к отряду
+zh %s 加入了队伍
+
+= %s left the party
+ar غادر %s الفريق
+de %s hat die Gruppe verlassen
+es %s dejó el grupo
+fr %s a quitté le groupe
+id %s keluar dari tim
+pt %s saiu do grupo
+ru %s покинул отряд
+zh %s 离开了队伍
+
+= %s is removed from the party
+ar تمت إزالة %s من الفريق
+de %s wurde aus der Gruppe entfernt
+es %s fue quitado del grupo
+fr %s a été retiré du groupe
+id %s dihapus dari tim
+pt %s foi removido do grupo
+ru %s убран из отряда
+zh %s 已从队伍移除
+
+= %s is back in the party
+ar عاد %s إلى الفريق
+de %s ist wieder in der Gruppe
+es %s volvió al grupo
+fr %s est de retour dans le groupe
+id %s kembali ke tim
+pt %s voltou ao grupo
+ru %s снова в отряде
+zh %s 已回到队伍
+
+= %s class is undone
+ar تم التراجع عن فئة %s
+de Klasse von %s rückgängig
+es Clase de %s deshecha
+fr Classe de %s annulée
+id Kelas %s diurungkan
+pt Classe de %s desfeita
+ru Класс %s восстановлен
+zh 已撤销 %s 的职业更改
+
+= %s learned %s
+ar تعلّم %s مهارة %s
+de %s hat %s gelernt
+es %s aprendió %s
+fr %s a appris %s
+id %s mempelajari %s
+pt %s aprendeu %s
+ru %s изучил %s
+zh %s 学会了 %s
+
+= %s forgot %s
+ar نسي %s مهارة %s
+de %s hat %s vergessen
+es %s olvidó %s
+fr %s a oublié %s
+id %s melupakan %s
+pt %s esqueceu %s
+ru %s забыл %s
+zh %s 遗忘了 %s
+
+= %s: best equipment equipped
+ar %s: تم تجهيز أفضل معدات
+de %s: beste Ausrüstung angelegt
+es %s: mejor equipo equipado
+fr %s : meilleur équipement équipé
+id %s: perlengkapan terbaik dipakai
+pt %s: melhor equipamento equipado
+ru %s: надето лучшее снаряжение
+zh %s：已装备最强装备
+
+= States: %s
+ar الحالات: %s
+de Zustände: %s
+es Estados: %s
+fr États : %s
+id Status: %s
+pt Estados: %s
+ru Состояния: %s
+zh 状态：%s
+
+= Cannot knock out the last alive party member on the map.
+ar لا يمكن إخراج آخر عضو حي في الفريق على الخريطة.
+de Das letzte lebende Gruppenmitglied kann auf der Karte nicht kampfunfähig gemacht werden.
+es No se puede dejar fuera de combate al último miembro vivo del grupo en el mapa.
+fr Impossible de mettre K.O. le dernier membre vivant du groupe sur la carte.
+id Tidak bisa melumpuhkan anggota tim terakhir yang masih hidup di peta.
+pt Não é possível nocautear o último membro vivo do grupo no mapa.
+ru Нельзя вывести из строя последнего живого участника отряда на карте.
+zh 无法在地图上击倒队伍中最后一名存活成员。

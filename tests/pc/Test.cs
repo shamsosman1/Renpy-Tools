@@ -264,6 +264,19 @@ namespace RenpyTools
             Editors.AddTo(maker);
             Check("the only plugin", File.ReadAllText(list).StartsWith("var $plugins = [\n{\"name\":\"RenpyTools\"") && File.ReadAllText(list).EndsWith("}];"));
 
+            // An RPG Maker MV game (with www folder and rpg_core.js)
+            string mv = Path.Combine(home, "mvgame"), mvList = Path.Combine(mv, @"www\js\plugins.js");
+            foreach (string name in new[] { @"www\js", @"www\data" }) Directory.CreateDirectory(Path.Combine(mv, name));
+            foreach (string name in new[] { "game.exe", @"www\js\rpg_core.js", @"www\index.html", "package.json" }) File.WriteAllText(Path.Combine(mv, name), name);
+            File.WriteAllText(Path.Combine(mv, @"www\data\System.json"), "{\"gameTitle\":\"Old MV Tale\"}");
+            File.WriteAllText(mvList, plugins);
+            Game mvGame = Game.At(mv);
+            Check("an MV game with www is found", Game.IsGame(mv) && mvGame.IsMaker && mvGame.Name == "Old MV Tale");
+            Editors.AddTo(mvGame);
+            Check("MV plugin added under www", mvGame.Added && File.Exists(Path.Combine(mv, @"www\js\plugins\RenpyTools.js")));
+            Editors.RemoveFrom(mvGame);
+            Check("MV plugin removed without a trace", !mvGame.Added && File.ReadAllText(mvList) == plugins && File.ReadAllText(Path.Combine(mv, @"www\index.html")) == @"www\index.html" && File.ReadAllText(Path.Combine(mv, "package.json")) == "package.json");
+
             // An Unreal game. UE4SS is a small stand-in here, as if it had been downloaded before.
             string safari = Path.Combine(home, "Safari"), shipping = Path.Combine(safari, @"SapphireSafari\Binaries\Win64\SapphireSafari-Win64-Shipping.exe"), beside = Path.GetDirectoryName(shipping), lua = Path.Combine(beside, @"ue4ss\Mods\RenpyTools\Scripts\main.lua");
             Directory.CreateDirectory(beside);
