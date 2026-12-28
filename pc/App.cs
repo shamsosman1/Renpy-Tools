@@ -23,7 +23,7 @@ namespace RenpyTools
 {
     static class App
     {
-        public const string Version = "0.13";
+        public const string Version = "0.13.1";
 
         /// <summary>What the app keeps: its settings, a log, and backups of saves.</summary>
         public static readonly string Home = Path.Combine(Environment.GetEnvironmentVariable("APPDATA"), "RenpyTools");
@@ -107,8 +107,21 @@ namespace RenpyTools
         {
             string part = path + ".tmp";
             File.WriteAllBytes(part, data);
-            if (File.Exists(path)) File.Replace(part, path, null);
-            else File.Move(part, path);
+            for (int tries = 1; ; tries++)
+            {
+                try
+                {
+                    if (File.Exists(path)) File.Replace(part, path, null);
+                    else File.Move(part, path);
+                    return;
+                }
+                catch (Exception e)
+                {
+                    // Another program, such as a virus scanner, may hold the file for a moment.
+                    if (tries == 10 || !(e is IOException || e is UnauthorizedAccessException)) throw;
+                    Thread.Sleep(30);
+                }
+            }
         }
     }
 

@@ -113,6 +113,12 @@ namespace RenpyTools
             modded.Forget();
 
             // Languages
+            string held = Path.Combine(App.Home, "held.txt");
+            App.Write(held, new byte[] { 1 });
+            FileStream holder = new FileStream(held, FileMode.Open, FileAccess.Read, FileShare.None);
+            ThreadPool.QueueUserWorkItem(o => { Thread.Sleep(100); holder.Dispose(); });
+            App.Write(held, new byte[] { 2 });
+            Check("a file that is held for a moment is still written", File.ReadAllBytes(held)[0] == 2);
             Lang.Choose("de");
             Check("a sentence with a gap", Lang.T("Remove My Game?") == "My Game entfernen?");
             Check("a translated part in a gap", Lang.T("Page 1, slot 2 is restored.") != "Page 1, slot 2 is restored.");
